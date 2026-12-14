@@ -35,6 +35,9 @@ type View =
     }
   | { kind: "failed"; error: unknown };
 
+/** What went wrong, not its text: the notice follows a language switch. */
+type Failure = { kind: "too_short" } | { kind: "error"; error: unknown };
+
 function SetupForm({
   tokenRequired,
   policy,
@@ -52,7 +55,7 @@ function SetupForm({
   const [password, setPassword] = useState("");
   const [repeat, setRepeat] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [failure, setFailure] = useState<ReactNode>(null);
+  const [failure, setFailure] = useState<Failure | null>(null);
 
   const mismatch = repeat.length > 0 && repeat !== password;
   // Without a readable policy nothing is pre-checked; the kernel refuses with
@@ -96,7 +99,7 @@ function SetupForm({
     event.preventDefault();
     if (mismatch || tooLong || password !== repeat) return;
     if (policy && lengthProblem === "too_short") {
-      setFailure(notice(passwordReasonText("too_short", policy, tGlobal)));
+      setFailure({ kind: "too_short" });
       return;
     }
     setFailure(null);
@@ -113,7 +116,7 @@ function SetupForm({
         return result;
       })
       .catch((error: unknown) => {
-        setFailure(describe(error));
+        setFailure({ kind: "error", error });
         setSubmitting(false);
       });
   };
@@ -186,7 +189,10 @@ function SetupForm({
           />
         </Field>
       </div>
-      {failure}
+      {failure?.kind === "too_short" &&
+        policy &&
+        notice(passwordReasonText("too_short", policy, tGlobal))}
+      {failure?.kind === "error" && describe(failure.error)}
       <Button type="submit" variant="primary" loading={submitting}>
         {t("button.submit")}
       </Button>
