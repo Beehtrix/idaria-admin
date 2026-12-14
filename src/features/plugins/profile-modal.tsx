@@ -116,8 +116,6 @@ export function ProfileModal({
   const t = useTranslations("plugins");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const busy = phase.kind === "applying";
-  // The intro describes the state before a choice; it does not belong above
-  // a result or an error.
   const choosing = phase.kind === "idle" || busy;
 
   const apply = async (id: string) => {
