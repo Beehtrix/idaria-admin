@@ -3,7 +3,7 @@
     "section": "Fähigkeiten",
     "title": "Veröffentlichte Apps",
     "description": "Interne Web-Apps, die Agenten aus ihrer Sandbox veröffentlicht haben. Jede Veröffentlichung ist eine neue, unveränderliche Version; eine davon ist live.",
-    "hint": "Nur lesend. Ein Zurückrollen verschiebt den Live-Zeiger und erledigt das Rollback-Werkzeug des Agenten, nicht diese Seite. Die Versionsliste braucht die Postgres-Datenbank."
+    "hint": "Nur lesend. Ein Zurückrollen verschiebt den Live-Zeiger und erledigt das Rollback-Tool des Agenten, nicht diese Seite. Die Versionsliste braucht die Postgres-Datenbank."
   },
   "situation": {
     "count": "{count, plural, =0 {Keine App veröffentlicht.} one {# App.} other {# Apps.}}"

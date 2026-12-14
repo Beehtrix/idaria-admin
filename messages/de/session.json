@@ -1,6 +1,6 @@
 {
   "warning": {
-    "title": "Deine Sitzung läuft ab",
+    "title": "Deine Anmeldung läuft ab",
     "body": "Ungespeicherte Eingaben bleiben erhalten, solange du verlängerst.",
     "refused": "Kann nicht weiter verlängert werden.",
     "failed": "Verlängern hat nicht geklappt.",
@@ -15,34 +15,34 @@
     "retry": "Erneut versuchen",
     "dismiss": "Ausblenden"
   },
-  "renewed": "Sitzung bis {time}",
+  "renewed": "Angemeldet bis {time}",
   "expired": {
-    "title": "Sitzung abgelaufen",
-    "body": "Deine Sitzung ist abgelaufen. Melde dich neu an, du landest wieder auf dieser Seite."
+    "title": "Anmeldung abgelaufen",
+    "body": "Deine Anmeldung ist abgelaufen. Melde dich neu an, du landest wieder auf dieser Seite."
   },
   "ended": {
-    "title": "Sitzung beendet",
-    "body": "Du wurdest auf einem anderen Gerät abgemeldet oder ein Admin hat die Sitzung beendet."
+    "title": "Anmeldung beendet",
+    "body": "Du wurdest auf einem anderen Gerät abgemeldet oder ein Administrator hat die Anmeldung beendet."
   },
   "readiness": {
     "no_llm_access": {
       "title": "Agenten antworten gerade nicht.",
-      "body": "Kein LLM-Zugang eingerichtet. Chats und Routinen laufen erst, wenn ein Provider verbunden ist.",
-      "action": "LLM-Zugang einrichten"
+      "body": "Kein Modell-Zugang eingerichtet. Chats und Routinen laufen erst, wenn ein Provider verbunden ist.",
+      "action": "Modell-Zugang einrichten"
     },
     "no_assignment": {
       "title": "Agenten antworten gerade nicht.",
       "body": "Zugang da, aber die Agentenlaufzeit ist keinem Provider zugeordnet.",
-      "action": "LLM-Zugang öffnen"
+      "action": "Modell-Zugang öffnen"
     },
     "unknown": {
       "title": "Agenten antworten gerade nicht.",
       "body": "Zugang und Zuordnung stehen, die Laufzeit antwortet trotzdem nicht.",
-      "action": "LLM-Zugang öffnen"
+      "action": "Modell-Zugang öffnen"
     },
     "unreachable": {
       "title": "Agenten antworten gerade nicht.",
-      "body": "Die Middleware ist nicht erreichbar.",
+      "body": "Der Kernel ist nicht erreichbar.",
       "action": "Update öffnen"
     },
     "database_unavailable": {
@@ -58,7 +58,7 @@
   },
   "weak_passwords": {
     "title": "Schwache lokale Passwörter erlaubt.",
-    "body": "Diese Instanz nimmt für lokale Konten Passwörter ab {min} Zeichen an, ohne häufige Passwörter abzulehnen.{source, select, setting { AUTH_PASSWORD_POLICY steht auf relaxed.} node_env { Die Middleware läuft mit NODE_ENV=development.} other {}} Dieser Modus ist für die Entwicklung gedacht. Setze AUTH_PASSWORD_POLICY=strict oder starte mit NODE_ENV=production.",
-    "action": "Benutzer öffnen"
+    "body": "Diese Instanz nimmt für lokale Konten Passwörter ab {min} Zeichen an, ohne häufige Passwörter abzulehnen.{source, select, setting { AUTH_PASSWORD_POLICY steht auf relaxed.} node_env { Der Kernel läuft mit NODE_ENV=development.} other {}} Dieser Modus ist für die Entwicklung gedacht. Setze AUTH_PASSWORD_POLICY=strict oder starte mit NODE_ENV=production.",
+    "action": "Konten öffnen"
   }
 }

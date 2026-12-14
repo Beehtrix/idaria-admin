@@ -71,7 +71,7 @@
   },
   "summary": {
     "breach": "A name reached the model in clear because the person named it themselves.",
-    "bypass": "A tool passed raw data to the model. That was an operator decision.",
+    "bypass": "A tool passed raw data to the model. That was an administrator decision.",
     "unprotected": "Tool data reached the model unprotected.",
     "name_failed": "Name detection failed, names reached the model unmasked.",
     "normal": "The Privacy Shield stepped in."
@@ -86,12 +86,12 @@
     "pseudonym": "Pseudonym projection",
     "pseudonym_yes": "used",
     "prompt": "Masked in prompt",
-    "context": "From earlier conversations",
-    "verifier": "Answer check",
+    "context": "From earlier chats",
+    "verifier": "Fact check",
     "verifier_value": "{requests, plural, one {# request} other {# requests}} · {spots, plural, one {# spot} other {# spots}} masked",
     "bypassed": "Not masked (bypass)",
     "unprotected_flag": "unprotected",
-    "cleared": "Clear by admin rule",
+    "cleared": "Clear by administrator rule",
     "named": "Names given by the user",
     "structured": "Structured output",
     "schema_yes": "schema yes",
@@ -133,11 +133,11 @@
     "mixed": "Interned tool results stayed on the server. The bypass tools are the exception.",
     "bypassed": "At least one plugin is set to bypass. Its results reached the model unmasked.",
     "prompt": "Identifiers in the message were replaced with pseudonyms before the model call and restored in the answer.",
-    "context": "Identifiers from earlier conversations were replaced with pseudonyms before the model call.",
+    "context": "Identifiers from earlier chats were replaced with pseudonyms before the model call.",
     "name_failed": "Name detection failed in this turn. Only pattern detection kept running.",
     "name_off": "No name detection is set up. Only fixed formats such as email and IBAN were masked.",
     "structured": "Structured data reached the browser, never the model. There was nothing to mask.",
-    "verifier": "The answer check sent its model requests under this turn's privacy rules.",
+    "verifier": "The fact check sent its model requests under this turn's privacy rules.",
     "tool_errors": "A tool failed. The error text was withheld or checked before it reached the model."
   },
   "report": {
@@ -145,7 +145,7 @@
     "term_hint": "Stored verbatim, at most 200 characters.",
     "context": "Context",
     "context_hint": "Optional, at most 2000 characters.",
-    "sent": "Sent. An admin reviews it under privacy reports.",
+    "sent": "Sent. An administrator reviews it under privacy reports.",
     "failed": "The report was not sent. Try again."
   },
   "empty": {
@@ -167,12 +167,12 @@
     "checked": "{count, plural, one {# entry checked.} other {# entries checked.}}",
     "broken": "The chain is broken.",
     "breach": "{count, plural, one {In one turn a name reached the model in clear.} other {In # turns a name reached the model in clear.}}",
-    "breach_recent": "{count, plural, one {One of the last {scanned} receipts shows a violation.} other {# of the last {scanned} receipts show a violation.}}",
+    "breach_recent": "{count, plural, one {One of the last {scanned} evidence entries shows a violation.} other {# of the last {scanned} evidence entries show a violation.}}",
     "bypass": "{count, plural, one {One turn reached the model via bypass.} other {# turns reached the model via bypass.}}",
-    "bypass_recent": "{count, plural, one {One of the last {scanned} receipts shows a bypass.} other {# of the last {scanned} receipts show a bypass.}}",
+    "bypass_recent": "{count, plural, one {One of the last {scanned} evidence entries shows a bypass.} other {# of the last {scanned} evidence entries show a bypass.}}",
     "unprotected": "{count, plural, one {One turn reached the model unprotected.} other {# turns reached the model unprotected.}}",
-    "unprotected_recent": "{count, plural, one {One of the last {scanned} receipts shows an unprotected turn.} other {# of the last {scanned} receipts show unprotected turns.}}",
+    "unprotected_recent": "{count, plural, one {One of the last {scanned} evidence entries shows an unprotected turn.} other {# of the last {scanned} evidence entries show unprotected turns.}}",
     "name_failed": "{count, plural, one {Name detection failed in one turn.} other {Name detection failed in # turns.}}",
-    "name_failed_recent": "{count, plural, one {Name detection failed in one of the last {scanned} receipts.} other {Name detection failed in # of the last {scanned} receipts.}}"
+    "name_failed_recent": "{count, plural, one {Name detection failed in one of the last {scanned} evidence entries.} other {Name detection failed in # of the last {scanned} evidence entries.}}"
   }
 }

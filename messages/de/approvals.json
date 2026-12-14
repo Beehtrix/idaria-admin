@@ -3,7 +3,7 @@
     "flows": "Abläufe"
   },
   "button": {
-    "approve": "Freigeben",
+    "approve": "Genehmigen",
     "refresh": "Aktualisieren",
     "reject": "Ablehnen"
   },
@@ -13,17 +13,17 @@
     "in_minutes": "Frist in {minutes} min",
     "overdue": "Frist überschritten seit {hours} h"
   },
-  "description": "Offene Menschen-Schritte aller Workflows, älteste zuerst. Freigeben dürfen Mitglieder der adressierten Gruppe und adressierte Personen.",
+  "description": "Offene Menschen-Schritte aller Workflows, älteste zuerst. Genehmigen dürfen Mitglieder der adressierten Gruppe und adressierte Personen.",
   "empty": {
     "message": "Sobald ein Menschen-Schritt wartet, steht er hier.",
-    "title": "Keine offenen Freigaben"
+    "title": "Keine offenen Genehmigungen"
   },
   "error": {
-    "forbidden": "Du bist für diese Freigabe nicht berechtigt.",
-    "forbidden_todo": "Freigeben dürfen nur Mitglieder der adressierten Gruppe und adressierte Personen.",
-    "gone": "Diese Freigabe ist nicht mehr offen. Jemand anderes hat geantwortet oder die Frist ist abgelaufen.",
+    "forbidden": "Du bist für diese Genehmigung nicht berechtigt.",
+    "forbidden_todo": "Genehmigen dürfen nur Mitglieder der adressierten Gruppe und adressierte Personen.",
+    "gone": "Diese Genehmigung ist nicht mehr offen. Jemand anderes hat geantwortet oder die Frist ist abgelaufen.",
     "gone_todo": "Die Liste zeigt jetzt den aktuellen Stand.",
-    "load": "Freigaben nicht verfügbar"
+    "load": "Genehmigungen nicht verfügbar"
   },
   "meta": {
     "answered_waiting": "Deine Antwort ist erfasst. Es fehlen noch weitere Antworten.",
@@ -36,17 +36,17 @@
     "unreachable": "Zuständige nicht erreichbar: keine Kanalbindung"
   },
   "result": {
-    "approved": "Freigegeben. Der Lauf geht weiter.",
+    "approved": "Genehmigt. Der Lauf geht weiter.",
     "rejected": "Abgelehnt. Der Lauf geht weiter."
   },
   "situation": {
     "count": "{count, plural, =0 {Nichts offen.} other {# offen.}}",
     "count_capped": "Mindestens {limit} offen.",
-    "no_holder": "{count, plural, one {Für eine Freigabe ist niemand zuständig.} other {Für # Freigaben ist niemand zuständig.}}",
+    "no_holder": "{count, plural, one {Für eine Genehmigung ist niemand zuständig.} other {Für # Genehmigungen ist niemand zuständig.}}",
     "overdue": "{count, plural, one {Eine Frist ist seit {hours, plural, one {einer Stunde} other {# Stunden}} überschritten.} other {# Fristen sind überschritten.}}",
-    "unreachable": "{count, plural, one {Eine Freigabe erreicht die Zuständigen nicht.} other {# Freigaben erreichen die Zuständigen nicht.}}"
+    "unreachable": "{count, plural, one {Eine Genehmigung erreicht die Zuständigen nicht.} other {# Genehmigungen erreichen die Zuständigen nicht.}}"
   },
-  "title": "Freigaben",
+  "title": "Genehmigungen",
   "when": {
     "date": "{day} {time}",
     "today": "heute {time}",

@@ -7,7 +7,7 @@
     "detail": "Details"
   },
   "description": {
-    "page": "Resolve conflicts and duplicates in memory. An LLM detects conflicts, idaria finds duplicates for free through embeddings."
+    "page": "Resolve conflicts and duplicates in memory. A model detects conflicts, idaria finds duplicates for free through embeddings."
   },
   "button": {
     "reload": "Refresh",
@@ -15,7 +15,7 @@
   },
   "tab": {
     "inconsistencies": "Conflicts",
-    "memories": "Duplicates · Memories",
+    "memories": "Duplicates · Memory entries",
     "excerpts": "Duplicates · Excerpts"
   },
   "filter": {
@@ -48,19 +48,19 @@
     "start": "Check existing entries",
     "running": "Checking existing entries",
     "failed": "Check failed",
-    "confirm_title_inconsistencies": "Search {count} memories for conflicts?",
-    "confirm_title_memories": "Search {count} memories for duplicates?",
+    "confirm_title_inconsistencies": "Search {count} memory entries for conflicts?",
+    "confirm_title_memories": "Search {count} memory entries for duplicates?",
     "confirm_title_excerpts": "Search {count} excerpts for duplicates?",
     "confirm_start": "Start search",
     "fact_unchecked": "Unchecked",
     "fact_limit": "Limit of this run",
-    "fact_calls": "LLM calls",
+    "fact_calls": "Model calls",
     "fact_cost": "Estimated cost",
     "calls_up_to": "up to {count}",
     "calls_none": "none",
     "cost_about": "about ${cost}",
-    "cost_none": "no LLM cost",
-    "cost_hint_llm": "Up to five calls per memory. Above {threshold} idaria always asks.",
+    "cost_none": "no model cost",
+    "cost_hint_llm": "Up to five calls per memory entry. Above {threshold} idaria always asks.",
     "cost_hint_embedding": "Embedding comparison only. Above {threshold} idaria asks, because the run loads the database.",
     "receipt_label": "Result · {duration}",
     "receipt_created_inconsistencies": "{count, plural, one {# new conflict} other {# new conflicts}}",
@@ -71,14 +71,14 @@
     "receipt_note": "{scanned} scanned · {checked} checked"
   },
   "side": {
-    "not_accessible": "Memory not accessible: deleted, or you are not an owner.",
+    "not_accessible": "Memory entry not accessible: deleted, or you are not an owner.",
     "excerpt_not_accessible": "Excerpt not accessible: deleted, or you are not an owner.",
     "hidden": "not accessible",
     "rationale": "Rationale: {rationale}",
     "owner": "Owner: {owners} · {date}",
-    "open_memory": "Open memory",
+    "open_memory": "Open memory entry",
     "excerpt_meta": "Position {position} · {source}",
-    "parent": "Memory: {summary}",
+    "parent": "Memory entry: {summary}",
     "quoted": "“{text}”"
   },
   "duplicate": {
@@ -87,7 +87,7 @@
   "resolve": {
     "label": "Resolution",
     "reason": "Reason (optional, audited)",
-    "quote_hint": "The confirmation quotes the memory that gets deleted.",
+    "quote_hint": "The confirmation quotes the memory entry that gets deleted.",
     "a_wins": "A is correct",
     "a_wins_hint": "B gets deleted. Irreversible.",
     "b_wins": "B is correct",
@@ -114,7 +114,7 @@
     "quote_hint_excerpt": "The confirmation quotes the excerpt that gets deleted."
   },
   "confirm": {
-    "delete_title": "Delete this memory?",
+    "delete_title": "Delete this memory entry?",
     "delete_excerpt_title": "Delete this excerpt?",
     "delete_body": "This cannot be undone. The audit history stays.",
     "resolve_title": "Resolve as “{label}”?"
@@ -132,9 +132,9 @@
   "empty": {
     "filtered": "No entries in this selection.",
     "open_inconsistencies": "No open conflicts.",
-    "open_hint_inconsistencies": "New memories are checked automatically. Existing ones run through “Check existing entries”.",
+    "open_hint_inconsistencies": "New memory entries are checked automatically. Existing ones run through “Check existing entries”.",
     "open_memories": "No open duplicates.",
-    "open_hint_memories": "New memories are compared automatically. Existing ones run through “Check existing entries”.",
+    "open_hint_memories": "New memory entries are compared automatically. Existing ones run through “Check existing entries”.",
     "open_excerpts": "No open excerpt duplicates.",
     "open_hint_excerpts": "Existing entries run through “Check existing entries”."
   },
@@ -145,7 +145,7 @@
   },
   "error": {
     "not_found": "This pair no longer exists.",
-    "not_an_owner": "Only an owner of the affected memory can do this."
+    "not_an_owner": "Only an owner of the affected memory entry can do this."
   },
   "notice": {
     "resolved": "Resolved. The decision is in the audit."

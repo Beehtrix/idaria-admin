@@ -53,7 +53,7 @@
     "imported_from": "imported from",
     "forked_from": "copy of",
     "used_by": "used by {count, plural, one {# agent} other {# agents}}",
-    "used_as_persona": "direct-answer persona of {count, plural, one {# agent} other {# agents}}",
+    "used_as_persona": "direct-answer working mode of {count, plural, one {# agent} other {# agents}}",
     "resources": "{count, plural, one {# bundled resource:} other {# bundled resources:}}"
   },
   "verdict": {
@@ -66,12 +66,12 @@
     "scanning": "Deep scan running",
     "scan_slow": "The deep scan is still running.",
     "scan_slow_hint": "This is taking longer than usual. Check again later.",
-    "scan_cost_hint": "costs LLM calls, never automatic",
+    "scan_cost_hint": "costs model calls, never automatic",
     "save_first": "Save first: verdict and deep scan apply to the saved content."
   },
   "risk": {
     "instruction_override": "Override earlier instructions",
-    "system_prompt_reference": "Reassign the agent's role or system prompt",
+    "system_prompt_reference": "Reassign the agent's job or system prompt",
     "tool_coercion": "Force tool calls or bypass confirmation",
     "data_exfiltration": "Send data or secrets somewhere",
     "hidden_content": "Contain hidden or obfuscated content",
@@ -82,13 +82,13 @@
     "auth": "The deep scan could not run: the stored API key is invalid.",
     "rate_limit": "The deep scan could not run: the provider's limit is reached. Try again shortly.",
     "overloaded": "The deep scan could not run: the provider is overloaded. Try again shortly.",
-    "provider_error": "The deep scan could not run: the LLM provider reported an error.",
+    "provider_error": "The deep scan could not run: the provider reported an error.",
     "timeout": "The deep scan could not run: the provider did not answer in time.",
     "malformed_json": "The deep scan could not be evaluated: the model returned an unreadable result.",
     "unsupported_severity": "The deep scan could not be evaluated: the model returned an unknown rating.",
     "missing_rationale": "The deep scan could not be evaluated: the model gave no reason.",
     "unexpected": "The deep scan failed unexpectedly.",
-    "fix_provider": "Check LLM access"
+    "fix_provider": "Check model access"
   },
   "confirm": {
     "delete_title": "Delete {name}?",
@@ -96,22 +96,22 @@
     "delete_unknown": "Usage could not be determined. Agents may lose this skill. Deleting cannot be undone.",
     "delete_acknowledge": "I understand the skill will be gone for good.",
     "acknowledge_title": "Acknowledge verdict?",
-    "acknowledge_text": "The receipt applies to the current content only. Any change voids it.",
+    "acknowledge_text": "The acknowledgement applies to the current content only. Any change voids it.",
     "scan_title": "Start deep scan for {name}?",
     "scan_scope": "Scope",
     "scan_scope_value": "{count, plural, one {# character} other {# characters}}",
     "scan_cost": "Cost",
-    "scan_cost_value": "LLM calls through your LLM access",
+    "scan_cost_value": "Model calls through your model access",
     "scan_hint": "The deep scan never runs on its own. Its result can only tighten the verdict, never soften it."
   },
   "editor": {
     "imported_title": "Imported skill",
-    "imported_text": "The first save creates an editable copy. The receipt applies to the current content only.",
+    "imported_text": "The first save creates an editable copy. The acknowledgement applies to the current content only.",
     "fork_exists_title": "A copy already exists: {slug}",
     "fork_exists_text": "Saving overwrites that copy with the content here.",
     "fork_open": "Open copy",
     "fork_of": "Fork of {slug}",
-    "receipt_expires": "Saving voids the receipt."
+    "receipt_expires": "Saving voids the acknowledgement."
   },
   "contract": {
     "column_contract": "Contract",
@@ -122,7 +122,7 @@
     "bind_title": "Bind {contract}",
     "pick_server": "Pick an active server",
     "pick_tool": "Pick a discovered tool",
-    "tool_hint": "Tools without a scan or a required receipt are locked.",
+    "tool_hint": "Tools without a scan or a required acknowledgement are locked.",
     "no_servers": "No active MCP server available.",
     "open_mcp": "Go to MCP servers",
     "no_tools": "This server has no tools yet. Run Discover first.",
@@ -164,16 +164,16 @@
   "error_code": {
     "multi_orchestrator_unavailable": {
       "what": "Skills are unavailable because the agent runtime is not running.",
-      "next": "Set up LLM access. The library comes back after that.",
-      "action": "Set up LLM access"
+      "next": "Set up model access. The library comes back after that.",
+      "action": "Set up model access"
     },
     "llm_verifier_unavailable": {
-      "what": "No LLM is available for the deep scan.",
-      "next": "Set up LLM access first, then start the scan again."
+      "what": "No model is available for the deep scan.",
+      "next": "Set up model access first, then start the scan again."
     },
     "skill_not_hashed": {
       "what": "This skill has no content hash yet.",
-      "next": "Save it once. Scan and receipt work after that."
+      "next": "Save it once. Scan and acknowledgement work after that."
     },
     "skill_not_found": {
       "what": "This skill no longer exists.",
@@ -211,8 +211,8 @@
     "lifecycle": "Lifecycle"
   },
   "lifecycle": {
-    "description": "All skills with their home and lifecycle. A skill starts personal; it reaches a team or the whole organisation only when it is promoted after publication. Promotion re-signs its manifest.",
-    "hint": "Only a published skill with an owner can be promoted. There is no admin control for review and publication yet.",
+    "description": "All skills with their home and lifecycle. A skill starts personal; it reaches a group or the whole organisation only when it is promoted after publication. Promotion re-signs its manifest.",
+    "hint": "Only a published skill with an owner can be promoted. There is no administrator control for review and publication yet.",
     "load_failed": "Skill lifecycle",
     "empty": "There are no skills yet.",
     "skill": "Skill",
@@ -239,22 +239,22 @@
   "promote": {
     "kind_label": "Promote to",
     "kind": {
-      "group": "Team",
+      "group": "Group",
       "org": "Organisation"
     },
-    "group_ref": "Team ID",
+    "group_ref": "Group ID",
     "org_id": "Organisation ID",
     "submit": "Promote",
     "confirm_title": "Promote {name}?",
     "confirm_text": {
-      "group": "The skill is available to team {id} afterwards. Promotion re-signs the manifest.",
+      "group": "The skill is available to group {id} afterwards. Promotion re-signs the manifest.",
       "org": "The skill is available to the whole organisation {id} afterwards. Promotion re-signs the manifest."
     },
     "acknowledge": "I understand that the whole organisation gets the skill.",
     "error_not_eligible": "This skill is not published or has no owner and cannot be promoted.",
     "error_not_found": "This skill no longer exists.",
     "error_rejected": "The lifecycle rules rejected the promotion.",
-    "error_invalid": "Enter the ID of the team or organisation.",
+    "error_invalid": "Enter the ID of the group or organisation.",
     "error_automation": "An automation may not promote skills."
   }
 }

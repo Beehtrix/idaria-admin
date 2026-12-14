@@ -2,7 +2,7 @@
   "page": {
     "section": "Privacy",
     "title": "Field classification",
-    "description": "Which fields in tool results may the Privacy Guard pass to the model unmasked? Fields stay masked until they are shown to be non-personal."
+    "description": "Which fields in tool results may the Privacy Shield pass to the model unmasked? Fields stay masked until they are shown to be non-personal."
   },
   "field_status": {
     "suggested": "Suggested",
@@ -33,7 +33,7 @@
     "accept_group": "Accept {count}",
     "confirm": "Release unmasked",
     "confirm_again": "Confirm again",
-    "take_ownership": "Take over as admin decision",
+    "take_ownership": "Take over as administrator decision",
     "keep_masked": "Keep masked",
     "revert": "Revert",
     "sample_show": "Sample",
@@ -89,7 +89,7 @@
     "revert": "Reverted by {by} on {when}",
     "auto_approve": "Auto-approved by {by} on {when}",
     "auto_revoke": "Auto-approval revoked by {by} on {when}",
-    "unknown_actor": "an admin",
+    "unknown_actor": "an administrator",
     "system_actor": "System (auto-classifier)"
   },
   "reason": {
@@ -118,10 +118,10 @@
     "unknown": "Other reason ({code}).",
     "plugin_declared": "The plugin {plugin} declares this column not personal. This is a proposal, the column stays masked until you decide.",
     "declaration_withdrawn": "The plugin {plugin} no longer declares this column not personal. The approval stays until you acknowledge or revert it.",
-    "operator_override": "Released by an admin override although rated personal."
+    "operator_override": "Released by an administrator override although rated personal."
   },
   "sample": {
-    "real": "Sample · real values, admins only, every view is audited",
+    "real": "Sample · real values, administrators only, every view is audited",
     "masked": "Sample · shape-masked only, no real values buffered",
     "dataset": "Sample · masked only, the rows belong to the uploader",
     "empty": "no sample yet",
@@ -188,7 +188,7 @@
     "eligible": "would auto-approve",
     "would_revoke": "would revoke",
     "auto_off": "Auto-approval is off. The number shows what it would do.",
-    "cost": "Sources without a current schema review go to the model, which causes LLM costs per source. Existing reviews stay cached.",
+    "cost": "Sources without a current schema review go to the model, which causes model costs per source. Existing reviews stay cached.",
     "preview_error": "The preview is unavailable. You can still recompute.",
     "running": "Recalculating fields. This can take a moment."
   },

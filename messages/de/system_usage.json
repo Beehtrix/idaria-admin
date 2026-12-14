@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Nutzung und Kosten",
-    "description": "Tokens und Kosten aller LLM-Aufrufe: Agenten, Sub-Agents, Builder, Plugins und Hintergrundaufgaben. Das Hauptbuch führt USD; die Euro-Ansicht rechnet zum EZB-Kurs um.",
+    "description": "Tokens und Kosten aller Modellaufrufe: Agenten, Helfer, Builder, Plugins und Hintergrundaufgaben. Das Hauptbuch führt USD; die Euro-Ansicht rechnet zum EZB-Kurs um.",
     "range": "Zeitraum"
   },
   "situation": {
@@ -43,7 +43,7 @@
     "as_table": "Als Tabelle",
     "as_chart": "Als Diagramm",
     "empty": "Keine Daten in diesem Zeitraum.",
-    "empty_hint": "Sobald LLM-Aufrufe laufen, erscheinen sie hier.",
+    "empty_hint": "Sobald Modellaufrufe laufen, erscheinen sie hier.",
     "tooltip": "{cost} · {calls} Aufrufe",
     "aria_day": "Kosten pro Tag, {count} Tage, höchster Wert {peak} {cost}",
     "aria_hour": "Kosten pro Stunde, {count} Stunden, höchster Wert {peak} {cost}",

@@ -5,14 +5,14 @@
     "parameters": "Parameters"
   },
   "description": {
-    "page": "Scores past turns without significance through the LLM and promotes the high ones to memories. Repeatable: a new run only does new work."
+    "page": "Scores past turns without significance through the model and promotes the high ones to memory entries. Repeatable: a new run only does new work."
   },
   "button": {
     "refresh_preview": "Refresh preview",
     "start": "Start job"
   },
   "preview": {
-    "free": "Free, no LLM call.",
+    "free": "Free, no model call.",
     "loading": "Loading …",
     "unscored": "Turns without significance",
     "eligible": "Eligible (≥ {threshold})",
@@ -31,14 +31,14 @@
     "title": "Score up to {count} turns?",
     "start": "Start job",
     "limit": "Scoring limit",
-    "calls": "LLM calls",
+    "calls": "Model calls",
     "calls_up_to": "up to {count}",
     "cost": "Estimated cost",
     "cost_about": "about ${cost}",
     "hint": "One call per turn. Above {threshold} idaria always asks."
   },
   "hint": {
-    "no_scorer": "Without a scorer the job cannot start. Add an LLM key.",
+    "no_scorer": "Without a scorer the job cannot start. Add an API key.",
     "idempotent": "Already promoted turns are not created twice.",
     "running": "Scoring and promoting"
   },
@@ -72,7 +72,7 @@
       "memory_deleted": "Entry deleted",
       "no_person_owner": "No person owns it",
       "hygiene": "Agent narration",
-      "discretion": "Knowledge from another conversation"
+      "discretion": "Knowledge from another chat"
     },
     "allow": "Allow again",
     "allow_aria": "Allow turn {turnId} for promotion again",

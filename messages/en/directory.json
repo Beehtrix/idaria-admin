@@ -45,7 +45,7 @@
     "no_connections": "None",
     "unlink": "Unlink",
     "revoke": "Revoke",
-    "purge_hint": "Memories and chats stay until you remove the person with the person purge (System, Storage)."
+    "purge_hint": "Memory entries and chats stay until you remove the person with the person purge (System, Storage)."
   },
   "confirm": {
     "unlink_title": "Unlink the channel account of {name}?",

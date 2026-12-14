@@ -2,12 +2,12 @@
   "setup": {
     "eyebrow": "Erststart",
     "title_no_access": "Noch läuft kein Agent",
-    "body_no_access": "Agenten und ihr Kanal-Routing erscheinen hier, sobald die Agentenlaufzeit läuft. Dafür braucht es einen LLM-Zugang: Hinterlege im LLM-Zugang einen API-Key oder verbinde ein bestehendes Claude/Codex-Abo und ordne die Agentenlaufzeit diesem Zugang zu.",
+    "body_no_access": "Agenten und ihr Kanal-Routing erscheinen hier, sobald die Agentenlaufzeit läuft. Dafür braucht es einen Modell-Zugang: Hinterlege im Modell-Zugang einen API-Key oder verbinde ein bestehendes Claude/Codex-Abo und ordne die Agentenlaufzeit diesem Zugang zu.",
     "title_no_assignment": "Agentenlaufzeit noch nicht zugeordnet",
-    "body_no_assignment": "Ein LLM-Zugang ist vorhanden, aber die Agentenlaufzeit ist noch keinem Provider mit Zugang zugeordnet. Wähle im LLM-Zugang unter Zuordnung den verbundenen Provider für die Agentenlaufzeit. Die Agenten erscheinen danach hier, ohne Neustart.",
+    "body_no_assignment": "Ein Modell-Zugang ist vorhanden, aber die Agentenlaufzeit ist noch keinem Provider mit Zugang zugeordnet. Wähle im Modell-Zugang unter Zuordnung den verbundenen Provider für die Agentenlaufzeit. Die Agenten erscheinen danach hier, ohne Neustart.",
     "title_unknown": "Agentenlaufzeit läuft nicht",
-    "body_unknown": "Zugang und Zuordnung sind gesetzt, die Agentenlaufzeit läuft trotzdem nicht. Prüfe den hinterlegten Zugang unter LLM-Zugang.",
-    "cta": "LLM-Zugang öffnen",
+    "body_unknown": "Zugang und Zuordnung sind gesetzt, die Agentenlaufzeit läuft trotzdem nicht. Prüfe den hinterlegten Zugang unter Modell-Zugang.",
+    "cta": "Modell-Zugang öffnen",
     "cta_no_assignment": "Zuordnung öffnen"
   },
   "detail_error": {
@@ -22,8 +22,8 @@
     "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
     "not_found": "Diesen Agenten gibt es nicht mehr, lad die Seite neu.",
     "plugin_not_assigned": "Dieses Plugin ist dem Agenten nicht mehr zugewiesen, lad die Seite neu.",
-    "default_agent_base_only": "Dieser Agent ist der Standard für die ganze Instanz und nutzt nur die Basis-Module. Gib Plugins und Fähigkeiten einem anderen Agenten.",
-    "model_policy_unavailable": "Der Modell-Katalog ist gerade nicht verfügbar, die Policy kann nicht geprüft werden. Versuch es gleich noch einmal.",
+    "default_agent_base_only": "Dieser Agent ist der Standard für die ganze Instanz und nutzt nur die Grundausstattung. Gib Plugins und Fähigkeiten einem anderen Agenten.",
+    "model_policy_unavailable": "Die Modellliste ist gerade nicht verfügbar, die Policy kann nicht geprüft werden. Versuch es gleich noch einmal.",
     "unknown": "Request fehlgeschlagen: {detail}",
     "invalid_confirm_token": "Die Bestätigung war ungültig. Es wurde nichts geschrieben; versuch es noch einmal."
   },
@@ -41,7 +41,7 @@
     "badge_config": "Config",
     "badge_secret_title": "Secret, verschlüsselt im Vault des Agenten",
     "badge_config_title": "Config, nicht-sensitiver Wert in der Instanz-Konfiguration",
-    "no_password_warning": "Hier gehört kein Konto-Passwort hinein. Erwartet wird ein technischer Schlüssel aus der Anbieter-Konsole.",
+    "no_password_warning": "Hier gehört kein Konto-Passwort hinein. Erwartet wird ein API-Key aus der Konsole des Systems.",
     "status_overridden": "überschreibt die Store-Konfiguration",
     "status_from_store": "aus der Store-Konfiguration",
     "status_from_store_with_default": "aus der Store-Konfiguration · Default: {default}",
@@ -75,16 +75,16 @@
     "unassign_confirm": "Alle entziehen",
     "cancel": "Abbrechen",
     "delegation": {
-      "label": "Identitäts-Delegation",
+      "label": "Anmeldung als Nutzer",
       "mode_service": "Dienst",
-      "mode_per_user": "pro Benutzer",
+      "mode_per_user": "pro Nutzer",
       "scope_hint": "Server-weite Einstellung, sie gilt für jeden Agenten, der diesen Server nutzt, nicht nur für diesen.",
       "per_user_fail_closed": "Pro-Nutzer-Aufrufe laufen unter der Identität des jeweiligen Nutzers und schlagen fail-closed fehl, wenn keine auflösbar ist.",
       "server_settings_link": "In den MCP-Server-Einstellungen ändern"
     },
     "errors": {
       "config_validation": "Der Scan-Gate hat die Änderung abgelehnt, ein ausgewähltes Tool ist blockiert oder noch nicht gescannt.",
-      "invalid_delegation": "Der Server hat den Delegationsmodus abgelehnt.",
+      "invalid_delegation": "Der Server hat den Modus für die Anmeldung als Nutzer abgelehnt.",
       "invalid_grant": "Der Server hat die Freigabe-Anfrage abgelehnt.",
       "mcp_server_not_found": "Dieser MCP-Server existiert nicht mehr, lade die Seite neu.",
       "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
@@ -96,17 +96,17 @@
     }
   },
   "grant": {
-    "heading": "Tool-Grants",
-    "hint": "Nur-Lese-Ansicht der Tools, die dieser Agent aufrufen darf, und der MCP-Server, die seinen Plugins zugewiesen sind. Grants werden auf der MCP-Admin-Seite verwaltet.",
-    "loading": "Grants werden geladen…",
+    "heading": "Tool-Freigaben",
+    "hint": "Nur-Lese-Ansicht der Tools, die dieser Agent aufrufen darf, und der MCP-Server, die seinen Plugins zugewiesen sind. Freigaben werden auf der MCP-Verwaltungsseite verwaltet.",
+    "loading": "Freigaben werden geladen…",
     "refresh": "Aktualisieren",
-    "empty": "Dieser Agent hält noch keine Tool-Grants.",
-    "epoch_summary": "Grant-Epoche: {epoch}",
+    "empty": "Dieser Agent hält noch keine Tool-Freigaben.",
+    "epoch_summary": "Freigabe-Epoche: {epoch}",
     "epoch_row": "Epoche: {epoch}",
     "epoch_never": "nie erhöht",
-    "epoch_unknown": "Grant-Epoche: unbekannt",
+    "epoch_unknown": "Freigabe-Epoche: unbekannt",
     "server_removed": "(Server entfernt)",
-    "plugin_heading": "Plugin-MCP-Grants",
+    "plugin_heading": "Plugin-MCP-Freigaben",
     "plugin_empty": "Den Plugins dieses Agenten sind keine MCP-Server zugewiesen.",
     "granted_meta": "vergeben von {who} · {date}",
     "kind": {
@@ -121,7 +121,7 @@
       "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
       "not_found": "Diesen Agenten gibt es nicht mehr, lade die Seite neu.",
       "plugin_not_assigned": "Dieses Plugin ist dem Agenten nicht mehr zugewiesen, lade die Seite neu.",
-      "unknown": "Laden der Grants fehlgeschlagen: {detail}",
+      "unknown": "Laden der Freigaben fehlgeschlagen: {detail}",
       "invalid_confirm_token": "Die Bestätigung war ungültig. Es wurde nichts geschrieben; versuch es noch einmal."
     }
   },
@@ -166,7 +166,7 @@
     "unchanged": "Keine ungespeicherte Änderung."
   },
   "peer": {
-    "heading": "Gespräche zwischen Agenten",
+    "heading": "Diskussionen zwischen Agenten",
     "hint": "Ob dieser Agent mit anderen Agenten eine Themen-Diskussion führen darf, und in welchen Chats. Beide Schalter müssen an sein: der des Agenten und einer je Chat. Jeder Teilnehmer postet unter seinem eigenen Bot; ein Umschalten hier stoppt eine laufende Diskussion beim nächsten Beitrag dieses Agenten.",
     "loading": "Peer-Einstellungen werden geladen…",
     "state_unknown": "Aktuell: unbekannt",
@@ -199,7 +199,7 @@
     "chat_partners_none": "Kein weiterer Bot anwesend, eine Diskussion braucht einen zweiten.",
     "chat_not_present": "Der Bot ist nicht (mehr) in diesem Chat; die Zeile wirkt nicht.",
     "chat_members": "Teilnehmer: {members}",
-    "switch_label": "Agent-zu-Agent-Gespräche erlauben",
+    "switch_label": "Agentendiskussionen erlauben",
     "table_chat": "Chat",
     "table_partners": "Partner",
     "table_state": "Freigegeben",
@@ -209,7 +209,7 @@
   },
   "context_memory": {
     "heading": "Chat-Kontext-Gedächtnis",
-    "hint": "Legt fest, ob dieser Agent ein gemeinsames Gedächtnis führt oder je Chat-Kontext (Team, Kanal, Direktnachricht) ein eigenes. Agenten starten mit „Geteilt unter den Anwesenden“. „Aus“ ist nur für Agenten gedacht, die alle gemeinsam nutzen sollen, und nicht möglich, solange der Agent Capability-Grants hat.",
+    "hint": "Legt fest, ob dieser Agent ein gemeinsames Gedächtnis führt oder je Chat-Kontext (Teams-Team, Kanal, Direktnachricht) ein eigenes. Agenten starten mit „Geteilt unter den Anwesenden“. „Aus“ ist nur für Agenten gedacht, die alle gemeinsam nutzen sollen, und nicht möglich, solange der Agent Freigaben für Fähigkeiten hat.",
     "loading": "Gedächtnis-Einstellung wird geladen…",
     "state_summary": "Aktuell: {mode}",
     "state_unknown": "Aktuell: unbekannt",
@@ -217,15 +217,15 @@
     "saving": "Wird gespeichert",
     "unchanged": "Keine ungespeicherte Änderung.",
     "semantics_heading": "Vor dem Einschalten lesen",
-    "semantics_team": "Ein Turn aus einem Team-Kontext schreibt in seine eigene Ebene und in die gemeinsame Team-Ebene, dort lesen sich Teamkolleginnen und -kollegen gegenseitig.",
-    "semantics_agent": "Das eigene Gedächtnis des Agenten bleibt lesbar, wird für Kontext-Turns aber schreibgeschützt. „Merk dir das global“ kann damit kein Wissen mehr von Team A nach Team B tragen.",
-    "semantics_api": "Turns über die API bringen keinen Chat-Kontext mit und erreichen deshalb nur das private Gedächtnis des Agenten selbst, nie einen Team- oder Kanal-Baum.",
+    "semantics_team": "Ein Turn aus dem Kontext eines Teams-Teams schreibt in seine eigene Ebene und in die gemeinsame Ebene des Teams-Teams, dort lesen sich Teamkolleginnen und -kollegen gegenseitig.",
+    "semantics_agent": "Das eigene Gedächtnis des Agenten bleibt lesbar, wird für Kontext-Turns aber schreibgeschützt. „Merk dir das global“ kann damit kein Wissen mehr von Teams-Team A nach Teams-Team B tragen.",
+    "semantics_api": "Turns über die API bringen keinen Chat-Kontext mit und erreichen deshalb nur das private Gedächtnis des Agenten selbst, nie den Baum eines Teams-Teams oder Kanals.",
     "semantics_members": "Mit „Geteilt unter den Anwesenden“ bekommt eine Gruppe nur dann Wissen, wenn der Kanal die vollständige Mitgliederliste liefert. Sonst bekommt sie keins, damit niemand liest, was nie seins war.",
     "acknowledge": "Mir ist klar, wie das Gedächtnis für diesen Agenten aufgeteilt wird.",
     "modes": {
       "off": {
         "label": "Aus",
-        "description": "Gemeinsamer Agent: ein Gedächtnis für alle Turns, jedes Web-Chat-Konto und jeder API-Key liest also, was die anderen ihm zum Merken gegeben haben. Nur für Agenten, die alle teilen sollen; nicht möglich, solange er Capability-Grants hat."
+        "description": "Gemeinsamer Agent: ein Gedächtnis für alle Turns, jedes Web-Chat-Konto und jeder API-Key liest also, was die anderen ihm zum Merken gegeben haben. Nur für Agenten, die alle teilen sollen; nicht möglich, solange er Freigaben für Fähigkeiten hat."
       },
       "enforce": {
         "label": "Je Kontext getrennt",
@@ -247,15 +247,15 @@
     "hint": "In welchem Microsoft-Teams-Team die App dieses Agenten installiert ist und ob der Tenant den dafür nötigen Berechtigungen zugestimmt hat.",
     "loading": "Teams-Zuordnung wird geladen…",
     "refresh": "Aktualisieren",
-    "no_identity": "Dieser Agent hat noch keine Teams-Identität. Lege sie im Abschnitt Teams-Identität an, bevor du ihn einem Team zuordnest.",
+    "no_identity": "Dieser Agent hat noch keine Teams-Identität. Lege sie im Abschnitt Teams-Identität an, bevor du ihn einem Teams-Team zuordnest.",
     "installed_heading": "Installiert in",
-    "installed_empty": "Die App dieses Agenten ist noch in keinem Team installiert.",
+    "installed_empty": "Die App dieses Agenten ist noch in keinem Teams-Team installiert.",
     "app_id_label": "Teams-App: {appId}",
     "app_id_none": "noch nicht hochgeladen",
     "installed_at": "erfasst am {date}",
     "installed_at_unknown": "kein Zeitstempel erfasst",
-    "pending_hint": "Ein Provisionierungslauf zielt auf Team {teamId}. Als Installation zählt das erst, wenn die Kette den Installationsschritt erreicht.",
-    "consent_heading": "Admin-Zustimmung",
+    "pending_hint": "Ein Provisionierungslauf zielt auf Teams-Team {teamId}. Als Installation zählt das erst, wenn die Kette den Installationsschritt erreicht.",
+    "consent_heading": "Administrator-Zustimmung",
     "consent_status": {
       "granted": "erteilt",
       "missing": "fehlt",
@@ -268,76 +268,76 @@
       "none": "Bisher wurde nichts beobachtet, was die Zustimmung in die eine oder andere Richtung belegen würde."
     },
     "consent_pointer": "Was dagegen zu tun ist, steht oben im Abschnitt Teams-Identität.",
-    "install_heading": "In ein Team installieren",
-    "field_team_id": "Team-ID",
-    "field_team_id_hint": "Die Microsoft-Teams-Gruppen-Id des Ziel-Teams.",
+    "install_heading": "In ein Teams-Team installieren",
+    "field_team_id": "Teams-Team-ID",
+    "field_team_id_hint": "Die Microsoft-Teams-Gruppen-Id des Teams-Teams, das als Ziel dient.",
     "install": "Installieren",
     "install_busy": "Wird installiert",
-    "install_started": "Installation in Team {teamId} gestartet, der Provisionierungslauf läuft im Hintergrund weiter.",
-    "already_installed": "Bereits in Team {teamId} installiert; nichts zu tun.",
+    "install_started": "Installation in Teams-Team {teamId} gestartet, der Provisionierungslauf läuft im Hintergrund weiter.",
+    "already_installed": "Bereits in Teams-Team {teamId} installiert; nichts zu tun.",
     "provisioner_missing": "Die Teams-Provisioner-Fähigkeit fehlt, deshalb lässt sich gerade keine Installation starten.",
     "uninstall": "Deinstallieren",
     "uninstall_busy": "Wird deinstalliert",
-    "uninstall_title": "App aus diesem Team entfernen?",
-    "uninstall_body": "Die App des Agenten wird aus Team {teamId} entfernt und antwortet dort nicht mehr.",
-    "uninstall_body_named": "Die App des Agenten wird aus dem Team „{teamName}“ ({teamId}) entfernt und antwortet dort nicht mehr.",
-    "team_name_unresolved": "Name nicht aufgelöst, der M365-Connector kann ihn gerade nicht liefern.",
+    "uninstall_title": "App aus diesem Teams-Team entfernen?",
+    "uninstall_body": "Die App des Agenten wird aus Teams-Team {teamId} entfernt und antwortet dort nicht mehr.",
+    "uninstall_body_named": "Die App des Agenten wird aus dem Teams-Team „{teamName}“ ({teamId}) entfernt und antwortet dort nicht mehr.",
+    "team_name_unresolved": "Name nicht aufgelöst, die M365-Integration kann ihn gerade nicht liefern.",
     "uninstall_confirm": "Entfernen",
-    "uninstall_already_absent": "Die App war nicht in Team {teamId} installiert, die Zuordnung wurde aufgehoben.",
-    "uninstalled": "App aus Team {teamId} entfernt.",
+    "uninstall_already_absent": "Die App war nicht in Teams-Team {teamId} installiert, die Zuordnung wurde aufgehoben.",
+    "uninstalled": "App aus Teams-Team {teamId} entfernt.",
     "cancel": "Abbrechen",
     "unsupported": {
-      "install": "Die Installation in ein Team ist in dieser Installation nicht verfügbar.",
-      "uninstall": "Das Entfernen der App aus einem Team braucht den Microsoft-365-Connector 0.4.0 oder neuer. Der hier installierte Connector ist älter und veröffentlicht keine Deinstallation, aktualisiere das Plugin, oder lass die App von einem Teams-Admin manuell entfernen.",
-      "enumerate": "Der Connector kann Installationen nicht auflisten. Diese Ansicht zeigt daher, was der Provisionierungs-Datensatz belegt, nicht den aktuellen Stand in Teams.",
-      "multi_team": "Pro Agent wird ein Team geführt. Ein zweites Team würde die erste Installation ungeführt zurücklassen und wird deshalb abgelehnt.",
-      "chat_install": "Die Installation in einen Chat braucht den Microsoft-365-Connector 0.7.0 oder neuer. Der hier installierte Connector ist älter, aktualisiere das Plugin, oder wähle ein Team als Ziel.",
-      "chat_uninstall": "Das Entfernen der App aus einem Chat braucht den Microsoft-365-Connector 0.7.0 oder neuer. Der hier installierte Connector ist älter, aktualisiere das Plugin, oder lass die App im Chat manuell entfernen."
+      "install": "Die Installation in ein Teams-Team ist in dieser Installation nicht verfügbar.",
+      "uninstall": "Das Entfernen der App aus einem Teams-Team braucht die Microsoft-365-Integration 0.4.0 oder neuer. Die hier installierte Integration ist älter und veröffentlicht keine Deinstallation, aktualisiere das Plugin, oder lass die App von einem Teams-Administrator manuell entfernen.",
+      "enumerate": "Die Integration kann Installationen nicht auflisten. Diese Ansicht zeigt daher, was der Provisionierungs-Datensatz belegt, nicht den aktuellen Stand in Teams.",
+      "multi_team": "Pro Agent wird ein Teams-Team geführt. Ein zweites Teams-Team würde die erste Installation ungeführt zurücklassen und wird deshalb abgelehnt.",
+      "chat_install": "Die Installation in einen Chat braucht die Microsoft-365-Integration 0.7.0 oder neuer. Die hier installierte Integration ist älter, aktualisiere das Plugin, oder wähle ein Teams-Team als Ziel.",
+      "chat_uninstall": "Das Entfernen der App aus einem Chat braucht die Microsoft-365-Integration 0.7.0 oder neuer. Die hier installierte Integration ist älter, aktualisiere das Plugin, oder lass die App im Chat manuell entfernen."
     },
     "unsupported_technical": "Server-Begründung: {detail}",
     "notice": {
       "teams_identity_unavailable": "Die Teams-Provisionierung ist in dieser Installation nicht verdrahtet, Identitäts-Store und Job-Runner registrieren sich, sobald eine Datenbank konfiguriert ist und die Agentenlaufzeit gestartet ist.",
-      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere und aktiviere das Microsoft-365-Connector-Plugin (0.3.1 oder neuer) und lade die Seite neu."
+      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere und aktiviere das Microsoft-365-Integrations-Plugin (0.3.1 oder neuer) und lade die Seite neu."
     },
     "errors": {
       "invalid_body": "Der Server hat den Anfrage-Payload abgelehnt.",
       "invalid_slug": "Dieser Agenten-Slug ist ungültig.",
       "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
       "not_found": "Diesen Agenten gibt es nicht mehr, lade die Seite neu.",
-      "team_install_conflict": "Dieser Agent ist bereits einem anderen Team zugeordnet. Löse diese Zuordnung zuerst, pro Agent wird ein Team geführt.",
-      "team_install_not_found": "Für dieses Team ist keine Installation verzeichnet, lade die Seite neu, um zu sehen, was entfernt werden kann.",
+      "team_install_conflict": "Dieser Agent ist bereits einem anderen Teams-Team zugeordnet. Löse diese Zuordnung zuerst, pro Agent wird ein Teams-Team geführt.",
+      "team_install_not_found": "Für dieses Teams-Team ist keine Installation verzeichnet, lade die Seite neu, um zu sehen, was entfernt werden kann.",
       "teams_app_id_missing": "Dieser Agent gilt als installiert, trägt aber keine Teams-App-ID, die Installation lässt sich damit nicht ansprechen. Provisionierung erneut ausführen.",
       "teams_identity_not_found": "Dieser Agent hat noch keine Teams-Identität.",
       "teams_identity_unavailable": "Die Teams-Provisionierung ist in dieser Installation nicht verdrahtet.",
-      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere das Microsoft-365-Connector-Plugin.",
+      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere das Microsoft-365-Integrations-Plugin.",
       "teams_provisioning_running": "Für diesen Agenten läuft noch eine Provisionierung. Warte, bis sie fertig ist, und versuche es dann erneut.",
-      "teams_uninstall_unsupported": "Der hier installierte Microsoft-365-Connector ist zu alt, um eine App aus einem Team zu entfernen. Aktualisiere ihn auf 0.4.0 oder neuer, oder lass die App von einem Teams-Admin manuell entfernen.",
+      "teams_uninstall_unsupported": "Die hier installierte Microsoft-365-Integration ist zu alt, um eine App aus einem Teams-Team zu entfernen. Aktualisiere sie auf 0.4.0 oder neuer, oder lass die App von einem Teams-Administrator manuell entfernen.",
       "unknown": "Die Anfrage zur Teams-Zuordnung ist fehlgeschlagen: {detail}",
-      "teams_target_is_channel": "Das ist die ID eines Kanals. Ein Kanal ist kein Installationsziel, nimm die Gruppen-ID des Teams oder die ID eines Gruppenchats.",
-      "teams_target_ambiguous": "Diese 32 Hex-Zeichen sind mehrdeutig, sie können eine Team-ID ohne Bindestriche oder der Rumpf einer Gruppenchat-ID sein. Gib an, was gemeint ist.",
+      "teams_target_is_channel": "Das ist die ID eines Kanals. Ein Kanal ist kein Installationsziel, nimm die Gruppen-ID des Teams-Teams oder die ID eines Gruppenchats.",
+      "teams_target_ambiguous": "Diese 32 Hex-Zeichen sind mehrdeutig, sie können eine Teams-Team-ID ohne Bindestriche oder der Rumpf einer Gruppenchat-ID sein. Gib an, was gemeint ist.",
       "teams_target_unrecognised": "Diese Eingabe ist kein Teams-Installationsziel.",
-      "teams_chat_install_unsupported": "Der hier installierte Microsoft-365-Connector ist zu alt, um eine App in einen Chat zu installieren. Aktualisiere ihn auf 0.7.0 oder neuer, oder wähle ein Team."
+      "teams_chat_install_unsupported": "Die hier installierte Microsoft-365-Integration ist zu alt, um eine App in einen Chat zu installieren. Aktualisiere sie auf 0.7.0 oder neuer, oder wähle ein Teams-Team."
     },
-    "pending_stopped_hint": "Team {teamId} ist das hinterlegte Ziel, es läuft aber keine Provisionierung, die Kette ist vor dem Installationsschritt stehen geblieben. Den erfassten Fehler zeigt der Abschnitt „Teams-Identität“ oben.",
+    "pending_stopped_hint": "Teams-Team {teamId} ist das hinterlegte Ziel, es läuft aber keine Provisionierung, die Kette ist vor dem Installationsschritt stehen geblieben. Den erfassten Fehler zeigt der Abschnitt „Teams-Identität“ oben.",
     "target_heading": "Ziel wählen",
     "field_target": "Ziel-ID",
-    "field_target_hint": "Ein Team oder ein Chat. Team: die Gruppen-ID aus „Link zum Team abrufen“. Gruppenchat: die vollständige ID in der Form 19:…@thread.v2, ältere Chats enden auf 19:…@thread.skype und sind genauso gültig.",
+    "field_target_hint": "Ein Teams-Team oder ein Chat. Teams-Team: die Gruppen-ID aus „Link zum Team abrufen“. Gruppenchat: die vollständige ID in der Form 19:…@thread.v2, ältere Chats enden auf 19:…@thread.skype und sind genauso gültig.",
     "target_kind": {
-      "team": "Team",
+      "team": "Teams-Team",
       "group_chat": "Gruppenchat",
       "one_on_one_chat": "1:1-Chat"
     },
     "target_kind_label": "Erkannt als: {kind}",
     "target_kind_from_list_label": "Aus der Liste: {kind}",
-    "target_examples": "Beispiele, Team: {team} · Gruppenchat: {groupChat} · älterer Gruppenchat: {legacyGroupChat}",
-    "target_channel": "Das ist die ID eines Kanals, kein Installationsziel. Teams installiert eine App in ein Team oder in einen Chat, nie in einen einzelnen Kanal. Nimm die Gruppen-ID des Teams, zu dem der Kanal gehört, oder die ID eines Gruppenchats (19:…@thread.v2).",
-    "target_ambiguous": "32 Hex-Zeichen ohne Kontext, das kann die Gruppen-ID eines Teams ohne Bindestriche sein oder der Rumpf einer Gruppenchat-ID. Geraten wird hier nicht: wähle, was gemeint ist.",
-    "target_ambiguous_use_team": "Als Team einsetzen",
+    "target_examples": "Beispiele, Teams-Team: {team} · Gruppenchat: {groupChat} · älterer Gruppenchat: {legacyGroupChat}",
+    "target_channel": "Das ist die ID eines Kanals, kein Installationsziel. Teams installiert eine App in ein Teams-Team oder in einen Chat, nie in einen einzelnen Kanal. Nimm die Gruppen-ID des Teams-Teams, zu dem der Kanal gehört, oder die ID eines Gruppenchats (19:…@thread.v2).",
+    "target_ambiguous": "32 Hex-Zeichen ohne Kontext, das kann die Gruppen-ID eines Teams-Teams ohne Bindestriche sein oder der Rumpf einer Gruppenchat-ID. Geraten wird hier nicht: wähle, was gemeint ist.",
+    "target_ambiguous_use_team": "Als Teams-Team einsetzen",
     "target_ambiguous_use_chat": "Als Gruppenchat einsetzen",
-    "target_unrecognised": "Diese Eingabe ist kein Teams-Installationsziel. Erwartet wird eine Team-Gruppen-ID, eine Gruppenchat-ID (19:…@thread.v2, bei älteren Chats 19:…@thread.skype) oder eine 1:1-Chat-ID (19:…@unq.gbl.spaces).",
-    "chat_install_unsupported": "Die Installation in einen Chat braucht den Microsoft-365-Connector 0.7.0 oder neuer. Der hier installierte Connector ist älter, aktualisiere das Plugin, oder wähle ein Team als Ziel.",
+    "target_unrecognised": "Diese Eingabe ist kein Teams-Installationsziel. Erwartet wird eine Teams-Team-Gruppen-ID, eine Gruppenchat-ID (19:…@thread.v2, bei älteren Chats 19:…@thread.skype) oder eine 1:1-Chat-ID (19:…@unq.gbl.spaces).",
+    "chat_install_unsupported": "Die Installation in einen Chat braucht die Microsoft-365-Integration 0.7.0 oder neuer. Die hier installierte Integration ist älter, aktualisiere das Plugin, oder wähle ein Teams-Team als Ziel.",
     "pending_hint_typed": "Ein Provisionierungslauf zielt auf {kind} {teamId}. Als Installation zählt das erst, wenn die Kette den Installationsschritt erreicht.",
-    "chat_name_unavailable": "Für Chats liefert der Connector keinen Namen, angezeigt wird die ID."
+    "chat_name_unavailable": "Für Chats liefert die Integration keinen Namen, angezeigt wird die ID."
   },
   "identity": {
     "heading": "Identität",
@@ -364,7 +364,7 @@
       "instructions": "Verhalten",
       "instructions_hint": "Wie dieser Agent auftreten und antworten soll. Ersetzt für diesen Agenten den plattformweiten Standardtext, leer lassen heißt: Standard.",
       "verbosity": "Antwortumfang",
-      "verbosity_hint": "Wie viel eine Antwort enthält, vom reinen Ergebnis bis zu jedem Zwischenschritt. Übersteuert für diesen Agenten die installationsweite Einstellung der Agentenlaufzeit. Bittet ein User um „kurz“ oder „alle Details“, gewinnt das für diesen Turn.",
+      "verbosity_hint": "Wie viel eine Antwort enthält, vom reinen Ergebnis bis zu jedem Zwischenschritt. Übersteuert für diesen Agenten die installationsweite Einstellung der Agentenlaufzeit. Bittet ein Nutzer um „kurz“ oder „alle Details“, gewinnt das für diesen Turn.",
       "verbosity_inherit": "Installationsweite Einstellung übernehmen",
       "verbosity_levels": {
         "tldr": "TL;DR, 1 bis 3 Sätze, nur das Ergebnis",
@@ -378,7 +378,7 @@
       "queued": "Teams-Paket wird neu veröffentlicht.",
       "not_needed": "Nichts verändert, nichts zu veröffentlichen.",
       "no_installed_app": "Gespeichert. Dieser Agent hat noch keine installierte Teams-App, deshalb wird nichts veröffentlicht.",
-      "provisioner_unavailable": "Gespeichert. Der M365-Connector ist gerade nicht installiert, deshalb konnte das Teams-Paket nicht neu veröffentlicht werden."
+      "provisioner_unavailable": "Gespeichert. Die M365-Integration ist gerade nicht installiert, deshalb konnte das Teams-Paket nicht neu veröffentlicht werden."
     },
     "revision": "Fassung {revision}",
     "tabs": {
@@ -388,18 +388,18 @@
       "prompt": "Prompt"
     },
     "prompt": {
-      "hint": "Das ist der agenteneigene Teil des System-Prompts, zusammengesetzt aus Verhalten, Charakter-Achsen, Grenzen und Anti-Schmeichelei. In einem Turn können zwei Blöcke davor stehen: der bisherige Gesprächskontext und die Regeln des Quality-Guard-Plugins für alles, was dieser Agent nicht selbst festlegt.",
-      "hint_with_family": "Das ist der agenteneigene Teil des System-Prompts. Die Charakter-Achsen sind gegen die Grundhaltung der Modellfamilie {family} gerechnet, nur Abweichungen davon werden überhaupt geschrieben. In einem Turn können zwei Blöcke davor stehen: der bisherige Gesprächskontext und die Regeln des Quality-Guard-Plugins für alles, was dieser Agent nicht selbst festlegt.",
+      "hint": "Das ist der agenteneigene Teil des System-Prompts, zusammengesetzt aus Verhalten, Charakter-Achsen, Grenzen und Anti-Schmeichelei. In einem Turn können zwei Blöcke davor stehen: der bisherige Chat-Verlauf und die Regeln des Quality-Guard-Plugins für alles, was dieser Agent nicht selbst festlegt.",
+      "hint_with_family": "Das ist der agenteneigene Teil des System-Prompts. Die Charakter-Achsen sind gegen die Grundhaltung der Modellfamilie {family} gerechnet, nur Abweichungen davon werden überhaupt geschrieben. In einem Turn können zwei Blöcke davor stehen: der bisherige Chat-Verlauf und die Regeln des Quality-Guard-Plugins für alles, was dieser Agent nicht selbst festlegt.",
       "stale": "Ungespeicherte Änderungen sind hier noch nicht drin, erst nach dem Speichern.",
       "empty": "Noch nichts gesetzt. Der Agent nutzt den plattformweiten Standardtext."
     },
     "dropped_presets": "Diese Grenzen-Vorlagen kennt der Server nicht (mehr): {ids}",
     "persona": {
       "template": {
-        "heading": "Archetyp",
-        "none": "Kein Archetyp gewählt, alle Achsen stehen auf neutral.",
-        "active": "Archetyp: {name}",
-        "choose": "Archetyp wählen",
+        "heading": "Vorlage",
+        "none": "Keine Vorlage gewählt, alle Achsen stehen auf neutral.",
+        "active": "Vorlage: {name}",
+        "choose": "Vorlage wählen",
         "clear": "Lösen"
       },
       "culture": {
@@ -446,15 +446,15 @@
   },
   "teams_identity": {
     "heading": "Teams-Identität",
-    "hint": "Dieser Agent bekommt eine eigene Teams-Bot-Identität: Bot-Slug, Anzeigename und optional ein Ziel-Team. Die Provisionierung registriert die Entra-App, legt den Bot an, baut das Teams-App-Paket, lädt es hoch und installiert es.",
+    "hint": "Dieser Agent bekommt eine eigene Teams-Bot-Identität: Bot-Slug, Anzeigename und optional ein Teams-Team als Ziel. Die Provisionierung registriert die Entra-App, legt den Bot an, baut das Teams-App-Paket, lädt es hoch und installiert es.",
     "loading": "Teams-Identität wird geladen…",
     "refresh": "Aktualisieren",
-    "create_hint": "Bot-Slug und Anzeigename sind optional, ohne Angabe leitet der Server beide aus dem Agenten ab. Das Ziel-Team ist Pflicht: Beim Provisionierung wird die App dort installiert.",
+    "create_hint": "Bot-Slug und Anzeigename sind optional, ohne Angabe leitet der Server beide aus dem Agenten ab. Das Teams-Team als Ziel ist Pflicht: Beim Provisionierung wird die App dort installiert.",
     "field_bot_slug": "Bot-Slug",
     "field_bot_slug_hint": "Kleinbuchstaben, Ziffern und Bindestriche. Muss über alle Agenten hinweg eindeutig sein.",
     "field_display_name": "Anzeigename",
     "field_display_name_hint": "Der Name, den Menschen in Teams sehen.",
-    "field_team_id": "Ziel-Team-ID",
+    "field_team_id": "Teams-Team-ID des Ziels",
     "field_team_id_hint": "Pflichtfeld. Die Teams-Team-(Gruppen-)ID, in die die App installiert wird.",
     "submit": "Provisionierung starten",
     "submit_busy": "Startet",
@@ -462,11 +462,11 @@
     "started": "Provisionierung für {botSlug} gestartet.",
     "progress_label": "Provisionierungs-Fortschritt",
     "timeline": {
-      "heading": "Ablauf des Laufs",
+      "heading": "Zeitleiste des Laufs",
       "list_label": "Ereignisse des Laufs",
       "empty": "Für den aktuellen Lauf sind noch keine Ereignisse aufgezeichnet.",
-      "never_started": "Es wurde noch kein Lauf gestartet, der Ablauf füllt sich, sobald einer läuft.",
-      "finished": "Der Lauf ist beendet. Der Ablauf unten zeigt, was passiert ist.",
+      "never_started": "Es wurde noch kein Lauf gestartet, die Zeitleiste füllt sich, sobald einer läuft.",
+      "finished": "Der Lauf ist beendet. Die Zeitleiste unten zeigt, was passiert ist.",
       "working": "Der Lauf arbeitet.",
       "active_step": "Aktueller Schritt: {step}",
       "elapsed": "läuft seit {elapsed}",
@@ -492,8 +492,8 @@
         "synced": "Eintrag in das Teams-Plugin geschrieben",
         "unchanged": "Eintrag im Teams-Plugin war bereits korrekt",
         "config_sync_failed": "Eintrag konnte nicht geschrieben werden, die Identität bleibt gültig, der Block lässt sich von Hand einfügen",
-        "consent_missing": "Admin-Zustimmung fehlt",
-        "arm_not_configured": "Azure-Setup-Felder am M365-Connector fehlen",
+        "consent_missing": "Administrator-Zustimmung fehlt",
+        "arm_not_configured": "Azure-Setup-Felder an der M365-Integration fehlen",
         "bot_handle_unavailable": "Bot-Name ist global bereits vergeben",
         "error": "Fehler",
         "retries_exhausted": "Wiederholungen aufgebraucht, der erreichte Stand bleibt erhalten",
@@ -530,8 +530,8 @@
       "failed": "fehlgeschlagen"
     },
     "notice": {
-      "teams_identity_unavailable": "Die Provisionierung der Teams-Identität ist in diesem Deployment nicht verdrahtet, Identitätsspeicher und Job-Runner registrieren sich, sobald eine Datenbank konfiguriert ist und die Agentenlaufzeit gestartet ist.",
-      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere und aktiviere das Microsoft-365-Connector-Plugin (0.3.1 oder neuer) und lade die Seite neu."
+      "teams_identity_unavailable": "Die Provisionierung der Teams-Identität ist in dieser Instanz nicht verdrahtet, Identitätsspeicher und Job-Runner registrieren sich, sobald eine Datenbank konfiguriert ist und die Agentenlaufzeit gestartet ist.",
+      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere und aktiviere das Microsoft-365-Integrations-Plugin (0.3.1 oder neuer) und lade die Seite neu."
     },
     "route_errors": {
       "bot_slug_taken": "Dieser Bot-Slug gehört bereits zu einem anderen Agenten, wähle einen anderen.",
@@ -540,22 +540,22 @@
       "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
       "not_found": "Diesen Agenten gibt es nicht mehr, lade die Seite neu.",
       "teams_identity_not_found": "Dieser Agent hat noch keine Teams-Identität.",
-      "teams_identity_unavailable": "Das Teams-Identitäts-Provisionierung ist in diesem Deployment nicht verdrahtet.",
-      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere das Microsoft-365-Connector-Plugin.",
+      "teams_identity_unavailable": "Das Teams-Identitäts-Provisionierung ist in dieser Instanz nicht verdrahtet.",
+      "teams_provisioner_unavailable": "Die Teams-Provisioner-Fähigkeit fehlt, installiere das Microsoft-365-Integrations-Plugin.",
       "unknown": "Die Teams-Identitäts-Anfrage ist fehlgeschlagen: {detail}"
     },
     "errors": {
       "technical_detail": "Technisches Detail: {raw}",
       "consent_missing": {
-        "what": "Microsoft hat die Anfrage abgelehnt, weil eine Tenant-Administration die Admin-Zustimmung für die benötigten Berechtigungen noch nicht erteilt hat.",
+        "what": "Microsoft hat die Anfrage abgelehnt, weil eine Tenant-Administration die Administrator-Zustimmung für die benötigten Berechtigungen noch nicht erteilt hat.",
         "scopes": "Fehlende Berechtigungen ({count}): {scopes}",
-        "next": "Lass eine globale Administration im Kunden-Tenant die Admin-Zustimmung für diese Berechtigungen erteilen und starte die Provisionierung danach erneut. Ein erneuter Lauf ohne die Zustimmung ändert nichts.",
-        "consent_link": "So wird die Admin-Zustimmung in Microsoft Entra ID erteilt"
+        "next": "Lass eine globale Administration im Kunden-Tenant die Administrator-Zustimmung für diese Berechtigungen erteilen und starte die Provisionierung danach erneut. Ein erneuter Lauf ohne die Zustimmung ändert nichts.",
+        "consent_link": "So wird die Administrator-Zustimmung in Microsoft Entra ID erteilt"
       },
       "arm_not_configured": {
-        "what": "Die Entra-App-Registrierung wurde angelegt, für den Bot selbst fehlen aber Azure-Setup-Felder, die am M365-Connector noch leer sind.",
+        "what": "Die Entra-App-Registrierung wurde angelegt, für den Bot selbst fehlen aber Azure-Setup-Felder, die an der M365-Integration noch leer sind.",
         "fields": "Fehlende Setup-Felder ({count}): {fields}",
-        "next": "Fülle diese Felder am M365-Connector aus und starte die Provisionierung erneut, es setzt auf der App-Registrierung auf.",
+        "next": "Fülle diese Felder an der M365-Integration aus und starte die Provisionierung erneut, es setzt auf der App-Registrierung auf.",
         "keeps_registration": "Hier stehenzubleiben ist völlig in Ordnung. Die App-Registrierung bleibt bestehen, es muss nichts aufgeräumt werden, und der Agent ist nicht kaputt, er hat nur noch keinen Teams-Bot."
       },
       "throttled": {
@@ -598,18 +598,18 @@
       "device_code_flow_failed": {
         "what": "Microsoft hat den Anmeldevorgang selbst abgelehnt, nicht die Berechtigungen, sondern den Weg dorthin.",
         "reason": "Von Microsoft gemeldet: {reason}",
-        "next": "Prüfe, ob die Publisher-App des Microsoft-365-Connectors Device-Code-Anmeldungen als öffentlicher Client erlaubt und ob eine Conditional-Access-Richtlinie sie blockiert. Ein erneuter Versuch ändert ohne diese Anpassung nichts."
+        "next": "Prüfe, ob die Publisher-App der Microsoft-365-Integration Device-Code-Anmeldungen als öffentlicher Client erlaubt und ob eine Conditional-Access-Richtlinie sie blockiert. Ein erneuter Versuch ändert ohne diese Anpassung nichts."
       },
       "rsc_permissions_mismatch": {
         "what": "Microsoft Graph hat die Installation abgelehnt: Das Teams-App-Paket dieses Agenten fordert ressourcenspezifische Berechtigungen, die die installierende Identität nicht erteilen darf. Die Ziel-ID ist korrekt, es fehlt eine Rolle.",
-        "next": "Weise der Entra-App des M365-Connectors die Rolle TeamsAppInstallation.ReadWriteAndConsentForTeam.All (Team) bzw. …ForChat.All (Chat) zu, erteile die Admin-Zustimmung und starte die Provisionierung erneut."
+        "next": "Weise der Entra-App der M365-Integration die Rolle TeamsAppInstallation.ReadWriteAndConsentForTeam.All (Teams-Team) bzw. …ForChat.All (Chat) zu, erteile die Administrator-Zustimmung und starte die Provisionierung erneut."
       }
     },
     "teams_bot": {
       "heading": "Konfiguration für das Teams-Kanal-Plugin",
       "not_ready": "Es gibt noch keine Bot-Konfiguration, sie erscheint, sobald die Entra-App-Registrierung existiert.",
       "instructions": "Kopiere den Block, füge ihn im Setup-Feld {field} des Teams-Kanal-Plugins ein und speichere.",
-      "secret_ref_note": "Der Block enthält nur eine Referenz auf das Bot-Passwort, niemals das Passwort selbst, das Geheimnis bleibt im Vault des M365-Connectors.",
+      "secret_ref_note": "Der Block enthält nur eine Referenz auf das Bot-Passwort, niemals das Passwort selbst, das Secret bleibt im Vault der M365-Integration.",
       "block_label": "teams_bots-Konfigurationsblock für {botSlug}",
       "copy": "Kopieren",
       "copied": "Kopiert",
@@ -631,16 +631,16 @@
     },
     "retarget": {
       "heading": "Ziel wählen und Provisionierung starten",
-      "hint": "Für diese Identität ist kein Ziel hinterlegt, nach einem Zurücksetzen ist das der Normalfall. Bot-Slug und Anzeigename bleiben erhalten; es fehlt nur das Team oder der Chat, in das die App installiert werden soll.",
+      "hint": "Für diese Identität ist kein Ziel hinterlegt, nach einem Zurücksetzen ist das der Normalfall. Bot-Slug und Anzeigename bleiben erhalten; es fehlt nur das Teams-Team oder der Chat, in das die App installiert werden soll.",
       "running_hint": "Für diesen Agenten läuft bereits ein Durchlauf. Warte, bis er beendet ist, einen zweiten lehnt der Server ab."
     }
   },
   "teams_target": {
-    "loading": "Teams und Chats werden geladen …",
+    "loading": "Teams-Teams und Chats werden geladen …",
     "choose": "Bitte auswählen",
-    "teams_label": "Team aus der Liste wählen",
+    "teams_label": "Teams-Team aus der Liste wählen",
     "chats_label": "Chat aus der Liste wählen",
-    "teams_empty": "In diesem Tenant ist kein Team sichtbar. Nutze das Feld unten.",
+    "teams_empty": "In diesem Tenant ist kein Teams-Team sichtbar. Nutze das Feld unten.",
     "chats_empty": "In diesem Tenant ist kein Chat sichtbar. Nutze das Feld unten.",
     "chat_type": {
       "group": "Gruppenchat",
@@ -649,17 +649,17 @@
     },
     "unavailable": {
       "teams": {
-        "connector_unavailable": "Ohne aktiven M365-Connector gibt es keine Teamliste, trage die ID unten von Hand ein.",
-        "connector_unsupported": "Der installierte Connector kann keine Teams auflisten. Nach einem Upgrade erscheint hier eine Auswahl; bis dahin trage die ID unten ein.",
-        "sign_in_required": "Für die Teamliste fehlt die Tenant-Anmeldung. Melde dich einmal an oder trage die ID unten ein.",
-        "scope_missing": "Die gespeicherte Anmeldung kennt eine Berechtigung nicht, die für die Teamliste nötig ist. Eine erneute Anmeldung schaltet die Liste frei.",
-        "consent_required": "Dem Tenant fehlt die Zustimmung zum Auflisten von Teams. Bis dahin trage die ID unten ein.",
-        "lookup_failed": "Die Teamliste konnte gerade nicht geladen werden. Lade die Seite neu oder trage die ID unten ein.",
+        "connector_unavailable": "Ohne aktive M365-Integration gibt es keine Liste der Teams-Teams, trage die ID unten von Hand ein.",
+        "connector_unsupported": "Die installierte Integration kann keine Teams-Teams auflisten. Nach einem Upgrade erscheint hier eine Auswahl; bis dahin trage die ID unten ein.",
+        "sign_in_required": "Für die Liste der Teams-Teams fehlt die Tenant-Anmeldung. Melde dich einmal an oder trage die ID unten ein.",
+        "scope_missing": "Die gespeicherte Anmeldung kennt eine Berechtigung nicht, die für die Liste der Teams-Teams nötig ist. Eine erneute Anmeldung schaltet die Liste frei.",
+        "consent_required": "Dem Tenant fehlt die Zustimmung zum Auflisten von Teams-Teams. Bis dahin trage die ID unten ein.",
+        "lookup_failed": "Die Liste der Teams-Teams konnte gerade nicht geladen werden. Lade die Seite neu oder trage die ID unten ein.",
         "sign_in_expired": "Die Tenant-Anmeldung ist abgelaufen und ließ sich nicht automatisch erneuern. Melde dich einmal neu an oder trage die ID unten ein."
       },
       "chats": {
-        "connector_unavailable": "Ohne aktiven M365-Connector gibt es keine Chatliste, trage die ID unten von Hand ein.",
-        "connector_unsupported": "Der installierte Connector kann keine Chats auflisten. Nach einem Upgrade erscheint hier eine Auswahl; bis dahin trage die Chat-ID unten ein.",
+        "connector_unavailable": "Ohne aktive M365-Integration gibt es keine Chatliste, trage die ID unten von Hand ein.",
+        "connector_unsupported": "Die installierte Integration kann keine Chats auflisten. Nach einem Upgrade erscheint hier eine Auswahl; bis dahin trage die Chat-ID unten ein.",
         "sign_in_required": "Chats lassen sich nur mit einer Tenant-Anmeldung auflisten, Graph bietet dafür keinen App-Zugriff an. Melde dich einmal an oder trage die Chat-ID unten ein.",
         "scope_missing": "Die gespeicherte Anmeldung kennt die Berechtigung {scope} noch nicht und kann sie nicht nachträglich erneuern. Eine einmalige neue Anmeldung schaltet die Chatliste frei; bis dahin trage die Chat-ID unten ein.",
         "consent_required": "Dem Tenant fehlt die Zustimmung zum Auflisten von Chats. Bis dahin trage die Chat-ID unten ein.",
@@ -677,10 +677,10 @@
     "hint": "Räumt die in Azure angelegten Objekte ab, damit ein neuer Versuch mit demselben Slug starten kann.",
     "running_hint": "Solange eine Provisionierung läuft, ist das Zurücksetzen gesperrt, warte, bis der Lauf fertig ist.",
     "confirm_heading": "Das wird unwiderruflich gelöscht:",
-    "consequence_app": "Die Entra-App-Registrierung samt Geheimnis, gelöscht und aus dem Papierkorb entfernt, damit der Name sofort wieder frei ist.",
+    "consequence_app": "Die Entra-App-Registrierung samt Secret, gelöscht und aus dem Papierkorb entfernt, damit der Name sofort wieder frei ist.",
     "consequence_bot": "Der Azure-Bot-Dienst dieses Agenten.",
-    "consequence_catalog": "Der Eintrag im Teams-App-Katalog des Tenants; die App verschwindet damit aus allen Teams und Chats.",
-    "consequence_installs": "Alle hier vermerkten Team- und Chat-Installationen.",
+    "consequence_catalog": "Der Eintrag im Teams-App-Katalog des Tenants; die App verschwindet damit aus allen Teams-Teams und Chats.",
+    "consequence_installs": "Alle hier vermerkten Installationen in Teams-Teams und Chats.",
     "keeps_hint": "Bot-Slug und Anzeigename bleiben erhalten, ein neuer Lauf startet direkt mit denselben Angaben.",
     "acknowledge": "Ich habe verstanden, dass diese Azure-Objekte gelöscht werden und neu angelegt werden müssen.",
     "busy": "Wird zurückgesetzt …",
@@ -704,16 +704,16 @@
     },
     "details": {
       "nothing_to_remove": "Es gab dazu keinen Eintrag.",
-      "catalog_removal_unsupported": "Der installierte Connector kann den Katalogeintrag nicht entfernen. Damit wurde nichts weiter gelöscht: ein neuer Lauf würde sonst den alten Katalogeintrag übernehmen und den Bot an eine gelöschte App-ID binden.",
+      "catalog_removal_unsupported": "Die installierte Integration kann den Katalogeintrag nicht entfernen. Damit wurde nichts weiter gelöscht: ein neuer Lauf würde sonst den alten Katalogeintrag übernehmen und den Bot an eine gelöschte App-ID binden.",
       "tenant_sign_in_required": "Der Katalogeintrag lässt sich nur mit einer Tenant-Anmeldung entfernen. Melde dich an und starte das Zurücksetzen erneut, eine zusätzliche Berechtigung ist dafür nicht nötig.",
-      "purge_unsupported": "Der installierte Connector kann den Papierkorb nicht leeren. Die App-Registrierung wurde deshalb absichtlich NICHT gelöscht: sie würde ihren Namen sonst 30 Tage blockieren.",
+      "purge_unsupported": "Die installierte Integration kann den Papierkorb nicht leeren. Die App-Registrierung wurde deshalb absichtlich NICHT gelöscht: sie würde ihren Namen sonst 30 Tage blockieren.",
       "app_absent_unpurgeable": "Die App-Registrierung ist bereits weg, ließ sich aber nicht mehr im Papierkorb nachschlagen. Sie könnte den Namen noch bis zu 30 Tage belegen, wähle im Zweifel einen anderen Bot-Slug.",
       "app_provably_gone": "Die App-Registrierung ist weg und liegt auch nicht im Papierkorb, der Name ist wieder frei.",
       "arm_not_configured": "Ohne ARM-Konfiguration wurde nie ein Bot-Dienst angelegt.",
       "config_unsync_unavailable": "Diese Installation schreibt den teams_bots-Eintrag nicht automatisch, es gab also auch keinen, den das Zurücksetzen entfernen müsste.",
       "config_plugin_not_installed": "Der Teams-Kanal ist nicht installiert, es gibt also keine Konfiguration aufzuräumen.",
       "tenant_sign_in_expired": "Die Tenant-Anmeldung ist abgelaufen und ließ sich nicht automatisch erneuern. Melde dich einmal neu an und starte das Zurücksetzen erneut, eine zusätzliche Berechtigung ist dafür nicht nötig.",
-      "app_trace_required": "Die Identität bleibt bestehen: Die App-Registrierung ließ sich nicht im Papierkorb nachschlagen, und die Zeile ist die einzige Spur zu ihr. Nutze „Lauf zurücksetzen“ oder aktualisiere den Connector, damit der Papierkorb geprüft werden kann."
+      "app_trace_required": "Die Identität bleibt bestehen: Die App-Registrierung ließ sich nicht im Papierkorb nachschlagen, und die Zeile ist die einzige Spur zu ihr. Nutze „Lauf zurücksetzen“ oder aktualisiere die Integration, damit der Papierkorb geprüft werden kann."
     },
     "open_run": "Lauf zurücksetzen …",
     "open_identity": "Identität löschen …",
@@ -731,10 +731,10 @@
     "aria": "Einstellungen des Agenten",
     "identity": "Identität",
     "model": "Modell",
-    "peers": "Gespräche",
+    "peers": "Diskussionen",
     "teams": "Teams",
     "plugins": "Plugins",
-    "tools": "Werkzeuge",
+    "tools": "Tools",
     "memory": "Gedächtnis"
   },
   "persona": {
@@ -858,7 +858,7 @@
     "disconnect": "Trennen",
     "hint_brokered": "Dieser Server bietet automatische Client-Registrierung, einfach verbinden und einloggen, meist ohne Setup. Falls die Registrierung abgelehnt wird, wirst du gebeten, einmalig eine App zu registrieren.",
     "hint_delegated": "Dieser Server brokert OAuth nicht, er delegiert direkt an {host}, deshalb ist eine einmalige App-Registrierung nötig. Gut gebaute MCP-Server brauchen das nicht.",
-    "needs_client_why": "Dieser Server delegiert OAuth direkt an {host} und bietet keine automatische Client-Registrierung. Registriere einmalig eine OAuth-App bei {host} und trage die Zugangsdaten ein, dann verbinden.",
+    "needs_client_why": "Dieser Server delegiert OAuth direkt an {host} und bietet keine automatische Client-Registrierung. Registriere einmalig eine OAuth-App bei {host} und trage Client-ID und Client-Secret ein, dann verbinden.",
     "redirect_uri": "Diese Redirect-URI registrieren",
     "client_id": "Client-ID",
     "client_secret": "Client-Secret (falls nötig)",
@@ -870,11 +870,11 @@
     "delegation_label": "Handelnde Identität",
     "delegation_per_user": "Jeder Nutzer handelt als er selbst",
     "delegation_service": "Eine gemeinsame Service-Identität",
-    "delegation_per_user_why": "Jeder Aufrufer nutzt an diesem Server seine eigene Autorisierung. Eine Unterhaltung ohne zugeordnete Nutzeridentität wird abgewiesen und greift nicht auf deine zurück.",
+    "delegation_per_user_why": "Jeder Aufrufer nutzt an diesem Server seine eigene Autorisierung. Ein Chat ohne zugeordnete Nutzeridentität wird abgewiesen und greift nicht auf deine zurück.",
     "delegation_service_why": "Alle Aufrufer teilen eine Autorisierung, deine. Wer einen Agenten mit diesem Server erreicht, handelt mit dieser Berechtigung. Behalte das nur für Server, bei denen eine gemeinsame Identität gewollt ist.",
     "delegation_switch_to_per_user": "Identität pro Nutzer verlangen",
     "delegation_switch_to_service": "Gemeinsame Service-Identität nutzen",
-    "delegation_identity_missing": "Diese Sitzung hat keine zugeordnete Nutzeridentität, Aufrufe pro Nutzer an diesen Server schlagen deshalb bewusst fehl. Es wird nichts an den Server gesendet.",
+    "delegation_identity_missing": "Diese Anmeldung hat keine zugeordnete Nutzeridentität, Aufrufe pro Nutzer an diesen Server schlagen deshalb bewusst fehl. Es wird nichts an den Server gesendet.",
     "mode_cimd": "Metadaten-Dokument",
     "mode_dcr": "Automatisch registriert",
     "mode_manual": "Registrierte App",
@@ -890,9 +890,9 @@
   "page": {
     "title": "Alle Agenten",
     "agents": "Agenten",
-    "description": "Jeder Agent antwortet unter eigenem Namen, mit eigenem Modell und eigenen Werkzeugen. Kanalverkehr ohne Bindung landet beim Standard.",
+    "description": "Jeder Agent antwortet unter eigenem Namen, mit eigenem Modell und eigenen Tools. Kanalverkehr ohne Bindung landet beim Standard.",
     "load_error": "Agenten konnten nicht geladen werden",
-    "catalog_error": "Der Plugin-Katalog ließ sich nicht laden. Die Plugin-Zuordnung bleibt bis zum Neuladen unbenutzbar.",
+    "catalog_error": "Die Plugin-Liste ließ sich nicht laden. Die Plugin-Zuordnung bleibt bis zum Neuladen unbenutzbar.",
     "reload_done": "Registry neu geladen, {actions} Aktionen."
   },
   "button": {
@@ -973,8 +973,8 @@
   "advanced": {
     "title": "{slug} · Erweitert",
     "sessions": "Sitzungen",
-    "drain_hint": "Nächster Turn übernimmt die aktuelle Konfiguration. Ohne Rückfrage.",
-    "kill_hint": "Verlauf geht verloren. Mit Rückfrage.",
+    "drain_hint": "Nächster Turn übernimmt die aktuelle Konfiguration. Ohne Nachfrage.",
+    "kill_hint": "Verlauf geht verloren. Mit Nachfrage.",
     "memory_scopes": "Gedächtnis-Scopes",
     "memory_scope_empty": "kein Scope"
   },
@@ -987,7 +987,7 @@
     "title": "{slug} löschen?",
     "acknowledge": "Mir ist klar, dass das nicht rückgängig zu machen ist.",
     "type_label": "Tippe zur Bestätigung den Slug „{slug}“ ein",
-    "body": "Der Agent ist danach außer Dienst und antwortet nirgends mehr. Sein Datensatz mit Identität, Freigaben, Zuordnungen und Zeitplänen bleibt während der Aufbewahrungsfrist erhalten, damit ein ihm zugeordnetes Gespräch nicht von einem anderen Agenten übernommen wird. Unter „Gelöschte Agenten“ auf der Seite „Alle Agenten“ lässt er sich endgültig entfernen."
+    "body": "Der Agent ist danach außer Dienst und antwortet nirgends mehr. Sein Datensatz mit Identität, Freigaben, Zuordnungen und Zeitplänen bleibt während der Aufbewahrungsfrist erhalten, damit ein ihm zugeordneter Chat nicht von einem anderen Agenten übernommen wird. Unter „Gelöschte Agenten“ auf der Seite „Alle Agenten“ lässt er sich endgültig entfernen."
   },
   "table": {
     "model_auto_resolved": "Auto · {model}",
@@ -1032,13 +1032,13 @@
       "setup": "„{parent}“ ist installiert, aber noch nicht verbunden. Ohne Verbindung liefert dieses Plugin nichts.",
       "install": "„{parent}“ ist auf dieser Instanz nicht installiert. Ohne es läuft dieses Plugin nicht.",
       "connect": "System verbinden",
-      "tooltip": "Dieses Plugin arbeitet über das genannte Paket der Instanz. Das Paket muss dem Agenten dafür nicht zugewiesen sein; der Agent bekommt nur die Werkzeuge des zugewiesenen Plugins."
+      "tooltip": "Dieses Plugin arbeitet über das genannte Paket der Instanz. Das Paket muss dem Agenten dafür nicht zugewiesen sein; der Agent bekommt nur die Tools des zugewiesenen Plugins."
     },
     "assigned_title": "Zugeordnete Plugins",
     "assigned_hint": "Der Schalter speichert sofort, nur für diesen Agenten. Die Konfiguration bleibt.",
     "none_assigned": "Keine Plugins zugeordnet.",
     "instance_default_title": "Standard für die ganze Instanz",
-    "instance_default_hint": "Dieser Agent antwortet, wenn niemand angesprochen wird, und nutzt deshalb nur die Basis-Module: Gedächtnis, Anhänge, Rückfragen, Konsultation und lesender Wissensgraph. Zugewiesene Plugins und Fähigkeiten wirken hier nicht; gib sie einem anderen Agenten.",
+    "instance_default_hint": "Dieser Agent antwortet, wenn niemand angesprochen wird, und nutzt deshalb nur die Grundausstattung: Gedächtnis, Anhänge, Rückfragen, Konsultation und lesender Wissensgraph. Zugewiesene Plugins und Fähigkeiten wirken hier nicht; gib sie einem anderen Agenten.",
     "plugin": "Plugin",
     "active": "Aktiv",
     "drop_attach": "Hier ablegen zum Zuordnen",
@@ -1048,9 +1048,9 @@
   "character": {
     "title": "Persönlichkeit",
     "description": "12 Achsen, 50 ist neutral",
-    "template": "Archetyp",
+    "template": "Vorlage",
     "template_hint": "Füllt nur Achsen, die du nicht selbst gesetzt hast.",
-    "template_none": "Kein Archetyp",
+    "template_none": "Keine Vorlage",
     "culture": "Branchenkalibrierung",
     "culture_shift": "{count, plural, one {Verschiebt # Achse: {axes}.} other {Verschiebt # Achsen: {axes}.}}",
     "culture_none": "Keine",
@@ -1101,27 +1101,27 @@
     "sycophancy": "Anti-Schmeichelei"
   },
   "model": {
-    "catalog_unavailable": "Der Modell-Katalog ist nicht verfügbar. Konkrete Modelle lassen sich gerade nicht wählen."
+    "catalog_unavailable": "Die Modellliste ist nicht verfügbar. Konkrete Modelle lassen sich gerade nicht wählen."
   },
   "tool": {
     "server_hint": "Zuordnung ist die Menge freigegebener Tools",
-    "delegation_line": "Delegation: {mode} (serverweit)",
+    "delegation_line": "Anmeldung: {mode} (serverweit)",
     "manage_in_mcp": "Im MCP-Bereich verwalten",
     "fail_closed_title": "Freigabe schlägt geschlossen fehl",
-    "fail_closed_body": "Ungescannte Tools, hohes Risiko, Scan fehlgeschlagen oder zu groß lassen sich erst nach Quittung neu freigeben. Entziehen geht immer.",
+    "fail_closed_body": "Ungescannte Tools, hohes Risiko, Scan fehlgeschlagen oder zu groß lassen sich erst nach Bestätigung neu freigeben. Entziehen geht immer.",
     "tool": "Tool",
     "description": "Beschreibung",
     "risk_codes": "Risikocodes",
     "verdict": "Urteil",
-    "ack_stale": "Quittung veraltet",
+    "ack_stale": "Bestätigung veraltet",
     "pending_summary": "{granted} freigegeben, {revoked} entzogen",
     "revoke_server": "Server entziehen",
     "server_disabled": "deaktiviert · {count} Freigaben zum Entziehen",
     "server_granted": "{granted} von {total} freigegeben · {delegation}",
     "server_unassigned": "nicht zugeordnet · {delegation}",
     "grants_title": "Tool-Berechtigungen",
-    "grants_epoch": "nur lesend · inklusive Sub-Agents · Epoche {epoch}",
-    "grants_hint": "nur lesend · inklusive Sub-Agents",
+    "grants_epoch": "nur lesend · inklusive Helfer · Epoche {epoch}",
+    "grants_hint": "nur lesend · inklusive Helfer",
     "kind": "Art",
     "server": "Server",
     "epoch": "Epoche",
@@ -1285,7 +1285,7 @@
     "detach": "Lösen",
     "enabled_short": "aktiv",
     "orphan_detach_all": "Alle entfernen",
-    "orphan_explain": "Plugin-IDs aus früheren Seeds, die im aktuellen Katalog nicht mehr existieren (typisch: Umbenennung de.byte5.agent.* → @idaria/*). Werden beim nächsten „Speichern\" verworfen, außer du markierst sie als „Behalten\".",
+    "orphan_explain": "Plugin-IDs aus früheren Seeds, die in der aktuellen Plugin-Liste nicht mehr existieren (typisch: Umbenennung de.byte5.agent.* → @idaria/*). Werden beim nächsten „Speichern\" verworfen, außer du markierst sie als „Behalten\".",
     "orphan_keep": "Behalten",
     "seeded_description": "Beim ersten Start automatisch angelegt. Empfängt Kanalverkehr ohne explizite Zuordnung, bis du eine einrichtest."
   },

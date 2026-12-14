@@ -23,6 +23,6 @@
   },
   "error": {
     "database_url": "Postgres erfordert DATABASE_URL. Setze sie und starte neu.",
-    "no_provider": "Kein Memory-Provider registriert, die Wahl lässt sich nicht speichern."
+    "no_provider": "Kein Gedächtnis-Provider registriert, die Wahl lässt sich nicht speichern."
   }
 }

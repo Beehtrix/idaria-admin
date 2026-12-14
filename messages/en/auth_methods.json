@@ -22,7 +22,7 @@
     "disable": "Disable"
   },
   "hint": {
-    "own": "your session runs on this",
+    "own": "you are signed in through this",
     "last": "last active method"
   },
   "error": {

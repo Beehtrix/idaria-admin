@@ -1,7 +1,7 @@
 {
   "page": {
     "section": "Access",
-    "title": "Users",
+    "title": "Accounts",
     "description": "Manage local accounts. Entra identities appear on their own after the first sign-in.",
     "description_local_only": "Manage local accounts."
   },
@@ -10,19 +10,19 @@
     "all_admin": "{count, plural, one {It is an administrator.} other {All are administrators.}}"
   },
   "button": {
-    "create": "Add user",
+    "create": "Add account",
     "save": "Save",
     "reset_password": "Reset password",
     "delete": "Delete",
-    "delete_confirm": "Delete user",
+    "delete_confirm": "Delete account",
     "back": "Back to list"
   },
   "role": {
-    "title": "Every user is an administrator.",
+    "title": "Every account is an administrator.",
     "text": "There are no roles yet. Anyone who can sign in can do everything."
   },
   "table": {
-    "user": "User",
+    "user": "Account",
     "provider": "Signs in via",
     "status": "Status",
     "last_login": "Last sign-in",
@@ -47,24 +47,24 @@
     "display_name": "Display name",
     "password": "Password",
     "new_password": "New password",
-    "new_password_hint": "Ends all sessions. The user is not notified, pass it on securely.",
+    "new_password_hint": "Ends all sign-ins. The person is not notified, pass it on securely.",
     "active": "Active",
-    "active_hint": "Disabling ends all sessions at once.",
+    "active_hint": "Disabling ends all sign-ins at once.",
     "idaria_user_id": "idaria user id:",
     "idaria_user_id_hint": "use it for the memory purge (axis User).",
     "idaria_user_id_none": "No idaria user id yet: the account has not signed in yet."
   },
   "self": {
-    "no_disable": "You cannot disable yourself. Another admin has to do that.",
+    "no_disable": "You cannot disable yourself. Another administrator has to do that.",
     "no_delete": "You cannot delete yourself.",
-    "last_admin": "You are the last active admin. Add a second one first, otherwise nobody can get in."
+    "last_admin": "You are the last active administrator. Add a second one first, otherwise nobody can get in."
   },
   "saved": {
     "profile": "Saved",
-    "password": "Password set, all sessions ended"
+    "password": "Password set, all sign-ins ended"
   },
   "delete": {
-    "title": "Delete user",
+    "title": "Delete account",
     "text": "Irreversible. The audit entry stays.",
     "confirm_title": "Delete {email}?",
     "confirm_text": "The account is gone at once and cannot be restored. The audit entry stays.",
@@ -73,8 +73,8 @@
     "confirm_text_routines_unknown": "The account is gone at once and cannot be restored. Its routines could not be counted; any it owns are deleted with it. The audit entry stays."
   },
   "create": {
-    "title": "Add user",
-    "text": "Local accounts only. The user is not notified, pass the password on securely.",
+    "title": "Add account",
+    "text": "Local accounts only. The person is not notified, pass the password on securely.",
     "submit": "Add"
   },
   "validation": {
@@ -89,7 +89,7 @@
     "text": "Seen at the sign-in on {date}: the password was set before the current password policy. Sign-in still works. Resetting the password clears the mark."
   },
   "error": {
-    "list": "Users",
-    "detail": "User"
+    "list": "Accounts",
+    "detail": "Account"
   }
 }

@@ -25,7 +25,7 @@
     "menu": "Löschen",
     "title": "„{name}“ löschen?"
   },
-  "description": "Wiederkehrende Agent-Läufe. Angelegt werden sie im Chat, hier überwachst, pausierst und prüfst du sie. Alle Tenants und Benutzer.",
+  "description": "Wiederkehrende Agent-Läufe. Angelegt werden sie im Chat, hier überwachst, pausierst und prüfst du sie. Alle Tenants und Nutzer.",
   "detail": {
     "created": "erstellt {when}",
     "subtitle": "Prompt und letzter Fehler",
@@ -39,9 +39,9 @@
   },
   "error": {
     "agent_unavailable": "Kein Agent kann diese Routine ausführen: ihr Agent ist deaktiviert, gelöscht oder ersetzt. Details stehen bei der Routine.",
-    "chat_unavailable": "Kein Agent kann diese Routine ausführen: Es fehlt der Agent, ein Standard-Ansprechpartner oder ein LLM-Key.",
+    "chat_unavailable": "Kein Agent kann diese Routine ausführen: Es fehlt der Agent, ein Standard-Ansprechpartner oder ein API-Key.",
     "not_active": "Diese Routine ist pausiert, auch automatisch, wenn ihr Web-Chat gelöscht wurde. Erst fortsetzen, dann auslösen.",
-    "open_llm": "LLM-Zugang öffnen",
+    "open_llm": "Modell-Zugang öffnen",
     "run_in_progress": "Ein Lauf dieser Routine ist gerade aktiv. Warte, bis er fertig ist.",
     "unreachable": "Routinen nicht erreichbar."
   },
@@ -52,7 +52,7 @@
     "col_start": "Start",
     "col_status": "Status",
     "col_tools": "Tools",
-    "col_trigger": "Auslöser",
+    "col_trigger": "Trigger",
     "empty": "Noch keine Läufe. Sobald die Routine zum ersten Mal läuft, steht hier eine Zeile.",
     "error": "Die Laufhistorie konnte nicht geladen werden.",
     "iterations": "{count} It.",
@@ -84,8 +84,8 @@
     "title": "Routine-Lauf",
     "trace": "Lauf-Trace",
     "trace_empty": "Kein Trace vorhanden: Der Lauf ist vor dem Start gescheitert oder älter als die Trace-Speicherung.",
-    "trace_hint": "Iterationen, Tool-Aufrufe des Agenten und Sub-Agent-Aufrufe.",
-    "trigger": "Auslöser"
+    "trace_hint": "Iterationen, Tool-Aufrufe des Agenten und Helfer-Aufrufe.",
+    "trigger": "Trigger"
   },
   "run_status": {
     "error": "Fehler",
@@ -145,9 +145,9 @@
     "json_invalid": "Ungültiges JSON",
     "json_syntax": "JSON-Syntax: {message}",
     "json_valid": "Gültiges JSON · {count, plural, one {# Abschnitt} other {# Abschnitte}}",
-    "legacy": "Legacy: LLM rendert",
+    "legacy": "Legacy: Modell rendert",
     "preview": "Vorschau mit Testdaten",
-    "preview_hint": "Vorschau ohne LLM. Gib Tool-Ergebnisse und Slot-Texte vor.",
+    "preview_hint": "Vorschau ohne Modell. Gib Tool-Ergebnisse und Slot-Texte vor.",
     "preview_no_template": "Keine Vorlage im Editor.",
     "preview_raw": "Roh-Tool-Ergebnisse (JSON-Objekt nach Tool)",
     "preview_run": "Vorschau rendern",

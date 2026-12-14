@@ -29,7 +29,7 @@
     "support_details": "Details for support",
     "support_id": "Support ID {id}",
     "unknown_failure": "That request failed, and the server sent no code this page can explain.",
-    "too_large": "The file is too large: this admin UI passes on at most {size} MB per request.",
+    "too_large": "The file is too large: idaria Admin passes on at most {size} MB per request.",
     "too_large_next": "Pick a smaller file. Nothing was uploaded."
   },
   "error_help": {
@@ -53,8 +53,8 @@
     },
     "auth": {
       "logout_revocation_failed": {
-        "what": "You are still signed in. The server could not end your session, so it stays valid on every device that has it.",
-        "next": "Try signing out again in a moment. If it keeps failing, ask an administrator to reset your password or disable your account. Both end every session."
+        "what": "You are still signed in. The server could not end your sign-in, so it stays valid on every device that has it.",
+        "next": "Try signing out again in a moment. If it keeps failing, ask an administrator to reset your password or disable your account. Both end every sign-in."
       },
       "setup_password_common": {
         "what": "The password is a commonly used password or a repeating pattern.",
@@ -145,19 +145,19 @@
       },
       "privacy_guard_required": {
         "what": "This plugin is the only Privacy Shield, and the org policy IDARIA_PRIVACY_FORCE_GUARDED requires masking, so it cannot be uninstalled.",
-        "next": "Install another Privacy Shield provider first, or turn the org policy off in the middleware environment."
+        "next": "Install another Privacy Shield plugin first, or turn the org policy off in the kernel environment."
       },
       "archetype_confirmation_required": {
-        "what": "This plugin adds a new kind of agent (an archetype) to this instance. The server installs it only after your explicit confirmation, and that could not be asked for here or was not accepted.",
+        "what": "This plugin adds a new kind of agent (a blueprint) to this instance. The server installs it only after your explicit confirmation, and that could not be asked for here or was not accepted.",
         "next": "Reload the page and start the install again. If it happens again, tell support."
       },
       "system_module_confirmation_required": {
-        "what": "This plugin is a system module, infrastructure of idaria itself. The server installs it only after your explicit confirmation, and that was not accepted.",
+        "what": "This plugin is a system function, infrastructure of idaria itself. The server installs it only after your explicit confirmation, and that was not accepted.",
         "next": "Reload the page and start the install again. If it happens again, tell support."
       },
       "persona_declared": {
-        "what": "This plugin sets a persona or sender of its own. A plugin may not do that, so the install was refused.",
-        "next": "Upload a version without its own persona. Identity and personality belong to an agent or to an agent template."
+        "what": "This plugin sets a personality or sender of its own. A plugin may not do that, so the install was refused.",
+        "next": "Upload a version without its own personality. Identity and personality belong to an agent or to an agent template."
       },
       "retired_kind": {
         "what": "This plugin has a retired kind ('agent' or 'extension') and can no longer be installed.",
@@ -195,7 +195,7 @@
     "providers": {
       "apply_failed": {
         "what": "The assignment was accepted but could not be written to the plugin.",
-        "next": "Save again. If it keeps failing, the middleware cannot write to its config store."
+        "next": "Save again. If it keeps failing, the kernel cannot write to its config store."
       },
       "dependent_rebuild_failed": {
         "what": "The assignment was saved, but the background memory features that inherit it did not restart.",
@@ -231,7 +231,7 @@
         "next": "Try again in a moment. If it persists, the OpenAI login service may be unreachable from this server."
       },
       "oauth_store_failed": {
-        "what": "The sign-in was approved, but the credentials could not be fully saved.",
+        "what": "The sign-in was approved, but the secrets could not be fully saved.",
         "next": "Start the sign-in again. If it happens again, the server log has the cause."
       },
       "oauth_too_many_flows": {
@@ -244,23 +244,23 @@
       },
       "read_failed": {
         "what": "The provider list could not be read.",
-        "next": "Reload the page. If it stays empty, the middleware cannot reach its config store."
+        "next": "Reload the page. If it stays empty, the kernel cannot reach its config store."
       },
       "rebuild_failed": {
         "what": "The assignment was saved, but the plugin did not start on it and is not running right now.",
         "next": "Use Retry to start it again. If it keeps failing, the support details carry its activation error."
       },
       "subscription_cli_unsupported": {
-        "what": "This plugin cannot run on the subscription CLI: it needs a provider with an API key. With the CLI assigned it would not start — for the answer verifier that means answers go out unchecked.",
+        "what": "This plugin cannot run on the subscription CLI: it needs a provider with an API key. With the CLI assigned it would not start — for the fact check that means answers go out unchecked.",
         "next": "Assign this plugin a key-based provider such as Anthropic. The subscription CLI stays available for the agents and the background jobs."
       },
       "tool_incompatible": {
         "what": "This plugin drives a tool loop and the selected provider cannot do that.",
-        "next": "Give this plugin a key-based provider and keep the subscription CLI for tool-less roles."
+        "next": "Give this plugin a key-based provider and keep the subscription CLI for tool-less tasks."
       },
       "discovery_unavailable": {
         "what": "Live model discovery is not wired on this server, so the model list cannot be refreshed from the provider API.",
-        "next": "The provider keeps its shipped model list. Restart the middleware after updating it, or ask an administrator to enable discovery."
+        "next": "The provider keeps its shipped model list. Restart the kernel after updating it, or ask an administrator to enable discovery."
       },
       "unknown_plugin": {
         "what": "That plugin is not one this page can assign a provider to.",
@@ -317,8 +317,8 @@
         "next": "Send the complete set of paths you consent to, as a list of strings."
       },
       "invalid_secrets_body": {
-        "what": "The credential change was sent in a shape the server rejected.",
-        "next": "Reload the page and enter the credentials again."
+        "what": "The secret change was sent in a shape the server rejected.",
+        "next": "Reload the page and enter the secrets again."
       },
       "invalid_tls_trust": {
         "what": "The CA certificate was not accepted: unreadable, expired, too many certificates, or a private key included.",
@@ -338,23 +338,23 @@
       },
       "json_file_not_an_object": {
         "what": "The uploaded file is valid JSON but not a JSON object, so it holds no named values.",
-        "next": "Upload the credential file the provider issued, not a list or a fragment of one."
+        "next": "Upload the secret file the system issued, not a list or a fragment of one."
       },
       "json_file_not_json": {
         "what": "The uploaded file is not valid JSON, so nothing could be read out of it.",
-        "next": "Download the key file again from the provider and upload it unchanged."
+        "next": "Download the key file again from the system and upload it unchanged."
       },
       "json_file_too_large": {
-        "what": "The uploaded file is larger than the server accepts for a credential file.",
+        "what": "The uploaded file is larger than the server accepts for a secret file.",
         "next": "Check that you picked the key file itself and not an archive or export."
       },
       "json_file_unexpected_document": {
-        "what": "The uploaded file is the wrong kind of credential — its contents do not match what this field expects.",
+        "what": "The uploaded file is the wrong kind of secret — its contents do not match what this field expects.",
         "next": "Check the message below for which value disagreed, then upload the right file."
       },
       "kernel_capabilities_unavailable": {
-        "what": "Built-in capability grants live in the database, and this deployment has none wired.",
-        "next": "Set up a database for the deployment, then set the grants again."
+        "what": "Built-in capability grants live in the database, and this instance has none wired.",
+        "next": "Set up a database for the instance, then set the grants again."
       },
       "kernel_capability_not_declared": {
         "what": "One of those capabilities is not something this plugin asks for in its manifest, and consent can never reach further than the request.",
@@ -375,11 +375,11 @@
       },
       "options_provider_bad_shape": {
         "what": "The plugin answered the option request with something that is not a list.",
-        "next": "Update the plugin. Its option provider returns the wrong shape."
+        "next": "Update the plugin. It returns the options in the wrong shape."
       },
       "options_provider_failed": {
         "what": "The plugin could not deliver the options for this field.",
-        "next": "Check the credentials this plugin needs, then load the list again."
+        "next": "Check the secrets this plugin needs, then load the list again."
       },
       "options_provider_timeout": {
         "what": "The plugin took too long to deliver the options.",
@@ -394,8 +394,8 @@
         "next": "Consent only to the paths the plugin declares, or install a version that declares the one you want."
       },
       "public_paths_unavailable": {
-        "what": "Public-path consent is stored in the database, and this deployment has none wired.",
-        "next": "Configure a database for the deployment, then set the consented paths again."
+        "what": "Public-path consent is stored in the database, and this instance has none wired.",
+        "next": "Configure a database for the instance, then set the consented paths again."
       },
       "setup_field_invalid": {
         "what": "One of the values does not match the format this field expects.",
@@ -418,15 +418,15 @@
         "next": "Reload the list and pick from the current entries."
       },
       "vault_read_failed": {
-        "what": "The stored credentials could not be read from the vault.",
+        "what": "The stored secrets could not be read from the vault.",
         "next": "Reload once the vault is reachable again."
       },
       "vault_unavailable": {
-        "what": "No secret vault is wired into this deployment, so credentials cannot be stored.",
-        "next": "Configure a vault in the deployment before entering credentials here."
+        "what": "No secret vault is wired into this instance, so secrets cannot be stored.",
+        "next": "Configure a vault in the instance before entering secrets here."
       },
       "vault_write_failed": {
-        "what": "The credentials could not be fully saved to the vault.",
+        "what": "The secrets could not be fully saved to the vault.",
         "next": "Reload the page to see what was saved, and save again once the vault is reachable."
       },
       "grants_in_flight": {
@@ -458,8 +458,8 @@
         "next": "Try again. If it repeats, the detail below names what went wrong inside the server."
       },
       "provider_key_in_kernel_scope": {
-        "what": "A model provider API key was sent to this system module's own scope. The server does not accept it there; provider keys live in one shared scope.",
-        "next": "Enter the key under “LLM access”."
+        "what": "A model provider API key was sent to this system function's own scope. The server does not accept it there; provider keys live in one shared scope.",
+        "next": "Enter the key under “Model access”."
       }
     },
     "settings": {
@@ -477,11 +477,11 @@
       },
       "read_failed": {
         "what": "The settings could not be read.",
-        "next": "Reload the page. If it stays empty, the middleware cannot reach its config store."
+        "next": "Reload the page. If it stays empty, the kernel cannot reach its config store."
       },
       "vault_unavailable": {
-        "what": "No secret vault is wired into this deployment, so secrets cannot be edited.",
-        "next": "Configure a vault in the deployment. Non-secret settings keep working without one."
+        "what": "No secret vault is wired into this instance, so secrets cannot be edited.",
+        "next": "Configure a vault in the instance. Non-secret settings keep working without one."
       },
       "write_failed": {
         "what": "The settings could not be fully saved.",
@@ -515,7 +515,7 @@
       },
       "list_failed": {
         "what": "The plugin list could not be loaded.",
-        "next": "Reload the page. If it stays empty, the middleware cannot reach its registry."
+        "next": "Reload the page. If it stays empty, the kernel cannot reach its plugin source."
       },
       "plugin_not_found": {
         "what": "No plugin with that id exists on this server.",
@@ -527,8 +527,8 @@
         "next": "Run the code scan first, then acknowledge it."
       },
       "verdicts_unavailable": {
-        "what": "Code-scan verdicts are switched off on this deployment.",
-        "next": "Enable the scanner in the deployment configuration if you need verdicts."
+        "what": "Code-scan verdicts are switched off on this instance.",
+        "next": "Enable the scanner in the instance configuration if you need verdicts."
       }
     },
     "domains": {
@@ -545,13 +545,13 @@
     },
     "registry_config": {
       "internal": {
-        "what": "The registry settings could not be processed.",
+        "what": "The plugin source settings could not be processed.",
         "next": "Reload the page to see what is stored, then try again. If it happens again, the server log has the cause."
       }
     },
     "registry_install": {
       "internal": {
-        "what": "The package from the registry could not be applied.",
+        "what": "The package from the plugin source could not be applied.",
         "next": "Reload the page to see the current state, then try again. If it happens again, the server log has the cause."
       }
     },
@@ -609,11 +609,11 @@
     },
     "teams_uninstall_failed": {
       "what": "The removal failed. The agent may still be listed there.",
-      "next": "The details show the answer. Often the Microsoft 365 connector lacks a permission."
+      "next": "The details show the answer. Often the Microsoft 365 integration lacks a permission."
     },
     "mcp_oauth_registration_failed": {
-      "what": "The registration with the OAuth provider got no answer.",
-      "next": "The details show the reason. Check the connection to the provider and try again."
+      "what": "The registration with the OAuth server got no answer.",
+      "next": "The details show the reason. Check the connection to the OAuth server and try again."
     }
   },
   "field": {
@@ -674,18 +674,18 @@
     "not_yet_scanned": "not scanned",
     "pending": "Scan running …",
     "scan_failed": "Scan failed",
-    "stale": "Receipt out of date",
+    "stale": "Acknowledgement out of date",
     "too_large_to_scan": "too large to scan"
   },
   "connect_teams": {
     "title": "Connect Microsoft Teams",
-    "body": "Microsoft Teams is not set up on this instance. It takes two plugins, installed and active: the Teams channel and the Microsoft 365 connector. You install and set up both in the plugin catalogue.",
-    "link_channel": "Teams channel in the catalogue",
-    "link_connector": "Microsoft 365 connector in the catalogue"
+    "body": "Microsoft Teams is not set up on this instance. It takes two plugins, installed and active: the Teams channel and the Microsoft 365 integration. You install and set up both in the store.",
+    "link_channel": "Teams channel in the store",
+    "link_connector": "Microsoft 365 integration in the store"
   },
   "not_set_up": {
     "message": "Not set up on this instance.",
     "hint": "The plugin it needs is not installed or not active.",
-    "link": "Open the plugin catalogue"
+    "link": "Open the store"
   }
 }

@@ -4,7 +4,7 @@
     "description": "Aktiven Speech-to-Text-Adapter live wechseln."
   },
   "consent": {
-    "title": "Rohaudio verlässt dieses Deployment",
+    "title": "Rohaudio verlässt diese Instanz",
     "body": "Audio von Meetings und Aufnahmen geht an den Endpunkt des Providers. Transkripte kommen als nicht vertrauenswürdiger Input zurück und werden maskiert."
   },
   "state": {

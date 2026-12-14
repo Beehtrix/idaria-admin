@@ -2,13 +2,13 @@
   "page": {
     "title": "Delete memory",
     "description": "Delete memory along one axis, irreversibly. Preview first, then confirm.",
-    "never": "Never deleted: chat sessions, transcripts under <code>/memories/sessions</code>, brand assets, core settings, UI preferences."
+    "never": "Never deleted: chats, transcripts under <code>/memories/sessions</code>, brand assets, kernel settings, UI preferences."
   },
   "axis": {
     "all": "Everything",
     "agent": "Agent",
     "user": "User",
-    "team": "Team",
+    "team": "Teams team",
     "channel": "Channel"
   },
   "target": {
@@ -26,9 +26,9 @@
     "channel": "telegram~-1001234567890"
   },
   "hint": {
-    "agent": "Agent slug. Scratch area, context trees, remembered facts and conversation history of the agent.",
-    "user": "Always <code>channelType~id</code> or an idaria user ID.",
-    "team": "Always <code>channelType~id</code>. Context trees only, the knowledge graph has no teams.",
+    "agent": "Agent slug. Scratch area, context trees, remembered facts and chat history of the agent.",
+    "user": "Always <code>channelType~id</code> or an idaria account ID.",
+    "team": "Always <code>channelType~id</code>. Context trees only, the knowledge graph has no Teams teams.",
     "channel": "Always <code>channelType~id</code>. Context trees only, the knowledge graph has no channels."
   },
   "preview": {
@@ -36,7 +36,7 @@
     "empty": "No preview for this selection yet.",
     "scratch": "Agent scratch",
     "facts": "Remembered facts (KG)",
-    "history": "Conversation history (KG)",
+    "history": "Chat history (KG)",
     "reseed": "To reset",
     "reseed_entries": "Will be reset: {entries}",
     "scope": "The preview applies to exactly this selection. Any change above discards it.",
@@ -67,14 +67,14 @@
     "direct_sends": "Direct message log"
   },
   "warning": {
-    "kg_not_modelled": "The knowledge graph knows {axis, select, team {no teams} channel {no channels} other {no such axis}}, only context trees get deleted",
-    "kg_history_unsupported": "This KG provider cannot delete the history",
+    "kg_not_modelled": "The knowledge graph knows {axis, select, team {no Teams teams} channel {no channels} other {no such axis}}, only context trees get deleted",
+    "kg_history_unsupported": "This knowledge graph cannot delete the history",
     "user_axis_kg_only": "This person's context trees exist only in the graph",
     "user_axis_scratch_only": "Only context trees matched, no graph data",
     "audit_unavailable": "No Postgres: the deletion is not recorded",
     "audit_update_failed": "The audit entry {auditId} could not be completed",
     "reseed_failed": "The defaults could not be written back",
-    "user_selector_resolved": "The selector was matched to a person{via, select, channel_identity { (through a channel identity)} account_id { (through a user account)} other {}}. Everything that belongs to this person is deleted",
+    "user_selector_resolved": "The selector was matched to a person{via, select, channel_identity { (through a channel account)} account_id { (through an account)} other {}}. Everything that belongs to this person is deleted",
     "user_unknown": "idaria no longer knows a person for this ID. What is still stored under this ID is deleted",
     "user_layers_unsupported": "This instance cannot delete this data of the person: {layers}",
     "generated_files_pending": "Generated files not deleted yet: {count}",
@@ -146,10 +146,10 @@
     "plugin_data_purge_failed": "The details below and the audit log say what failed. Fix the cause, then delete again with a new preview."
   },
   "ownerless": {
-    "title": "Memories without an owner",
-    "intro": "Entries the system created: notes the scratch reaper took over and rules from /memories/_rules/. Nobody owns them, so only an operator can delete them here, one at a time. A rule whose file still exists comes back at the next sync.",
-    "empty": "No memories without an owner.",
-    "unsupported": "This knowledge graph cannot list memories without an owner.",
+    "title": "Memory entries without an owner",
+    "intro": "Entries the system created: notes the scratch reaper took over and rules from /memories/_rules/. Nobody owns them, so only an administrator can delete them here, one at a time. A rule whose file still exists comes back at the next sync.",
+    "empty": "No memory entries without an owner.",
+    "unsupported": "This knowledge graph cannot list memory entries without an owner.",
     "summary": "Entry",
     "source": "Origin",
     "created": "Created",
@@ -157,13 +157,13 @@
     "source_rule": "Rule",
     "source_system": "Created by {createdBy}, agent {agent}",
     "delete": "Delete",
-    "delete_aria": "Delete memory \"{summary}\"",
-    "confirm_title": "Delete memory without an owner?",
+    "delete_aria": "Delete memory entry \"{summary}\"",
+    "confirm_title": "Delete memory entry without an owner?",
     "confirm_body": "The entry is deleted for good. Nobody else can delete or restore it.",
     "confirm_rule": "The entry is a rule. If its file under /memories/_rules/ still exists, it comes back at the next sync.",
-    "error_has_owners": "This memory has an owner by now. Its owners delete it under Memories.",
-    "error_not_found": "This memory no longer exists.",
-    "error_forbidden": "You are not allowed to delete this memory.",
-    "error_generic": "The memories without an owner could not be loaded or deleted."
+    "error_has_owners": "This memory entry has an owner by now. Its owners delete it under Memory entries.",
+    "error_not_found": "This memory entry no longer exists.",
+    "error_forbidden": "You are not allowed to delete this memory entry.",
+    "error_generic": "The memory entries without an owner could not be loaded or deleted."
   }
 }

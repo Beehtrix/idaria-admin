@@ -2,13 +2,13 @@
   "page": {
     "title": "Gedächtnis löschen",
     "description": "Gedächtnis entlang einer Achse unumkehrbar löschen. Erst Vorschau, dann bestätigen.",
-    "never": "Nie gelöscht: Chat-Sitzungen, Transkripte unter <code>/memories/sessions</code>, Brand-Assets, Kern-Einstellungen, UI-Präferenzen."
+    "never": "Nie gelöscht: Chats, Transkripte unter <code>/memories/sessions</code>, Brand-Assets, Kernel-Einstellungen, UI-Präferenzen."
   },
   "axis": {
     "all": "Alles",
     "agent": "Agent",
-    "user": "Benutzer",
-    "team": "Team",
+    "user": "Nutzer",
+    "team": "Teams-Team",
     "channel": "Kanal"
   },
   "target": {
@@ -26,9 +26,9 @@
     "channel": "telegram~-1001234567890"
   },
   "hint": {
-    "agent": "Agent-Slug. Scratch-Bereich, Kontextbäume, gemerkte Fakten und Gesprächsverlauf des Agenten.",
-    "user": "Immer <code>channelType~id</code> oder eine idaria-Benutzer-ID.",
-    "team": "Immer <code>channelType~id</code>. Nur Kontextbäume, der Wissensgraph kennt keine Teams.",
+    "agent": "Agent-Slug. Scratch-Bereich, Kontextbäume, gemerkte Fakten und Chatverlauf des Agenten.",
+    "user": "Immer <code>channelType~id</code> oder eine idaria-Konto-ID.",
+    "team": "Immer <code>channelType~id</code>. Nur Kontextbäume, der Wissensgraph kennt keine Teams-Teams.",
     "channel": "Immer <code>channelType~id</code>. Nur Kontextbäume, der Wissensgraph kennt keine Kanäle."
   },
   "preview": {
@@ -36,7 +36,7 @@
     "empty": "Noch keine Vorschau für diese Auswahl.",
     "scratch": "Agent-Scratch",
     "facts": "Gemerkte Fakten (KG)",
-    "history": "Gesprächsverlauf (KG)",
+    "history": "Chatverlauf (KG)",
     "reseed": "Zurückzusetzen",
     "reseed_entries": "Wird zurückgesetzt: {entries}",
     "scope": "Die Vorschau gilt nur für genau diese Auswahl. Jede Änderung oben verwirft sie.",
@@ -57,8 +57,8 @@
     "reseeded": "Zurückgeschriebene Dateien"
   },
   "layer": {
-    "datasets": "Datensätze",
-    "processes": "Prozesse",
+    "datasets": "Datasets",
+    "processes": "Vorgänge",
     "identity": "Identität im Wissensgraph",
     "sessions": "Konten mit offener Anmeldung",
     "generated_files": "Erzeugte Dateien",
@@ -67,14 +67,14 @@
     "direct_sends": "Protokoll der Direktnachrichten"
   },
   "warning": {
-    "kg_not_modelled": "Der Wissensgraph kennt {axis, select, team {keine Teams} channel {keine Kanäle} other {diese Achse nicht}}, gelöscht werden nur Kontextbäume",
-    "kg_history_unsupported": "Dieser KG-Provider kann den Verlauf nicht löschen",
+    "kg_not_modelled": "Der Wissensgraph kennt {axis, select, team {keine Teams-Teams} channel {keine Kanäle} other {diese Achse nicht}}, gelöscht werden nur Kontextbäume",
+    "kg_history_unsupported": "Dieser Wissensgraph kann den Verlauf nicht löschen",
     "user_axis_kg_only": "Kontextbäume dieser Person liegen nur im Graph",
     "user_axis_scratch_only": "Getroffen wurden nur Kontextbäume, keine Graph-Daten",
     "audit_unavailable": "Kein Postgres: Die Löschung wird nicht protokolliert",
     "audit_update_failed": "Der Audit-Eintrag {auditId} ließ sich nicht abschließen",
     "reseed_failed": "Die Standards ließen sich nicht zurückschreiben",
-    "user_selector_resolved": "Der Selektor wurde einer Person zugeordnet{via, select, channel_identity { (über eine Kanal-Identität)} account_id { (über ein Benutzerkonto)} other {}}. Gelöscht wird, was zu dieser Person gehört",
+    "user_selector_resolved": "Der Selektor wurde einer Person zugeordnet{via, select, channel_identity { (über ein Kanal-Konto)} account_id { (über ein Konto)} other {}}. Gelöscht wird, was zu dieser Person gehört",
     "user_unknown": "Zu dieser ID kennt idaria keine Person mehr. Gelöscht wird, was noch unter dieser ID liegt",
     "user_layers_unsupported": "Diese Daten der Person kann diese Instanz nicht löschen: {layers}",
     "generated_files_pending": "Erzeugte Dateien, die noch nicht gelöscht sind: {count}",
@@ -147,7 +147,7 @@
   },
   "ownerless": {
     "title": "Erinnerungen ohne Eigentümer",
-    "intro": "Einträge, die das System angelegt hat: Notizen, die der Scratch-Reaper übernommen hat, und Regeln aus /memories/_rules/. Niemand besitzt sie, deshalb kann nur ein Operator sie hier löschen, einzeln. Eine Regel, deren Datei noch existiert, kommt beim nächsten Abgleich zurück.",
+    "intro": "Einträge, die das System angelegt hat: Notizen, die der Scratch-Reaper übernommen hat, und Regeln aus /memories/_rules/. Niemand besitzt sie, deshalb kann nur ein Administrator sie hier löschen, einzeln. Eine Regel, deren Datei noch existiert, kommt beim nächsten Abgleich zurück.",
     "empty": "Keine Erinnerungen ohne Eigentümer.",
     "unsupported": "Dieser Wissensgraph kann Erinnerungen ohne Eigentümer nicht auflisten.",
     "summary": "Eintrag",

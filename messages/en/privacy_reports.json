@@ -48,18 +48,18 @@
   },
   "detail": {
     "source_title": "Where can the value come from?",
-    "source_hint": "These fields reached the model unmasked in this turn. The receipt holds no values, so these are candidates.",
+    "source_hint": "These fields reached the model unmasked in this turn. The evidence holds no values, so these are candidates.",
     "source_none": "No released field reached the model unmasked in this turn. The value more likely came from free text.",
     "source_bypassed": "Also ran without masking: {tools}",
-    "source_no_turn": "This report has no receipt attached. Its origin is unknown.",
-    "source_gone": "The receipt for this report no longer exists.",
+    "source_no_turn": "This report has no evidence attached. Its origin is unknown.",
+    "source_gone": "The evidence for this report no longer exists.",
     "check_field": "Check field",
     "fix_title": "What should happen?",
     "deny_text": "The term gets masked from now on. This also resolves the report.",
     "deny_listed": "The term is already on the deny list.",
     "deny_separator": "The term contains a semicolon or a line break and cannot be saved as one entry.",
-    "deny_masking_off": "Prompt masking is off. The term then only applies to tool errors, chat history and the answer verifier, not to prompts.",
+    "deny_masking_off": "Prompt masking is off. The term then only applies to tool errors, chat history and the fact check, not to prompts.",
     "guard_settings": "Set up prompt masking",
-    "deny_unavailable": "The deny list is not reachable. Check that the Privacy Guard is installed."
+    "deny_unavailable": "The deny list is not reachable. Check that the Privacy Shield is installed."
   }
 }

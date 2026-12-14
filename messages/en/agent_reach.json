@@ -4,7 +4,7 @@
     "none": "Reach: no connected system",
     "unavailable": "Reach cannot be determined right now",
     "broad": "{summary} · every connected system",
-    "base_only": "Reach: base modules only (instance default agent)",
+    "base_only": "Reach: base set only (instance default agent)",
     "inactive": "{count, plural, one {One assigned grant has no effect here} other {# assigned grants have no effect here}}",
     "with_capabilities": "{summary} · capabilities: {capabilities}"
   },

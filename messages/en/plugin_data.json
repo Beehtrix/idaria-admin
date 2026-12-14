@@ -16,12 +16,12 @@
     "empty": "No uninstalled plugin left data behind.",
     "load_failed": "The list could not be loaded.",
     "open": "View data",
-    "package_missing": "no longer in the catalog",
-    "package_present": "in the catalog"
+    "package_missing": "no longer in the store",
+    "package_present": "in the store"
   },
   "count": {
     "archetype_roles": "{count, plural, one {# database role} other {# database roles}}",
-    "archetype_schema": "Archetype schema",
+    "archetype_schema": "Blueprint schema",
     "kernel_rows": "≈ {rows, number} entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "kernel_tables": "Entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "ledger": "Migration ledger",
@@ -47,7 +47,7 @@
     "title": "Open a plugin's data by id"
   },
   "summary": {
-    "archetype": "the archetype schema <code>{schema}</code>",
+    "archetype": "the blueprint schema <code>{schema}</code>",
     "kernel_tables": "entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "lead": "After the uninstall, this stays:",
     "memory": "{count, plural, one {# memory area} other {# memory areas}}",
@@ -65,7 +65,7 @@
     "load_failed": "The plugin's data could not be read.",
     "nothing": "Nothing of this plugin is left.",
     "package_missing_body": "Without the package, idaria cannot prove which tables belong to the plugin. Tables with its prefix are listed below without evidence and can be selected one by one. Tables without that prefix cannot be found without the package.",
-    "package_missing_title": "The package is no longer in the catalog",
+    "package_missing_title": "The package is no longer in the store",
     "prefix": "Prefix",
     "to_list": "Back to the overview",
     "to_plugin": "Open the plugin"
@@ -117,14 +117,14 @@
   },
   "archetype": {
     "agents_body": "After the delete, they lack their process data. The agents themselves remain.",
-    "agents_title": "Agents of this archetype stay disabled",
+    "agents_title": "Agents of this blueprint stay disabled",
     "dropped": "Schema and database roles are deleted.",
     "none": "none",
     "relations": "Tables in it",
     "roles": "Database roles",
     "schema": "Schema",
     "shared": "Stays: {plugins} would use this schema and these roles too.",
-    "title": "Archetype schema"
+    "title": "Blueprint schema"
   },
   "kernel_tables": {
     "description": "These tables belong to idaria. Only the plugin's entries are deleted; the tables stay.",
@@ -141,7 +141,7 @@
     "title": "Memory"
   },
   "warning": {
-    "archetype_name_shared": "Another plugin uses the same archetype names. Schema and roles therefore stay.",
+    "archetype_name_shared": "Another plugin uses the same blueprint names. Schema and roles therefore stay.",
     "kernel_relation_named": "The package names an idaria table. It stays.",
     "known_ids_incomplete": "idaria could not read every known plugin. The attribution may therefore be incomplete, and deleting is blocked until all plugins can be read.",
     "ledger_unreadable": "The plugin's migration ledger could not be read. Tables from it may be missing above.",
@@ -169,7 +169,7 @@
     "blocked_declarations": "Deleting is blocked until the newest person-data declaration is stored. Reload the preview in a few minutes."
   },
   "result": {
-    "archetype": "Archetype schema and database roles deleted",
+    "archetype": "Blueprint schema and database roles deleted",
     "dropped": "{count, plural, one {# table deleted} other {# tables deleted}}",
     "emptied": "Entries in {count, plural, one {# idaria table} other {# idaria tables}} deleted",
     "followup_audit_failed": "The second audit log entry (memory and attachments) could not be written.",
@@ -222,7 +222,7 @@
     "invalid_body": "Reload the page and try again.",
     "invalid_id": "Check how the plugin id is spelled.",
     "inventory_changed": "Reload the preview and review it before you delete.",
-    "known_ids_incomplete": "Reload the preview and try again. If it persists, check the plugin registries.",
+    "known_ids_incomplete": "Reload the preview and try again. If it persists, check the plugin sources.",
     "other_plugin_installed": "Reload the preview and leave that table out.",
     "outcome_unknown": "Reload the preview and check what is still there. The audit log shows what was deleted.",
     "preview_invalid": "Reload the preview.",

@@ -2,7 +2,7 @@
   "page": {
     "section": "System",
     "title": "Sandboxes",
-    "description": "Die Container, in denen Agenten Befehle ausführen und Apps bauen, einer pro Gesprächsbereich. Installierte Werkzeuge und Dateien bleiben, bis die Sandbox entfernt wird. Untätige Sandboxes räumt nichts von selbst auf; starte hier einen Durchlauf."
+    "description": "Die Container, in denen Agenten Befehle ausführen und Apps bauen, einer pro Chat-Bereich. Installierte Tools und Dateien bleiben, bis die Sandbox entfernt wird. Untätige Sandboxes räumt nichts von selbst auf; starte hier einen Durchlauf."
   },
   "situation": {
     "count": "{count, plural, =0 {Keine Sandbox registriert.} one {# Sandbox.} other {# Sandboxes.}}"
@@ -16,7 +16,7 @@
     "preview": "Vorschau",
     "sweep": "Aufräumen",
     "sweep_title": "Ungenutzte Sandboxes entfernen?",
-    "sweep_text": "Jede nicht dauerhafte Sandbox, die länger als {hours} Stunden nicht genutzt wurde, wird mit ihren Dateien und installierten Werkzeugen entfernt.",
+    "sweep_text": "Jede nicht dauerhafte Sandbox, die länger als {hours} Stunden nicht genutzt wurde, wird mit ihren Dateien und installierten Tools entfernt.",
     "sweep_acknowledge": "Ich habe die Vorschau gesehen und verstehe, dass das nicht rückgängig zu machen ist.",
     "sweep_confirm": "Ungenutzte entfernen",
     "preview_result": "{count, plural, =0 {Keine Sandbox würde entfernt.} one {# Sandbox würde entfernt:} other {# Sandboxes würden entfernt:}}",
@@ -40,13 +40,13 @@
   },
   "teardown": {
     "title": "Sandbox {scope} entfernen?",
-    "text": "Der Container wird mit allen Dateien und installierten Werkzeugen gelöscht. Der nächste Aufruf eines Agenten legt eine leere Sandbox an.",
+    "text": "Der Container wird mit allen Dateien und installierten Tools gelöscht. Der nächste Aufruf eines Agenten legt eine leere Sandbox an.",
     "acknowledge": "Ich verstehe, dass die Dateien verloren gehen.",
     "confirm": "Mit Dateien entfernen"
   },
   "empty": {
     "message": "Keine Sandbox ist registriert.",
-    "hint": "Sandboxes erscheinen hier, sobald ein Agent das Execute- oder Publish-Werkzeug nutzt."
+    "hint": "Sandboxes erscheinen hier, sobald ein Agent das Execute- oder Publish-Tool nutzt."
   },
   "error": {
     "list": "Sandboxes",

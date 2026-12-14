@@ -22,7 +22,7 @@
     "disable": "Deaktivieren"
   },
   "hint": {
-    "own": "deine Sitzung läuft hierüber",
+    "own": "du bist hierüber angemeldet",
     "last": "letztes aktives Verfahren"
   },
   "error": {

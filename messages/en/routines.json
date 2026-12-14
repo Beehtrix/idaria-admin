@@ -39,9 +39,9 @@
   },
   "error": {
     "agent_unavailable": "No agent can run this routine: its agent is disabled, deleted or replaced. Details are on the routine.",
-    "chat_unavailable": "No agent can run this routine: the agent, a default agent or an LLM key is missing.",
+    "chat_unavailable": "No agent can run this routine: the agent, a default agent or an API key is missing.",
     "not_active": "This routine is paused, also automatically when its web chat was deleted. Resume it first, then trigger.",
-    "open_llm": "Open LLM access",
+    "open_llm": "Open model access",
     "run_in_progress": "A run of this routine is active right now. Wait until it has finished.",
     "unreachable": "Routines unreachable."
   },
@@ -84,7 +84,7 @@
     "title": "Routine run",
     "trace": "Run trace",
     "trace_empty": "No trace: the run failed before it started or is older than trace storage.",
-    "trace_hint": "Iterations, agent tool calls and sub-agent calls.",
+    "trace_hint": "Iterations, agent tool calls and helper calls.",
     "trigger": "Trigger"
   },
   "run_status": {
@@ -145,9 +145,9 @@
     "json_invalid": "Invalid JSON",
     "json_syntax": "JSON syntax: {message}",
     "json_valid": "Valid JSON · {count, plural, one {# section} other {# sections}}",
-    "legacy": "Legacy: LLM renders",
+    "legacy": "Legacy: model renders",
     "preview": "Preview with test data",
-    "preview_hint": "Preview without an LLM. Provide tool results and slot texts.",
+    "preview_hint": "Preview without a model. Provide tool results and slot texts.",
     "preview_no_template": "No template in the editor.",
     "preview_raw": "Raw tool results (JSON object by tool)",
     "preview_run": "Render preview",

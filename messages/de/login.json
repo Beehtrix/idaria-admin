@@ -1,7 +1,7 @@
 {
   "title": "Anmelden",
-  "subtitle": "Admin von idaria",
-  "subtitle_instance": "{instance} · Admin von idaria",
+  "subtitle": "idaria Admin",
+  "subtitle_instance": "{instance} · idaria Admin",
   "loading": "Anmeldung wird geladen",
   "label": {
     "email": "E-Mail",
@@ -20,20 +20,20 @@
   "error": {
     "title": "Anmeldung nicht möglich.",
     "invalid_credentials": "E-Mail oder Passwort stimmen nicht.",
-    "user_disabled": "Dieses Konto ist deaktiviert. Bitte einen Admin, es wieder zu aktivieren.",
-    "not_whitelisted": "Deine E-Mail steht nicht auf der Admin-Liste. Bitte einen Admin, sie aufzunehmen.",
+    "user_disabled": "Dieses Konto ist deaktiviert. Bitte einen Administrator, es wieder zu aktivieren.",
+    "not_whitelisted": "Deine E-Mail steht nicht auf der Administrator-Liste. Bitte einen Administrator, sie aufzunehmen.",
     "providers_unavailable": "Die Anmeldeverfahren konnten nicht geladen werden.",
-    "unknown_user": "Deine E-Mail ist für die Anmeldung mit {provider} nicht freigegeben. Bitte einen Admin, sie in <var>ADMIN_ALLOWED_EMAILS</var> der Middleware einzutragen.",
+    "unknown_user": "Deine E-Mail ist für die Anmeldung mit {provider} nicht freigegeben. Bitte einen Administrator, sie in <var>ADMIN_ALLOWED_EMAILS</var> des Kernels einzutragen.",
     "expired": "Die Anmeldung mit {provider} ist abgelaufen oder wurde in einem anderen Fenster begonnen. Starte sie hier noch einmal.",
-    "idp_error": "{provider} hat die Anmeldung abgelehnt. Versuche es erneut; wenn es wieder passiert, bitte einen Admin, die Einrichtung zu prüfen.",
-    "callback_failed": "Die Anmeldung mit {provider} ist mit <var>{code}</var> abgebrochen. Versuche es erneut; wenn es wieder passiert, nenn einem Admin den Code.",
-    "unknown_user_email": "{email} ist für die Anmeldung mit {provider} nicht freigegeben. Bitte einen Admin, die Adresse in <var>ADMIN_ALLOWED_EMAILS</var> der Middleware einzutragen.",
+    "idp_error": "{provider} hat die Anmeldung abgelehnt. Versuche es erneut; wenn es wieder passiert, bitte einen Administrator, die Einrichtung zu prüfen.",
+    "callback_failed": "Die Anmeldung mit {provider} ist mit <var>{code}</var> abgebrochen. Versuche es erneut; wenn es wieder passiert, nenn einem Administrator den Code.",
+    "unknown_user_email": "{email} ist für die Anmeldung mit {provider} nicht freigegeben. Bitte einen Administrator, die Adresse in <var>ADMIN_ALLOWED_EMAILS</var> des Kernels einzutragen.",
     "provider_unknown": "SSO",
     "details": "Originalmeldung"
   },
   "no_providers": {
     "title": "Keine Anmeldeverfahren eingerichtet.",
-    "body": "Setze <code>AUTH_PROVIDERS</code> in der Umgebung der Middleware und starte sie neu."
+    "body": "Setze <code>AUTH_PROVIDERS</code> in der Umgebung des Kernels und starte ihn neu."
   },
   "setup_done": {
     "title": "Die Ersteinrichtung ist schon erledigt.",

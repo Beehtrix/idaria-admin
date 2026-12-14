@@ -21,7 +21,7 @@
     "body": "They land in <code>{name}</code> automatically. Add <code>identity.domain</code> to the manifest or re-upload the plugin through the Builder."
   },
   "empty": {
-    "message": "The catalog is empty.",
+    "message": "The store is empty.",
     "hint": "Plugins show up here once they are registered."
   }
 }

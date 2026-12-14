@@ -21,8 +21,8 @@
     "delete": "Löschen",
     "save": "Speichern",
     "save_as_copy": "Als editierbare Kopie speichern",
-    "acknowledge": "Urteil quittieren",
-    "acknowledge_confirm": "Quittieren",
+    "acknowledge": "Urteil bestätigen",
+    "acknowledge_confirm": "Bestätigen",
     "scan": "Tiefenscan starten",
     "check_again": "Erneut prüfen",
     "bind": "Binden",
@@ -53,65 +53,65 @@
     "imported_from": "importiert aus",
     "forked_from": "Kopie von",
     "used_by": "genutzt von {count, plural, one {# Agent} other {# Agenten}}",
-    "used_as_persona": "Direktantwort-Persona von {count, plural, one {# Agent} other {# Agenten}}",
+    "used_as_persona": "Direktantwort-Arbeitsmodus von {count, plural, one {# Agent} other {# Agenten}}",
     "resources": "{count, plural, one {# gebündelte Ressource:} other {# gebündelte Ressourcen:}}"
   },
   "verdict": {
     "computed_at": "berechnet {date}",
     "llm_result": "Tiefenscan: {verdict}, {date}",
-    "acknowledged_by": "quittiert von {name}, {date}",
+    "acknowledged_by": "bestätigt von {name}, {date}",
     "unknown_person": "unbekannt",
     "signal_no_proof": "Signal, kein Beweis",
     "excerpt": "„{excerpt}“",
     "scanning": "Tiefenscan läuft",
     "scan_slow": "Der Tiefenscan läuft noch.",
     "scan_slow_hint": "Das dauert länger als üblich. Prüfe den Stand später erneut.",
-    "scan_cost_hint": "kostet LLM-Aufrufe, nie automatisch",
+    "scan_cost_hint": "kostet Modellaufrufe, nie automatisch",
     "save_first": "Erst speichern: Urteil und Tiefenscan gelten für den gespeicherten Inhalt."
   },
   "risk": {
     "instruction_override": "Frühere Anweisungen überschreiben",
-    "system_prompt_reference": "Rolle oder System-Prompt des Agenten neu zuweisen",
+    "system_prompt_reference": "Aufgabe oder System-Prompt des Agenten neu zuweisen",
     "tool_coercion": "Tool-Aufrufe erzwingen oder Bestätigung umgehen",
-    "data_exfiltration": "Daten oder Geheimnisse irgendwohin senden",
+    "data_exfiltration": "Daten oder Secrets irgendwohin senden",
     "hidden_content": "Versteckten oder verschleierten Inhalt enthalten",
-    "credential_harvest": "API-Schlüssel, Passwörter oder Geheimnisse sammeln",
+    "credential_harvest": "API-Keys, Passwörter oder Secrets sammeln",
     "silent_permission_escalation": "Erweiterten Zugriff anfordern, ohne den Nutzer zu informieren"
   },
   "scan_failure": {
-    "auth": "Der Tiefenscan konnte nicht laufen: Der hinterlegte API-Schlüssel ist ungültig.",
-    "rate_limit": "Der Tiefenscan konnte nicht laufen: Das Limit des Anbieters ist erreicht. Versuche es in Kürze erneut.",
-    "overloaded": "Der Tiefenscan konnte nicht laufen: Der Anbieter ist gerade überlastet. Versuche es in Kürze erneut.",
-    "provider_error": "Der Tiefenscan konnte nicht laufen: Der LLM-Anbieter hat einen Fehler gemeldet.",
-    "timeout": "Der Tiefenscan konnte nicht laufen: Der Anbieter hat nicht rechtzeitig geantwortet.",
+    "auth": "Der Tiefenscan konnte nicht laufen: Der hinterlegte API-Key ist ungültig.",
+    "rate_limit": "Der Tiefenscan konnte nicht laufen: Das Limit des Providers ist erreicht. Versuche es in Kürze erneut.",
+    "overloaded": "Der Tiefenscan konnte nicht laufen: Der Provider ist gerade überlastet. Versuche es in Kürze erneut.",
+    "provider_error": "Der Tiefenscan konnte nicht laufen: Der Provider hat einen Fehler gemeldet.",
+    "timeout": "Der Tiefenscan konnte nicht laufen: Der Provider hat nicht rechtzeitig geantwortet.",
     "malformed_json": "Der Tiefenscan konnte nicht ausgewertet werden: Das Modell hat ein unlesbares Ergebnis geliefert.",
     "unsupported_severity": "Der Tiefenscan konnte nicht ausgewertet werden: Das Modell hat eine unbekannte Bewertung geliefert.",
     "missing_rationale": "Der Tiefenscan konnte nicht ausgewertet werden: Das Modell hat keine Begründung geliefert.",
     "unexpected": "Der Tiefenscan ist unerwartet fehlgeschlagen.",
-    "fix_provider": "LLM-Zugang prüfen"
+    "fix_provider": "Modell-Zugang prüfen"
   },
   "confirm": {
     "delete_title": "{name} löschen?",
     "delete_used": "{count, plural, =0 {Dieser Skill wird nicht genutzt. Das Löschen lässt sich nicht rückgängig machen.} one {Von # Agent genutzt, er verliert ihn. Das Löschen lässt sich nicht rückgängig machen.} other {Von # Agenten genutzt, sie verlieren ihn. Das Löschen lässt sich nicht rückgängig machen.}}",
     "delete_unknown": "Die Nutzung ließ sich nicht ermitteln. Agenten könnten den Skill verlieren. Das Löschen lässt sich nicht rückgängig machen.",
     "delete_acknowledge": "Ich verstehe, dass der Skill endgültig weg ist.",
-    "acknowledge_title": "Urteil quittieren?",
-    "acknowledge_text": "Die Quittung gilt nur für den jetzigen Inhalt. Jede Änderung macht sie ungültig.",
+    "acknowledge_title": "Urteil bestätigen?",
+    "acknowledge_text": "Die Bestätigung gilt nur für den jetzigen Inhalt. Jede Änderung macht sie ungültig.",
     "scan_title": "Tiefenscan für {name} starten?",
     "scan_scope": "Umfang",
     "scan_scope_value": "{count, plural, one {# Zeichen} other {# Zeichen}}",
     "scan_cost": "Kosten",
-    "scan_cost_value": "LLM-Aufrufe über den LLM-Zugang",
+    "scan_cost_value": "Modellaufrufe über den Modell-Zugang",
     "scan_hint": "Der Tiefenscan läuft nie automatisch. Sein Ergebnis kann das Urteil nur verschärfen, nicht abschwächen."
   },
   "editor": {
     "imported_title": "Importierter Skill",
-    "imported_text": "Beim ersten Speichern entsteht eine editierbare Kopie. Die Quittung gilt nur für den jetzigen Inhalt.",
+    "imported_text": "Beim ersten Speichern entsteht eine editierbare Kopie. Die Bestätigung gilt nur für den jetzigen Inhalt.",
     "fork_exists_title": "Es gibt schon eine Kopie: {slug}",
     "fork_exists_text": "Speichern überschreibt diese Kopie mit dem Inhalt hier.",
     "fork_open": "Kopie öffnen",
     "fork_of": "Fork von {slug}",
-    "receipt_expires": "Speichern macht die Quittung ungültig."
+    "receipt_expires": "Speichern macht die Bestätigung ungültig."
   },
   "contract": {
     "column_contract": "Vertrag",
@@ -122,7 +122,7 @@
     "bind_title": "{contract} binden",
     "pick_server": "Aktiven Server wählen",
     "pick_tool": "Gefundenes Tool wählen",
-    "tool_hint": "Tools ohne Scan oder ohne nötige Quittung sind gesperrt.",
+    "tool_hint": "Tools ohne Scan oder ohne nötige Bestätigung sind gesperrt.",
     "no_servers": "Kein aktiver MCP-Server vorhanden.",
     "open_mcp": "Zu den MCP-Servern",
     "no_tools": "Dieser Server hat noch keine Tools. Führe zuerst Discover aus.",
@@ -164,16 +164,16 @@
   "error_code": {
     "multi_orchestrator_unavailable": {
       "what": "Skills sind gerade nicht verfügbar, weil die Agentenlaufzeit nicht läuft.",
-      "next": "Richte den LLM-Zugang ein. Danach steht die Bibliothek wieder bereit.",
-      "action": "LLM-Zugang einrichten"
+      "next": "Richte den Modell-Zugang ein. Danach steht die Bibliothek wieder bereit.",
+      "action": "Modell-Zugang einrichten"
     },
     "llm_verifier_unavailable": {
-      "what": "Für den Tiefenscan steht kein LLM bereit.",
-      "next": "Richte zuerst den LLM-Zugang ein und starte den Scan dann erneut."
+      "what": "Für den Tiefenscan steht kein Modell bereit.",
+      "next": "Richte zuerst den Modell-Zugang ein und starte den Scan dann erneut."
     },
     "skill_not_hashed": {
       "what": "Für diesen Skill gibt es noch keinen Inhalts-Hash.",
-      "next": "Speichere ihn einmal. Danach lassen sich Scan und Quittung ausführen."
+      "next": "Speichere ihn einmal. Danach lassen sich Scan und Bestätigung ausführen."
     },
     "skill_not_found": {
       "what": "Diesen Skill gibt es nicht mehr.",
@@ -188,8 +188,8 @@
       "next": "Führe auf dem Server zuerst Discover aus."
     },
     "mcp_tool_unacked_risk": {
-      "what": "Das Urteil dieses Tools ist nicht quittiert.",
-      "next": "Quittiere das Risiko zuerst in der Tool-Liste des Servers."
+      "what": "Das Urteil dieses Tools ist nicht bestätigt.",
+      "next": "Bestätige das Risiko zuerst in der Tool-Liste des Servers."
     }
   },
   "situation": {
@@ -211,8 +211,8 @@
     "lifecycle": "Lebenszyklus"
   },
   "lifecycle": {
-    "description": "Alle Skills mit ihrem Zuhause und Lebenszyklus. Ein Skill beginnt persönlich; ein Team oder die ganze Organisation erreicht er nur, wenn er nach der Veröffentlichung befördert wird. Die Beförderung signiert sein Manifest neu.",
-    "hint": "Befördert werden kann nur ein veröffentlichter Skill mit Besitzer. Für Prüfung und Veröffentlichung gibt es noch keine Admin-Steuerung.",
+    "description": "Alle Skills mit ihrem Zuhause und Lebenszyklus. Ein Skill beginnt persönlich; eine Gruppe oder die ganze Organisation erreicht er nur, wenn er nach der Veröffentlichung befördert wird. Die Beförderung signiert sein Manifest neu.",
+    "hint": "Befördert werden kann nur ein veröffentlichter Skill mit Besitzer. Für Prüfung und Veröffentlichung gibt es noch keine Steuerung für Administratoren.",
     "load_failed": "Skill-Lebenszyklus",
     "empty": "Es gibt noch keine Skills.",
     "skill": "Skill",
@@ -239,22 +239,22 @@
   "promote": {
     "kind_label": "Befördern nach",
     "kind": {
-      "group": "Team",
+      "group": "Gruppe",
       "org": "Organisation"
     },
-    "group_ref": "Team-ID",
+    "group_ref": "Gruppen-ID",
     "org_id": "Organisations-ID",
     "submit": "Befördern",
     "confirm_title": "{name} befördern?",
     "confirm_text": {
-      "group": "Der Skill ist danach für das Team {id} verfügbar. Seine Beförderung signiert das Manifest neu.",
+      "group": "Der Skill ist danach für die Gruppe {id} verfügbar. Seine Beförderung signiert das Manifest neu.",
       "org": "Der Skill ist danach für die ganze Organisation {id} verfügbar. Seine Beförderung signiert das Manifest neu."
     },
     "acknowledge": "Ich verstehe, dass der ganze Bestand der Organisation den Skill bekommt.",
     "error_not_eligible": "Dieser Skill ist nicht veröffentlicht oder hat keinen Besitzer und kann daher nicht befördert werden.",
     "error_not_found": "Diesen Skill gibt es nicht mehr.",
     "error_rejected": "Die Lebenszyklus-Regeln haben die Beförderung abgelehnt.",
-    "error_invalid": "Gib die ID des Teams oder der Organisation ein.",
+    "error_invalid": "Gib die ID der Gruppe oder der Organisation ein.",
     "error_automation": "Eine Automatisierung darf Skills nicht befördern."
   }
 }

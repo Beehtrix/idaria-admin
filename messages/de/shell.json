@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "idaria Admin",
-    "description": "Einstellen, was durch die Blende darf: Modelle, Werkzeuge und Felder."
+    "description": "Einstellen, was durch die Blende darf: Modelle, Tools und Felder."
   },
   "brand": {
     "suffix": "Admin"
@@ -13,10 +13,10 @@
     "open_nav": "Navigation öffnen",
     "close_nav": "Navigation schließen"
   },
-  "session_until": "Sitzung bis {time}",
+  "session_until": "Angemeldet bis {time}",
   "identity_unavailable": "Status nicht verfügbar",
   "count": {
-    "approvals": "{count, plural, one {# Freigabe offen} other {# Freigaben offen}}",
+    "approvals": "{count, plural, one {# Genehmigung offen} other {# Genehmigungen offen}}",
     "fields": "{count, plural, one {# Feld zu prüfen} other {# Felder zu prüfen}}",
     "reports": "{count, plural, one {# offene Meldung} other {# offene Meldungen}}",
     "open": "{count} offen",
@@ -43,31 +43,31 @@
     "skills": "Skills",
     "mcp": "MCP-Server",
     "workflows": "Workflows",
-    "approvals": "Freigaben",
+    "approvals": "Genehmigungen",
     "routines": "Routinen",
     "webhooks": "Webhooks",
     "fields": "Feldklassifizierung",
     "evidence": "Nachweise",
     "reports": "Meldungen",
-    "memories": "Memories",
+    "memories": "Erinnerungen",
     "context": "Kontext-Gedächtnis",
     "datasets": "Datasets",
     "maintenance": "Pflege",
     "topics": "Topics",
     "bulk_promote": "Sammel-Beförderung",
-    "graph": "Graph-Explorer",
+    "graph": "Wissensgraph",
     "lifecycle": "Lebenszyklus",
     "priorities": "Prioritäten",
-    "llm": "LLM-Zugang",
+    "llm": "Modell-Zugang",
     "embeddings": "Embeddings",
     "transcription": "Transkription",
     "storage": "Speicher",
     "usage": "Nutzung & Kosten",
     "platform": "Plattform",
     "update": "Update",
-    "registries": "Registries",
+    "registries": "Plugin-Quellen",
     "domains": "Domänen",
-    "users": "Benutzer",
+    "users": "Konten",
     "auth": "Anmeldeverfahren",
     "api_keys": "API-Keys",
     "audit": "Audit-Log",
@@ -75,7 +75,7 @@
     "help": "Hilfe",
     "report": "Problem melden",
     "directory": "Verzeichnis",
-    "credentials": "Zugangsdaten",
+    "credentials": "Secrets",
     "triggers": "Trigger",
     "sandboxes": "Sandboxes",
     "published_apps": "Veröffentlichte Apps"
@@ -83,6 +83,6 @@
   "plugin_ui": {
     "meta_title": "{name} · Plugin-Oberfläche",
     "frame_title": "Oberfläche des Plugins {name}",
-    "disclosure": "Diese Plugin-Oberfläche läuft mit deiner Sitzung und denselben Rechten, sie ist nicht isoliert."
+    "disclosure": "Diese Plugin-Oberfläche läuft mit deiner Anmeldung und denselben Rechten, sie ist nicht isoliert."
   }
 }

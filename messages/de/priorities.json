@@ -5,7 +5,7 @@
     "entries": "Einträge"
   },
   "description": {
-    "page": "Pro Agent das Retrieval-Ranking übersteuern: Block nimmt einen Turn oder eine Sitzung aus dem Recall, Boost multipliziert den Score."
+    "page": "Pro Agent das Retrieval-Ranking übersteuern: Block nimmt einen Turn oder eine Session aus dem Recall, Boost multipliziert den Score."
   },
   "button": {
     "reload": "Aktualisieren",
@@ -54,6 +54,6 @@
     "pick_agent": "Wähle einen Agenten oder gib eine ID ein."
   },
   "error": {
-    "unavailable": "Verfügbar nur, wenn das Knowledge-Graph-Plugin auf Postgres läuft."
+    "unavailable": "Verfügbar nur, wenn das Wissensgraph-Plugin auf Postgres läuft."
   }
 }

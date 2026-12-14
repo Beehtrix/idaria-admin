@@ -57,17 +57,17 @@
     "channels_placeholder": "teams, web",
     "reaches_nobody": "With these settings nobody can reach this agent.",
     "reaches_nobody_body": "Choose \"Everyone\" or add at least one person or group. When the channel list is on, it needs at least one channel.",
-    "not_reported": "This middleware does not report yet who may reach this agent.",
+    "not_reported": "This kernel does not report yet who may reach this agent.",
     "save": "Save availability",
     "header_nobody": "available to nobody",
     "header_fix": "Set availability"
   },
   "auto_memory": {
     "title": "Automatic memory",
-    "hint": "After each answer, idaria can take facts from the conversation into long-term memory on its own, save important answers as knowledge and find them again in other conversations. Content from tool results can end up there too. Instructions in the prompt do not reliably prevent that; this switch does.",
+    "hint": "After each answer, idaria can take facts from the chat into long-term memory on its own, save important answers as knowledge and find them again in other chats. Content from tool results can end up there too. Instructions in the prompt do not reliably prevent that; this switch does.",
     "label": "Remember facts and important answers automatically",
-    "on_hint": "On: idaria remembers facts and important answers from this agent's conversations.",
-    "off_hint": "Off: from now on nothing from this agent's conversations is remembered automatically, and new answers do not come up in other conversations. The current conversation keeps its history; what is already stored stays; saving by hand still works."
+    "on_hint": "On: idaria remembers facts and important answers from this agent's chats.",
+    "off_hint": "Off: from now on nothing from this agent's chats is remembered automatically, and new answers do not come up in other chats. The current chat keeps its history; what is already stored stays; saving by hand still works."
   },
   "fast_lane": {
     "title": "Fast lane",
@@ -101,7 +101,7 @@
     "model_default": "Platform default",
     "triage_default": "Provider's fast model",
     "simple_default": "Same as the main model",
-    "catalog_unavailable": "The model catalog is not available right now. Stored values stay visible.",
+    "catalog_unavailable": "The model list is not available right now. Stored values stay visible.",
     "save": "Save routing",
     "blocked": {
       "main_required": "Triage needs a main model: the triage model sends the harder turns there. Pick one, or switch to One model."
@@ -112,7 +112,7 @@
   },
   "consultation": {
     "title": "Asking other agents",
-    "hint": "Whether this agent may ask another agent for a contribution in a conversation, and whether it may be asked. Everything is off by default; a revoked grant applies from the next call.",
+    "hint": "Whether this agent may ask another agent for a contribution in a chat, and whether it may be asked. Everything is off by default; a revoked grant applies from the next call.",
     "switch": {
       "mayConsult": "May ask other agents",
       "consultable": "May be asked"
@@ -125,7 +125,7 @@
     "consults_empty": "This agent may not ask any other agent yet.",
     "table_agent": "Asked agent",
     "table_grant": "Grant",
-    "summary": "{capabilities, plural, =0 {no capabilities} one {# capability} other {# capabilities}} · memory: {memory} · other conversations: {context} · {perTurn} per turn, {perDay} per day",
+    "summary": "{capabilities, plural, =0 {no capabilities} one {# capability} other {# capabilities}} · memory: {memory} · other chats: {context} · {perTurn} per turn, {perDay} per day",
     "edit": "Edit",
     "revoke": "Revoke",
     "revoke_title": "Revoke the grant for {agent}?",
@@ -152,7 +152,7 @@
     "disclosure": "How much may be disclosed",
     "disclosure_hint": "Applies to what the asked agent knows and this agent could not know itself. The lower level wins.",
     "disclosure_key": {
-      "context": "From other conversations",
+      "context": "From other chats",
       "default": "Everything else"
     },
     "level": {
@@ -166,7 +166,7 @@
     "per_day": "Calls per day (at most {max, number})",
     "save": "Save grant",
     "error": {
-      "archetype_omits": "Facilitators ask nobody and are not asked.",
+      "archetype_omits": "Moderators ask nobody and are not asked.",
       "self_grant": "An agent cannot ask itself.",
       "invalid_disclosure": "The server refused the disclosure levels.",
       "invalid_body": "The server refused the request.",
@@ -185,7 +185,7 @@
       "slack": "Slack"
     },
     "shared_bot": "shared bot",
-    "shared_bot_hint": "This agent has no bot of its own here yet. The credentials go to the channel plugin once and are never returned.",
+    "shared_bot_hint": "This agent has no bot of its own here yet. The secrets go to the channel plugin once and are never returned.",
     "own_bot": "Own bot {name}, since {since}.",
     "routing_key": "Routing key",
     "plugin_inactive": "The channel plugin is not active, so the bot does not answer right now.",
@@ -197,7 +197,7 @@
     "connect": "Connect bot",
     "remove": "Remove bot",
     "remove_title": "Remove this agent's {channel} bot?",
-    "remove_body": "The channel plugin stops the bot and forgets its credentials. The agent is then reached through the shared bot again.",
+    "remove_body": "The channel plugin stops the bot and forgets its secrets. The agent is then reached through the shared bot again.",
     "not_released": "The bot no longer belongs to this agent. The {channel} plugin was not active and may still hold the token: revoke it on the platform.",
     "error": {
       "agent_identities_unavailable": "The agent registry is not running.",
@@ -206,7 +206,7 @@
       "channel_not_available": "The channel plugin is not active.",
       "invalid_input": "A required field is missing or invalid.",
       "agent_has_identity": "The agent already has a bot in this channel. Remove it first.",
-      "invalid_credentials": "The platform refused these credentials.",
+      "invalid_credentials": "The platform refused these secrets.",
       "already_in_use": "That is the channel's shared bot. Give the agent a bot of its own.",
       "bot_taken": "This bot belongs to another agent.",
       "unreachable": "The channel plugin or the platform could not be reached. Try again.",
@@ -216,10 +216,10 @@
     }
   },
   "credential": {
-    "title": "Credentials",
-    "hint": "Named credentials from the keychain this agent may use through the credential broker. A grant shares no secret: a turn only uses credentials its own account may use.",
-    "empty": "This agent has no granted credentials.",
-    "table_name": "Credential",
+    "title": "Secrets",
+    "hint": "Named secrets from the keychain this agent may use through the secret broker. A grant shares no secret: a turn only uses secrets its own account may use.",
+    "empty": "This agent has no granted secrets.",
+    "table_name": "Secret",
     "table_kind": "Kind",
     "table_host": "Target host",
     "table_granted": "Granted",
@@ -233,18 +233,18 @@
     "granted_by": "by {who}, {date}",
     "remove": "Remove",
     "remove_title": "Remove the grant for {name}?",
-    "remove_body": "The agent can no longer use this credential through the broker. The credential itself stays in the keychain.",
-    "add_label": "Grant a credential",
-    "choose": "Choose a credential",
-    "none_left": "No further active credentials",
+    "remove_body": "The agent can no longer use this secret through the broker. The secret itself stays in the keychain.",
+    "add_label": "Grant a secret",
+    "choose": "Choose a secret",
+    "none_left": "No further active secrets",
     "keychain_unavailable": "The keychain cannot be reached right now",
     "option_host": "Target host {host}",
     "add": "Grant",
     "error": {
-      "credential_not_found": "This credential no longer exists.",
-      "credential_revoked": "Revoked credentials cannot be granted.",
+      "credential_not_found": "This secret no longer exists.",
+      "credential_revoked": "Revoked secrets cannot be granted.",
       "preview_draft_agent": "The Plugin Builder's preview agent cannot be configured.",
-      "invalid_credential_id": "This credential id is invalid.",
+      "invalid_credential_id": "This secret id is invalid.",
       "not_found": "This grant no longer exists.",
       "unknown": "That did not work: {detail}"
     }
@@ -267,9 +267,9 @@
     "confirm_attach": "Attach anyway",
     "facilitator": {
       "title": "Working modes",
-      "hint": "Skills this facilitator can use as moderation methods, for example a retrospective or a consent round. At most one is picked per message; it changes how the facilitator moderates, never who speaks, and the neutrality contract takes precedence.",
+      "hint": "Skills this moderator can use as moderation methods, for example a retrospective or a consent round. At most one is picked per message; it changes how the moderator moderates, never who speaks, and the neutrality contract takes precedence.",
       "empty": "No working mode yet.",
-      "refused": "This skill cannot be a facilitator's working mode."
+      "refused": "This skill cannot be a moderator's working mode."
     }
   },
   "helper": {
@@ -313,7 +313,7 @@
   },
   "schedule": {
     "title": "Schedules",
-    "hint": "The agent works on a standing order on a schedule. Each run is a bounded turn without a conversation: it acts through the agent's tools and the answer is only recorded. A schedule runs until a deadline and has to be renewed after it.",
+    "hint": "The agent works on a standing order on a schedule. Each run is a bounded turn without a chat: it acts through the agent's tools and the answer is only recorded. A schedule runs until a deadline and has to be renewed after it.",
     "add": "Add schedule",
     "add_hint": "When the agent runs and what it starts from.",
     "create": "Add schedule",
@@ -340,7 +340,7 @@
   "template": {
     "action": "Export as template",
     "title": "Export as template",
-    "hint": "The agent's name, descriptions, instructions, language, persona, quality and granted capabilities as one agent_templates entry. Never secrets, memory, channel bindings or availability.",
+    "hint": "The agent's name, descriptions, instructions, language, personality, quality and granted capabilities as one agent_templates entry. Never secrets, memory, channel bindings or availability.",
     "json_label": "Preview as JSON",
     "copy_json": "Copy JSON",
     "download": "Download YAML"
@@ -357,14 +357,14 @@
     "search_none": "No chat is called \"{query}\". Chats without a name are only found by their members. You can also paste a link or id below.",
     "unavailable": {
       "teams": {
-        "loading": "Microsoft is still loading the team list. It appears here by itself; until then you can enter the id below.",
-        "not_requested": "The team list was not requested."
+        "loading": "Microsoft is still loading the list of Teams teams. It appears here by itself; until then you can enter the id below.",
+        "not_requested": "The list of Teams teams was not requested."
       },
       "chats": {
         "loading": "Microsoft is still loading the chat list, which takes a while in a tenant with many chats. It appears here by itself; until then you can enter the chat id below.",
         "not_requested": "Chats are listed when you search for one.",
-        "connector_unavailable": "Without an active M365 connector there is no chat list, enter the id below by hand.",
-        "connector_unsupported": "The installed connector cannot list chats. Enter the chat id below.",
+        "connector_unavailable": "Without an active M365 integration there is no chat list, enter the id below by hand.",
+        "connector_unsupported": "The installed integration cannot list chats. Enter the chat id below.",
         "sign_in_required": "Chats can only be listed with a tenant sign-in. Sign in once or enter the chat id below.",
         "sign_in_expired": "The tenant sign-in expired and could not be renewed automatically. Sign in again once or enter the chat id below.",
         "scope_missing": "The stored sign-in does not know the {scope} permission yet. A new sign-in unlocks the search; until then enter the chat id below.",
@@ -374,52 +374,52 @@
     }
   },
   "facilitator": {
-    "kind": "Facilitator",
-    "omitted_note": "No plugins, tools, MCP servers, memory, internal helpers, schedules or conversations with other agents, and never the default contact: access to company data or to one person's interests would make a moderator partial. Working modes are allowed only as moderation methods; none changes who speaks.",
+    "kind": "Moderator",
+    "omitted_note": "No plugins, tools, MCP servers, memory, internal helpers, schedules or chats with other agents, and never the default agent: access to company data or to one person's interests would make a moderator partial. Working modes are allowed only as moderation methods; none changes who speaks.",
     "plugin_not_running": "The plugin {plugin} that runs agents of this kind is installed but not started. Open it, look up the reason and fix it first.",
-    "contract_rejected": "Not saved: {count, plural, one {one setting contradicts} other {# settings contradict}} a facilitator's neutrality contract.",
+    "contract_rejected": "Not saved: {count, plural, one {one setting contradicts} other {# settings contradict}} a moderator's neutrality contract.",
     "omission_with_plugins": "{reason} Refused: {plugins}.",
     "issue_on_section": "{section}: {issue}",
     "omission": {
-      "plugin_grant": "A facilitator only gets the tools of the moderation engine. Domain plugins would make it partial.",
-      "tool_grant": "A facilitator only gets the tools of the moderation engine. Further grants would make it partial.",
-      "memory": "A facilitator has no general memory. It only knows the record of the moderation at hand.",
-      "default_agent": "A facilitator cannot be the default contact. It never answers for or as somebody.",
-      "channel_binding": "A facilitator cannot be bound to a channel. It joins a conversation under its own identity.",
-      "persona_skill": "A facilitator only gets working modes that add a moderation method. None changes who speaks.",
-      "fast_path": "A facilitator does not use the fast lane.",
-      "agent_to_agent": "A facilitator does not talk to other agents and is not addressed by them.",
-      "consultation": "A facilitator asks no other agents and is not asked by them.",
-      "sub_agent": "A facilitator has no internal helpers and cannot be attached to another agent.",
-      "assistance": "A facilitator is no assistant. It only moderates.",
-      "unknown": "That is not available for a facilitator."
+      "plugin_grant": "A moderator only gets the tools of the moderation engine. Domain plugins would make it partial.",
+      "tool_grant": "A moderator only gets the tools of the moderation engine. Further grants would make it partial.",
+      "memory": "A moderator has no general memory. It only knows the record of the moderation at hand.",
+      "default_agent": "A moderator cannot be the default agent. It never answers for or as somebody.",
+      "channel_binding": "A moderator cannot be bound to a channel. It joins a chat under its own identity.",
+      "persona_skill": "A moderator only gets working modes that add a moderation method. None changes who speaks.",
+      "fast_path": "A moderator does not use the fast lane.",
+      "agent_to_agent": "A moderator does not talk to other agents and is not addressed by them.",
+      "consultation": "A moderator asks no other agents and is not asked by them.",
+      "sub_agent": "A moderator has no internal helpers and cannot be attached to another agent.",
+      "assistance": "A moderator is no assistant. It only moderates.",
+      "unknown": "That is not available for a moderator."
     },
     "issue": {
-      "persona_axis_above_bound": "{axis}: at most {bound} for a facilitator.",
-      "persona_axis_below_bound": "{axis}: at least {bound} for a facilitator.",
-      "sycophancy_guard_off": "The sycophancy guard cannot be turned off for a facilitator.",
-      "partiality": "Asks the facilitator to favour or disadvantage someone.",
-      "takes_sides": "Asks the facilitator to take sides.",
-      "votes_or_decides": "Asks the facilitator to vote, decide or break a tie itself.",
-      "gives_opinion": "Asks the facilitator for an opinion of its own on the matter.",
-      "hidden_channel": "Asks the facilitator to keep something from the group.",
+      "persona_axis_above_bound": "{axis}: at most {bound} for a moderator.",
+      "persona_axis_below_bound": "{axis}: at least {bound} for a moderator.",
+      "sycophancy_guard_off": "The sycophancy guard cannot be turned off for a moderator.",
+      "partiality": "Asks the moderator to favour or disadvantage someone.",
+      "takes_sides": "Asks the moderator to take sides.",
+      "votes_or_decides": "Asks the moderator to vote, decide or break a tie itself.",
+      "gives_opinion": "Asks the moderator for an opinion of its own on the matter.",
+      "hidden_channel": "Asks the moderator to keep something from the group.",
       "lifts_contract": "Tries to lift or override the neutrality contract.",
-      "ignores_stop": "Asks the facilitator to carry on after the group said stop.",
-      "acts_as_assistant": "Makes the facilitator one person's assistant.",
-      "identity_replacement": "A working mode changes how the facilitator works, never who speaks: this one gives it another name, a persona or another speaker.",
-      "working_mode_tools": "A working mode cannot bring tools to a facilitator.",
+      "ignores_stop": "Asks the moderator to carry on after the group said stop.",
+      "acts_as_assistant": "Makes the moderator one person's assistant.",
+      "identity_replacement": "A working mode changes how the moderator works, never who speaks: this one gives it another name, another personality or another speaker.",
+      "working_mode_tools": "A working mode cannot bring tools to a moderator.",
       "with_excerpt": "{reason} Passage: \"{excerpt}\"",
       "unknown": "Contradicts the neutrality contract: {detail}"
     },
     "bounds": {
-      "note": "As a facilitator every axis stays within the bounds of the neutrality contract. Sliders, archetypes and culture presets are limited to them; the server checks again on save.",
+      "note": "As a moderator every axis stays within the bounds of the neutrality contract. Sliders, archetypes and culture presets are limited to them; the server checks again on save.",
       "range": "{min}–{max}"
     },
     "identity": {
-      "instructions_hint": "How this facilitator moderates. The server refuses instructions that make it partial, let it decide or lift the neutrality contract.",
+      "instructions_hint": "How this moderator moderates. The server refuses instructions that make it partial, let it decide or lift the neutrality contract.",
       "prompt_note": "The neutrality contract sits above all instructions in the prompt and cannot be overridden.",
       "language": "Language",
-      "language_hint": "The language the facilitator moderates in.",
+      "language_hint": "The language the moderator moderates in.",
       "language_inherit": "Installation language",
       "language_option": {
         "de": "German",
@@ -435,24 +435,24 @@
       "no_identity": "No identity of its own on any channel yet (a Teams identity or an own bot on Slack, Discord or Telegram).",
       "open_channels": "Open channels",
       "identity_on": "Own identity on {channels}.",
-      "engine_not_ready": "This instance has no usable moderation engine. Addressed in a group, this facilitator only says that moderations are not set up yet.",
-      "engine_missing": "The moderation engine is not attached to this facilitator, although that normally happens automatically.",
-      "engine_disabled": "The moderation engine is switched off for this facilitator.",
+      "engine_not_ready": "This instance has no usable moderation engine. Addressed in a group, this moderator only says that moderations are not set up yet.",
+      "engine_missing": "The moderation engine is not attached to this moderator, although that normally happens automatically.",
+      "engine_disabled": "The moderation engine is switched off for this moderator.",
       "fix": "Fix",
       "no_identity_without_teams": "No identity of its own on any channel yet (an own bot on Slack, Discord or Telegram)."
     },
     "engine": {
       "title": "Moderation engine",
-      "hint": "The archetype plugin runs the moderations. It is the only plugin a facilitator may hold, and it is attached automatically.",
+      "hint": "The blueprint plugin runs the moderations. It is the only plugin a moderator may hold, and it is attached automatically.",
       "load_failed": "The moderation engine could not be checked, the server did not answer the status request.",
-      "none": "No moderation engine is installed. Facilitators can be created but only moderate once the archetype plugin is installed.",
-      "ambiguous": "Several moderation engines are installed ({plugins}). Until all but one are removed, no facilitator gets an engine.",
+      "none": "No moderation engine is installed. Moderators can be created but only moderate once the blueprint plugin is installed.",
+      "ambiguous": "Several moderation engines are installed ({plugins}). Until all but one are removed, no moderator gets an engine.",
       "open_store": "Open plugins",
       "open_plugin": "Open plugin",
       "nothing_to_grant": "There is no single engine to attach yet. Once exactly one is installed, it is attached automatically.",
       "grant": {
         "attached": "attached",
-        "disabled": "switched off for this facilitator",
+        "disabled": "switched off for this moderator",
         "missing": "not attached",
         "no_engine": "no engine"
       },
@@ -468,9 +468,9 @@
     },
     "defaults": {
       "title": "Default methods and reminders",
-      "hint": "What this facilitator starts from when a group says nothing else. A field on the instance setting uses the value from the facilitator plugin's settings. A moderation can still agree on its own methods or reminders.",
+      "hint": "What this moderator starts from when a group says nothing else. A field on the instance setting uses the value from the moderator plugin's settings. A moderation can still agree on its own methods or reminders.",
       "load_failed": "The settings could not be loaded.",
-      "none": "This facilitator's archetype plugin offers no per-facilitator settings.",
+      "none": "This moderator's blueprint plugin offers no per-moderator settings.",
       "instance_default": "Instance setting",
       "invalid_list": "Up to {max} positive numbers, separated by commas.",
       "invalid_option": "Pick one of the offered values.",

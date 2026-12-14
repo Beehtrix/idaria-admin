@@ -64,8 +64,8 @@
     "title": "Das hat nicht geklappt.",
     "generic": "Versuch es erneut.",
     "text_too_long": "Höchstens 5000 Zeichen",
-    "rate_limited": "Dein LLM-Provider hat ein Limit erreicht. Versuch es später oder wechsle den Provider.",
-    "no_llm": "Es ist kein LLM verbunden, das den Text formulieren kann.",
+    "rate_limited": "Dein Modell-Provider hat ein Limit erreicht. Versuch es später oder wechsle den Provider.",
+    "no_llm": "Es ist kein Modell verbunden, das den Text formulieren kann.",
     "reformulate": "Das Umformulieren ist fehlgeschlagen. Versuch es erneut.",
     "diagnostics": "Die Diagnose wurde abgelehnt. Versuch es erneut oder fahre ohne Anhang fort.",
     "not_connected": "Verbinde zuerst dein GitHub-Konto."

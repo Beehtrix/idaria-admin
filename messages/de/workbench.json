@@ -1,6 +1,6 @@
 {
   "title": {
-    "debug_tool": "Debug-Werkzeug, nicht das Endnutzer-Erlebnis"
+    "debug_tool": "Debug-Tool, nicht das Endnutzer-Erlebnis"
   },
   "bubble": {
     "title": "Debug-Chat",
@@ -17,14 +17,14 @@
     "to_latest": "Zum Neuesten"
   },
   "session": {
-    "title": "Sitzungen",
-    "new": "Neue Sitzung",
+    "title": "Chats",
+    "new": "Neuer Chat",
     "default_title": "Neuer Chat",
     "menu": "Aktionen für {title}",
     "rename": "Umbenennen",
-    "delete": "Sitzung löschen",
-    "delete_title": "Sitzung löschen?",
-    "delete_body": "„{title}“ wird in diesem Browser und auf dem Server gelöscht. Das lässt sich nicht rückgängig machen. Gedächtnis und Knowledge Graph bleiben.",
+    "delete": "Chat löschen",
+    "delete_title": "Chat löschen?",
+    "delete_body": "„{title}“ wird in diesem Browser und auf dem Server gelöscht. Das lässt sich nicht rückgängig machen. Gedächtnis und Wissensgraph bleiben.",
     "ready": "bereit",
     "failed": "fehlgeschlagen",
     "announce_ready": "{title}: Antwort bereit",
@@ -33,7 +33,7 @@
   "agent": {
     "label": "Agent für den ersten Turn",
     "pinned": "angeheftet an",
-    "pinned_hint": "Die Sitzung ist angeheftet. Umhängen geht über „Sitzungen leeren“ beim Agenten.",
+    "pinned_hint": "Der Chat ist angeheftet. Umhängen geht über „Sitzungen leeren“ beim Agenten.",
     "default": "Standard",
     "unavailable": "Agentenliste nicht verfügbar.",
     "only": "Agent",
@@ -42,23 +42,23 @@
     "none": "Hier steht dir kein Agent zur Verfügung.",
     "open_list": "Agenten öffnen",
     "notice": {
-      "no_agent": "Hier ist dir kein Agent zugeordnet. Bitte einen Admin, einen freizugeben.",
+      "no_agent": "Hier ist dir kein Agent zugeordnet. Bitte einen Administrator, einen freizugeben.",
       "agent_not_available": "Der Standard-Ansprechpartner steht dir hier nicht zur Verfügung.",
       "agent_disabled": "Der Standard-Ansprechpartner ist ausgeschaltet.",
       "agent_deleted": "Der Standard-Ansprechpartner existiert nicht mehr.",
       "generic": "Hier gibt es keinen Standard-Ansprechpartner. Wähle einen, um zu starten."
     },
-    "pinned_unknown": "Der Agent dieser Sitzung ist noch nicht bekannt; er erscheint mit der nächsten Antwort."
+    "pinned_unknown": "Der Agent dieses Chats ist noch nicht bekannt; er erscheint mit der nächsten Antwort."
   },
   "recovery": {
     "none_title": "Es läuft kein Agent",
-    "none_body": "Noch ist der Agentenlaufzeit kein LLM-Anbieter zugeordnet, daher kann kein Agent antworten.",
-    "open_llm": "LLM-Zugang öffnen",
-    "unavailable_title": "Der Agent dieser Sitzung ist nicht mehr verfügbar",
-    "unavailable_body": "<slug></slug> wurde gelöscht oder deaktiviert. Wie soll diese Sitzung weiterlaufen?",
+    "none_body": "Noch ist der Agentenlaufzeit kein Provider zugeordnet, daher kann kein Agent antworten.",
+    "open_llm": "Modell-Zugang öffnen",
+    "unavailable_title": "Der Agent dieses Chats ist nicht mehr verfügbar",
+    "unavailable_body": "<slug></slug> wurde gelöscht oder deaktiviert. Wie soll dieser Chat weiterlaufen?",
     "rebind": "An Standard neu binden",
-    "delete_body": "Die Sitzung wird gelöscht. Das lässt sich nicht rückgängig machen.",
-    "replaced_body": "<slug></slug> ist jetzt ein anderer Agent. Der, mit dem diese Sitzung begonnen wurde, wurde gelöscht, deshalb erreicht sie ihn nicht mehr. Neu binden oder löschen."
+    "delete_body": "Der Chat wird gelöscht. Das lässt sich nicht rückgängig machen.",
+    "replaced_body": "<slug></slug> ist jetzt ein anderer Agent. Der, mit dem dieser Chat begonnen wurde, wurde gelöscht, deshalb erreicht er ihn nicht mehr. Neu binden oder löschen."
   },
   "empty": {
     "title": "Stell dem Agenten eine Frage. Die Antwort kommt live, mit allen Tool-Aufrufen.",
@@ -84,31 +84,31 @@
   },
   "reset": {
     "title": "Chat zurücksetzen?",
-    "body": "Der Verlauf geht, das Gedächtnis bleibt. Eine laufende Antwort wird abgebrochen, der Server verwirft Turns und Routinen-Zustellungen. Einträge im Gedächtnis und im Knowledge Graph bleiben unberührt.",
+    "body": "Der Verlauf geht, das Gedächtnis bleibt. Eine laufende Antwort wird abgebrochen, der Server verwirft Turns und Routinen-Zustellungen. Einträge im Gedächtnis und im Wissensgraphen bleiben unberührt.",
     "confirm": "Chat zurücksetzen",
     "cleared": "Chat geleert. Das Gedächtnis bleibt.",
     "empty": "Hier gibt es nichts zu leeren.",
     "partial_title": "Nur in diesem Browser geleert",
-    "partial_body": "Der Server war nicht erreichbar und kann diese Unterhaltung noch enthalten, zumindest ihre Routinen-Nachrichten, die hier wiederkommen können. Setze den Chat später noch einmal zurück."
+    "partial_body": "Der Server war nicht erreichbar und kann diesen Chat noch enthalten, zumindest seine Routinen-Nachrichten, die hier wiederkommen können. Setze den Chat später noch einmal zurück."
   },
   "error": {
     "title": "Antwort fehlgeschlagen",
-    "open_llm": "LLM-Zugang öffnen",
+    "open_llm": "Modell-Zugang öffnen",
     "support_ref": "Support-ID: {id}",
     "support_ref_label": "Support-ID",
     "aborted": "Abgebrochen.",
-    "proxy": "Proxy-Fehler (HTTP {status}). Prüf die Middleware-Logs.",
-    "upstream_page": "Der Server hat statt einer Antwort eine Fehlerseite geliefert (HTTP 500). Der Fehler liegt serverseitig, prüf die Middleware-Logs.",
-    "agent_unavailable": "Der Agent dieser Sitzung ist nicht mehr aktiv.",
-    "no_agents_active": "Es läuft noch kein Agent. Ordne unter LLM-Zugang einen Anbieter zu und versuche es erneut.",
-    "provider_generic": "Beim Zugriff auf den KI-Anbieter ist etwas schiefgelaufen. Bitte versuch es erneut.",
-    "provider_auth": "Der KI-Anbieter hat den hinterlegten API-Schlüssel abgelehnt. Prüfe ihn unter LLM-Zugang und hinterlege gegebenenfalls einen neuen.",
-    "provider_rate_limit": "Der KI-Anbieter bremst gerade die Anfragen. Kurz warten und erneut versuchen, an den Einstellungen muss nichts geändert werden.",
-    "provider_overloaded": "Der KI-Anbieter ist gerade überlastet. Versuch es gleich noch einmal.",
+    "proxy": "Proxy-Fehler (HTTP {status}). Prüf die Kernel-Logs.",
+    "upstream_page": "Der Server hat statt einer Antwort eine Fehlerseite geliefert (HTTP 500). Der Fehler liegt serverseitig, prüf die Kernel-Logs.",
+    "agent_unavailable": "Der Agent dieses Chats ist nicht mehr aktiv.",
+    "no_agents_active": "Es läuft noch kein Agent. Ordne unter Modell-Zugang einen Provider zu und versuche es erneut.",
+    "provider_generic": "Beim Zugriff auf den Provider ist etwas schiefgelaufen. Bitte versuch es erneut.",
+    "provider_auth": "Der Provider hat den hinterlegten API-Key abgelehnt. Prüfe ihn unter Modell-Zugang und hinterlege gegebenenfalls einen neuen.",
+    "provider_rate_limit": "Der Provider bremst gerade die Anfragen. Kurz warten und erneut versuchen, an den Einstellungen muss nichts geändert werden.",
+    "provider_overloaded": "Der Provider ist gerade überlastet. Versuch es gleich noch einmal.",
     "turn_failed": {
-      "model": "Der Aufruf beim KI-Anbieter ist fehlgeschlagen: nicht erreichbar, überlastet, ausgebremst oder abgelehnt. Es wurde keine Aktion abgeschlossen. Versuch es gleich noch einmal. Scheitert es wieder, prüf den Anbieter unter LLM-Zugang.",
-      "limit": "Die Anfrage hat eine Grenze ihres Durchlaufs erreicht, etwa zu viele Schritte oder zu viel Zeit. Es wurde keine Aktion abgeschlossen. Formulier die Anfrage enger oder prüf die Middleware-Logs.",
-      "internal": "In der Middleware ist ein interner Fehler aufgetreten. Es wurde keine Aktion abgeschlossen. Prüf die Middleware-Logs."
+      "model": "Der Aufruf beim Provider ist fehlgeschlagen: nicht erreichbar, überlastet, ausgebremst oder abgelehnt. Es wurde keine Aktion abgeschlossen. Versuch es gleich noch einmal. Scheitert es wieder, prüf den Provider unter Modell-Zugang.",
+      "limit": "Die Anfrage hat eine Grenze ihres Durchlaufs erreicht, etwa zu viele Schritte oder zu viel Zeit. Es wurde keine Aktion abgeschlossen. Formulier die Anfrage enger oder prüf die Kernel-Logs.",
+      "internal": "Im Kernel ist ein interner Fehler aufgetreten. Es wurde keine Aktion abgeschlossen. Prüf die Kernel-Logs."
     }
   },
   "meta": {
@@ -126,7 +126,7 @@
     "dropped_attachments": "{count, plural, one {# Anhang wurde} other {# Anhänge wurden}} in der Web-Zustellung weggelassen.",
     "dropped_interactive": "{kind, select, choice {Eine Auswahl} slots {Eine Terminauswahl} topic {Eine Themen-Rückfrage} routine_list {Eine Routinenliste} mcp_input {Ein Eingabeformular} other {Ein interaktives Element}} wurde in der Web-Zustellung weggelassen.",
     "decision": {
-      "answered": "ohne LLM beantwortet",
+      "answered": "ohne Modell beantwortet",
       "data": "Datenquelle",
       "model": "Modell nötig",
       "direct": "gelernte Abfrage",
@@ -166,7 +166,7 @@
   "plan": {
     "title": "Plan",
     "counts": "{done} von {total} erledigt",
-    "empty": "Noch kein Plan in dieser Sitzung",
+    "empty": "Noch kein Plan in diesem Chat",
     "reused": "Aus gespeichertem Prozess {title} wiederverwendet",
     "status": {
       "pending": "offen",
@@ -177,7 +177,7 @@
     }
   },
   "recalled": {
-    "title": "Aus früheren Sitzungen · {plans} Pläne · {processes} Prozesse · {insights} Erkenntnisse",
+    "title": "Aus früheren Chats · {plans} Pläne · {processes} Prozesse · {insights} Erkenntnisse",
     "plans": "Offene Pläne",
     "processes": "Gespeicherte Prozesse",
     "insights": "Verwandte Erkenntnisse",
@@ -192,7 +192,7 @@
     "failed": "Fehler",
     "no_result": "ohne Ergebnis",
     "foreign": "fremdes Tool",
-    "foreign_explain": "Dieser Aufruf lief am idaria-Gateway vorbei. Die Abo-CLI hat ein eigenes eingebautes Werkzeug benutzt, idarias Rechteprüfung hat dafür nicht gegriffen. Bitte melde das deinem Betreiber.",
+    "foreign_explain": "Dieser Aufruf lief am idaria-Gateway vorbei. Die Abo-CLI hat ein eigenes eingebautes Tool benutzt, idarias Rechteprüfung hat dafür nicht gegriffen. Bitte melde das deinem Administrator.",
     "input": "Eingabe",
     "output": "Ausgabe",
     "sub_calls": "{count, plural, one {# Sub-Aufruf} other {# Sub-Aufrufe}}",
@@ -203,7 +203,7 @@
     "started": "im Hintergrund gestartet: {label}",
     "running": "im Hintergrund",
     "deferred": "Das läuft eigenständig weiter. Das Ergebnis kommt in einer späteren Nachricht, nicht in dieser.",
-    "id": "Task",
+    "id": "Hintergrundaufgabe",
     "phase": "Phase"
   },
   "mcp": {
@@ -216,7 +216,7 @@
     "authorize": "Verbinden",
     "disconnect": "Trennen",
     "not_protected": "Dieser Server braucht keine Autorisierung.",
-    "hint_brokered": "Du wirst zur Anmeldung beim Anbieter weitergeleitet.",
+    "hint_brokered": "Du wirst zur Anmeldung beim Dienst weitergeleitet.",
     "hint_delegated": "Die Anmeldung läuft über {host}.",
     "continue_login": "Bei {host} anmelden",
     "after_login": "Nach der Anmeldung zurückkommen, der Status aktualisiert sich dann.",
@@ -227,14 +227,14 @@
     "client_id": "Client-ID",
     "client_secret": "Client-Secret",
     "save_client": "Speichern und verbinden",
-    "delegation": "Delegationsmodus",
-    "delegation_user": "pro Benutzer",
+    "delegation": "Anmeldemodus",
+    "delegation_user": "als Nutzer",
     "delegation_service": "Dienstkonto",
     "to_service": "Auf Dienstkonto umstellen",
-    "to_user": "Auf pro Benutzer umstellen",
-    "delegation_user_why": "Jeder Aufruf läuft mit der Autorisierung des jeweiligen Benutzers. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
+    "to_user": "Auf Anmeldung als Nutzer umstellen",
+    "delegation_user_why": "Jeder Aufruf läuft mit der Autorisierung des jeweiligen Nutzers. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
     "delegation_service_why": "Alle Aufrufe laufen mit einer gemeinsamen Autorisierung. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
-    "identity_missing": "Diese Sitzung hat keine Identität, Aufrufe schlagen deshalb fehl."
+    "identity_missing": "Dieser Chat hat keine Identität, Aufrufe schlagen deshalb fehl."
   },
   "nudge": {
     "title": "Vorschlag",
@@ -312,8 +312,8 @@
     "longer": "Mehr Details"
   },
   "memory": {
-    "save": "Als Memory speichern",
-    "title": "Als Memory speichern",
+    "save": "Als Erinnerung speichern",
+    "title": "Als Erinnerung speichern",
     "kind": "Art",
     "kind_value": {
       "decision": "Entscheidung",
@@ -332,12 +332,12 @@
       "fallback": "Eingeschränkter Vorschlag"
     },
     "saved_title": "Gespeichert",
-    "open": "Memory öffnen",
+    "open": "Erinnerung öffnen",
     "auto": "als {kind} gespeichert",
     "view": "Ansehen",
     "discard": "Verwerfen",
-    "discard_title": "Gespeichertes Memory verwerfen?",
-    "discard_body": "Das Memory wird endgültig gelöscht. Danach kannst du diesen Turn von Hand neu speichern."
+    "discard_title": "Gespeicherte Erinnerung verwerfen?",
+    "discard_body": "Die Erinnerung wird endgültig gelöscht. Danach kannst du diesen Turn von Hand neu speichern."
   },
   "footer": {
     "tools": "{count, plural, one {# Tool} other {# Tools}}",
@@ -359,21 +359,21 @@
       "unavailable": "Prüfung nicht verfügbar"
     },
     "hint": {
-      "verified": "Der Verifier hat {count, plural, one {# Aussage} other {# Aussagen}} dieser Antwort gegen die Quellen geprüft und alle bestätigt.",
+      "verified": "Die Faktenprüfung hat {count, plural, one {# Aussage} other {# Aussagen}} dieser Antwort gegen die Quellen geprüft und alle bestätigt.",
       "partial": "Ein Widerspruch zu den Quellen wurde nicht festgestellt, aber {count, plural, one {# Aussage konnte} other {# Aussagen konnten}} nicht bestätigt werden.",
-      "partialUnchecked": "Der Verifier hat die übrigen Aussagen bestätigt, aber {count, plural, one {# Aussage dieser Antwort konnte} other {# Aussagen dieser Antwort konnten}} nicht geprüft werden.",
-      "partialCoverage": "Der Verifier hat {count, plural, one {# Aussage} other {# Aussagen}} bestätigt, aber nicht die ganze Antwort geprüft.",
-      "corrected": "Die erste Antwort widersprach den Quellen; der Verifier hat {count, plural, one {die # Aussage} other {alle # Aussagen}} dieser korrigierten Antwort bestätigt.",
+      "partialUnchecked": "Die Faktenprüfung hat die übrigen Aussagen bestätigt, aber {count, plural, one {# Aussage dieser Antwort konnte} other {# Aussagen dieser Antwort konnten}} nicht geprüft werden.",
+      "partialCoverage": "Die Faktenprüfung hat {count, plural, one {# Aussage} other {# Aussagen}} bestätigt, aber nicht die ganze Antwort geprüft.",
+      "corrected": "Die erste Antwort widersprach den Quellen; die Faktenprüfung hat {count, plural, one {die # Aussage} other {alle # Aussagen}} dieser korrigierten Antwort bestätigt.",
       "failed": "{count, plural, one {# Aussage widerspricht} other {# Aussagen widersprechen}} den Quellen.",
       "unverified": "Nicht geprüft: Keine Prüfung hat diese Antwort bestätigt.",
-      "noneConfirmed": "Nicht bestätigt: Der Verifier hat {count, plural, one {# Aussage} other {# Aussagen}} dieser Antwort geprüft, konnte aber keine bestätigen.",
-      "noTrigger": "Nicht geprüft: Die Antwort enthält keine Beträge, Daten oder Referenzen, die der Verifier prüft.",
-      "systemDataProse": "Nicht geprüft: Der Verifier hat nur den Text geprüft, den das Modell selbst geschrieben hat, und darin nichts Prüfbares gefunden. Die Werte in der Tabelle stammen unverändert aus dem Quellsystem.",
-      "noClaims": "Nicht geprüft: Der Verifier hat in dieser Antwort keine Faktenaussagen gefunden.",
+      "noneConfirmed": "Nicht bestätigt: Die Faktenprüfung hat {count, plural, one {# Aussage} other {# Aussagen}} dieser Antwort geprüft, konnte aber keine bestätigen.",
+      "noTrigger": "Nicht geprüft: Die Antwort enthält keine Beträge, Daten oder Referenzen, die die Faktenprüfung prüft.",
+      "systemDataProse": "Nicht geprüft: Die Faktenprüfung hat nur den Text geprüft, den das Modell selbst geschrieben hat, und darin nichts Prüfbares gefunden. Die Werte in der Tabelle stammen unverändert aus dem Quellsystem.",
+      "noClaims": "Nicht geprüft: Die Faktenprüfung hat in dieser Antwort keine Faktenaussagen gefunden.",
       "noCheckableClaims": "Nicht geprüft: Keine Aussage dieser Antwort lässt sich gegen eine Quelle prüfen.",
-      "incompleteCoverage": "Nicht geprüft: Der Verifier hat nur einen Teil dieser Antwort erfasst und darin nichts Prüfbares gefunden.",
-      "unavailable": "Der Verifier konnte für diese Antwort nicht laufen, es wurde nichts geprüft.",
-      "checkFailed": "Die Prüfungen des Verifiers sind für diese Antwort fehlgeschlagen, es wurde keine Aussage bestätigt."
+      "incompleteCoverage": "Nicht geprüft: Die Faktenprüfung hat nur einen Teil dieser Antwort erfasst und darin nichts Prüfbares gefunden.",
+      "unavailable": "Die Faktenprüfung konnte für diese Antwort nicht laufen, es wurde nichts geprüft.",
+      "checkFailed": "Die Prüfungen der Faktenprüfung sind für diese Antwort fehlgeschlagen, es wurde keine Aussage bestätigt."
     }
   },
   "receipt": {
@@ -394,12 +394,12 @@
     "yes": "ja",
     "no": "nein",
     "prompt_masked": "Maskiert in deiner Nachricht",
-    "context_masked": "Maskiert aus früheren Gesprächen",
+    "context_masked": "Maskiert aus früheren Chats",
     "identity": "Namen ans Modell, selbst genannt",
-    "verifier": "Antwortprüfung",
+    "verifier": "Faktenprüfung",
     "verifier_requests": "{count, plural, one {# Modellanfrage} other {# Modellanfragen}}",
-    "operator_cleared": "Per Admin-Regel im Klartext",
-    "bypassed": "Nicht maskiert, Operator-Entscheidung",
+    "operator_cleared": "Per Administrator-Regel im Klartext",
+    "bypassed": "Nicht maskiert, Administrator-Entscheidung",
     "structured": "Strukturierte Ausgabe empfangen",
     "tool_errors": "Behandelte Tool-Fehler",
     "tool_error_withheld": "Text zurückgehalten",
@@ -411,29 +411,29 @@
       "breach": "Du hast eine Person namentlich genannt — dieser Name ging im Klartext an das Modell.",
       "boundary": "Rohe Tool-Ergebnisse blieben server-seitig hinter der Data-Plane-Boundary — das Modell sah nur einen identitätsfreien Digest.",
       "mixed": "Die internierten Tool-Ergebnisse blieben server-seitig hinter der Data-Plane-Boundary — von ihnen sah das Modell nur einen identitätsfreien Digest. Die oben aufgeführten Bypass-Tools sind die Ausnahme.",
-      "bypassed": "Der Operator hat für mindestens ein Plugin den Privacy-Mode auf »Bypass« gestellt — dessen Tool-Ergebnisse erreichten das Modell unmaskiert. Eingesetzt für vertrauenswürdige interne Quellen, deren Inhalte der Privacy Shield strukturell nicht sinnvoll digestieren kann.",
+      "bypassed": "Der Administrator hat für mindestens ein Plugin den Privacy-Mode auf »Bypass« gestellt — dessen Tool-Ergebnisse erreichten das Modell unmaskiert. Eingesetzt für vertrauenswürdige interne Quellen, deren Inhalte der Privacy Shield strukturell nicht sinnvoll digestieren kann.",
       "prompt_masked": "In deiner eigenen Nachricht erkannte Identifikatoren wurden vor dem Modellaufruf durch Pseudonyme ersetzt und in der Antwort wiederhergestellt.",
-      "context_masked": "Identifikatoren in abgerufenen oder wiederholten früheren Unterhaltungen wurden vor dem Modellaufruf durch Pseudonyme ersetzt und in der Antwort wiederhergestellt. Deine eigene Nachricht zählt hier nicht mit.",
+      "context_masked": "Identifikatoren in abgerufenen oder wiederholten früheren Chats wurden vor dem Modellaufruf durch Pseudonyme ersetzt und in der Antwort wiederhergestellt. Deine eigene Nachricht zählt hier nicht mit.",
       "name_detector_failed": "Der Namensdetektor (C1) ist in diesem Turn ausgefallen. Für den Rest des Turns liefen nur die Muster-Detektoren, deshalb erreichten Personennamen in diesem Turn das Modell unmaskiert.",
       "name_detector_off": "Personennamen werden nicht erkannt: Es ist kein Namensdetektor (C1) eingerichtet, deshalb wurden nur feste Formate wie E-Mail-Adressen und IBANs maskiert. Namen in diesem Text erreichten das Modell unmaskiert.",
       "structured": "Ein verbundenes Tool lieferte strukturierte Daten. Sie erreichten den Browser — die vertrauenswürdige Seite — aber nie das Modell, das nur den internen Digest sah. Hier zur Transparenz aufgeführt; es wurde nichts maskiert, weil auf diesem Pfad nichts zu maskieren war.",
-      "verifier": "Die Antwortprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieser Anfrage gestellt: deine Nachricht so, wie das Modell sie gesehen hat, die Antwort des Modells und Belege aus dem Wissensgraphen, in denen Namen und Kennungen durch Platzhalter ersetzt wurden. Dieser Beleg wurde erst nach diesen Anfragen abgeschlossen.",
-      "tool_errors": "In diesem Turn ist ein Tool fehlgeschlagen. Den Text einer Exception hat das Modell nie gesehen — nur die Fehlerklasse, einen Code und eine Referenz, unter der ein Operator den Fehler im Server-Log findet. Einen Fehlertext, den ein Tool zurückgab, hat der Privacy Shield auf personenbezogene Daten geprüft und maskiert oder zurückgehalten, wenn er sich nicht prüfen ließ. Die Anmeldeaufforderung eines verbundenen Servers geht unverändert weiter; sie enthält keine Tool-Daten."
+      "verifier": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieser Anfrage gestellt: deine Nachricht so, wie das Modell sie gesehen hat, die Antwort des Modells und Belege aus dem Wissensgraphen, in denen Namen und Kennungen durch Platzhalter ersetzt wurden. Dieser Nachweis wurde erst nach diesen Anfragen abgeschlossen.",
+      "tool_errors": "In diesem Turn ist ein Tool fehlgeschlagen. Den Text einer Exception hat das Modell nie gesehen — nur die Fehlerklasse, einen Code und eine Referenz, unter der ein Administrator den Fehler im Server-Log findet. Einen Fehlertext, den ein Tool zurückgab, hat der Privacy Shield auf personenbezogene Daten geprüft und maskiert oder zurückgehalten, wenn er sich nicht prüfen ließ. Die Anmeldeaufforderung eines verbundenen Servers geht unverändert weiter; sie enthält keine Tool-Daten."
     }
   },
   "report": {
     "title": "Übersehenen Wert melden",
-    "hint": "Der hier eingegebene Begriff wird unverändert in der Operator-Review-Queue gespeichert und kann dort zur Deny-List-Regel werden.",
+    "hint": "Der hier eingegebene Begriff wird unverändert in der Administrator-Review-Queue gespeichert und kann dort zur Deny-List-Regel werden.",
     "term": "Der Wert, der hätte maskiert werden sollen",
     "context": "Kontext",
     "submit": "Melden",
     "sent_title": "Gemeldet",
-    "sent": "Ein Admin prüft die Meldung unter Datenschutz, Meldungen."
+    "sent": "Ein Administrator prüft die Meldung unter Datenschutz, Meldungen."
   },
   "usage": {
     "title": "Agent-Nutzung",
     "calls": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
-    "empty": "Noch keine Aufrufe in dieser Sitzung.",
+    "empty": "Noch keine Aufrufe in diesem Chat.",
     "offset": "nach {seconds} s",
     "iterations": "{count, plural, one {# innere Iteration} other {# innere Iterationen}}",
     "note": "Nur oberste Ebene. Innere Iterationen zählen nicht als eigene Aufrufe."
@@ -441,7 +441,7 @@
   "walk": {
     "title": "Graph-Walk",
     "counts": "{roots, plural, one {# Wurzel} other {# Wurzeln}} · {nodes} Knoten · {inserted} neu geschrieben",
-    "empty": "Noch kein Walk in dieser Sitzung",
+    "empty": "Noch kein Walk in diesem Chat",
     "graph_label": "Graph des letzten Turns",
     "list": "Knoten nach Sprung",
     "hop": "Sprung {hop}",
@@ -451,7 +451,7 @@
     "legend_known": "vorhanden",
     "legend_new": "neu geschrieben",
     "kind": {
-      "session": "Sitzung",
+      "session": "Session",
       "turn": "Turn",
       "odoo_entity": "Odoo",
       "confluence_page": "Confluence",
@@ -514,8 +514,8 @@
     "avatar_alt": "Avatar von {name}"
   },
   "routines": {
-    "delete_paused": "{count, plural, one {Die Routine {names} stellt in diese Sitzung zu und wird pausiert.} other {Die # Routinen {names} stellen in diese Sitzung zu und werden pausiert.}}",
-    "delete_unknown": "Die Routinen dieser Sitzung ließen sich nicht prüfen. Routinen, die hierher zustellen, werden pausiert.",
+    "delete_paused": "{count, plural, one {Die Routine {names} stellt in diesen Chat zu und wird pausiert.} other {Die # Routinen {names} stellen in diesen Chat zu und werden pausiert.}}",
+    "delete_unknown": "Die Routinen dieses Chats ließen sich nicht prüfen. Routinen, die hierher zustellen, werden pausiert.",
     "reset_continue": "{count, plural, one {Die Routine {names} stellt weiter in diesen Chat zu.} other {Die # Routinen {names} stellen weiter in diesen Chat zu.}}",
     "reset_unknown": "Die Routinen dieses Chats ließen sich nicht prüfen. Routinen, die hierher zustellen, laufen weiter."
   }

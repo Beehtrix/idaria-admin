@@ -49,7 +49,7 @@
     "days": "{count} {count, plural, one {day} other {days}} ago"
   },
   "button": {
-    "import_bundle": "Import bundle",
+    "import_bundle": "Import an export",
     "new_agent": "New agent",
     "rename": "Rename",
     "delete": "Delete",
@@ -64,13 +64,13 @@
     "back": "Back",
     "edit": "Edit",
     "try_preview": "Try in preview chat",
-    "back_to_chat": "Back to the conversation",
+    "back_to_chat": "Back to the chat",
     "save_test_access": "Save test access",
     "apply": "Apply",
     "fix_with_builder": "Fix with builder",
     "dismiss": "Dismiss",
-    "credentials": "Credentials",
-    "credentials_count": "Credentials ({stored}/{declared})",
+    "credentials": "Secrets",
+    "credentials_count": "Secrets ({stored}/{declared})",
     "rebuild": "Rebuild preview",
     "retry": "Try again",
     "back_to_list": "Back to the draft list",
@@ -79,7 +79,7 @@
   },
   "export": {
     "plugin": "Export plugin ZIP",
-    "bundle": "Export bundle ZIP",
+    "bundle": "Export as ZIP",
     "preparing": "preparing",
     "failed": "Export failed"
   },
@@ -89,9 +89,9 @@
     "confirm": "Delete draft"
   },
   "import": {
-    "title": "Import bundle",
-    "description": "Bundle ZIP from “Versions” of another draft or instance. It becomes a new draft.",
-    "drop": "Drop bundle ZIP",
+    "title": "Import an export",
+    "description": "Export ZIP from “Versions” of another draft or instance. It becomes a new draft.",
+    "drop": "Drop export ZIP",
     "drop_hint": "or choose a file",
     "size": "{size} KB",
     "not_zip": "This must be a .zip file.",
@@ -152,7 +152,7 @@
     "read_only": "Archived or deleted drafts cannot be published.",
     "build": "The last build must succeed.",
     "slots": "{count, plural, one {# required slot is missing} other {# required slots are missing}}.",
-    "credentials": "{count, plural, one {# test credential is missing} other {# test credentials are missing}}."
+    "credentials": "{count, plural, one {# test secret is missing} other {# test secrets are missing}}."
   },
   "turn_status": {
     "preparing": "getting ready …",
@@ -183,19 +183,19 @@
     "stored": "set",
     "keep": "set, leave empty to keep",
     "not_set": "not set",
-    "title": "Test credentials",
+    "title": "Test secrets",
     "persistent": "Values are stored encrypted in the vault and survive a restart.",
     "ephemeral": "Values live only in server memory and are gone after a restart.",
     "unknown": "Values live in the server buffer.",
     "not_for_production": "Not for production. Installed plugins use their own configuration.",
     "clear": "Delete all",
-    "clear_title": "Delete all test credentials?",
+    "clear_title": "Delete all test secrets?",
     "clear_body": "All stored test values of this draft are lost.",
     "no_fields": "This draft declares no setup fields."
   },
   "blueprint": {
     "title": "Blueprint",
-    "growing": "grows with the conversation",
+    "growing": "grows with the chat",
     "what": "What it does",
     "what_empty": "Once you have described what the agent should do, it shows here.",
     "ready_tools": "Ready with {count, plural, one {# tool} other {# tools}}",
@@ -213,7 +213,7 @@
     "access_hint": "Only for tests here in the builder. In operation the configuration from the store applies."
   },
   "chat": {
-    "label": "Conversation with the builder",
+    "label": "Chat with the builder",
     "empty_title": "What should your agent be able to do?",
     "empty_text": "Describe it in your own words. The builder takes care of the rest.",
     "example_one": "An agent that answers questions about our Confluence pages.",
@@ -228,9 +228,9 @@
     "stopping": "Stopping …"
   },
   "failure": {
-    "llm_missing": "No LLM access",
+    "llm_missing": "No model access",
     "llm_missing_detail": "The builder needs an API key or a connected subscription.",
-    "llm_missing_action": "Set up LLM access",
+    "llm_missing_action": "Set up model access",
     "privacy_shield": "Privacy Shield required",
     "privacy_shield_detail": "Your organization requires the Privacy Shield. The preview chat runs without it and is therefore turned off.",
     "provider": "Answer failed",
@@ -271,7 +271,7 @@
     "tools_failed": "{failed} of {count} tools failed",
     "ok_writes_skipped": "Smoke test ok · {count, plural, one {the only tool writes, so the smoke test did not call it} other {all # tools write, so the smoke test called none}}",
     "writes_skipped": "{count, plural, one {# writing tool not called} other {# writing tools not called}}",
-    "auth_rejected": "{count, plural, one {# tool reached, but the service rejected the test credentials} other {# tools reached, but the service rejected the test credentials}}"
+    "auth_rejected": "{count, plural, one {# tool reached, but the service rejected the test secrets} other {# tools reached, but the service rejected the test secrets}}"
   },
   "stuck": {
     "title": "Agent is stuck on {slot} ({count, plural, one {# attempt} other {# attempts}})",
@@ -341,7 +341,7 @@
     "short_id": "ID",
     "auto_fix": "Auto-fix",
     "change_models": "Change models",
-    "note": "Simple mode stays the place for conversations with the builder. Here you work by hand; “Fix with builder” sends the error there."
+    "note": "Simple mode stays the place for chats with the builder. Here you work by hand; “Fix with builder” sends the error there."
   },
   "issue": {
     "title": "Report a core bug to idaria",
@@ -666,14 +666,14 @@
     "surface": {
       "description": "Surfaces the plugin brings along once it is published.",
       "admin_title": "Plugin admin page",
-      "admin_description": "Embedded page in the plugin detail, for operators only.",
+      "admin_description": "Embedded page in the plugin detail, for administrators only.",
       "admin_toggle": "Provide admin page",
       "admin_toggle_hint": "Turning it on sets the default path. Turning it off removes it.",
       "admin_off": "Off. The plugin has no admin page of its own.",
       "admin_path": "Path",
       "admin_body": "HTML content",
       "admin_body_hint": "Content between the marker regions. Inline style and script are allowed.",
-      "admin_contract": "Operator contract: fetches use relative URLs, the page runs behind a proxy. JSON responses carry ok as a boolean, otherwise the smoke test flags them as broken.",
+      "admin_contract": "Administrator contract: fetches use relative URLs, the page runs behind a proxy. JSON responses carry ok as a boolean, otherwise the smoke test flags them as broken.",
       "admin_scaffold": "Edit this block here or let the Builder fill it.",
       "pages_title": "Dashboard pages",
       "pages_description": "Reorder by dragging or with Alt and the arrow keys.",
@@ -758,7 +758,7 @@
       "empty": "No snapshots yet",
       "empty_hint": "A snapshot records the current state. You can compare it, download it and roll back to it.",
       "column_created": "Created",
-      "column_hash": "Bundle hash",
+      "column_hash": "Export hash",
       "column_by": "By",
       "column_note": "Note",
       "column_status": "Status",
@@ -768,7 +768,7 @@
       "diff": "Diff against live",
       "mark_ready": "Mark as deploy-ready",
       "download_plugin": "Download plugin ZIP",
-      "download_bundle": "Download bundle ZIP",
+      "download_bundle": "Download export ZIP",
       "rollback": "Roll back",
       "rollback_title": "Roll back to this snapshot?",
       "rollback_body": "This restores the profile and overwrites the current state. It cannot be undone.",
@@ -812,7 +812,7 @@
   },
   "purge": {
     "title": "Delete “{name}” permanently?",
-    "body": "The draft’s spec, slot code and test credentials are removed.",
+    "body": "The draft’s spec, slot code and test secrets are removed.",
     "confirm": "Delete permanently",
     "acknowledge": "I understand: this cannot be undone."
   }

@@ -64,8 +64,8 @@
     "title": "That did not work.",
     "generic": "Try again.",
     "text_too_long": "At most 5000 characters",
-    "rate_limited": "Your LLM provider reached a limit. Try later or switch providers.",
-    "no_llm": "No LLM is connected that could phrase the text.",
+    "rate_limited": "Your model provider reached a limit. Try later or switch providers.",
+    "no_llm": "No model is connected that could phrase the text.",
     "reformulate": "Rewording failed. Try again.",
     "diagnostics": "The diagnostics were rejected. Try again or continue without them.",
     "not_connected": "Connect your GitHub account first."

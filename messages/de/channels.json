@@ -6,7 +6,7 @@
     "load_error": "Konnte Channels nicht laden",
     "awaiting_runtime": "Das Kanal-Routing steht zur Verfügung, sobald die Agentenlaufzeit läuft.",
     "empty_heading": "Noch keine Kanäle bekannt.",
-    "empty_explain": "Kanal-Plugins (Teams, Telegram, …) melden ihre Kanäle bei der Aktivierung. Sobald ein Kanal-Plugin installiert und aktiv ist, erscheinen seine Kanäle hier.",
+    "empty_explain": "Kanal-Plugins (Microsoft Teams, Telegram, …) melden ihre Kanäle bei der Aktivierung. Sobald ein Kanal-Plugin installiert und aktiv ist, erscheinen seine Kanäle hier.",
     "empty_directories_known": "Registrierte Channel-Typen: {types}",
     "fallback_hint": "Channels ohne explizite Zuordnung landen beim Standard-Ansprechpartner ({fallback}).",
     "fallback_hint_none": "kein Standard gesetzt",
@@ -17,7 +17,7 @@
     "quiet_note": "Noch keine Nachricht seit dem Start des Kanals. Die Zuordnung gilt.",
     "routes_to": "→ Agent:",
     "routes_to_fallback": "(Standard · {fallback})",
-    "clear_stale": "Binding entfernen",
+    "clear_stale": "Zuordnung entfernen",
     "disclosure": {
       "heading": "KI-Kennzeichnung weicht vom Standard ab",
       "body": "Auf diesen Channels werden Antworten anders gekennzeichnet als im Auslieferungszustand: {channels}.",
@@ -37,19 +37,19 @@
       "frequency_value": {
         "channel_default": "wie ausgeliefert",
         "per_answer": "bei jeder Antwort",
-        "per_conversation": "einmal pro Unterhaltung"
+        "per_conversation": "einmal pro Chat"
       }
     },
-    "bound_unavailable": "Gebunden an {name} ({status, select, deleted {gelöscht} other {deaktiviert}})"
+    "bound_unavailable": "{name} zugeordnet ({status, select, deleted {gelöscht} other {deaktiviert}})"
   },
   "page": {
     "title": "Kanal-Routing",
     "agents": "Agenten",
     "description": "Pro eingehendem Kanal festlegen, welcher Agent antwortet. Die Kanäle melden die Kanal-Plugins selbst.",
-    "fallback_line": "Ohne Bindung antwortet der Standard, {fallback}.",
+    "fallback_line": "Ohne Zuordnung antwortet der Standard, {fallback}.",
     "search": "Kanal oder Schlüssel suchen",
     "disclosure_details": "Details",
-    "clear_binding": "Bindung lösen",
+    "clear_binding": "Zuordnung lösen",
     "default_with": "Standard ({slug})",
     "default_none": "Standard (keiner)",
     "no_match": "Kein Kanal passt zu „{query}“.",
@@ -69,14 +69,14 @@
   },
   "error": {
     "agent_not_found": "Diesen Agenten gibt es nicht mehr. Lade die Seite neu.",
-    "channel_owned_by_provisioned_bot": "Dieser Schlüssel gehört dem eigenen Bot eines anderen Agenten. Dessen Identität entscheidet, eine Bindung würde nie greifen.",
-    "config_validation": "Der Server hat die Bindung abgelehnt.",
+    "channel_owned_by_provisioned_bot": "Dieser Schlüssel gehört dem eigenen Bot eines anderen Agenten. Dessen Identität entscheidet, eine Zuordnung würde nie greifen.",
+    "config_validation": "Der Server hat die Zuordnung abgelehnt.",
     "invalid_body": "Der Server hat die Anfrage abgelehnt.",
     "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
     "unknown": "Die Änderung ist fehlgeschlagen: {detail}"
   },
   "situation": {
-    "count": "{count, plural, one {# Kanal} other {# Kanäle}}, {bound, plural, other {# gebunden}}.",
-    "stale": "{count, plural, one {Eine Bindung ist veraltet.} other {# Bindungen sind veraltet.}}"
+    "count": "{count, plural, one {# Kanal} other {# Kanäle}}, {bound, plural, other {# zugeordnet}}.",
+    "stale": "{count, plural, one {Eine Zuordnung ist veraltet.} other {# Zuordnungen sind veraltet.}}"
   }
 }

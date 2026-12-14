@@ -48,7 +48,7 @@
     "breaker_ineffective": "Läufe ohne Wirkung",
     "budget": "Budget erreicht",
     "owner": "vom Besitzer",
-    "operator": "von einem Operator",
+    "operator": "von einem Administrator",
     "other": "anderer Grund"
   },
   "step": {
@@ -80,9 +80,9 @@
     "last_error": "Letzter Fehler"
   },
   "jobs": {
-    "title": "Hintergrund-Jobs",
-    "description": "Batch-Jobs und Jobs, die Plugins registriert haben.",
-    "empty": "Kein Plugin hat einen Hintergrund-Job registriert.",
+    "title": "Hintergrundaufgaben",
+    "description": "Batch-Jobs und Hintergrundaufgaben, die Plugins registriert haben.",
+    "empty": "Kein Plugin hat eine Hintergrundaufgabe registriert.",
     "batch": "{purpose}: höchstens alle {minutes} Min. pro Agent",
     "ok": "zuletzt gelaufen {at}",
     "failing": "schlägt fehl ({failures} in Folge), nächster Versuch {next}"

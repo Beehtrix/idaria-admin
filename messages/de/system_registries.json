@@ -1,24 +1,24 @@
 {
   "page": {
-    "title": "Registries",
+    "title": "Plugin-Quellen",
     "description": "Quellen, aus denen idaria Plugins und MCP-Server bezieht.",
     "plugins_hint": "Quellen, aus denen der Store Plugins bezieht. Neue Instanzen starten mit <code>hub.idaria.ai</code>. Änderungen wirken ohne Neustart, eine geleerte Liste bleibt leer.",
-    "mcp_hint": "Kataloge, die der MCP-Marktplatz durchsucht. Bereits importierte Server bleiben bestehen, wenn du eine Registry entfernst."
+    "mcp_hint": "Quellen, die der Store nach MCP-Servern durchsucht. Bereits importierte Server bleiben bestehen, wenn du eine Quelle entfernst."
   },
   "tab": {
-    "label": "Registry-Art",
+    "label": "Art der Quelle",
     "plugins": "Plugins",
     "mcp": "MCP-Server"
   },
   "add": {
-    "pane": "Registry hinzufügen"
+    "pane": "Quelle hinzufügen"
   },
   "list": {
-    "pane": "Registries",
+    "pane": "Quellen",
     "hint": "Token sind nur schreibbar und werden nie angezeigt.",
     "index": "Letzter Index-Abruf",
-    "empty": "Keine Registries konfiguriert.",
-    "empty_hint": "Ohne Registry zeigt der Store nur Lokales."
+    "empty": "Keine Quellen konfiguriert.",
+    "empty_hint": "Ohne Quelle zeigt der Store nur Lokales."
   },
   "field": {
     "name": "Name",
@@ -26,7 +26,7 @@
     "token": "Token",
     "optional": "optional",
     "replace_token": "Token ersetzen",
-    "token_hint": "nur für private Registries",
+    "token_hint": "nur für private Quellen",
     "token_unchanged": "unverändert",
     "token_none": "keiner"
   },
@@ -53,20 +53,20 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "edit": "Bearbeiten",
-    "remove": "Registry entfernen",
+    "remove": "Quelle entfernen",
     "remove_token": "Token entfernen",
     "actions": "Aktionen für {name}"
   },
   "remove": {
-    "title": "Registry {name} entfernen?",
+    "title": "Quelle {name} entfernen?",
     "body": "Plugins aus dieser Quelle tauchen nicht mehr im Store auf. Installierte Plugins bleiben."
   },
   "error": {
-    "duplicate": "Eine Registry mit diesem Namen existiert bereits.",
+    "duplicate": "Eine Quelle mit diesem Namen existiert bereits.",
     "invalid_url": "Die URL ist ungültig, http(s) ist Pflicht.",
     "invalid_name": "Der Name darf nur Buchstaben, Ziffern und . _ - enthalten.",
     "missing_fields": "Name und URL sind Pflicht.",
-    "not_found": "Registry nicht gefunden.",
+    "not_found": "Quelle nicht gefunden.",
     "generic": "Fehler {status}."
   }
 }

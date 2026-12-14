@@ -1,15 +1,15 @@
 {
   "title": {
-    "page": "Graph-Explorer"
+    "page": "Wissensgraph"
   },
   "description": {
-    "page": "Sitzungen, Turns, Entitäten, Memories, Topics und Pläne als Graph. Hängt an den Entwickler-Endpunkten."
+    "page": "Sessions, Turns, Entitäten, Erinnerungen, Topics und Pläne als Graph. Hängt an den Entwickler-Endpunkten."
   },
   "button": {
     "reload": "Neu laden"
   },
   "stats": {
-    "summary": "{nodes} Knoten · {edges} Kanten · {sessions} Sitzungen · {turns} Turns · {memories} Memories",
+    "summary": "{nodes} Knoten · {edges} Kanten · {sessions} Sessions · {turns} Turns · {memories} Erinnerungen",
     "loading": "Lädt Summen …",
     "unavailable": "Summen nicht verfügbar."
   },
@@ -17,12 +17,12 @@
     "label": "Ansicht",
     "graph": "Graph",
     "list": "Liste",
-    "memory": "Memory",
-    "all_memories": "Alle Memories · {count}",
-    "all_sessions": "Alle Sitzungen · {loaded}/{total}",
-    "loading_sessions": "Lädt Sitzungen",
-    "loading_session": "Lädt Sitzung …",
-    "session_missing": "Diese Sitzung ließ sich nicht laden.",
+    "memory": "Gedächtnis",
+    "all_memories": "Alle Erinnerungen · {count}",
+    "all_sessions": "Alle Sessions · {loaded}/{total}",
+    "loading_sessions": "Lädt Sessions",
+    "loading_session": "Lädt Session …",
+    "session_missing": "Diese Session ließ sich nicht laden.",
     "layers_missing": "Nicht geladen: {layers}"
   },
   "layer": {
@@ -30,19 +30,19 @@
     "crossRefs": "Querverweise",
     "mentions": "Erwähnungen",
     "trace": "Trace",
-    "memories": "Memories",
+    "memories": "Erinnerungen",
     "topics": "Topics",
     "issues": "Probleme",
     "plans": "Pläne"
   },
   "scope": {
-    "all_sessions": "Alle Sitzungen",
-    "all_sessions_hint": "{count, plural, one {# Sitzung} other {# Sitzungen}}",
-    "all_memories": "Alle Memories",
+    "all_sessions": "Alle Sessions",
+    "all_sessions_hint": "{count, plural, one {# Session} other {# Sessions}}",
+    "all_memories": "Alle Erinnerungen",
     "all_memories_hint": "Mit Herkunft über zwei Stufen",
-    "filter": "Sitzungen filtern",
+    "filter": "Sessions filtern",
     "filtered": "{shown} von {total}",
-    "count": "{count, plural, one {# Sitzung} other {# Sitzungen}}",
+    "count": "{count, plural, one {# Session} other {# Sessions}}",
     "turn_entities": "{turns} Turns · {entities} Entitäten",
     "session_missing": "Nicht geladen"
   },
@@ -51,7 +51,7 @@
     "zoom_out": "Kleiner",
     "fit": "Einpassen",
     "relayout": "Neu anordnen",
-    "empty": "Keine Knoten. Wähle eine Sitzung oder passe die Ebenen an.",
+    "empty": "Keine Knoten. Wähle eine Session oder passe die Ebenen an.",
     "help": "Klick wählt aus, Doppelklick lädt Nachbarn, Enter springt zum Treffer",
     "search": "Im Graph suchen",
     "matches": "{count, plural, one {# Treffer} other {# Treffer}}",
@@ -72,25 +72,25 @@
     "expand": "Nachbarn erweitern",
     "provenance": "Herkunft",
     "level1_memory": "Stufe 1 · Turn, Person, Entitäten",
-    "level1_excerpt": "Stufe 1 · Memory",
-    "level2_memory": "Stufe 2 · Sitzung",
+    "level1_excerpt": "Stufe 1 · Erinnerung",
+    "level2_memory": "Stufe 2 · Session",
     "level2_excerpt": "Stufe 2 · Turn, Person, Entitäten",
     "none": "Keine",
     "neighbors": "{count, plural, one {# Nachbar} other {# Nachbarn}}",
     "no_neighbors": "Keine Nachbarn.",
-    "memory": "Memory",
-    "open_memory": "Memory öffnen",
+    "memory": "Erinnerung",
+    "open_memory": "Erinnerung öffnen",
     "owners": "Eigentümer",
     "audit": "Audit",
     "audit_empty": "Keine Audit-Einträge.",
     "loading": "Lädt …",
-    "delete": "Memory löschen",
-    "delete_title": "Memory löschen?",
-    "delete_confirm": "Memory löschen",
+    "delete": "Erinnerung löschen",
+    "delete_title": "Erinnerung löschen?",
+    "delete_confirm": "Erinnerung löschen",
     "delete_body": "Das lässt sich nicht rückgängig machen. Der Audit-Verlauf bleibt erhalten."
   },
   "list": {
-    "empty": "Diese Sitzung hat keine Turns.",
+    "empty": "Diese Session hat keine Turns.",
     "run_trace": "Lauf-Trace",
     "tools": "{count} Tools",
     "no_entities": "Keine Entitäten in diesem Turn.",
@@ -105,25 +105,25 @@
     "tool_failed": "Fehler"
   },
   "empty": {
-    "no_sessions": "Noch keine Sitzungen.",
-    "no_sessions_hint": "Frag im Chat etwas, dann erscheint hier die erste Sitzung."
+    "no_sessions": "Noch keine Sessions.",
+    "no_sessions_hint": "Frag im Chat etwas, dann erscheint hier die erste Session."
   },
   "error": {
-    "dev_endpoints": "Der Graph-Explorer hängt an den Entwickler-Endpunkten. Setze DEV_ENDPOINTS_ENABLED=true in der Middleware."
+    "dev_endpoints": "Der Wissensgraph hängt an den Entwickler-Endpunkten. Setze DEV_ENDPOINTS_ENABLED=true im Kernel."
   },
   "type": {
-    "Session": "Sitzung",
+    "Session": "Session",
     "Turn": "Turn",
     "OdooEntity": "Odoo-Eintrag",
     "ConfluencePage": "Confluence-Seite",
     "PluginEntity": "Plugin-Eintrag",
     "User": "Person",
-    "ChannelIdentity": "Kanal-Identität",
+    "ChannelIdentity": "Bot",
     "Run": "Lauf",
     "AgentInvocation": "Agent-Aufruf",
     "ToolCall": "Tool-Aufruf",
     "Fact": "Fakt",
-    "MemorableKnowledge": "Memory",
+    "MemorableKnowledge": "Erinnerung",
     "PalaiaExcerpt": "Excerpt",
     "Inconsistency": "Konflikt",
     "MergeCandidate": "Duplikat",
@@ -145,7 +145,7 @@
     "DERIVED_FROM": "stammt aus",
     "INVOLVED": "betrifft",
     "REQUIRES": "braucht",
-    "IN_SESSION": "in Sitzung",
+    "IN_SESSION": "in Session",
     "EXCERPT_OF": "Auszug aus",
     "HAS_TOPIC": "Thema",
     "HAS_TOPIC_INDIRECT": "Thema (indirekt)",
@@ -156,7 +156,7 @@
     "DEPENDS_ON": "hängt ab von"
   },
   "family": {
-    "conversation": "Gespräch",
+    "conversation": "Chat",
     "knowledge": "Wissen",
     "entity": "Personen und Dinge",
     "plan": "Plan",

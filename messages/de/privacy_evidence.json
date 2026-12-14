@@ -71,7 +71,7 @@
   },
   "summary": {
     "breach": "Ein Name ging im Klartext ans Modell, weil die Person selbst ihn genannt hat.",
-    "bypass": "Ein Tool gab Rohdaten ans Modell. Das war eine Betreiber-Entscheidung.",
+    "bypass": "Ein Tool gab Rohdaten ans Modell. Das war eine Administrator-Entscheidung.",
     "unprotected": "Tool-Daten erreichten das Modell ungeschützt.",
     "name_failed": "Die Namenserkennung ist ausgefallen, Namen erreichten das Modell unmaskiert.",
     "normal": "Der Privacy Shield hat eingegriffen."
@@ -86,13 +86,13 @@
     "pseudonym": "Pseudonym-Projektion",
     "pseudonym_yes": "genutzt",
     "prompt": "Im Prompt maskiert",
-    "context": "Aus früheren Gesprächen",
-    "verifier": "Antwortprüfung",
+    "context": "Aus früheren Chats",
+    "verifier": "Faktenprüfung",
     "verifier_value": "{requests, plural, one {# Anfrage} other {# Anfragen}} · {spots, plural, one {# Stelle} other {# Stellen}} maskiert",
     "bypassed": "Nicht maskiert (Bypass)",
     "unprotected_flag": "ungeschützt",
-    "cleared": "Klartext per Admin-Regel",
-    "named": "Vom Benutzer genannte Namen",
+    "cleared": "Klartext per Administrator-Regel",
+    "named": "Vom Nutzer genannte Namen",
     "structured": "Strukturierte Ausgabe",
     "schema_yes": "Schema ja",
     "schema_no": "Schema nein",
@@ -133,11 +133,11 @@
     "mixed": "Internierte Tool-Ergebnisse blieben serverseitig. Die Bypass-Tools sind die Ausnahme.",
     "bypassed": "Für mindestens ein Plugin steht der Privacy-Modus auf Bypass. Dessen Ergebnisse erreichten das Modell unmaskiert.",
     "prompt": "Erkannte Kennungen in der Nachricht wurden vor dem Modellaufruf durch Pseudonyme ersetzt und in der Antwort wiederhergestellt.",
-    "context": "Kennungen aus früheren Gesprächen wurden vor dem Modellaufruf durch Pseudonyme ersetzt.",
+    "context": "Kennungen aus früheren Chats wurden vor dem Modellaufruf durch Pseudonyme ersetzt.",
     "name_failed": "Die Namenserkennung ist in diesem Turn ausgefallen. Nur die Muster-Erkennung lief weiter.",
     "name_off": "Es ist keine Namenserkennung eingerichtet. Nur feste Formate wie E-Mail und IBAN wurden maskiert.",
     "structured": "Strukturierte Daten erreichten den Browser, nie das Modell. Nichts war zu maskieren.",
-    "verifier": "Die Antwortprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieses Turns gestellt.",
+    "verifier": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieses Turns gestellt.",
     "tool_errors": "Ein Tool ist fehlgeschlagen. Der Fehlertext wurde zurückgehalten oder geprüft, bevor er das Modell erreichte."
   },
   "report": {
@@ -145,7 +145,7 @@
     "term_hint": "Wird wörtlich gespeichert, höchstens 200 Zeichen.",
     "context": "Kontext",
     "context_hint": "Optional, höchstens 2000 Zeichen.",
-    "sent": "Gesendet. Ein Admin prüft das unter Datenschutz-Meldungen.",
+    "sent": "Gesendet. Ein Administrator prüft das unter Datenschutz-Meldungen.",
     "failed": "Die Meldung wurde nicht gesendet. Versuche es erneut."
   },
   "empty": {

@@ -3,22 +3,22 @@
     "system": "System",
     "platform": "Platform",
     "update": "Update",
-    "llm": "LLM access",
+    "llm": "Model access",
     "embeddings": "Embeddings",
     "transcription": "Transcription",
     "storage": "Storage",
     "usage": "Usage & cost",
-    "registries": "Registries",
+    "registries": "Plugin sources",
     "domains": "Domains"
   },
   "situation": {
     "running": "Running.",
-    "middleware": "The middleware is running.",
+    "middleware": "The kernel is running.",
     "database_down": "The database is unreachable.",
     "database_unknown": "The database status is unknown.",
     "backup_failed": "The last backup failed.",
     "dev_key": "The vault still uses a dev key.",
-    "warning": "{count, plural, one {The middleware reports a warning.} other {The middleware reports # warnings.}}"
+    "warning": "{count, plural, one {The kernel reports a warning.} other {The kernel reports # warnings.}}"
   },
   "time": {
     "just_now": "just now",
@@ -32,28 +32,28 @@
   },
   "platform": {
     "title": "Platform",
-    "description": "Read only: middleware, vault and off-site backup.",
+    "description": "Read only: kernel, vault and off-site backup.",
     "pane": "Platform",
     "overall": "Overall: {state}",
     "overall_ok": "ok",
     "overall_warn": "attention",
     "overall_danger": "error",
-    "middleware": "Middleware",
+    "middleware": "Kernel",
     "reachable": "reachable · {version}",
-    "down_title": "Middleware does not answer",
-    "down_body": "The middleware did not answer its health check. It is stopped, still starting, or restarting after a crash. Database and master keys cannot be read for that reason.",
+    "down_title": "Kernel does not answer",
+    "down_body": "The kernel did not answer its health check. It is stopped, still starting, or restarting after a crash. Database and master keys cannot be read for that reason.",
     "database": "Database",
     "database_ok": "ok",
     "database_unreachable": "unreachable",
     "database_unknown": "unknown",
     "database_none": "none, in-memory graph",
     "database_unreported": "not reported",
-    "database_fix": "Check that Postgres runs and DATABASE_URL is right. If both are fine, restart the middleware.",
+    "database_fix": "Check that Postgres runs and DATABASE_URL is right. If both are fine, restart the kernel.",
     "embeddings": "Embeddings",
     "recall": "Semantic recall",
     "active": "active",
     "off": "off",
-    "warnings": "{count, plural, one {# middleware warning} other {# middleware warnings}}"
+    "warnings": "{count, plural, one {# kernel warning} other {# kernel warnings}}"
   },
   "vault": {
     "pane": "Vault",
@@ -73,7 +73,7 @@
     "agents": "Agents with secrets",
     "ready_hint": "Production ready only once both keys come from the environment.",
     "load_failed": "The vault status cannot be read.",
-    "load_failed_database": "The middleware cannot check your session because its database is unreachable.",
+    "load_failed_database": "The kernel cannot check your sign-in because its database is unreachable.",
     "load_failed_next": "The platform part above stays current."
   },
   "backup": {

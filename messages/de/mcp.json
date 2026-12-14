@@ -9,12 +9,12 @@
     "add": "Hinzufügen",
     "connect": "Verbinden",
     "discover": "Discover und Scan",
-    "acknowledge": "Risiken quittieren",
+    "acknowledge": "Risiken bestätigen",
     "release": "Freigeben"
   },
   "tab": {
     "servers": "Server",
-    "marketplace": "Marketplace",
+    "marketplace": "Store",
     "grants": "Freigaben",
     "plugins": "Plugin-Zugriff",
     "bindings": "API-Bindungen",
@@ -41,8 +41,8 @@
     "close": "Schließen",
     "clear": "Leeren",
     "refresh": "Aktualisieren",
-    "add_registry": "Registry hinzufügen",
-    "remove_registry": "Registry entfernen",
+    "add_registry": "Quelle hinzufügen",
+    "remove_registry": "Quelle entfernen",
     "grant": "Freigeben",
     "grant_all": "Alle Tools freigeben",
     "revoke": "Widerrufen",
@@ -95,14 +95,14 @@
     "description": "Manuell angelegte Server sind sofort aktiviert. Nutzbar werden sie erst durch eine Freigabe.",
     "show_deprecated": "Veraltete Transporte zeigen",
     "deprecated_hint": "sse funktioniert weiter, neue Server sollten http nutzen.",
-    "stdio_title": "stdio läuft in der Middleware",
-    "stdio_text": "Der Prozess hat die Rechte der Middleware. Abschaltbar mit MCP_STDIO_ENABLED=false.",
+    "stdio_title": "stdio läuft im Kernel",
+    "stdio_text": "Der Prozess hat die Rechte des Kernels. Abschaltbar mit MCP_STDIO_ENABLED=false.",
     "endpoint_invalid": "Eine absolute http(s)-URL, z. B. https://beispiel.de/mcp, oder ein Platzhalter wie '{tenant_id}'.",
     "existing_title": "Ein Server „{name}“ existiert bereits.",
     "existing_action": "Bestehenden Server öffnen",
     "env_title": "Umgebungsvariablen",
     "env_value": "Wert",
-    "env_hint": "Geheime Werte gehen in den Tresor, nicht in die Kommandozeile. Weitere Variablen lassen sich später in der Serveransicht setzen.",
+    "env_hint": "Geheime Werte gehen in den Vault, nicht in die Kommandozeile. Weitere Variablen lassen sich später in der Serveransicht setzen.",
     "env_retry": "Variablen erneut speichern",
     "env_failed_title": "„{name}“ ist angelegt, die Variablen sind es nicht.",
     "env_failed_text": "Speichere sie erneut oder öffne den Server und trage sie dort ein.",
@@ -115,10 +115,10 @@
   },
   "empty": {
     "no_servers": "Noch keine MCP-Server registriert.",
-    "no_servers_hint": "Lege einen Server an oder verbinde einen aus dem Marketplace.",
+    "no_servers_hint": "Lege einen Server an oder verbinde einen aus dem Store.",
     "no_tools": "Noch keine Tools gefunden. Zuerst Discover ausführen.",
-    "no_registries": "Noch keine Registry eingerichtet.",
-    "no_registries_hint": "Füge unter „Registries verwalten“ eine hinzu.",
+    "no_registries": "Noch keine Quelle eingerichtet.",
+    "no_registries_hint": "Füge unter „Quellen verwalten“ eine hinzu.",
     "no_grants": "Noch keine Freigaben. Oben ein Tool freigeben.",
     "no_plugins": "Kein installiertes Plugin deklariert MCP-Zugriff.",
     "no_bindings": "Noch keine Bindungen. Ohne Bindung erreicht ein API-Key nichts.",
@@ -131,7 +131,7 @@
     "never": "nie",
     "source": "Herkunft",
     "source_manual": "Manuell angelegt",
-    "source_marketplace": "Marketplace",
+    "source_marketplace": "Store",
     "unlicensed": "unlizenziert, vor Aktivierung prüfen",
     "source_link": "Quelle",
     "discover_needs_auth": "Discover meldete 409: braucht Autorisierung über {host}",
@@ -158,13 +158,13 @@
     "mode_cimd": "Metadaten-Dokument",
     "mode_dcr": "automatisch registriert",
     "mode_manual": "registrierte App",
-    "cimd_unreachable": "Der Issuer unterstützt Metadaten-Dokumente, dieses Deployment ist von außen aber nicht erreichbar. Der manuelle Weg funktioniert.",
+    "cimd_unreachable": "Der Issuer unterstützt Metadaten-Dokumente, diese Instanz ist von außen aber nicht erreichbar. Der manuelle Weg funktioniert.",
     "cimd_reason": "Grund: {reason}",
     "client_needed": "Einmalige Client-Registrierung nötig. Diese Redirect-URI beim Provider eintragen:",
     "copy_redirect": "Redirect-URI kopieren",
     "client_id": "Client-ID",
     "client_secret": "Client-Secret",
-    "client_secret_qualifier": "Geheimnis · Tresor",
+    "client_secret_qualifier": "Secret · Vault",
     "client_secret_hint": "Optional.",
     "client_secret_unset": "nicht gesetzt",
     "hint_cimd": "Der Server erkennt idaria über ein Metadaten-Dokument. Einfach verbinden und anmelden.",
@@ -178,25 +178,25 @@
   },
   "delegation": {
     "title": "Handelnde Identität",
-    "per_user": "Pro Benutzer",
+    "per_user": "Pro Nutzer",
     "service": "Dienst",
     "per_user_text": "Jeder handelt als er selbst. Ohne zugeordnete Identität schlägt der Aufruf geschlossen fehl.",
-    "service_text": "Alle teilen eine gemeinsame Identität, die des Operators.",
-    "no_identity_title": "Diese Sitzung hat keine {server}-Identität.",
-    "no_identity_text": "Testaufrufe aus dem Admin scheitern, bis du dich verbindest.",
+    "service_text": "Alle teilen eine gemeinsame Identität, die des Administrators.",
+    "no_identity_title": "Diese Anmeldung hat keine {server}-Identität.",
+    "no_identity_text": "Testaufrufe aus idaria Admin scheitern, bis du dich verbindest.",
     "reload_failed": "Umgestellt, aber die Anzeige ließ sich nicht neu laden."
   },
   "config": {
     "title": "Konfiguration",
     "description": "Werte für die Platzhalter dieses Servers.",
-    "secret": "Geheimnis",
+    "secret": "Secret",
     "secret_stored": "gespeichert – leer lassen zum Behalten",
     "missing": "Pflichtfeld fehlt",
-    "storage_hint": "Nicht-Geheimes liegt in der Datenbank, Geheimes verschlüsselt im Tresor.",
+    "storage_hint": "Nicht-Geheimes liegt in der Datenbank, Geheimes verschlüsselt im Vault.",
     "saved": "Gespeichert",
     "env_title": "Umgebungsvariablen",
-    "env_description": "Der Prozess dieses Servers bekommt diese Variablen beim Start. Der Schlüssel ist der Name der Variable. Geheime Werte liegen verschlüsselt im Tresor und erscheinen nie in der Kommandozeile.",
-    "env_empty": "Noch keine Variablen. Die meisten stdio-Server brauchen welche, etwa für Basis-URL, Client-ID oder Zugangsdaten.",
+    "env_description": "Der Prozess dieses Servers bekommt diese Variablen beim Start. Der Schlüssel ist der Name der Variable. Geheime Werte liegen verschlüsselt im Vault und erscheinen nie in der Kommandozeile.",
+    "env_empty": "Noch keine Variablen. Die meisten stdio-Server brauchen welche, etwa für Basis-URL, Client-ID oder Secrets.",
     "new_key": "Variable",
     "new_key_placeholder": "API_BASE_URL",
     "new_label": "Bezeichnung",
@@ -215,8 +215,8 @@
     },
     "secret_dropped": "Der gespeicherte geheime Wert wird beim Speichern gelöscht. Trag ihn hier als Klartext neu ein.",
     "key_empty": "Ohne Variablennamen wird dieser Wert nicht gespeichert.",
-    "refused_import_next": "Der Katalogeintrag wurde nicht übernommen. Lege den Server von Hand an und lass diese Variable weg.",
-    "refused_discover_next": "Der Katalogeintrag des Servers verlangt diese Variable. Trage unter Umgebungsvariablen mindestens eine Variable von Hand ein, die der Server braucht, und starte Discover erneut."
+    "refused_import_next": "Der Store-Eintrag wurde nicht übernommen. Lege den Server von Hand an und lass diese Variable weg.",
+    "refused_discover_next": "Der Store-Eintrag des Servers verlangt diese Variable. Trage unter Umgebungsvariablen mindestens eine Variable von Hand ein, die der Server braucht, und starte Discover erneut."
   },
   "tool": {
     "title": "Gefundene Tools ({count})",
@@ -234,30 +234,30 @@
     "duration": "{ms} ms"
   },
   "marketplace": {
-    "search": "Katalog durchsuchen",
-    "registry": "Registry",
-    "manage": "Registries verwalten",
+    "search": "Store durchsuchen",
+    "registry": "Quelle",
+    "manage": "Quellen verwalten",
     "count": "{count, plural, one {# Server} other {# Server}} in {name}",
     "count_for": "{count, plural, one {# Treffer} other {# Treffer}} für „{query}“ in {name}",
     "cached_page": "nur zwischengespeicherte Seite",
     "import_hint": "Importe starten deaktiviert.",
-    "nothing": "Keine Katalogeinträge.",
+    "nothing": "Keine Store-Einträge.",
     "nothing_for": "Nichts passt zu „{query}“.",
-    "nothing_hint": "Probiere einen kürzeren Begriff oder eine andere Registry.",
+    "nothing_hint": "Probiere einen kürzeren Begriff oder eine andere Quelle.",
     "browse_only": "nur ansehen",
     "unlicensed": "unlizenziert",
     "auth_remote": "evtl. Autorisierung nötig",
-    "auth_local": "lokal (Env-Credentials)",
+    "auth_local": "lokal (Env-Secrets)",
     "imported_title": "{name} angelegt, deaktiviert.",
     "imported_text": "Führe Discover aus, prüfe die Urteile und aktiviere den Server dann.",
     "open_server": "Zum Server",
-    "failure_timeout": "Die Registry {name} hat nicht rechtzeitig geantwortet.",
-    "failure_timeout_hint": "Leere die Suche, um den Katalog zu listen, oder versuche es erneut.",
-    "failure_unreachable": "Die Registry {name} ist nicht erreichbar.",
-    "failure_unreachable_hint": "Wähle eine andere Registry oder versuche es gleich noch einmal.",
-    "failure_blocked": "Die Registry {name} ist aus Sicherheitsgründen gesperrt.",
-    "failure_blocked_hint": "Link-Local- und Cloud-Metadaten-Adressen sind verboten, private Adressen erlaubt. Ändere die URL oder wähle eine andere Registry.",
-    "failure_generic": "Der Katalog von {name} konnte nicht gelesen werden."
+    "failure_timeout": "Die Quelle {name} hat nicht rechtzeitig geantwortet.",
+    "failure_timeout_hint": "Leere die Suche, um den Store zu listen, oder versuche es erneut.",
+    "failure_unreachable": "Die Quelle {name} ist nicht erreichbar.",
+    "failure_unreachable_hint": "Wähle eine andere Quelle oder versuche es gleich noch einmal.",
+    "failure_blocked": "Die Quelle {name} ist aus Sicherheitsgründen gesperrt.",
+    "failure_blocked_hint": "Link-Local- und Cloud-Metadaten-Adressen sind verboten, private Adressen erlaubt. Ändere die URL oder wähle eine andere Quelle.",
+    "failure_generic": "Die Quelle {name} konnte nicht gelesen werden."
   },
   "grant": {
     "title": "Tools freigeben",
@@ -267,7 +267,7 @@
     "pick_hint": "Wähle einen Server, um seine Tools freizugeben.",
     "no_tools": "Dieser Server hat noch keine Tools. Führe zuerst Discover aus.",
     "granted": "freigegeben",
-    "blocked_ack": "erst quittieren",
+    "blocked_ack": "erst bestätigen",
     "blocked_scan": "erst scannen",
     "gate_hint": "Gesperrte Tools bleiben außen vor. Der Server prüft das Urteil selbst und schlägt geschlossen fehl.",
     "receipt_applied": "{count, plural, one {# Tool freigegeben} other {# Tools freigegeben}}",
@@ -275,7 +275,7 @@
     "receipt_failed": "{count, plural, one {# Tool fehlgeschlagen} other {# Tools fehlgeschlagen}}",
     "matrix_title": "Freigabe-Matrix",
     "kind_agent": "Agent",
-    "kind_subagent": "Sub-Agent",
+    "kind_subagent": "Helfer",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "state_active": "aktiv",
@@ -325,7 +325,7 @@
     "unresolved": "nicht aufgelöst",
     "duration_value": "{ms} ms",
     "kind_agent": "Agent",
-    "kind_subagent": "Sub-Agent",
+    "kind_subagent": "Helfer",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "kind_unattributed": "nicht zugeordnet",
@@ -337,7 +337,7 @@
     "delete_title": "{name} löschen?",
     "delete_text": "Server und alle Freigaben löschen? Agenten verlieren die Tools sofort.",
     "delete_acknowledge": "Ich verstehe, dass sich das nicht rückgängig machen lässt.",
-    "remove_registry_title": "Registry {name} entfernen?",
+    "remove_registry_title": "Quelle {name} entfernen?",
     "remove_registry_text": "Bereits importierte Server bleiben bestehen.",
     "revoke_grant_title": "Freigabe für {tool} widerrufen?",
     "revoke_grant_text": "{holder} verliert dieses Tool sofort.",
@@ -348,14 +348,14 @@
     "binding_replace_title": "Bestehende Bindung ersetzen?",
     "binding_replace_text": "Der Key {key} ist bereits an {agent} gebunden. Speichern ersetzt Agent, Tools und Schreib-Budget dieser Bindung. Bisherige Tools:",
     "service_title": "{name} auf Dienst umstellen?",
-    "service_text": "Danach handeln alle Agenten mit einer Freigabe für diesen Server in Chats, Routinen und Workflows unter einer gemeinsamen Identität, der des Operators, nicht mehr als die jeweilige Person. Die Umstellung gilt für den ganzen Server und steht im Audit-Log."
+    "service_text": "Danach handeln alle Agenten mit einer Freigabe für diesen Server in Chats, Routinen und Workflows unter einer gemeinsamen Identität, der des Administrators, nicht mehr als die jeweilige Person. Die Umstellung gilt für den ganzen Server und steht im Audit-Log."
   },
   "error": {
     "servers_failed": "MCP-Server konnten nicht geladen werden.",
     "rescan_failed": "Der Scan konnte nicht laufen.",
     "auth_status_failed": "Der Autorisierungsstatus ist nicht verfügbar.",
     "config_failed": "Die Konfiguration ist nicht verfügbar.",
-    "registries_failed": "Die Registries sind nicht verfügbar.",
+    "registries_failed": "Die Quellen sind nicht verfügbar.",
     "agents_failed": "Die Agentenliste ist nicht verfügbar.",
     "grants_failed": "Die Freigaben sind nicht verfügbar.",
     "plugins_failed": "Der Plugin-Zugriff ist nicht verfügbar.",
@@ -365,8 +365,8 @@
   "error_code": {
     "multi_orchestrator_unavailable": {
       "what": "MCP-Server sind gerade nicht verfügbar, weil die Agentenlaufzeit nicht läuft.",
-      "next": "Richte den LLM-Zugang ein. Danach steht dieser Bereich wieder bereit.",
-      "action": "LLM-Zugang einrichten"
+      "next": "Richte den Modell-Zugang ein. Danach steht dieser Bereich wieder bereit.",
+      "action": "Modell-Zugang einrichten"
     },
     "blocked_host": {
       "what": "Diese Adresse ist aus Sicherheitsgründen gesperrt.",
@@ -374,7 +374,7 @@
     },
     "stdio_disabled": {
       "what": "stdio-Server sind auf dieser Installation abgeschaltet.",
-      "next": "Nutze einen Remote-Server oder setze MCP_STDIO_ENABLED=true und starte die Middleware neu."
+      "next": "Nutze einen Remote-Server oder setze MCP_STDIO_ENABLED=true und starte den Kernel neu."
     },
     "mcp_server_not_found": {
       "what": "Diesen Server gibt es nicht mehr.",
@@ -393,8 +393,8 @@
       "next": "Führe auf dem Server zuerst Discover aus."
     },
     "mcp_tool_unacked_risk": {
-      "what": "Das Urteil dieses Tools ist nicht quittiert.",
-      "next": "Quittiere das Risiko zuerst in der Tool-Liste des Servers."
+      "what": "Das Urteil dieses Tools ist nicht bestätigt.",
+      "next": "Bestätige das Risiko zuerst in der Tool-Liste des Servers."
     },
     "mcp_tool_verdict_not_found": {
       "what": "Für dieses Tool gibt es kein Urteil mehr.",
@@ -414,26 +414,26 @@
     },
     "config_env_unavailable": {
       "what": "Die Konfiguration des Servers ließ sich nicht lesen, deshalb wurde er nicht gestartet.",
-      "next": "Prüfe, ob Tresor und Datenbank erreichbar sind, und versuche es noch einmal."
+      "next": "Prüfe, ob Vault und Datenbank erreichbar sind, und versuche es noch einmal."
     },
     "delegation_confirmation_required": {
       "what": "idaria verlangt für den Wechsel auf Dienst eine Bestätigung.",
       "next": "Bestätige den Wechsel im Dialog. Kommt die Meldung wieder, lade die Seite neu."
     },
     "catalog_entry_not_found": {
-      "what": "Diesen Dienst gibt es im Katalog nicht.",
+      "what": "Diesen Dienst gibt es im Store nicht.",
       "next": "Gib die Adresse des Servers selbst ein."
     },
     "catalog_entry_not_verified": {
-      "what": "Die Metadaten des Servers passen nicht zum Katalogeintrag. idaria verbindet ihn deshalb nicht.",
+      "what": "Die Metadaten des Servers passen nicht zum Store-Eintrag. idaria verbindet ihn deshalb nicht.",
       "next": "Prüfe die Adresse beim Hersteller oder gib sie selbst ein."
     },
     "no_catalog_source": {
-      "what": "Auf dieser Instanz ist kein MCP-Katalog eingerichtet.",
+      "what": "Auf dieser Instanz ist keine MCP-Quelle eingerichtet.",
       "next": "Gib die Adresse des Servers selbst ein."
     },
     "catalog_unavailable": {
-      "what": "Der MCP-Katalog antwortet gerade nicht.",
+      "what": "Die MCP-Quelle antwortet gerade nicht.",
       "next": "Versuche es gleich noch einmal oder gib die Adresse selbst ein."
     },
     "invalid_catalog_id": {
@@ -449,20 +449,20 @@
       "next": "Entferne die Freigaben unter MCP-Server und versuche es erneut."
     },
     "mcp_server_not_from_catalog": {
-      "what": "Dieser Server stammt nicht aus dem Katalog.",
+      "what": "Dieser Server stammt nicht aus dem Store.",
       "next": "Teste ihn unter MCP-Server."
     },
     "mcp_server_endpoint_mismatch": {
-      "what": "Die Adresse des Servers weicht vom Katalogeintrag ab.",
-      "next": "Verbinde den Dienst neu aus dem Katalog."
+      "what": "Die Adresse des Servers weicht vom Store-Eintrag ab.",
+      "next": "Verbinde den Dienst neu aus dem Store."
     },
     "not_a_catalog_test_tool": {
-      "what": "Dieses Werkzeug darf der Test nicht aufrufen.",
-      "next": "Der Test nutzt nur die lesenden Werkzeuge aus dem Katalog."
+      "what": "Dieses Tool darf der Test nicht aufrufen.",
+      "next": "Der Test nutzt nur die lesenden Tools aus dem Store."
     },
     "runtime": {
       "mcp_grants_unavailable": {
-        "what": "Freigaben für MCP-Werkzeuge sind gerade nicht verfügbar.",
+        "what": "Freigaben für MCP-Tools sind gerade nicht verfügbar.",
         "next": "Versuche es gleich noch einmal."
       },
       "mcp_not_declared": {
@@ -470,12 +470,12 @@
         "next": "Prüfe, ob die installierte Version des Plugins aktuell ist."
       },
       "mcp_tool_not_declared": {
-        "what": "Das Plugin erklärt eines der Werkzeuge nicht.",
+        "what": "Das Plugin erklärt eines der Tools nicht.",
         "next": "Prüfe, ob die installierte Version des Plugins aktuell ist."
       },
       "mcp_tool_unknown": {
-        "what": "Der Server kennt eines der Werkzeuge nicht.",
-        "next": "Teste die Verbindung erneut, damit die Werkzeugliste neu gelesen wird."
+        "what": "Der Server kennt eines der Tools nicht.",
+        "next": "Teste die Verbindung erneut, damit die Tool-Liste neu gelesen wird."
       },
       "mcp_server_not_found": {
         "what": "Den Server gibt es nicht mehr.",
@@ -491,7 +491,7 @@
       },
       "mcp_grant_server_wide": {
         "what": "Das Plugin hat schon Zugriff auf den ganzen Server.",
-        "next": "Eine Freigabe mit Werkzeugliste würde ihn einschränken. Entferne erst die Freigabe für den ganzen Server unter MCP-Server, dann gib die Werkzeuge frei."
+        "next": "Eine Freigabe mit Tool-Liste würde ihn einschränken. Entferne erst die Freigabe für den ganzen Server unter MCP-Server, dann gib die Tools frei."
       },
       "grants_revision_conflict": {
         "what": "Die Freigaben des Plugins wurden inzwischen geändert.",
@@ -513,7 +513,7 @@
   },
   "situation": {
     "count": "{servers, plural, other {# Server}}, {tools, plural, one {# Tool} other {# Tools}}.",
-    "needs_ack": "{count, plural, one {Ein Tool wartet auf Quittung.} other {# Tools warten auf Quittung.}}",
+    "needs_ack": "{count, plural, one {Ein Tool wartet auf Bestätigung.} other {# Tools warten auf Bestätigung.}}",
     "needs_auth": "{count, plural, one {{name} braucht eine Autorisierung.} other {# Server brauchen eine Autorisierung.}}"
   },
   "headers": {
@@ -541,7 +541,7 @@
       "header_secret_required": "Ein neuer geheimer Header braucht einen Wert.",
       "headers_too_many": "Ein Server hat höchstens 20 Header.",
       "headers_invalid": "Die Header-Liste ließ sich nicht lesen. Lade die Seite neu und versuche es noch einmal.",
-      "headers_not_supported": "Ein stdio-Server bekommt seine Zugangsdaten als Config-Felder, nicht als Header.",
+      "headers_not_supported": "Ein stdio-Server bekommt seine Secrets als Config-Felder, nicht als Header.",
       "secrets_unavailable": "Es ist kein Vault konfiguriert, daher lassen sich keine geheimen Header speichern."
     }
   },
@@ -554,43 +554,43 @@
       "grant": "Freigeben",
       "next": "Weiter zum Workflow"
     },
-    "verified": "im Katalog geprüft",
+    "verified": "im Store geprüft",
     "not_from_vendor": "nicht vom Hersteller",
     "verdict_mismatch": "Metadaten passen nicht",
     "verdict_unavailable": "Metadaten nicht lesbar",
     "verdict_verified": "geprüft",
-    "address": "Adresse (aus dem Katalog)",
+    "address": "Adresse (aus dem Store)",
     "origin": "Herkunft",
     "sign_in": "Anmeldung",
     "auth_oauth": "per OAuth ({vendor}-Konto)",
     "auth_none": "keine",
-    "tools": "Werkzeuge",
-    "tools_value": "{total} Werkzeuge, davon {writing} schreibend",
+    "tools": "Tools",
+    "tools_value": "{total} Tools, davon {writing} schreibend",
     "nothing_connected": "Die Metadaten des Servers wurden gelesen, es wurde nichts verbunden.",
     "check": {
-      "trusted_source": "Eintrag aus dem idaria-Katalog",
+      "trusted_source": "Eintrag aus dem idaria-Store",
       "metadata_readable": "Metadaten des Servers lesbar",
       "resource_matches": "Server meldet dieselbe Adresse",
-      "issuer_matches": "Anmeldung beim erwarteten Anbieter",
+      "issuer_matches": "Anmeldung beim erwarteten Issuer",
       "pkce_s256": "Anmeldung mit PKCE (S256)",
       "client_obtainable": "idaria kann sich als Client registrieren",
       "no_auth_advertised": "Server verlangt keine Anmeldung"
     },
     "test_check": "Prüfung",
-    "test_tool": "Werkzeug",
+    "test_tool": "Tool",
     "test_result": "Ergebnis",
     "test_running": "läuft",
-    "test_list": "Werkzeuge gelesen",
-    "test_list_ok": "{count} Werkzeuge",
+    "test_list": "Tools gelesen",
+    "test_list_ok": "{count} Tools",
     "test_read": "Lesend aufrufbar",
     "test_read_ok": "antwortet",
-    "test_write": "Schreibende Werkzeuge",
-    "test_write_tools": "{count, plural, one {# Werkzeug} other {# Werkzeuge}}",
+    "test_write": "Schreibende Tools",
+    "test_write_tools": "{count, plural, one {# Tool} other {# Tools}}",
     "test_write_skipped": "nicht geprüft, schreibend",
     "test_again": "Erneut testen",
-    "test_never_writes": "Der Test ruft nur lesende Werkzeuge auf und schreibt nichts.",
+    "test_never_writes": "Der Test ruft nur lesende Tools auf und schreibt nichts.",
     "test_status": {
-      "list_failed": "Werkzeugliste nicht lesbar",
+      "list_failed": "Tool-Liste nicht lesbar",
       "call_failed": "Aufruf gescheitert",
       "auth_required": "Anmeldung nötig",
       "error": "Fehler"
@@ -599,12 +599,12 @@
     "grant_access": "Zugriff",
     "grant_state": "Stand",
     "grant_plugin": "Plugin {plugin}",
-    "grant_plugin_tools": "{count} Werkzeuge ({read} lesend, {write} schreibend)",
-    "grant_plugin_none": "Das Plugin erklärt keine Werkzeuge für diesen Dienst",
+    "grant_plugin_tools": "{count} Tools ({read} lesend, {write} schreibend)",
+    "grant_plugin_none": "Das Plugin erklärt keine Tools für diesen Dienst",
     "granted": "freigegeben",
     "proposed": "vorgeschlagen",
     "grant_agents": "Agenten",
-    "grant_agents_none": "keiner, Agenten nutzen nur die Werkzeuge des Plugins",
+    "grant_agents_none": "keiner, Agenten nutzen nur die Tools des Plugins",
     "grant_agents_open": "einzeln je Agent freigeben",
     "grant_by_agent": "unter MCP-Server",
     "grant_steps": "Workflow-Schritte direkt",
@@ -624,8 +624,8 @@
     "reserved_no_plugin_open": "Unter MCP-Server öffnen",
     "done_hint_reserved_no_plugin": "{name} ist verbunden, aber für Plugins reserviert, und kein Plugin nutzt ihn. Niemand kann den Server nutzen, bis du die Reservierung unter MCP-Server aufhebst.",
     "open_confirm_title": "{name} ohne Plugin offen lassen?",
-    "open_confirm_text": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für diese schreibenden Werkzeuge:",
-    "open_confirm_text_unknown": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für Werkzeuge, die Daten ändern. Welche das sind, ist noch nicht bekannt.",
+    "open_confirm_text": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für diese schreibenden Tools:",
+    "open_confirm_text_unknown": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für Tools, die Daten ändern. Welche das sind, ist noch nicht bekannt.",
     "open_confirm_ack": "Ich verstehe, dass Agenten und Workflows mit diesem Server auch Daten ändern können.",
     "open_confirm": "Offen lassen und weiter",
     "back": "Zurück",
@@ -637,7 +637,7 @@
     "finish": "Fertig",
     "card_title": "{name} · offizieller MCP-Server",
     "card_title_registry": "{name} · MCP-Server",
-    "card_meta": "Anmeldung {auth} · {tools} Werkzeuge, davon {writing} schreibend",
+    "card_meta": "Anmeldung {auth} · {tools} Tools, davon {writing} schreibend",
     "card_found": "Gefunden über das Wort „{query}“ in deiner Nachricht. Es wurde nichts verbunden.",
     "card_connect": "{name} verbinden",
     "card_other": "Andere Adresse eingeben",
@@ -655,23 +655,23 @@
     "recommend_body": "Workflows laufen ohne angemeldete Person. Mit einer gemeinsamen Anmeldung lesen sie {name} über das eine Konto, mit dem du dich gleich anmeldest.",
     "recommend_action": "Eine Anmeldung für alle einrichten",
     "delegation_service_explained": "Eine Anmeldung für alle: Jeder Workflow und jeder Aufruf nutzt das Konto, mit dem du dich hier anmeldest.",
-    "delegation_per_user_explained": "Pro Benutzer: Jede Person meldet sich selbst an. Workflows ohne angemeldete Person können {name} dann nicht nutzen.",
+    "delegation_per_user_explained": "Pro Nutzer: Jede Person meldet sich selbst an. Workflows ohne angemeldete Person können {name} dann nicht nutzen.",
     "auth_pending": "Noch nicht angemeldet. Wurde die Anmeldung abgebrochen, starte sie hier erneut.",
     "meta_auth": "angemeldet",
     "meta_auth_as": "angemeldet als {who}",
     "meta_auth_shared": "eine Anmeldung für alle",
-    "meta_test": "{tools} Werkzeuge gefunden, {calls} Testaufrufe ok",
-    "meta_grant": "{count} Werkzeuge nur für das Plugin",
+    "meta_test": "{tools} Tools gefunden, {calls} Testaufrufe ok",
+    "meta_grant": "{count} Tools nur für das Plugin",
     "wizard_title_generic": "Dienst verbinden",
-    "manual_notice_title": "Dieser Dienst steht nicht im Katalog",
-    "manual_notice_body": "idaria verbindet ihn trotzdem, kann aber nicht bestätigen, dass die Adresse zum Hersteller gehört, und ihn nicht allein einem Plugin vorbehalten. Wer eine Freigabe für den Server bekommt, auch ein Agent, kann alle seine Werkzeuge nutzen. Gib deshalb nur frei, was du brauchst.",
+    "manual_notice_title": "Dieser Dienst steht nicht im Store",
+    "manual_notice_body": "idaria verbindet ihn trotzdem, kann aber nicht bestätigen, dass die Adresse zum Hersteller gehört, und ihn nicht allein einem Plugin vorbehalten. Wer eine Freigabe für den Server bekommt, auch ein Agent, kann alle seine Tools nutzen. Gib deshalb nur frei, was du brauchst.",
     "manual_address": "Adresse des Servers",
     "manual_address_from_plugin": "Vorgeschlagen vom Plugin {plugin}. Prüfe, dass sie stimmt.",
     "manual_address_invalid": "Eine vollständige Adresse mit https:// angeben.",
     "manual_next": "Danach meldest du dich an, testest die Verbindung und gibst den Server frei.",
     "meta_manual": "von Hand, nicht geprüft",
-    "done_hint_manual": "{name} ist verbunden und dem Plugin freigegeben. Weil der Dienst nicht im Katalog steht, ist er nicht allein für das Plugin reserviert; die Einstellung des Plugins bleibt leer.",
-    "meta_grant_manual": "{count} Werkzeuge für das Plugin, nicht reserviert",
+    "done_hint_manual": "{name} ist verbunden und dem Plugin freigegeben. Weil der Dienst nicht im Store steht, ist er nicht allein für das Plugin reserviert; die Einstellung des Plugins bleibt leer.",
+    "meta_grant_manual": "{count} Tools für das Plugin, nicht reserviert",
     "tool_reading": "lesend",
     "tool_writing": "schreibend",
     "use_existing": "Mit {name} weiter",
@@ -679,8 +679,8 @@
     "manual_existing": "Unter dieser Adresse ist schon der Server {name} verbunden. idaria nutzt ihn, statt einen zweiten anzulegen.",
     "manual_lookup_failed": "Die Plugins ließen sich nicht lesen, deshalb ist nichts vorausgefüllt.",
     "manual_lookup_failed_next": "Gib Name und Adresse selbst ein.",
-    "verify_failed_next": "Versuche es erneut. Ohne Prüfung durch den Katalog verbindet idaria den Dienst nicht.",
-    "verify_mismatch_title": "Die Metadaten des Servers passen nicht zum Katalogeintrag",
+    "verify_failed_next": "Versuche es erneut. Ohne Prüfung durch den Store verbindet idaria den Dienst nicht.",
+    "verify_mismatch_title": "Die Metadaten des Servers passen nicht zum Store-Eintrag",
     "verify_mismatch_body": "idaria verbindet den Dienst deshalb nicht, auch nicht über eine selbst eingegebene Adresse. Prüfe die Adresse beim Hersteller und versuche es später erneut.",
     "verify_unavailable_title": "Die Metadaten des Servers sind gerade nicht lesbar",
     "verify_unavailable_body": "Ohne sie kann idaria nicht bestätigen, dass der Server zum Hersteller gehört. Versuche es gleich noch einmal.",
@@ -692,12 +692,12 @@
     "done_hint_kept": "{name} ist verbunden und dem Plugin freigegeben. Die Einstellung des Plugins nennt weiter den bisherigen Server.",
     "write_failed": {
       "plugin_only": "Reservierung für Plugins nicht gespeichert",
-      "tools": "Werkzeug-Freigabe nicht gespeichert",
+      "tools": "Tool-Freigabe nicht gespeichert",
       "setting": "Einstellung des Plugins nicht gespeichert"
     },
     "write_saved": {
       "plugin_only": "Server ist jetzt nur für Plugins freigegeben",
-      "tools_running": "{count, plural, one {# Werkzeug dem Plugin freigegeben} other {# Werkzeuge dem Plugin freigegeben}}, das Plugin läuft damit",
+      "tools_running": "{count, plural, one {# Tool dem Plugin freigegeben} other {# Tools dem Plugin freigegeben}}, das Plugin läuft damit",
       "tools_errored": "Freigabe gespeichert, aber das Plugin startete danach nicht",
       "tools_restart_pending": "Freigabe gespeichert, sie wirkt nach dem nächsten Neustart",
       "tools_inactive": "Freigabe gespeichert, das Plugin ist nicht aktiv",
@@ -714,6 +714,6 @@
     "sources_unavailable": "Nicht erreichbar: {sources}. Ein Treffer von dort kann fehlen.",
     "link_server_missing": "Diesen Server gibt es nicht",
     "link_server_missing_next": "Der Link nennt den Server {id}, er ist hier nicht verbunden. Vielleicht wurde er entfernt.",
-    "no_plugin_stays_open": "Der Katalog nennt für diesen Dienst kein Plugin, darum bleibt der Server für Agenten offen. Wer ihn nutzen darf, legst du unter MCP-Server fest."
+    "no_plugin_stays_open": "Der Store nennt für diesen Dienst kein Plugin, darum bleibt der Server für Agenten offen. Wer ihn nutzen darf, legst du unter MCP-Server fest."
   }
 }

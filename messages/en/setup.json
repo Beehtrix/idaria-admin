@@ -1,7 +1,7 @@
 {
   "eyebrow": "First setup · once per installation",
-  "title": "First admin",
-  "intro": "Create the account you manage idaria with. You do not need an LLM key for this, you connect it afterwards under LLM access.",
+  "title": "First administrator",
+  "intro": "Create the account you manage idaria with. You do not need a model API key for this, you connect it afterwards under Model access.",
   "loading": "Loading first setup",
   "label": {
     "token": "Setup token",
@@ -11,18 +11,18 @@
     "repeat": "Repeat"
   },
   "hint": {
-    "token": "Printed to the middleware log at startup, or set in <code>ADMIN_SETUP_TOKEN</code>."
+    "token": "Printed to the kernel log at startup, or set in <code>ADMIN_SETUP_TOKEN</code>."
   },
   "button": {
-    "submit": "Create admin and sign in",
+    "submit": "Create administrator and sign in",
     "to_login": "To sign-in"
   },
   "error": {
     "title": "The account was not created.",
     "mismatch": "Does not match",
-    "token_invalid": "The setup token is missing or wrong. Copy it from the middleware log and try again.",
+    "token_invalid": "The setup token is missing or wrong. Copy it from the kernel log and try again.",
     "in_progress": "Another setup is running. Wait a moment and try again.",
-    "disabled": "First setup is not available for this server start. Restart the middleware, then reload this page.",
+    "disabled": "First setup is not available for this server start. Restart the kernel, then reload this page.",
     "locked": "First setup is already done, another account was created.",
     "busy": "The server is busy right now. Try again in a moment.",
     "rejected": "The server rejected the email or password. Check the address and the password.",

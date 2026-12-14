@@ -9,23 +9,23 @@
   "faq": {
     "invalid_key": {
       "question": "Mein API-Key wird als ungültig gemeldet",
-      "answer": "Ein hinterlegter Key ist noch kein funktionierender Key. Öffne den LLM-Zugang, teste den Key und prüf ihn in der Konsole des Anbieters. Ein abgelaufener oder widerrufener Key sieht bis zum Test genauso aus.",
-      "action": "LLM-Zugang öffnen"
+      "answer": "Ein hinterlegter Key ist noch kein funktionierender Key. Öffne den Modell-Zugang, teste den Key und prüf ihn in der Konsole des Providers. Ein abgelaufener oder widerrufener Key sieht bis zum Test genauso aus.",
+      "action": "Modell-Zugang öffnen"
     },
     "plugin_needs_config": {
       "question": "Ein Plugin meldet, dass es Konfiguration braucht",
-      "answer": "Das Plugin ist installiert, aber mindestens ein Pflichtfeld hat keinen Wert. Öffne das Plugin und fülle die Felder aus. Geheimnisse wollen nie ein Konto-Passwort, sondern einen technischen Key aus der Konsole des Anbieters.",
+      "answer": "Das Plugin ist installiert, aber mindestens ein Pflichtfeld hat keinen Wert. Öffne das Plugin und fülle die Felder aus. Secrets wollen nie ein Konto-Passwort, sondern einen technischen Key aus der Konsole des jeweiligen Dienstes.",
       "action": "Plugins öffnen"
     },
     "cli_not_installed": {
       "question": "Eine Abo-CLI wird als nicht installiert angezeigt",
-      "answer": "Die CLI muss auf dem Server installiert sein, der idaria betreibt, nicht auf deinem Laptop. Unter LLM-Zugang steht der genaue Befehl, danach erneut prüfen.",
-      "action": "LLM-Zugang öffnen"
+      "answer": "Die CLI muss auf dem Server installiert sein, der idaria betreibt, nicht auf deinem Laptop. Unter Modell-Zugang steht der genaue Befehl, danach erneut prüfen.",
+      "action": "Modell-Zugang öffnen"
     },
     "no_models": {
-      "question": "Für einen Anbieter erscheinen keine Modelle",
-      "answer": "Modelle kommen vom Anbieter-Plugin. Ist die Liste leer, ist das Plugin nicht aktiv. Prüf den LLM-Zugang und den Status des Plugins.",
-      "action": "LLM-Zugang öffnen"
+      "question": "Für einen Provider erscheinen keine Modelle",
+      "answer": "Modelle kommen vom Modell-Plugin. Ist die Liste leer, ist das Plugin nicht aktiv. Prüf den Modell-Zugang und den Status des Plugins.",
+      "action": "Modell-Zugang öffnen"
     }
   },
   "link": {

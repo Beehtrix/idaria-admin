@@ -2,21 +2,21 @@
   "page": {
     "section": "Zugang",
     "title": "Verzeichnis",
-    "description": "Kolleginnen und Kollegen deines Microsoft-Entra-Mandanten, gelesen über das Teams-Plugin. Sie sind keine Konten und können sich hier nicht anmelden. Ihre Kanal-Konten und persönlichen MCP-Verbindungen hängen an ihnen und gehen mit ihnen, wenn sie den Mandanten verlassen."
+    "description": "Kolleginnen und Kollegen deines Microsoft-Entra-Tenants, gelesen über das Teams-Plugin. Sie sind keine Konten und können sich hier nicht anmelden. Ihre Kanal-Konten und persönlichen MCP-Verbindungen hängen an ihnen und gehen mit ihnen, wenn sie den Tenant verlassen."
   },
   "situation": {
     "count": "{count, plural, one {# Person} other {# Personen}} im Verzeichnis."
   },
   "sources": {
-    "title": "Mandanten",
+    "title": "Tenants",
     "loading": "Wird geladen",
     "none": "Noch kein Verzeichnis. Ein aktives Teams-Plugin mit der Berechtigung User.Read.All stellt es bereit.",
-    "tenant": "Entra-Mandant",
+    "tenant": "Entra-Tenant",
     "running": "Synchronisiert",
     "last_sync": "Zuletzt synchronisiert {at}",
     "never_synced": "Noch nicht synchronisiert",
     "last_error": "Letzte Synchronisierung fehlgeschlagen: {error}",
-    "not_registered": "Kein aktives Plugin liest diesen Mandanten.",
+    "not_registered": "Kein aktives Plugin liest diesen Tenant.",
     "sync_now": "Jetzt synchronisieren"
   },
   "filter": {

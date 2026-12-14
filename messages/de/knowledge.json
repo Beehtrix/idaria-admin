@@ -9,11 +9,11 @@
     "reference": "reference"
   },
   "session": {
-    "expired": "Deine Sitzung ist abgelaufen.",
+    "expired": "Deine Anmeldung ist abgelaufen.",
     "expired_todo": "Melde dich neu an. Danach kommst du hierher zurück.",
     "sign_in": "Neu anmelden",
     "forbidden": "Für diesen Bereich fehlt dir die Berechtigung.",
-    "forbidden_todo": "Prüfe dein Konto oder frage eine Person mit Admin-Zugang."
+    "forbidden_todo": "Prüfe dein Konto oder frage eine Person mit Administrator-Zugang."
   },
   "time": {
     "now": "gerade eben",

@@ -2,12 +2,12 @@
   "setup": {
     "eyebrow": "First start",
     "title_no_access": "No agent is running yet",
-    "body_no_access": "Agents and their channel routing appear here once the agent runtime runs. It needs an LLM access: add an API key or connect an existing Claude/Codex subscription under LLM access, then assign the agent runtime to that access.",
+    "body_no_access": "Agents and their channel routing appear here once the agent runtime runs. It needs a model access: add an API key or connect an existing Claude/Codex subscription under model access, then assign the agent runtime to that access.",
     "title_no_assignment": "Agent runtime not assigned yet",
-    "body_no_assignment": "An LLM access exists, but the agent runtime is not yet assigned to a provider that has access. Under LLM access, in Assignment, pick the connected provider for the agent runtime. The agents appear here afterwards, without a restart.",
+    "body_no_assignment": "A model access exists, but the agent runtime is not yet assigned to a provider that has access. Under model access, in Assignment, pick the connected provider for the agent runtime. The agents appear here afterwards, without a restart.",
     "title_unknown": "Agent runtime is not running",
-    "body_unknown": "Access and assignment are set, but the agent runtime is still not running. Check the stored access under LLM access.",
-    "cta": "Open LLM access",
+    "body_unknown": "Access and assignment are set, but the agent runtime is still not running. Check the stored access under model access.",
+    "cta": "Open model access",
     "cta_no_assignment": "Open assignment"
   },
   "detail_error": {
@@ -22,8 +22,8 @@
     "multi_orchestrator_unavailable": "The agent runtime is not available.",
     "not_found": "This agent does not exist anymore, reload the page.",
     "plugin_not_assigned": "This plugin is not assigned to the agent anymore, reload the page.",
-    "default_agent_base_only": "This agent is the instance-wide default and uses the base modules only. Give plugins and capabilities to another agent.",
-    "model_policy_unavailable": "The model catalogue is not available right now, the policy cannot be validated. Try again in a moment.",
+    "default_agent_base_only": "This agent is the instance-wide default and uses the base set only. Give plugins and capabilities to another agent.",
+    "model_policy_unavailable": "The model list is not available right now, the policy cannot be validated. Try again in a moment.",
     "unknown": "Request failed: {detail}",
     "invalid_confirm_token": "The confirmation was invalid. Nothing was written; try again."
   },
@@ -41,7 +41,7 @@
     "badge_config": "Config",
     "badge_secret_title": "Secret, encrypted in the agent's own vault",
     "badge_config_title": "Config, non-sensitive value in the instance configuration",
-    "no_password_warning": "No account password belongs here. What is expected is a technical key from the provider console.",
+    "no_password_warning": "No account password belongs here. What is expected is an API key from the system's console.",
     "status_overridden": "overrides the store configuration",
     "status_from_store": "from the store configuration",
     "status_from_store_with_default": "from the store configuration · default: {default}",
@@ -75,7 +75,7 @@
     "unassign_confirm": "Revoke all",
     "cancel": "Cancel",
     "delegation": {
-      "label": "Identity delegation",
+      "label": "Sign-in as the user",
       "mode_service": "Service",
       "mode_per_user": "per user",
       "scope_hint": "Server-wide setting, it applies to every agent using this server, not just this one.",
@@ -84,7 +84,7 @@
     },
     "errors": {
       "config_validation": "The scan gate rejected the change, a selected tool is blocked or not scanned yet.",
-      "invalid_delegation": "The server rejected the delegation mode.",
+      "invalid_delegation": "The server rejected the mode for sign-in as the user.",
       "invalid_grant": "The server rejected the grant request.",
       "mcp_server_not_found": "This MCP server does not exist anymore, reload the page.",
       "multi_orchestrator_unavailable": "The agent runtime is not available.",
@@ -97,7 +97,7 @@
   },
   "grant": {
     "heading": "Tool grants",
-    "hint": "Read-only view of the tools this agent may call and the MCP servers its plugins were granted. Manage grants on the MCP admin page.",
+    "hint": "Read-only view of the tools this agent may call and the MCP servers its plugins were granted. Manage grants on the MCP administration page.",
     "loading": "Loading grants…",
     "refresh": "Refresh",
     "empty": "This agent holds no tool grants yet.",
@@ -166,7 +166,7 @@
     "unchanged": "No unsaved change."
   },
   "peer": {
-    "heading": "Agent-to-agent conversation",
+    "heading": "Agent discussions",
     "hint": "Whether this agent may hold a topic discussion with other agents, and in which chats. Both switches must be on: the agent's own, and one per chat. Every participant posts under its own bot; a flip here stops a running discussion at this agent's next turn.",
     "loading": "Loading the peer settings…",
     "state_unknown": "Current: unknown",
@@ -199,7 +199,7 @@
     "chat_partners_none": "No other bot present, a discussion needs a second one.",
     "chat_not_present": "The bot is not (or no longer) in this chat; the row has no effect.",
     "chat_members": "Participants: {members}",
-    "switch_label": "Allow agent-to-agent conversations",
+    "switch_label": "Allow agent discussions",
     "table_chat": "Chat",
     "table_partners": "Partners",
     "table_state": "Enabled",
@@ -209,7 +209,7 @@
   },
   "context_memory": {
     "heading": "Chat-context memory",
-    "hint": "Controls whether this agent keeps one shared memory tree or a separate tree per chat context (team, channel, direct message). Agents start with “Shared by the people present”. Off is only for agents meant to be shared by everyone, and not available while the agent holds capability grants.",
+    "hint": "Controls whether this agent keeps one shared memory tree or a separate tree per chat context (Teams team, channel, direct message). Agents start with “Shared by the people present”. Off is only for agents meant to be shared by everyone, and not available while the agent holds capability grants.",
     "loading": "Loading the memory setting…",
     "state_summary": "Current: {mode}",
     "state_unknown": "Current: unknown",
@@ -217,9 +217,9 @@
     "saving": "Saving",
     "unchanged": "No unsaved change.",
     "semantics_heading": "Read this before switching it on",
-    "semantics_team": "A turn from a team context writes into its own tier and into the shared team tier, that is the tier teammates read each other in.",
-    "semantics_agent": "The agent's own memory stays readable but becomes read-only for context turns, so “remember this globally” can no longer carry knowledge from one team to another.",
-    "semantics_api": "Turns from the API carry no chat context, so they only ever reach the private memory of the agent itself, never a team or channel tree.",
+    "semantics_team": "A turn from the context of a Teams team writes into its own tier and into the shared tier of that Teams team, that is the tier teammates read each other in.",
+    "semantics_agent": "The agent's own memory stays readable but becomes read-only for context turns, so “remember this globally” can no longer carry knowledge from one Teams team to another.",
+    "semantics_api": "Turns from the API carry no chat context, so they only ever reach the private memory of the agent itself, never a Teams team or channel tree.",
     "semantics_members": "With “Shared by the people present”, a group only gets knowledge when the channel reports its complete member list; otherwise it gets none, so nobody can read what was never theirs.",
     "acknowledge": "I understand how memory will be split for this agent.",
     "modes": {
@@ -245,16 +245,16 @@
   "teams_install": {
     "heading": "Teams assignment",
     "hint": "Which Microsoft Teams team this agent's app is installed in, and whether the tenant has consented to the permissions the install needs.",
-    "loading": "Loading the team assignment…",
+    "loading": "Loading the Teams assignment…",
     "refresh": "Refresh",
-    "no_identity": "This agent has no Teams identity yet. Create one in the Teams identity section before assigning it to a team.",
+    "no_identity": "This agent has no Teams identity yet. Create one in the Teams identity section before assigning it to a Teams team.",
     "installed_heading": "Installed in",
-    "installed_empty": "This agent's app is not installed in any team yet.",
+    "installed_empty": "This agent's app is not installed in any Teams team yet.",
     "app_id_label": "Teams app: {appId}",
     "app_id_none": "not uploaded yet",
     "installed_at": "recorded {date}",
     "installed_at_unknown": "no timestamp recorded",
-    "pending_hint": "A provisioning run is targeting team {teamId}. It counts as an install once the chain reaches the install step.",
+    "pending_hint": "A provisioning run is targeting Teams team {teamId}. It counts as an install once the chain reaches the install step.",
     "consent_heading": "Admin consent",
     "consent_status": {
       "granted": "granted",
@@ -268,76 +268,76 @@
       "none": "Nothing has been observed yet that would prove consent either way."
     },
     "consent_pointer": "The Teams identity section above explains what to do about it.",
-    "install_heading": "Install into a team",
-    "field_team_id": "Team ID",
-    "field_team_id_hint": "The Microsoft Teams group id of the target team.",
+    "install_heading": "Install into a Teams team",
+    "field_team_id": "Teams team ID",
+    "field_team_id_hint": "The Microsoft Teams group id of the target Teams team.",
     "install": "Install",
     "install_busy": "Installing",
-    "install_started": "Installing into team {teamId}, the provisioning run continues in the background.",
-    "already_installed": "Already installed in team {teamId}; nothing to do.",
+    "install_started": "Installing into Teams team {teamId}, the provisioning run continues in the background.",
+    "already_installed": "Already installed in Teams team {teamId}; nothing to do.",
     "provisioner_missing": "The Teams provisioner capability is missing, so no install can be started right now.",
     "uninstall": "Uninstall",
     "uninstall_busy": "Uninstalling",
-    "uninstall_title": "Remove the app from this team?",
-    "uninstall_body": "The agent's app is removed from team {teamId} and stops answering there.",
-    "uninstall_body_named": "The agent's app is removed from the team “{teamName}” ({teamId}) and stops answering there.",
-    "team_name_unresolved": "Name not resolved, the M365 connector cannot provide it right now.",
+    "uninstall_title": "Remove the app from this Teams team?",
+    "uninstall_body": "The agent's app is removed from Teams team {teamId} and stops answering there.",
+    "uninstall_body_named": "The agent's app is removed from the Teams team “{teamName}” ({teamId}) and stops answering there.",
+    "team_name_unresolved": "Name not resolved, the M365 integration cannot provide it right now.",
     "uninstall_confirm": "Remove",
-    "uninstall_already_absent": "The app was not installed in team {teamId}, the assignment has been cleared.",
-    "uninstalled": "Removed the app from team {teamId}.",
+    "uninstall_already_absent": "The app was not installed in Teams team {teamId}, the assignment has been cleared.",
+    "uninstalled": "Removed the app from Teams team {teamId}.",
     "cancel": "Cancel",
     "unsupported": {
-      "install": "Installing into a team is not available in this deployment.",
-      "uninstall": "Removing the app from a team needs Microsoft 365 connector 0.4.0 or newer. The connector installed here is older and publishes no uninstall, upgrade the plugin, or have a Teams administrator remove the app manually.",
-      "enumerate": "The connector cannot list installs, so this view reports what the provisioning record proves rather than what Teams currently holds.",
-      "multi_team": "One agent is tracked in one team. Assigning a second team would leave the first install untracked, so it is refused.",
-      "chat_install": "Installing into a chat needs the Microsoft 365 connector 0.7.0 or newer. The connector installed here is older, update the plugin, or choose a team as the target.",
-      "chat_uninstall": "Removing the app from a chat needs the Microsoft 365 connector 0.7.0 or newer. The connector installed here is older, update the plugin, or remove the app inside the chat manually."
+      "install": "Installing into a Teams team is not available on this instance.",
+      "uninstall": "Removing the app from a Teams team needs Microsoft 365 integration 0.4.0 or newer. The integration installed here is older and publishes no uninstall, upgrade the plugin, or have a Teams administrator remove the app manually.",
+      "enumerate": "The integration cannot list installs, so this view reports what the provisioning record proves rather than what Teams currently holds.",
+      "multi_team": "One agent is tracked in one Teams team. Assigning a second Teams team would leave the first install untracked, so it is refused.",
+      "chat_install": "Installing into a chat needs the Microsoft 365 integration 0.7.0 or newer. The integration installed here is older, update the plugin, or choose a Teams team as the target.",
+      "chat_uninstall": "Removing the app from a chat needs the Microsoft 365 integration 0.7.0 or newer. The integration installed here is older, update the plugin, or remove the app inside the chat manually."
     },
     "unsupported_technical": "Server reason: {detail}",
     "notice": {
-      "teams_identity_unavailable": "Teams provisioning is not wired in this deployment, the identity store and job runner register once a database is configured and the agent runtime has started.",
-      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install and activate the Microsoft 365 connector plugin (0.3.1 or newer), then reload this page."
+      "teams_identity_unavailable": "Teams provisioning is not wired on this instance, the identity store and job runner register once a database is configured and the agent runtime has started.",
+      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install and activate the Microsoft 365 integration plugin (0.3.1 or newer), then reload this page."
     },
     "errors": {
       "invalid_body": "The server rejected the request payload.",
       "invalid_slug": "This agent slug is not valid.",
       "multi_orchestrator_unavailable": "The agent runtime is not available.",
       "not_found": "This agent does not exist anymore, reload the page.",
-      "team_install_conflict": "This agent is already assigned to another team. Remove that assignment first, one agent is tracked in one team.",
-      "team_install_not_found": "There is no recorded install in this team, reload the page to see what can be removed.",
+      "team_install_conflict": "This agent is already assigned to another Teams team. Remove that assignment first, one agent is tracked in one Teams team.",
+      "team_install_not_found": "There is no recorded install in this Teams team, reload the page to see what can be removed.",
       "teams_app_id_missing": "This agent is recorded as installed but carries no Teams app id, so the install cannot be addressed. Run provisioning again.",
       "teams_identity_not_found": "This agent has no Teams identity yet.",
-      "teams_identity_unavailable": "Teams provisioning is not wired in this deployment.",
-      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install the Microsoft 365 connector plugin.",
+      "teams_identity_unavailable": "Teams provisioning is not wired on this instance.",
+      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install the Microsoft 365 integration plugin.",
       "teams_provisioning_running": "A provisioning run is still in flight for this agent. Wait for it to finish, then try again.",
-      "teams_uninstall_unsupported": "The Microsoft 365 connector installed here is too old to remove an app from a team. Upgrade it to 0.4.0 or newer, or have a Teams administrator remove the app manually.",
-      "unknown": "The team assignment request failed: {detail}",
-      "teams_target_is_channel": "That is a channel id. A channel is not an install target, use the team's group id, or a group chat id.",
-      "teams_target_ambiguous": "Those 32 hex characters are ambiguous, they can be a team id without its dashes, or the stem of a group chat id. Say which one you mean.",
+      "teams_uninstall_unsupported": "The Microsoft 365 integration installed here is too old to remove an app from a Teams team. Upgrade it to 0.4.0 or newer, or have a Teams administrator remove the app manually.",
+      "unknown": "The Teams assignment request failed: {detail}",
+      "teams_target_is_channel": "That is a channel id. A channel is not an install target, use the Teams team's group id, or a group chat id.",
+      "teams_target_ambiguous": "Those 32 hex characters are ambiguous, they can be a Teams team id without its dashes, or the stem of a group chat id. Say which one you mean.",
       "teams_target_unrecognised": "This is not a Teams install target.",
-      "teams_chat_install_unsupported": "The Microsoft 365 connector installed here is too old to install an app into a chat. Update it to 0.7.0 or newer, or choose a team."
+      "teams_chat_install_unsupported": "The Microsoft 365 integration installed here is too old to install an app into a chat. Update it to 0.7.0 or newer, or choose a Teams team."
     },
-    "pending_stopped_hint": "Team {teamId} is the recorded target, but no provisioning run is active, the chain stopped before the install step. See the Teams identity section above for the recorded error.",
+    "pending_stopped_hint": "Teams team {teamId} is the recorded target, but no provisioning run is active, the chain stopped before the install step. See the Teams identity section above for the recorded error.",
     "target_heading": "Choose a target",
     "field_target": "Target ID",
-    "field_target_hint": "A team or a chat. Team: the group id from “Get link to team”. Group chat: the full id in the form 19:…@thread.v2, older chats end in 19:…@thread.skype and are just as valid.",
+    "field_target_hint": "A Teams team or a chat. Teams team: the group id from “Get link to team”. Group chat: the full id in the form 19:…@thread.v2, older chats end in 19:…@thread.skype and are just as valid.",
     "target_kind": {
-      "team": "Team",
+      "team": "Teams team",
       "group_chat": "Group chat",
       "one_on_one_chat": "One-to-one chat"
     },
     "target_kind_label": "Detected as: {kind}",
     "target_kind_from_list_label": "From the list: {kind}",
-    "target_examples": "Examples, team: {team} · group chat: {groupChat} · older group chat: {legacyGroupChat}",
-    "target_channel": "That is a channel id, not an install target. Teams installs an app into a team or into a chat, never into a single channel. Use the group id of the team the channel belongs to, or a group chat id (19:…@thread.v2).",
-    "target_ambiguous": "32 hex characters with no context, this can be a team group id without its dashes, or the stem of a group chat id. Nothing is guessed here: pick which one you mean.",
-    "target_ambiguous_use_team": "Use as team",
+    "target_examples": "Examples, Teams team: {team} · group chat: {groupChat} · older group chat: {legacyGroupChat}",
+    "target_channel": "That is a channel id, not an install target. Teams installs an app into a Teams team or into a chat, never into a single channel. Use the group id of the Teams team the channel belongs to, or a group chat id (19:…@thread.v2).",
+    "target_ambiguous": "32 hex characters with no context, this can be a Teams team group id without its dashes, or the stem of a group chat id. Nothing is guessed here: pick which one you mean.",
+    "target_ambiguous_use_team": "Use as Teams team",
     "target_ambiguous_use_chat": "Use as group chat",
-    "target_unrecognised": "This is not a Teams install target. Expected a team group id, a group chat id (19:…@thread.v2, or 19:…@thread.skype for an older chat) or a one-to-one chat id (19:…@unq.gbl.spaces).",
-    "chat_install_unsupported": "Installing into a chat needs the Microsoft 365 connector 0.7.0 or newer. The connector installed here is older, update the plugin, or choose a team as the target.",
+    "target_unrecognised": "This is not a Teams install target. Expected a Teams team group id, a group chat id (19:…@thread.v2, or 19:…@thread.skype for an older chat) or a one-to-one chat id (19:…@unq.gbl.spaces).",
+    "chat_install_unsupported": "Installing into a chat needs the Microsoft 365 integration 0.7.0 or newer. The integration installed here is older, update the plugin, or choose a Teams team as the target.",
     "pending_hint_typed": "A provisioning run targets {kind} {teamId}. It only counts as installed once the chain reaches the install step.",
-    "chat_name_unavailable": "The connector provides no name for chats, the id is shown instead."
+    "chat_name_unavailable": "The integration provides no name for chats, the id is shown instead."
   },
   "identity": {
     "heading": "Identity",
@@ -378,7 +378,7 @@
       "queued": "Republishing the Teams package.",
       "not_needed": "Nothing changed, so there is nothing to publish.",
       "no_installed_app": "Saved. This agent has no installed Teams app yet, so nothing was published.",
-      "provisioner_unavailable": "Saved. The M365 connector is not installed right now, so the Teams package could not be republished."
+      "provisioner_unavailable": "Saved. The M365 integration is not installed right now, so the Teams package could not be republished."
     },
     "revision": "Revision {revision}",
     "tabs": {
@@ -388,18 +388,18 @@
       "prompt": "Prompt"
     },
     "prompt": {
-      "hint": "This is the agent's own part of its system prompt, assembled from its behaviour, character axes, limits and anti-flattery guard. In a turn, two blocks can come before it: the conversation's earlier context, and the Quality Guard plugin's rules for whatever this agent does not set itself.",
-      "hint_with_family": "This is the agent's own part of its system prompt. The character axes are computed against the {family} model family's own default, so only deviations from it are written at all. In a turn, two blocks can come before it: the conversation's earlier context, and the Quality Guard plugin's rules for whatever this agent does not set itself.",
+      "hint": "This is the agent's own part of its system prompt, assembled from its behaviour, character axes, limits and anti-flattery guard. In a turn, two blocks can come before it: the chat's earlier context, and the Quality Guard plugin's rules for whatever this agent does not set itself.",
+      "hint_with_family": "This is the agent's own part of its system prompt. The character axes are computed against the {family} model family's own default, so only deviations from it are written at all. In a turn, two blocks can come before it: the chat's earlier context, and the Quality Guard plugin's rules for whatever this agent does not set itself.",
       "stale": "Unsaved changes are not in here yet, save to see them.",
       "empty": "Nothing set yet. This agent uses the platform-wide default text."
     },
     "dropped_presets": "The server does not know these boundary presets: {ids}",
     "persona": {
       "template": {
-        "heading": "Archetype",
-        "none": "No archetype picked, every axis sits at neutral.",
-        "active": "Archetype: {name}",
-        "choose": "Pick an archetype",
+        "heading": "Template",
+        "none": "No template picked, every axis sits at neutral.",
+        "active": "Template: {name}",
+        "choose": "Pick a template",
         "clear": "Detach"
       },
       "culture": {
@@ -446,15 +446,15 @@
   },
   "teams_identity": {
     "heading": "Teams identity",
-    "hint": "Give this agent its own Teams bot identity: a bot slug, a display name and an optional target team. Provisioning registers the Entra app, creates the bot, builds and uploads the Teams app package, and installs it.",
+    "hint": "Give this agent its own Teams bot identity: a bot slug, a display name and an optional target Teams team. Provisioning registers the Entra app, creates the bot, builds and uploads the Teams app package, and installs it.",
     "loading": "Loading the Teams identity…",
     "refresh": "Refresh",
-    "create_hint": "The bot slug and the display name are optional, omit them and the server derives both from the agent. The target team is required: provisioning installs the app into it.",
+    "create_hint": "The bot slug and the display name are optional, omit them and the server derives both from the agent. The target Teams team is required: provisioning installs the app into it.",
     "field_bot_slug": "Bot slug",
     "field_bot_slug_hint": "Lowercase letters, digits and dashes. Must be unique across agents.",
     "field_display_name": "Display name",
     "field_display_name_hint": "The name people see in Teams.",
-    "field_team_id": "Target team ID",
+    "field_team_id": "Target Teams team ID",
     "field_team_id_hint": "Required. The Teams team (group) id the app is installed into.",
     "submit": "Start provisioning",
     "submit_busy": "Starting",
@@ -493,7 +493,7 @@
         "unchanged": "the Teams plugin entry was already correct",
         "config_sync_failed": "the entry could not be written, the identity stays valid and the block can be pasted by hand",
         "consent_missing": "admin consent is missing",
-        "arm_not_configured": "Azure setup fields on the M365 connector are missing",
+        "arm_not_configured": "Azure setup fields on the M365 integration are missing",
         "bot_handle_unavailable": "the bot name is already taken globally",
         "error": "error",
         "retries_exhausted": "retries exhausted, the progress reached is kept",
@@ -502,7 +502,7 @@
         "delegated_upload": "Catalogue upload via this tenant's Teams sign-in",
         "delegated_token_refreshed": "Access token renewed automatically",
         "delegated_sign_in_required": "Waiting for the Teams sign-in",
-        "delegated_consent_required": "Waiting for an admin to consent",
+        "delegated_consent_required": "Waiting for an administrator to consent",
         "delegated_token_expired": "Sign-in expired",
         "device_code_flow_failed": "Sign-in flow refused"
       }
@@ -530,8 +530,8 @@
       "failed": "failed"
     },
     "notice": {
-      "teams_identity_unavailable": "Teams identity provisioning is not wired in this deployment, the identity store and job runner register once a database is configured and the agent runtime has started.",
-      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install and activate the Microsoft 365 connector plugin (0.3.1 or newer), then reload this page."
+      "teams_identity_unavailable": "Teams identity provisioning is not wired on this instance, the identity store and job runner register once a database is configured and the agent runtime has started.",
+      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install and activate the Microsoft 365 integration plugin (0.3.1 or newer), then reload this page."
     },
     "route_errors": {
       "bot_slug_taken": "That bot slug already belongs to another agent, pick a different one.",
@@ -540,8 +540,8 @@
       "multi_orchestrator_unavailable": "The agent runtime is not available.",
       "not_found": "This agent does not exist anymore, reload the page.",
       "teams_identity_not_found": "This agent has no Teams identity yet.",
-      "teams_identity_unavailable": "Teams identity provisioning is not wired in this deployment.",
-      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install the Microsoft 365 connector plugin.",
+      "teams_identity_unavailable": "Teams identity provisioning is not wired on this instance.",
+      "teams_provisioner_unavailable": "The Teams provisioner capability is missing, install the Microsoft 365 integration plugin.",
       "unknown": "The Teams identity request failed: {detail}"
     },
     "errors": {
@@ -553,9 +553,9 @@
         "consent_link": "How to grant admin consent in Microsoft Entra ID"
       },
       "arm_not_configured": {
-        "what": "The Entra app registration was created, but the bot itself needs Azure setup fields that are still empty on the M365 connector.",
+        "what": "The Entra app registration was created, but the bot itself needs Azure setup fields that are still empty on the M365 integration.",
         "fields": "Missing setup fields ({count}): {fields}",
-        "next": "Fill these fields on the M365 connector, then start provisioning again, it resumes from the app registration.",
+        "next": "Fill these fields on the M365 integration, then start provisioning again, it resumes from the app registration.",
         "keeps_registration": "This is a valid place to stop. The app registration is kept, nothing has to be cleaned up, and the agent is not broken, it simply has no Teams bot yet."
       },
       "throttled": {
@@ -578,7 +578,7 @@
       },
       "tenant_sign_in_link": "Go to the Teams sign-in for this tenant",
       "delegated_sign_in_required": {
-        "what": "The catalogue upload needs a signed-in tenant admin. Microsoft only allows this step on behalf of a person; application permissions are not enough for it.",
+        "what": "The catalogue upload needs a signed-in tenant administrator. Microsoft only allows this step on behalf of a person; application permissions are not enough for it.",
         "scopes": "Required permissions ({count}): {scopes}",
         "next": "Sign in once under \"Teams sign-in\", then run provisioning again. Every further agent uses that sign-in automatically.",
         "keeps_progress": "The run did not fail, it is waiting. The Entra app, the Azure bot and the built package are all kept, it continues from exactly this point."
@@ -586,7 +586,7 @@
       "delegated_consent_required": {
         "what": "The sign-in is in place, but nobody in the tenant has consented to the required permissions yet.",
         "scopes": "Missing permissions ({count}): {scopes}",
-        "next": "Have a tenant admin approve on the consent page, then run provisioning again.",
+        "next": "Have a tenant administrator approve on the consent page, then run provisioning again.",
         "consent_link": "Open the consent page for this tenant",
         "keeps_progress": "The run did not fail, it is waiting. Nothing was rolled back."
       },
@@ -598,23 +598,23 @@
       "device_code_flow_failed": {
         "what": "Microsoft refused the sign-in flow itself, not the permissions, but the route to them.",
         "reason": "Reported by Microsoft: {reason}",
-        "next": "Check that the Microsoft 365 connector's publisher app allows device-code sign-ins as a public client, and that no Conditional Access policy blocks them. Retrying changes nothing without that adjustment."
+        "next": "Check that the Microsoft 365 integration's publisher app allows device-code sign-ins as a public client, and that no Conditional Access policy blocks them. Retrying changes nothing without that adjustment."
       },
       "rsc_permissions_mismatch": {
         "what": "Microsoft Graph refused the install: this agent’s Teams app package declares resource-specific permissions the installing identity may not consent to. The target id is correct, a role is missing.",
-        "next": "Grant the M365 connector’s Entra app the role TeamsAppInstallation.ReadWriteAndConsentForTeam.All (team) or …ForChat.All (chat), admin-consent it, then re-run provisioning."
+        "next": "Grant the M365 integration’s Entra app the role TeamsAppInstallation.ReadWriteAndConsentForTeam.All (Teams team) or …ForChat.All (chat), admin-consent it, then re-run provisioning."
       }
     },
     "teams_bot": {
       "heading": "Teams channel plugin configuration",
       "not_ready": "There is no bot configuration yet, it appears once the Entra app registration exists.",
       "instructions": "Copy the block and paste it into the {field} setup field of the Teams channel plugin, then save.",
-      "secret_ref_note": "The block carries only a reference to the bot password, never the password itself, the secret stays in the M365 connector's vault.",
+      "secret_ref_note": "The block carries only a reference to the bot password, never the password itself, the secret stays in the M365 integration's vault.",
       "block_label": "teams_bots configuration block for {botSlug}",
       "copy": "Copy",
       "copied": "Copied",
       "applied": "Already applied, provisioning wrote this configuration into {plugin} and reloaded the plugin. The bot is live; there is nothing left to do here.",
-      "applied_fallback": "The block is shown so you can compare it against what is configured, or reuse it in another deployment.",
+      "applied_fallback": "The block is shown so you can compare it against what is configured, or reuse it on another instance.",
       "not_applied": {
         "missing": "One manual step is left: this bot is not yet in the Teams channel plugin configuration. Provisioning normally writes it automatically, re-run provisioning to retry, or paste it below.",
         "out_of_sync": "Heads up: the Teams channel plugin holds a different configuration for this bot. Someone edited it by hand, or an automatic write did not finish. Replace it with the block below, or re-run provisioning.",
@@ -631,16 +631,16 @@
     },
     "retarget": {
       "heading": "Pick a target and start provisioning",
-      "hint": "No target is recorded for this identity, after a reset that is the normal state. The bot slug and the display name are kept; all that is missing is the team or chat the app should be installed into.",
+      "hint": "No target is recorded for this identity, after a reset that is the normal state. The bot slug and the display name are kept; all that is missing is the Teams team or chat the app should be installed into.",
       "running_hint": "A run is already under way for this agent. Wait for it to finish, the server refuses a second one."
     }
   },
   "teams_target": {
-    "loading": "Loading teams and chats …",
+    "loading": "Loading Teams teams and chats …",
     "choose": "Please pick one",
-    "teams_label": "Pick a team from the list",
+    "teams_label": "Pick a Teams team from the list",
     "chats_label": "Pick a chat from the list",
-    "teams_empty": "No team is visible in this tenant. Use the field below.",
+    "teams_empty": "No Teams team is visible in this tenant. Use the field below.",
     "chats_empty": "No chat is visible in this tenant. Use the field below.",
     "chat_type": {
       "group": "Group chat",
@@ -649,17 +649,17 @@
     },
     "unavailable": {
       "teams": {
-        "connector_unavailable": "Without an active M365 connector there is no team list, type the id into the field below.",
-        "connector_unsupported": "The installed connector cannot list teams. A list appears here after an upgrade; until then type the id below.",
-        "sign_in_required": "The team list needs the tenant sign-in. Sign in once, or type the id below.",
-        "scope_missing": "The stored sign-in is missing a permission the team list needs. Signing in again unlocks the list.",
-        "consent_required": "The tenant has not consented to listing teams. Until it does, type the id below.",
-        "lookup_failed": "The team list could not be loaded just now. Reload the page, or type the id below.",
+        "connector_unavailable": "Without an active M365 integration there is no Teams team list, type the id into the field below.",
+        "connector_unsupported": "The installed integration cannot list Teams teams. A list appears here after an upgrade; until then type the id below.",
+        "sign_in_required": "The Teams team list needs the tenant sign-in. Sign in once, or type the id below.",
+        "scope_missing": "The stored sign-in is missing a permission the Teams team list needs. Signing in again unlocks the list.",
+        "consent_required": "The tenant has not consented to listing Teams teams. Until it does, type the id below.",
+        "lookup_failed": "The Teams team list could not be loaded just now. Reload the page, or type the id below.",
         "sign_in_expired": "The tenant sign-in expired and could not be renewed automatically. Sign in once more, or type the id below."
       },
       "chats": {
-        "connector_unavailable": "Without an active M365 connector there is no chat list, type the id into the field below.",
-        "connector_unsupported": "The installed connector cannot list chats. A list appears here after an upgrade; until then type the chat id below.",
+        "connector_unavailable": "Without an active M365 integration there is no chat list, type the id into the field below.",
+        "connector_unsupported": "The installed integration cannot list chats. A list appears here after an upgrade; until then type the chat id below.",
         "sign_in_required": "Chats can only be listed with a tenant sign-in, Graph offers no app-only route for them. Sign in once, or type the chat id below.",
         "scope_missing": "The stored sign-in does not yet carry the {scope} permission and cannot pick it up by refreshing. One fresh sign-in unlocks the chat list; until then type the chat id below.",
         "consent_required": "The tenant has not consented to listing chats. Until it does, type the chat id below.",
@@ -679,8 +679,8 @@
     "confirm_heading": "This is deleted for good:",
     "consequence_app": "The Entra app registration and its secret, deleted and purged from the recycle bin, so the name is free again straight away.",
     "consequence_bot": "This agent's Azure bot service.",
-    "consequence_catalog": "The entry in the tenant's Teams app catalog; the app disappears from every team and chat with it.",
-    "consequence_installs": "Every team and chat install recorded here.",
+    "consequence_catalog": "The entry in the tenant's Teams app catalog; the app disappears from every Teams team and chat with it.",
+    "consequence_installs": "Every Teams team and chat install recorded here.",
     "keeps_hint": "Bot slug and display name are kept, a new run starts from the same answers.",
     "acknowledge": "I understand these Azure objects are deleted and will have to be created again.",
     "busy": "Resetting …",
@@ -704,16 +704,16 @@
     },
     "details": {
       "nothing_to_remove": "There was no entry for it.",
-      "catalog_removal_unsupported": "The installed connector cannot withdraw the catalog entry. Nothing further was deleted because of it: a new run would otherwise adopt the old catalog entry and bind the bot to a deleted app id.",
+      "catalog_removal_unsupported": "The installed integration cannot withdraw the catalog entry. Nothing further was deleted because of it: a new run would otherwise adopt the old catalog entry and bind the bot to a deleted app id.",
       "tenant_sign_in_required": "The catalog entry can only be withdrawn with a tenant sign-in. Sign in and start the reset again, no extra permission is needed for it.",
-      "purge_unsupported": "The installed connector cannot empty the recycle bin. The app registration was therefore deliberately NOT deleted: it would block its own name for 30 days.",
+      "purge_unsupported": "The installed integration cannot empty the recycle bin. The app registration was therefore deliberately NOT deleted: it would block its own name for 30 days.",
       "app_absent_unpurgeable": "The app registration is already gone but could no longer be looked up in the recycle bin. It may still hold the name for up to 30 days, pick a different bot slug if in doubt.",
       "app_provably_gone": "The app registration is gone and is not in the recycle bin either, the name is free again.",
       "arm_not_configured": "Without ARM configured, no bot service was ever created.",
-      "config_unsync_unavailable": "This deployment does not write the teams_bots entry automatically, so there was none for the reset to remove.",
+      "config_unsync_unavailable": "This instance does not write the teams_bots entry automatically, so there was none for the reset to remove.",
       "config_plugin_not_installed": "The Teams channel is not installed, so there is no configuration to clean up.",
       "tenant_sign_in_expired": "The tenant sign-in expired and could not be renewed automatically. Sign in once more and start the reset again, no extra permission is needed for it.",
-      "app_trace_required": "The identity is kept: the app registration could not be looked up in the recycle bin, and this row is the only trace of it. Use \"reset the run\", or upgrade the connector so the recycle bin can be searched."
+      "app_trace_required": "The identity is kept: the app registration could not be looked up in the recycle bin, and this row is the only trace of it. Use \"reset the run\", or upgrade the integration so the recycle bin can be searched."
     },
     "open_run": "Reset the run …",
     "open_identity": "Delete the identity …",
@@ -731,7 +731,7 @@
     "aria": "Agent settings",
     "identity": "Identity",
     "model": "Model",
-    "peers": "Conversations",
+    "peers": "Discussions",
     "teams": "Teams",
     "plugins": "Plugins",
     "tools": "Tools",
@@ -858,7 +858,7 @@
     "disconnect": "Disconnect",
     "hint_brokered": "This server advertises automatic client registration, just connect and log in, usually no setup needed. If it declines registration, you'll be asked to register an app once.",
     "hint_delegated": "This server does not broker OAuth, it delegates directly to {host}, so a one-time app registration is required. Well-built MCP servers do not need this.",
-    "needs_client_why": "This server delegates OAuth straight to {host} and offers no automatic client registration. Register a one-time OAuth app at {host} and paste its credentials, then connect.",
+    "needs_client_why": "This server delegates OAuth straight to {host} and offers no automatic client registration. Register a one-time OAuth app at {host} and paste its client ID and client secret, then connect.",
     "redirect_uri": "Register this redirect URI",
     "client_id": "Client ID",
     "client_secret": "Client secret (if required)",
@@ -870,19 +870,19 @@
     "delegation_label": "Acting identity",
     "delegation_per_user": "Each user acts as themselves",
     "delegation_service": "One shared service identity",
-    "delegation_per_user_why": "Every caller uses their own authorization at this server. A conversation with no mapped user identity is refused rather than falling back to yours.",
+    "delegation_per_user_why": "Every caller uses their own authorization at this server. A chat with no mapped user identity is refused rather than falling back to yours.",
     "delegation_service_why": "All callers share one authorization, yours. Anyone who can reach an agent with this server granted acts with that authority. Only keep this for servers where a shared identity is intended.",
     "delegation_switch_to_per_user": "Require per-user identity",
     "delegation_switch_to_service": "Use a shared service identity",
-    "delegation_identity_missing": "This session has no mapped user identity, so per-user calls to this server fail closed. Nothing is sent to the server.",
+    "delegation_identity_missing": "This sign-in has no mapped user identity, so per-user calls to this server fail closed. Nothing is sent to the server.",
     "mode_cimd": "Metadata document",
     "mode_dcr": "Auto-registered",
     "mode_manual": "Registered app",
-    "cimd_badge_why": "This server accepts a client ID metadata document, so idaria identifies itself by a URL this deployment publishes. No app registration was needed.",
+    "cimd_badge_why": "This server accepts a client ID metadata document, so idaria identifies itself by a URL this instance publishes. No app registration was needed.",
     "mode_dcr_why": "This server registered idaria automatically (dynamic client registration). The MCP spec is phasing this out in favour of metadata documents, but it keeps working, there is nothing to do.",
     "mode_manual_why": "idaria uses an OAuth app you registered once at this issuer. This is the standard path for Microsoft Entra ID and Okta and stays fully supported.",
-    "hint_cimd": "This server identifies idaria by a metadata document published on this deployment, nothing to register, just connect and log in.",
-    "cimd_unreachable": "This server would accept a client ID metadata document, but this deployment cannot publish one it can fetch. That usually means idaria is not reachable from the internet, normal for an on-premises install, since the identity provider has to fetch the document itself.",
+    "hint_cimd": "This server identifies idaria by a metadata document published on this instance, nothing to register, just connect and log in.",
+    "cimd_unreachable": "This server would accept a client ID metadata document, but this instance cannot publish one it can fetch. That usually means idaria is not reachable from the internet, normal for an on-premises install, since the identity provider has to fetch the document itself.",
     "cimd_unreachable_reason": "Reason",
     "manual_still_supported": "Nothing is broken: register a one-time OAuth app for this issuer below and connect as usual.",
     "manual_is_enterprise_path": "This is the standard enterprise path, not a workaround. Microsoft Entra ID and Okta use pre-registered app registrations by design and will keep using this form."
@@ -892,7 +892,7 @@
     "agents": "Agents",
     "description": "Each agent answers under its own name, with its own model and its own tools. Channel traffic without a binding goes to the default.",
     "load_error": "Could not load agents",
-    "catalog_error": "The plugin catalog could not be loaded. Plugin assignment stays unavailable until it reloads.",
+    "catalog_error": "The plugin list could not be loaded. Plugin assignment stays unavailable until it reloads.",
     "reload_done": "Registry reloaded, {actions} actions."
   },
   "button": {
@@ -987,7 +987,7 @@
     "title": "Delete {slug}?",
     "acknowledge": "I understand this cannot be undone.",
     "type_label": "Type the slug “{slug}” to confirm",
-    "body": "The agent is then out of service and answers nowhere. Its record, with identity, grants, bindings and schedules, is kept for the retention period, so a conversation bound to it is not taken over by another agent. You can remove it for good under “Deleted agents” on the “All agents” page."
+    "body": "The agent is then out of service and answers nowhere. Its record, with identity, grants, bindings and schedules, is kept for the retention period, so a chat bound to it is not taken over by another agent. You can remove it for good under “Deleted agents” on the “All agents” page."
   },
   "table": {
     "model_auto_resolved": "Auto · {model}",
@@ -1038,7 +1038,7 @@
     "assigned_hint": "The switch saves at once, for this agent only. The configuration stays.",
     "none_assigned": "No plugins assigned.",
     "instance_default_title": "Instance-wide default",
-    "instance_default_hint": "This agent answers when nobody is addressed and therefore uses the base modules only: memory, attachments, follow-up questions, consultation and the knowledge graph, read only. Assigned plugins and capabilities have no effect here; give them to another agent.",
+    "instance_default_hint": "This agent answers when nobody is addressed and therefore uses the base set only: memory, attachments, clarifying questions, consultation and the knowledge graph, read only. Assigned plugins and capabilities have no effect here; give them to another agent.",
     "plugin": "Plugin",
     "active": "Active",
     "drop_attach": "Drop here to assign",
@@ -1048,9 +1048,9 @@
   "character": {
     "title": "Personality",
     "description": "12 axes, 50 is neutral",
-    "template": "Archetype",
+    "template": "Template",
     "template_hint": "Fills only axes you have not set yourself.",
-    "template_none": "No archetype",
+    "template_none": "No template",
     "culture": "Industry calibration",
     "culture_shift": "{count, plural, one {Shifts # axis: {axes}.} other {Shifts # axes: {axes}.}}",
     "culture_none": "None",
@@ -1101,27 +1101,27 @@
     "sycophancy": "Anti-flattery"
   },
   "model": {
-    "catalog_unavailable": "The model catalog is unavailable. Specific models cannot be chosen right now."
+    "catalog_unavailable": "The model list is unavailable. Specific models cannot be chosen right now."
   },
   "tool": {
-    "server_hint": "Assignment is the set of released tools",
-    "delegation_line": "Delegation: {mode} (server-wide)",
+    "server_hint": "Assignment is the set of granted tools",
+    "delegation_line": "Sign-in: {mode} (server-wide)",
     "manage_in_mcp": "Manage in the MCP area",
-    "fail_closed_title": "Release fails closed",
-    "fail_closed_body": "Unscanned tools, high risk, failed scans or oversized tools can only be released after an acknowledgement. Revoking always works.",
+    "fail_closed_title": "Grant fails closed",
+    "fail_closed_body": "Unscanned tools, high risk, failed scans or oversized tools can only be granted after an acknowledgement. Revoking always works.",
     "tool": "Tool",
     "description": "Description",
     "risk_codes": "Risk codes",
     "verdict": "Verdict",
     "ack_stale": "Acknowledgement stale",
-    "pending_summary": "{granted} released, {revoked} revoked",
+    "pending_summary": "{granted} granted, {revoked} revoked",
     "revoke_server": "Revoke server",
     "server_disabled": "disabled · {count} grants to revoke",
-    "server_granted": "{granted} of {total} released · {delegation}",
+    "server_granted": "{granted} of {total} granted · {delegation}",
     "server_unassigned": "not assigned · {delegation}",
     "grants_title": "Tool permissions",
-    "grants_epoch": "read only · including sub-agents · epoch {epoch}",
-    "grants_hint": "read only · including sub-agents",
+    "grants_epoch": "read only · including helpers · epoch {epoch}",
+    "grants_hint": "read only · including helpers",
     "kind": "Kind",
     "server": "Server",
     "epoch": "Epoch",
@@ -1285,7 +1285,7 @@
     "detach": "Detach",
     "enabled_short": "active",
     "orphan_detach_all": "Remove all",
-    "orphan_explain": "Plugin ids from earlier seeds that no longer exist in the current catalog (typically a rename like de.byte5.orchestrator.* → @idaria/*). Dropped on next Save unless you tick \"Keep\".",
+    "orphan_explain": "Plugin ids from earlier seeds that no longer exist in the current plugin list (typically a rename like de.byte5.orchestrator.* → @idaria/*). Dropped on next Save unless you tick \"Keep\".",
     "orphan_keep": "Keep",
     "seeded_description": "Auto-created on first boot. Receives channel traffic that has no explicit binding, until you configure one."
   },

@@ -2,7 +2,7 @@
   "page": {
     "section": "System",
     "title": "Sandboxes",
-    "description": "The containers agents run commands and build apps in, one per conversation scope. Installed tools and files stay until the sandbox is removed. Nothing cleans up idle sandboxes by itself; start a sweep here."
+    "description": "The containers agents run commands and build apps in, one per chat scope. Installed tools and files stay until the sandbox is removed. Nothing cleans up idle sandboxes by itself; start a sweep here."
   },
   "situation": {
     "count": "{count, plural, =0 {No sandbox registered.} one {# sandbox.} other {# sandboxes.}}"

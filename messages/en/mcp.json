@@ -10,12 +10,12 @@
     "connect": "Connect",
     "discover": "Discover and scan",
     "acknowledge": "Acknowledge risks",
-    "release": "Release"
+    "release": "Grant"
   },
   "tab": {
     "servers": "Servers",
-    "marketplace": "Marketplace",
-    "grants": "Releases",
+    "marketplace": "Store",
+    "grants": "Grants",
     "plugins": "Plugin access",
     "bindings": "API bindings",
     "audit": "Audit log"
@@ -41,10 +41,10 @@
     "close": "Close",
     "clear": "Clear",
     "refresh": "Refresh",
-    "add_registry": "Add registry",
-    "remove_registry": "Remove registry",
-    "grant": "Release",
-    "grant_all": "Release all tools",
+    "add_registry": "Add source",
+    "remove_registry": "Remove source",
+    "grant": "Grant",
+    "grant_all": "Grant all tools",
     "revoke": "Revoke",
     "restore": "Restore access",
     "edit": "Edit",
@@ -92,11 +92,11 @@
   },
   "add": {
     "title": "Add server",
-    "description": "Servers added by hand are enabled right away. They only become usable through a release.",
+    "description": "Servers added by hand are enabled right away. They only become usable through a grant.",
     "show_deprecated": "Show deprecated transports",
     "deprecated_hint": "sse keeps working, new servers should use http.",
-    "stdio_title": "stdio runs inside the middleware",
-    "stdio_text": "The process has the middleware's rights. Turn it off with MCP_STDIO_ENABLED=false.",
+    "stdio_title": "stdio runs inside the kernel",
+    "stdio_text": "The process has the kernel's rights. Turn it off with MCP_STDIO_ENABLED=false.",
     "endpoint_invalid": "An absolute http(s) URL such as https://example.com/mcp, or a placeholder like '{tenant_id}'.",
     "existing_title": "A server named “{name}” already exists.",
     "existing_action": "Open existing server",
@@ -115,11 +115,11 @@
   },
   "empty": {
     "no_servers": "No MCP servers registered yet.",
-    "no_servers_hint": "Add a server or connect one from the Marketplace.",
+    "no_servers_hint": "Add a server or connect one from the store.",
     "no_tools": "No tools found yet. Run Discover first.",
-    "no_registries": "No registry set up yet.",
-    "no_registries_hint": "Add one under “Manage registries”.",
-    "no_grants": "No releases yet. Release a tool above.",
+    "no_registries": "No source set up yet.",
+    "no_registries_hint": "Add one under “Manage sources”.",
+    "no_grants": "No grants yet. Grant a tool above.",
     "no_plugins": "No installed plugin declares MCP access.",
     "no_bindings": "No bindings yet. Without a binding an API key reaches nothing.",
     "no_calls": "No MCP calls logged yet."
@@ -131,7 +131,7 @@
     "never": "never",
     "source": "Origin",
     "source_manual": "Added by hand",
-    "source_marketplace": "Marketplace",
+    "source_marketplace": "Store",
     "unlicensed": "unlicensed, check before enabling",
     "source_link": "Source",
     "discover_needs_auth": "Discover returned 409: needs authorization via {host}",
@@ -143,7 +143,7 @@
     "unmasked_text": "Tool results bypass the Privacy Shield, personal data is visible.",
     "kg_digest": "KG ingest: successful results go into the knowledge graph as a value-free digest, recallable and bound to their owner.",
     "kg_raw": "KG ingest: because the server is also unmasked, successful results go into the knowledge graph raw, recallable and bound to their owner.",
-    "assign_prompt": "{count, plural, one {# tool found} other {# tools found}}, unusable without a release.",
+    "assign_prompt": "{count, plural, one {# tool found} other {# tools found}}, unusable without a grant.",
     "discover_needs_auth_unknown": "Discover returned 409: needs authorization",
     "env_refused_title": "{count, plural, one {An environment variable cannot be set.} other {Environment variables cannot be set.}}",
     "env_refused_text": "The kernel refuses {keys} as {count, plural, one {an environment variable} other {environment variables}}. Once {count, plural, one {it has a value} other {they have values}}, the server does not start, and the environment variables can only be saved without {count, plural, one {it} other {them}}. Remove {count, plural, one {it} other {them}} under Environment variables.",
@@ -158,7 +158,7 @@
     "mode_cimd": "metadata document",
     "mode_dcr": "auto-registered",
     "mode_manual": "registered app",
-    "cimd_unreachable": "The issuer supports metadata documents, but this deployment cannot be reached from outside. The manual path works.",
+    "cimd_unreachable": "The issuer supports metadata documents, but this instance cannot be reached from outside. The manual path works.",
     "cimd_reason": "Reason: {reason}",
     "client_needed": "One-time client registration needed. Enter this redirect URI at the provider:",
     "copy_redirect": "Copy redirect URI",
@@ -181,8 +181,8 @@
     "per_user": "Per user",
     "service": "Service",
     "per_user_text": "Everyone acts as themselves. Without an assigned identity the call fails closed.",
-    "service_text": "Everyone shares one identity, the operator's.",
-    "no_identity_title": "This session has no {server} identity.",
+    "service_text": "Everyone shares one identity, the administrator's.",
+    "no_identity_title": "This sign-in has no {server} identity.",
     "no_identity_text": "Test calls from the admin fail until you connect.",
     "reload_failed": "Switched, but the view could not be reloaded."
   },
@@ -196,7 +196,7 @@
     "saved": "Saved",
     "env_title": "Environment variables",
     "env_description": "This server's process gets these variables when it starts. The key is the variable's name. Secret values are stored encrypted in the vault and never appear on the command line.",
-    "env_empty": "No variables yet. Most stdio servers need some, for a base URL, a client ID or credentials.",
+    "env_empty": "No variables yet. Most stdio servers need some, for a base URL, a client ID or secrets.",
     "new_key": "Variable",
     "new_key_placeholder": "API_BASE_URL",
     "new_label": "Label",
@@ -215,8 +215,8 @@
     },
     "secret_dropped": "The stored secret value is deleted when you save. Enter it here again as plain text.",
     "key_empty": "Without a variable name this value is not stored.",
-    "refused_import_next": "The catalog entry was not imported. Add the server by hand and leave this variable out.",
-    "refused_discover_next": "The catalog entry of this server asks for this variable. Enter at least one variable the server needs by hand under Environment variables, then run Discover again."
+    "refused_import_next": "The store entry was not imported. Add the server by hand and leave this variable out.",
+    "refused_discover_next": "The store entry of this server asks for this variable. Enter at least one variable the server needs by hand under Environment variables, then run Discover again."
   },
   "tool": {
     "title": "Discovered tools ({count})",
@@ -234,48 +234,48 @@
     "duration": "{ms} ms"
   },
   "marketplace": {
-    "search": "Search catalog",
-    "registry": "Registry",
-    "manage": "Manage registries",
+    "search": "Search store",
+    "registry": "Source",
+    "manage": "Manage sources",
     "count": "{count, plural, one {# server} other {# servers}} in {name}",
     "count_for": "{count, plural, one {# match} other {# matches}} for “{query}” in {name}",
     "cached_page": "cached page only",
     "import_hint": "Imports start disabled.",
-    "nothing": "No catalog entries.",
+    "nothing": "No store entries.",
     "nothing_for": "Nothing matches “{query}”.",
-    "nothing_hint": "Try a shorter term or another registry.",
+    "nothing_hint": "Try a shorter term or another source.",
     "browse_only": "browse only",
     "unlicensed": "unlicensed",
     "auth_remote": "may need authorization",
-    "auth_local": "local (env credentials)",
+    "auth_local": "local (env secrets)",
     "imported_title": "{name} created, disabled.",
     "imported_text": "Run Discover, check the verdicts, then enable the server.",
     "open_server": "Go to server",
-    "failure_timeout": "The registry {name} did not answer in time.",
-    "failure_timeout_hint": "Clear the search to list the catalog, or try again.",
-    "failure_unreachable": "The registry {name} cannot be reached.",
-    "failure_unreachable_hint": "Pick another registry or try again shortly.",
-    "failure_blocked": "The registry {name} is blocked for security reasons.",
-    "failure_blocked_hint": "Link-local and cloud metadata addresses are forbidden, private ones are allowed. Change the URL or pick another registry.",
-    "failure_generic": "The catalog of {name} could not be read."
+    "failure_timeout": "The source {name} did not answer in time.",
+    "failure_timeout_hint": "Clear the search to list the store, or try again.",
+    "failure_unreachable": "The source {name} cannot be reached.",
+    "failure_unreachable_hint": "Pick another source or try again shortly.",
+    "failure_blocked": "The source {name} is blocked for security reasons.",
+    "failure_blocked_hint": "Link-local and cloud metadata addresses are forbidden, private ones are allowed. Change the URL or pick another source.",
+    "failure_generic": "The source {name} could not be read."
   },
   "grant": {
-    "title": "Release tools",
-    "description": "A server is unusable without a release.",
+    "title": "Grant tools",
+    "description": "A server is unusable without a grant.",
     "agent": "Agent",
     "pick_server": "Pick an enabled server",
-    "pick_hint": "Pick a server to release its tools.",
+    "pick_hint": "Pick a server to grant its tools.",
     "no_tools": "This server has no tools yet. Run Discover first.",
-    "granted": "released",
+    "granted": "granted",
     "blocked_ack": "acknowledge first",
     "blocked_scan": "scan first",
     "gate_hint": "Locked tools stay out. The server checks the verdict itself and fails closed.",
-    "receipt_applied": "{count, plural, one {# tool released} other {# tools released}}",
+    "receipt_applied": "{count, plural, one {# tool granted} other {# tools granted}}",
     "receipt_skipped": "{count, plural, one {# tool skipped} other {# tools skipped}}",
     "receipt_failed": "{count, plural, one {# tool failed} other {# tools failed}}",
-    "matrix_title": "Release matrix",
+    "matrix_title": "Grant matrix",
     "kind_agent": "Agent",
-    "kind_subagent": "Sub-agent",
+    "kind_subagent": "Helper",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "state_active": "active",
@@ -285,7 +285,7 @@
     "manage_plugin": "manage under Plugin access"
   },
   "plugin": {
-    "description": "Release servers per plugin, nothing is implicit. Tool safety still applies at call time.",
+    "description": "Grant servers per plugin, nothing is implicit. Tool safety still applies at call time.",
     "suggested": "Author suggests: {hint}"
   },
   "binding": {
@@ -325,7 +325,7 @@
     "unresolved": "not resolved",
     "duration_value": "{ms} ms",
     "kind_agent": "Agent",
-    "kind_subagent": "Sub-agent",
+    "kind_subagent": "Helper",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "kind_unattributed": "unattributed",
@@ -335,11 +335,11 @@
     "unmask_title": "Switch {name} to unmasked?",
     "unmask_text": "Tool results then bypass the Privacy Shield, personal data is visible.",
     "delete_title": "Delete {name}?",
-    "delete_text": "Delete the server and all its releases? Agents lose the tools at once.",
+    "delete_text": "Delete the server and all its grants? Agents lose the tools at once.",
     "delete_acknowledge": "I understand this cannot be undone.",
-    "remove_registry_title": "Remove registry {name}?",
+    "remove_registry_title": "Remove source {name}?",
     "remove_registry_text": "Servers already imported stay in place.",
-    "revoke_grant_title": "Revoke release of {tool}?",
+    "revoke_grant_title": "Revoke grant of {tool}?",
     "revoke_grant_text": "{holder} loses this tool at once.",
     "binding_revoke_title": "Revoke binding?",
     "binding_revoke_text": "The key {key} reaches nothing from now on. The binding stays visible, parked.",
@@ -348,16 +348,16 @@
     "binding_replace_title": "Replace the existing binding?",
     "binding_replace_text": "The key {key} is already bound to {agent}. Saving replaces agent, tools and write budget of that binding. Tools so far:",
     "service_title": "Switch {name} to service?",
-    "service_text": "From then on every agent with a release for this server acts in chats, routines and workflows under one shared identity, the operator’s, no longer as the person concerned. The switch applies to the whole server and is recorded in the audit log."
+    "service_text": "From then on every agent with a grant for this server acts in chats, routines and workflows under one shared identity, the administrator’s, no longer as the person concerned. The switch applies to the whole server and is recorded in the audit log."
   },
   "error": {
     "servers_failed": "MCP servers could not be loaded.",
     "rescan_failed": "The scan could not run.",
     "auth_status_failed": "The authorization status is not available.",
     "config_failed": "The configuration is not available.",
-    "registries_failed": "The registries are not available.",
+    "registries_failed": "The sources are not available.",
     "agents_failed": "The agent list is not available.",
-    "grants_failed": "The releases are not available.",
+    "grants_failed": "The grants are not available.",
     "plugins_failed": "Plugin access is not available.",
     "bindings_failed": "The bindings are not available.",
     "audit_failed": "The audit log is not available."
@@ -365,8 +365,8 @@
   "error_code": {
     "multi_orchestrator_unavailable": {
       "what": "MCP servers are unavailable because the agent runtime is not running.",
-      "next": "Set up LLM access. This area comes back after that.",
-      "action": "Set up LLM access"
+      "next": "Set up model access. This area comes back after that.",
+      "action": "Set up model access"
     },
     "blocked_host": {
       "what": "This address is blocked for security reasons.",
@@ -374,7 +374,7 @@
     },
     "stdio_disabled": {
       "what": "stdio servers are turned off on this installation.",
-      "next": "Use a remote server, or set MCP_STDIO_ENABLED=true and restart the middleware."
+      "next": "Use a remote server, or set MCP_STDIO_ENABLED=true and restart the kernel."
     },
     "mcp_server_not_found": {
       "what": "This server no longer exists.",
@@ -405,7 +405,7 @@
       "next": "Reload the page."
     },
     "grant_not_found": {
-      "what": "This release no longer exists.",
+      "what": "This grant no longer exists.",
       "next": "Reload the page."
     },
     "agent_not_found": {
@@ -421,19 +421,19 @@
       "next": "Confirm the switch in the dialog. If this comes back, reload the page."
     },
     "catalog_entry_not_found": {
-      "what": "This service is not in the catalog.",
+      "what": "This service is not in the store.",
       "next": "Enter the server's address yourself."
     },
     "catalog_entry_not_verified": {
-      "what": "The server's metadata does not match the catalog entry, so idaria does not connect it.",
+      "what": "The server's metadata does not match the store entry, so idaria does not connect it.",
       "next": "Check the address with the vendor or enter it yourself."
     },
     "no_catalog_source": {
-      "what": "No MCP catalog is set up on this instance.",
+      "what": "No MCP source is set up on this instance.",
       "next": "Enter the server's address yourself."
     },
     "catalog_unavailable": {
-      "what": "The MCP catalog is not answering right now.",
+      "what": "The MCP source is not answering right now.",
       "next": "Try again shortly or enter the address yourself."
     },
     "invalid_catalog_id": {
@@ -449,16 +449,16 @@
       "next": "Remove the grants under MCP servers and try again."
     },
     "mcp_server_not_from_catalog": {
-      "what": "This server did not come from the catalog.",
+      "what": "This server did not come from the store.",
       "next": "Test it under MCP servers."
     },
     "mcp_server_endpoint_mismatch": {
-      "what": "The server's address differs from the catalog entry.",
-      "next": "Connect the service again from the catalog."
+      "what": "The server's address differs from the store entry.",
+      "next": "Connect the service again from the store."
     },
     "not_a_catalog_test_tool": {
       "what": "The test may not call this tool.",
-      "next": "The test only uses the reading tools from the catalog."
+      "next": "The test only uses the reading tools from the store."
     },
     "runtime": {
       "mcp_grants_unavailable": {
@@ -541,7 +541,7 @@
       "header_secret_required": "A new secret header needs a value.",
       "headers_too_many": "A server has at most 20 headers.",
       "headers_invalid": "The header list could not be read. Reload the page and try again.",
-      "headers_not_supported": "A stdio server takes its credentials as config fields, not headers.",
+      "headers_not_supported": "A stdio server takes its secrets as config fields, not headers.",
       "secrets_unavailable": "No vault is configured, so secret headers cannot be stored."
     }
   },
@@ -554,12 +554,12 @@
       "grant": "Grant",
       "next": "On to the workflow"
     },
-    "verified": "checked in the catalog",
+    "verified": "checked in the store",
     "not_from_vendor": "not from the vendor",
     "verdict_mismatch": "metadata does not match",
     "verdict_unavailable": "metadata not readable",
     "verdict_verified": "checked",
-    "address": "Address (from the catalog)",
+    "address": "Address (from the store)",
     "origin": "Origin",
     "sign_in": "Sign-in",
     "auth_oauth": "via OAuth ({vendor} account)",
@@ -568,10 +568,10 @@
     "tools_value": "{total} tools, {writing} of them writing",
     "nothing_connected": "The server's metadata was read; nothing was connected.",
     "check": {
-      "trusted_source": "Entry from the idaria catalog",
+      "trusted_source": "Entry from the idaria store",
       "metadata_readable": "Server metadata readable",
       "resource_matches": "Server reports the same address",
-      "issuer_matches": "Sign-in at the expected provider",
+      "issuer_matches": "Sign-in at the expected issuer",
       "pkce_s256": "Sign-in with PKCE (S256)",
       "client_obtainable": "idaria can register as a client",
       "no_auth_advertised": "Server requires no sign-in"
@@ -663,14 +663,14 @@
     "meta_test": "{tools} tools found, {calls} test calls ok",
     "meta_grant": "{count} tools for the plugin only",
     "wizard_title_generic": "Connect a service",
-    "manual_notice_title": "This service is not in the catalog",
+    "manual_notice_title": "This service is not in the store",
     "manual_notice_body": "idaria connects it anyway, but cannot confirm that the address belongs to the vendor, and cannot keep it for one plugin only. Anyone who is granted the server, an agent included, can use all of its tools. So grant only what you need.",
     "manual_address": "Server address",
     "manual_address_from_plugin": "Suggested by the plugin {plugin}. Check that it is right.",
     "manual_address_invalid": "Enter a full address starting with https://.",
     "manual_next": "Next you sign in, test the connection and grant the server.",
     "meta_manual": "by hand, not checked",
-    "done_hint_manual": "{name} is connected and granted to the plugin. Because the service is not in the catalog, it is not reserved for the plugin; the plugin's setting stays empty.",
+    "done_hint_manual": "{name} is connected and granted to the plugin. Because the service is not in the store, it is not reserved for the plugin; the plugin's setting stays empty.",
     "meta_grant_manual": "{count} tools for the plugin, not reserved",
     "tool_reading": "reading",
     "tool_writing": "writing",
@@ -679,8 +679,8 @@
     "manual_existing": "The server {name} is already connected at this address. idaria uses it instead of creating a second one.",
     "manual_lookup_failed": "The plugins could not be read, so nothing is prefilled.",
     "manual_lookup_failed_next": "Enter name and address yourself.",
-    "verify_failed_next": "Try again. idaria does not connect the service without the catalog's check.",
-    "verify_mismatch_title": "The server's metadata does not match the catalog entry",
+    "verify_failed_next": "Try again. idaria does not connect the service without the store's check.",
+    "verify_mismatch_title": "The server's metadata does not match the store entry",
     "verify_mismatch_body": "idaria therefore does not connect the service, not even through an address you enter yourself. Check the address with the vendor and try again later.",
     "verify_unavailable_title": "The server's metadata cannot be read right now",
     "verify_unavailable_body": "Without it idaria cannot confirm that the server belongs to the vendor. Try again in a moment.",
@@ -714,6 +714,6 @@
     "sources_unavailable": "Not reachable: {sources}. A match from there may be missing.",
     "link_server_missing": "This server does not exist",
     "link_server_missing_next": "The link names the server {id}, which is not connected here. It may have been removed.",
-    "no_plugin_stays_open": "The catalog names no plugin for this service, so the server stays open to agents. You decide who may use it under MCP servers."
+    "no_plugin_stays_open": "The store names no plugin for this service, so the server stays open to agents. You decide who may use it under MCP servers."
   }
 }

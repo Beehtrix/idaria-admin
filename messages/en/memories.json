@@ -1,9 +1,9 @@
 {
   "title": {
-    "list": "Memories",
-    "detail": "Memory",
+    "list": "Memory entries",
+    "detail": "Memory entry",
     "content": "Content",
-    "edit": "Edit memory",
+    "edit": "Edit memory entry",
     "excerpts": "Source quotes",
     "owners": "Owners",
     "recheck": "Check again",
@@ -15,11 +15,11 @@
   "button": {
     "reload": "Refresh",
     "edit": "Edit",
-    "delete": "Delete memory",
+    "delete": "Delete memory entry",
     "save": "Save changes",
     "save_excerpt": "Save quote",
     "cancel": "Cancel",
-    "back_to_list": "Back to memories"
+    "back_to_list": "Back to memory entries"
   },
   "filter": {
     "label": "Filter by kind",
@@ -34,12 +34,12 @@
     "created_by": "Created by",
     "rationale": "Rationale",
     "id": "ID",
-    "id_copy": "Copy memory ID"
+    "id_copy": "Copy memory entry ID"
   },
   "empty": {
-    "none": "No memories yet.",
-    "none_of_kind": "No memories of this kind.",
-    "hint": "Memories come from the chat: ask the agent to remember something, or keep an answer as a memory.",
+    "none": "No memory entries yet.",
+    "none_of_kind": "No memory entries of this kind.",
+    "hint": "Memory entries come from the chat: ask the agent to remember something, or keep an answer as a memory entry.",
     "open_chat": "Open chat"
   },
   "field": {
@@ -51,43 +51,43 @@
     "no_changes": "No changes yet."
   },
   "error": {
-    "not_found": "This memory does not exist, or you have no access.",
-    "not_found_todo": "Both look the same here, because access is part of the lookup. Check your list of memories.",
+    "not_found": "This memory entry does not exist, or you have no access.",
+    "not_found_todo": "Both look the same here, because access is part of the lookup. Check your list of memory entries.",
     "summary_required": "The summary must not be empty.",
     "last_owner": "The last owner cannot be removed.",
-    "not_an_owner": "Only an owner of this memory can do this."
+    "not_an_owner": "Only an owner of this memory entry can do this."
   },
   "confirm": {
-    "delete_title": "Delete memory?",
-    "delete_confirm": "Delete memory",
+    "delete_title": "Delete memory entry?",
+    "delete_confirm": "Delete memory entry",
     "delete_body": "This cannot be undone. The audit history stays."
   },
   "excerpt": {
     "none": "No source quotes.",
-    "none_hint": "Quotes are created when a memory is taken from the chat.",
-    "description": "Verbatim evidence, five at most.",
+    "none_hint": "Quotes are created when a memory entry is taken from the chat.",
+    "description": "Verbatim excerpts, five at most.",
     "position": "Quote {position}",
     "edit": "Edit",
     "source": "Source"
   },
   "owner": {
-    "description": "{count, plural, one {# owner} other {# owners}}. Only they can see and change this memory.",
+    "description": "{count, plural, one {# owner} other {# owners}}. Only they can see and change this memory entry.",
     "none": "No owners recorded.",
     "remove": "Remove {id}",
     "add_label": "User UUID",
-    "add_hint": "The new person sees this memory right away.",
+    "add_hint": "The new person sees this memory entry right away.",
     "add": "Add owner",
     "invalid_id": "This is not a valid UUID."
   },
   "recheck": {
-    "description": "New detection for this one memory. Bulk detection only covers unchecked entries.",
+    "description": "New detection for this one memory entry. Bulk detection only covers unchecked entries.",
     "duplicates": "Check for duplicates",
     "conflicts": "Check for conflicts",
-    "cost": "Conflicts cost up to five LLM calls, duplicates none.",
+    "cost": "Conflicts cost up to five model calls, duplicates none.",
     "result_duplicates": "{found, plural, one {# new duplicate} other {# new duplicates}} in {scanned} comparisons",
     "result_conflicts": "{found, plural, one {# new conflict} other {# new conflicts}} in {scanned} comparisons",
     "open_maintenance": "Go to maintenance",
-    "unavailable": "The detector is not available. Conflicts need an LLM key."
+    "unavailable": "The detector is not available. Conflicts need a model API key."
   },
   "audit": {
     "empty": "No audit entries yet.",

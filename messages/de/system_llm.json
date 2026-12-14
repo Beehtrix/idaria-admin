@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "LLM-Zugang",
+    "title": "Modell-Zugang",
     "description": "Gib den Agenten und Plugins ein Modell: per API-Key mit Zuordnung pro Plugin oder per Hersteller-Abo.",
     "tab_keys": "API-Keys",
     "tab_subscriptions": "Abonnements"
@@ -18,7 +18,7 @@
     "hint": "Verbundene zuerst",
     "load_failed": "Die Provider-Liste ist nicht lesbar.",
     "vault_title": "Provider-Keys nicht lesbar",
-    "vault_body": "Der Tresor ist nicht verfügbar. Gespeicherte Keys lassen sich gerade nicht lesen.",
+    "vault_body": "Der Vault ist nicht verfügbar. Gespeicherte Keys lassen sich gerade nicht lesen.",
     "model_count": "{count, plural, one {# Modell} other {# Modelle}}",
     "live": "live {time}",
     "seed": "Seed-Liste",
@@ -88,7 +88,7 @@
     "model": "Modell",
     "provider_for": "Provider für {name}",
     "model_for": "Modell für {name}",
-    "needs_tools": "braucht Tools, nicht für diese Rolle",
+    "needs_tools": "braucht Tools, nicht für diese Aufgabe",
     "needs_key": "braucht API-Key, nicht über Abo-CLI",
     "key_rejected": "Key abgelehnt",
     "no_key": "kein Key",
@@ -132,9 +132,9 @@
   },
   "subscription": {
     "explainer_title": "Abo oder API-Key",
-    "explainer_body": "Ein API-Key rechnet pro Token ab. Eine Abo-CLI läuft über deinen bestehenden Tarif: Du meldest dich einmal mit dem offiziellen Tool an, idaria nutzt diese Sitzung weiter.",
-    "explainer_single": "Abo-Guthaben gehört einem einzelnen Operator und lässt sich nicht teilen. Für ein geteiltes Gateway nimm einen API-Key.",
-    "explainer_verifier": "Auf dem Abo-Pfad prüft der Antwort-Verifier nicht. Alles andere funktioniert wie gewohnt.",
+    "explainer_body": "Ein API-Key rechnet pro Token ab. Eine Abo-CLI läuft über deinen bestehenden Tarif: Du meldest dich einmal mit dem offiziellen Tool an, idaria nutzt diese Anmeldung weiter.",
+    "explainer_single": "Abo-Guthaben gehört einem einzelnen Administrator und lässt sich nicht teilen. Für ein geteiltes Gateway nimm einen API-Key.",
+    "explainer_verifier": "Auf dem Abo-Pfad läuft die Faktenprüfung nicht. Alles andere funktioniert wie gewohnt.",
     "assign_link": "Nach der Anmeldung die Agentenlaufzeit unter API-Keys zuordnen. Automatisch, wenn kein anderer Provider konfiguriert ist",
     "pane": "Erkannte CLIs",
     "recheck": "Erneut prüfen",

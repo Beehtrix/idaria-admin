@@ -3,7 +3,7 @@
     "section": "Zugang",
     "crumb": "API-Keys",
     "title": "Öffentliche API-Keys",
-    "description": "Server-zu-Server-Keys für die öffentliche Chat-API und den MCP-Endpunkt. Ändern heißt: widerrufen und neu anlegen. Tools erreicht ein Key erst über eine Bindung."
+    "description": "Server-zu-Server-Keys für die öffentliche Chat-API und den MCP-Endpunkt. Ändern heißt: widerrufen und neu anlegen. Tools erreicht ein Key erst über eine Zuordnung."
   },
   "situation": {
     "count": "{count, plural, =0 {Keine aktiven Keys.} one {# aktiver Key.} other {# aktive Keys.}}",
@@ -18,7 +18,7 @@
   "secret": {
     "title": "Key „{label}“ angelegt",
     "title_unlabeled": "Key angelegt",
-    "message": "Nur jetzt sichtbar. Danach ist er nicht mehr abrufbar, auch nicht für Admins.",
+    "message": "Nur jetzt sichtbar. Danach ist er nicht mehr abrufbar, auch nicht für Administratoren.",
     "blocked": "Neue Keys sind bis dahin gesperrt."
   },
   "filter": {

@@ -1,7 +1,7 @@
 {
   "page": {
     "section": "Zugang",
-    "title": "Benutzer",
+    "title": "Konten",
     "description": "Lokale Konten verwalten. Entra-Identitäten erscheinen nach der ersten Anmeldung von selbst.",
     "description_local_only": "Lokale Konten verwalten."
   },
@@ -10,19 +10,19 @@
     "all_admin": "{count, plural, one {Es ist Administrator.} other {Alle sind Administrator.}}"
   },
   "button": {
-    "create": "Benutzer anlegen",
+    "create": "Konto anlegen",
     "save": "Speichern",
     "reset_password": "Passwort zurücksetzen",
     "delete": "Löschen",
-    "delete_confirm": "Benutzer löschen",
+    "delete_confirm": "Konto löschen",
     "back": "Zur Liste"
   },
   "role": {
-    "title": "Jeder Benutzer ist Administrator.",
+    "title": "Jedes Konto ist Administrator.",
     "text": "Rollen gibt es noch nicht. Wer sich anmelden kann, kann alles."
   },
   "table": {
-    "user": "Benutzer",
+    "user": "Konto",
     "provider": "Anmeldung über",
     "status": "Status",
     "last_login": "Letzte Anmeldung",
@@ -47,24 +47,24 @@
     "display_name": "Anzeigename",
     "password": "Passwort",
     "new_password": "Neues Passwort",
-    "new_password_hint": "Beendet alle Sitzungen. Der Benutzer wird nicht benachrichtigt, gib es sicher weiter.",
+    "new_password_hint": "Beendet alle Anmeldungen. Die Person wird nicht benachrichtigt, gib es sicher weiter.",
     "active": "Aktiv",
-    "active_hint": "Deaktivieren beendet sofort alle Sitzungen.",
+    "active_hint": "Deaktivieren beendet sofort alle Anmeldungen.",
     "idaria_user_id": "idaria-User-ID:",
-    "idaria_user_id_hint": "für den Memory-Purge (Achse User).",
+    "idaria_user_id_hint": "für den Gedächtnis-Purge (Achse User).",
     "idaria_user_id_none": "Noch keine idaria-User-ID: das Konto hat sich noch nicht angemeldet."
   },
   "self": {
-    "no_disable": "Du kannst dich nicht selbst deaktivieren. Das muss ein anderer Admin tun.",
+    "no_disable": "Du kannst dich nicht selbst deaktivieren. Das muss ein anderer Administrator tun.",
     "no_delete": "Du kannst dich nicht selbst löschen.",
-    "last_admin": "Du bist der letzte aktive Admin. Lege zuerst einen zweiten an, sonst kommt niemand mehr hinein."
+    "last_admin": "Du bist der letzte aktive Administrator. Lege zuerst einen zweiten an, sonst kommt niemand mehr hinein."
   },
   "saved": {
     "profile": "Gespeichert",
-    "password": "Passwort gesetzt, alle Sitzungen beendet"
+    "password": "Passwort gesetzt, alle Anmeldungen beendet"
   },
   "delete": {
-    "title": "Benutzer löschen",
+    "title": "Konto löschen",
     "text": "Unumkehrbar. Der Audit-Eintrag bleibt.",
     "confirm_title": "{email} löschen?",
     "confirm_text": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. Der Audit-Eintrag bleibt.",
@@ -73,8 +73,8 @@
     "confirm_text_routines_unknown": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. Seine Routinen konnten nicht gezählt werden; vorhandene werden mit ihm gelöscht. Der Audit-Eintrag bleibt."
   },
   "create": {
-    "title": "Benutzer anlegen",
-    "text": "Nur lokale Konten. Der Benutzer wird nicht benachrichtigt, gib das Passwort sicher weiter.",
+    "title": "Konto anlegen",
+    "text": "Nur lokale Konten. Die Person wird nicht benachrichtigt, gib das Passwort sicher weiter.",
     "submit": "Anlegen"
   },
   "validation": {
@@ -89,7 +89,7 @@
     "text": "Bei der Anmeldung am {date} erkannt: Das Passwort wurde vor der geltenden Passwortrichtlinie gesetzt. Die Anmeldung funktioniert weiter. Setzt du das Passwort zurück, verschwindet die Markierung."
   },
   "error": {
-    "list": "Benutzer",
-    "detail": "Benutzer"
+    "list": "Konten",
+    "detail": "Konto"
   }
 }

@@ -4,7 +4,7 @@
     "description": "Was deinstallierte Plugins in der Datenbank und im Gedächtnis zurückgelassen haben. Prüfen, dann bei Bedarf endgültig löschen.",
     "section": "Fähigkeiten",
     "plugins": "Plugins",
-    "never": "Eine Deinstallation löscht nur die Geheimnisse eines Plugins. Tabellen, Einträge und Gedächtnis bleiben, damit eine erneute Installation dort weitermacht. Gelöscht wird erst hier, nach einer Vorschau und mit deiner Bestätigung."
+    "never": "Eine Deinstallation löscht nur die Secrets eines Plugins. Tabellen, Einträge und Gedächtnis bleiben, damit eine erneute Installation dort weitermacht. Gelöscht wird erst hier, nach einer Vorschau und mit deiner Bestätigung."
   },
   "situation": {
     "count": "{count, plural, =0 {Kein deinstalliertes Plugin hat Daten hinterlassen.} one {Ein deinstalliertes Plugin hat Daten hinterlassen.} other {# deinstallierte Plugins haben Daten hinterlassen.}}"
@@ -16,12 +16,12 @@
     "empty": "Kein deinstalliertes Plugin hat Daten hinterlassen.",
     "load_failed": "Die Liste ließ sich nicht laden.",
     "open": "Daten ansehen",
-    "package_missing": "nicht mehr im Katalog",
-    "package_present": "im Katalog"
+    "package_missing": "nicht mehr im Store",
+    "package_present": "im Store"
   },
   "count": {
     "archetype_roles": "{count, plural, one {# Datenbankrolle} other {# Datenbankrollen}}",
-    "archetype_schema": "Archetyp-Schema",
+    "archetype_schema": "Blueprint-Schema",
     "kernel_rows": "≈ {rows, number} Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "kernel_tables": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "ledger": "Migrations-Ledger",
@@ -47,7 +47,7 @@
     "title": "Daten eines Plugins über die ID öffnen"
   },
   "summary": {
-    "archetype": "das Archetyp-Schema <code>{schema}</code>",
+    "archetype": "das Blueprint-Schema <code>{schema}</code>",
     "kernel_tables": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "lead": "Nach der Deinstallation bleibt:",
     "memory": "{count, plural, one {# Gedächtnisbereich} other {# Gedächtnisbereiche}}",
@@ -65,7 +65,7 @@
     "load_failed": "Die Daten des Plugins ließen sich nicht lesen.",
     "nothing": "Von diesem Plugin ist nichts mehr da.",
     "package_missing_body": "Ohne Paket kann idaria nicht belegen, welche Tabellen zum Plugin gehören. Tabellen mit seinem Präfix stehen unten ohne Nachweis und lassen sich einzeln auswählen. Tabellen ohne dieses Präfix findet idaria ohne Paket nicht.",
-    "package_missing_title": "Das Paket ist nicht mehr im Katalog",
+    "package_missing_title": "Das Paket ist nicht mehr im Store",
     "prefix": "Präfix",
     "to_list": "Zur Übersicht",
     "to_plugin": "Zum Plugin"
@@ -116,15 +116,15 @@
     "title": "Umstrittene Tabellen"
   },
   "archetype": {
-    "agents_body": "Nach dem Löschen fehlen ihnen ihre Prozessdaten. Die Agenten selbst bleiben bestehen.",
-    "agents_title": "Agenten dieses Archetyps bleiben deaktiviert",
+    "agents_body": "Nach dem Löschen fehlen ihnen ihre Vorgangsdaten. Die Agenten selbst bleiben bestehen.",
+    "agents_title": "Agenten dieses Blueprints bleiben deaktiviert",
     "dropped": "Schema und Datenbankrollen werden gelöscht.",
     "none": "keine",
     "relations": "Tabellen darin",
     "roles": "Datenbankrollen",
     "schema": "Schema",
     "shared": "Bleibt: Auch {plugins} würde dieses Schema und diese Rollen nutzen.",
-    "title": "Archetyp-Schema"
+    "title": "Blueprint-Schema"
   },
   "kernel_tables": {
     "description": "Diese Tabellen gehören idaria. Gelöscht werden nur die Einträge des Plugins, die Tabellen bleiben.",
@@ -141,7 +141,7 @@
     "title": "Gedächtnis"
   },
   "warning": {
-    "archetype_name_shared": "Ein anderes Plugin nutzt dieselben Archetyp-Namen. Schema und Rollen bleiben deshalb.",
+    "archetype_name_shared": "Ein anderes Plugin nutzt dieselben Blueprint-Namen. Schema und Rollen bleiben deshalb.",
     "kernel_relation_named": "Das Paket nennt eine Tabelle von idaria. Sie bleibt.",
     "known_ids_incomplete": "idaria konnte nicht alle bekannten Plugins lesen. Die Zuordnung kann deshalb unvollständig sein, und Löschen ist gesperrt, bis alle Plugins lesbar sind.",
     "ledger_unreadable": "Das Migrations-Ledger des Plugins ließ sich nicht lesen. Tabellen daraus fehlen womöglich oben.",
@@ -169,7 +169,7 @@
     "blocked_declarations": "Löschen ist gesperrt, bis die neueste Deklaration personenbezogener Daten gespeichert ist. Lade die Vorschau in ein paar Minuten neu."
   },
   "result": {
-    "archetype": "Archetyp-Schema und Datenbankrollen gelöscht",
+    "archetype": "Blueprint-Schema und Datenbankrollen gelöscht",
     "dropped": "{count, plural, one {# Tabelle gelöscht} other {# Tabellen gelöscht}}",
     "emptied": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria gelöscht",
     "followup_audit_failed": "Der zweite Eintrag im Audit-Log (Gedächtnis und Dateianhänge) ließ sich nicht schreiben.",
@@ -222,13 +222,13 @@
     "invalid_body": "Lade die Seite neu und versuch es noch einmal.",
     "invalid_id": "Prüf die Schreibweise der Plugin-ID.",
     "inventory_changed": "Lade die Vorschau neu und prüf sie, bevor du löschst.",
-    "known_ids_incomplete": "Lade die Vorschau neu und versuch es noch einmal. Bleibt es dabei, prüf die Plugin-Registries.",
+    "known_ids_incomplete": "Lade die Vorschau neu und versuch es noch einmal. Bleibt es dabei, prüf die Plugin-Quellen.",
     "other_plugin_installed": "Lade die Vorschau neu und lass diese Tabelle aus.",
     "outcome_unknown": "Lade die Vorschau neu und sieh nach, was noch da ist. Das Audit-Log zeigt, was gelöscht wurde.",
     "preview_invalid": "Lade die Vorschau neu.",
     "purge_failed": "Versuch es noch einmal. Bleibt es dabei, melde das Problem.",
     "read_failed": "Versuch es noch einmal.",
-    "sql_granted": "Lade die Seite neu. Bleibt es dabei, installier das Plugin, nimm ihm unter „Grants“ den Datenbankzugriff und deinstallier es wieder.",
+    "sql_granted": "Lade die Seite neu. Bleibt es dabei, installier das Plugin, nimm ihm unter „Freigaben“ den Datenbankzugriff und deinstallier es wieder.",
     "timeout": "Versuch es später noch einmal, wenn die Datenbank weniger zu tun hat.",
     "unavailable": "Diese Ansicht braucht eine Postgres-Datenbank.",
     "declarations_pending": "Versuch es in ein paar Minuten noch einmal und lade dafür die Vorschau neu."

@@ -28,8 +28,8 @@
     "access": "May use {channel}",
     "access_hint": "Adds {channel} to its availability. Who may use it stays as set.",
     "reach_declined": "Not confirmed: the availability was not changed.",
-    "conversation": "Answers in a conversation",
-    "conversation_hint": "Binds one conversation in {channel} to it. You pick the conversation in the next step.",
+    "conversation": "Answers in a chat",
+    "conversation_hint": "Binds one chat in {channel} to it. You pick the chat in the next step.",
     "default": "Default agent in {channel}",
     "default_hint": "Answers messages in {channel} that address nobody.",
     "allow_first": "First add {channel} to its availability",
@@ -37,14 +37,14 @@
     "nobody_title": "Nobody may use this agent",
     "nobody_body": "A channel alone does not change that. Set who may use it under „Permissions“ or on its page.",
     "submit": "Save",
-    "submit_conversation": "Continue to the conversation",
+    "submit_conversation": "Continue to the chat",
     "reason": {
       "access_all": "It may already use every channel.",
       "access_listed": "It may already use this channel.",
       "access_unknown": "This instance reports no availability.",
-      "facilitator": "A facilitator is never reached through bindings."
+      "facilitator": "A moderator is never reached through bindings."
     },
-    "conversation_room_hint": "The line gives everyone in the conversation now the agent there, only there, and only if you may use it yourself. People who join later do not get it."
+    "conversation_room_hint": "The line gives everyone in the chat now the agent there, only there, and only if you may use it yourself. People who join later do not get it."
   },
   "permissions": {
     "title": "Permissions of {agent}",
@@ -80,9 +80,9 @@
   },
   "legend": {
     "channel_title": "Channel → agent",
-    "channel_body": "With an agent selected: drag from the ring at the head of a channel to it. A dialog asks what should apply: may use the channel, answers in one conversation, or is the default contact there. Nothing is saved before that.",
-    "binding_title": "Conversation → agent",
-    "binding_body": "Drag from the ring of a conversation to an agent: the conversation is bound to it. Takes effect immediately.",
+    "channel_body": "With an agent selected: drag from the ring at the head of a channel to it. A dialog asks what should apply: may use the channel, answers in one chat, or is the default agent there. Nothing is saved before that.",
+    "binding_title": "Chat → agent",
+    "binding_body": "Drag from the ring of a chat to an agent: the chat is bound to it. Takes effect immediately.",
     "grant_title": "Agent → system",
     "grant_body": "Drag from the right ring of an agent to a system: the agent reaches the system behind it.",
     "consultation_title": "May ask",
@@ -170,7 +170,7 @@
     "remove_body": "{lead} may then no longer ask {member} through the team, and {member} no longer comes along into channels {lead} is invited to. Whoever uses {lead} gets no more answers from {member} through {lead}. A consultation grant of its own between the two stays as it is.",
     "refusal": {
       "self": "An agent cannot be in its own team.",
-      "facilitator": "A facilitator leads no team and belongs to none.",
+      "facilitator": "A moderator leads no team and belongs to none.",
       "cycle": "That would close a circle: it stands under this agent itself.",
       "same": "Already belongs to this team."
     },
@@ -184,21 +184,21 @@
       "config_revision_conflict": "Someone changed this team in the meantime. It was read again; check it and confirm once more."
     },
     "default_lead_title": "{lead} is the instance's default agent.",
-    "default_lead": "The team then only shows in the org chart and takes its members along into channels. {lead} cannot ask {members} over the team, because the default agent holds the base modules only. You can still assign it.",
+    "default_lead": "The team then only shows in the org chart and takes its members along into channels. {lead} cannot ask {members} over the team, because the default agent holds the base set only. You can still assign it.",
     "default_lead_hint": "As the instance's default agent it cannot ask its members over the team. The team only shows in the org chart and takes its members along into channels.",
     "asking_default_lead": "not over the team: the lead is the default agent",
     "asking_not_ready": "not over the team",
     "asking_unknown": "not known",
     "asking_unavailable": "The state of consultation could not be loaded.",
-    "line_default_lead": "The team only shows in the org chart and takes its members along into channels. {lead} cannot ask {members} over the team, because the default agent holds the base modules only.",
+    "line_default_lead": "The team only shows in the org chart and takes its members along into channels. {lead} cannot ask {members} over the team, because the default agent holds the base set only.",
     "asking_grant": "allowed through a grant of its own",
     "asking_lead_not_active": "not possible: the lead is disabled",
     "asking_member_not_active": "not possible: the member is disabled",
-    "asking_archetype": "not possible: a facilitator neither asks nor is asked",
+    "asking_archetype": "not possible: a moderator neither asks nor is asked",
     "line_grant": "{lead} is the instance's default agent and cannot ask {members} over the team. It may ask all the same, because there is a consultation grant of its own between the two.",
     "line_lead_not_active": "{lead} is disabled and asks no one. Once {lead} is active again, the team also covers consultation.",
     "line_member_not_active": "{members} is disabled and is not asked. Once {members} is active again, the team also covers consultation.",
-    "line_archetype": "A facilitator neither asks nor is asked, not through a grant of its own either. The team only shows in the org chart here and takes its members along into channels.",
+    "line_archetype": "A moderator neither asks nor is asked, not through a grant of its own either. The team only shows in the org chart here and takes its members along into channels.",
     "asking_members": "Consultation of the members",
     "access_title": "Who reaches {member} this way",
     "access_body": "Through {lead}, {members} is reached today by:",
@@ -300,7 +300,7 @@
       "granted_title": "{room}: {name} shared with {count, plural, one {# person} other {# people}}",
       "line_none_title": "The line is in place but gives {name} to nobody",
       "refresh_none_title": "The refresh gave {name} to nobody",
-      "granted": "Whoever is in the conversation now may use {name} there.",
+      "granted": "Whoever is in the chat now may use {name} there.",
       "granted_none": "Nobody on the participant list has an e-mail address.",
       "inviter_not_available": "You may not use {name} yourself. Only someone who may use the agent can pass it on to a room.",
       "roster_unavailable": "The participant list could not be read, or not in full. There, the agent is still used only by those who may use it anyway.",
@@ -313,7 +313,7 @@
     "resting_only": "resting for {count, plural, one {# person} other {# people}}",
     "resting_why": "Whoever shared it ({givers}) may no longer use the agent. Once they may again, the access holds again.",
     "full_id": "Copy full ID",
-    "revoke_line_stays": "The line to this conversation stays in place; drawn again, it gives the agent again.",
+    "revoke_line_stays": "The line to this chat stays in place; drawn again, it gives the agent again.",
     "revoked": "Access in {room} taken back: {count, plural, =0 {nothing was open any more} one {# access ended} other {# accesses ended}}."
   }
 }

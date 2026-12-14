@@ -1,15 +1,15 @@
 {
   "title": {
-    "page": "Graph explorer"
+    "page": "Knowledge graph"
   },
   "description": {
-    "page": "Sessions, turns, entities, memories, topics and plans as a graph. Depends on the developer endpoints."
+    "page": "Sessions, turns, entities, memory entries, topics and plans as a graph. Depends on the developer endpoints."
   },
   "button": {
     "reload": "Reload"
   },
   "stats": {
-    "summary": "{nodes} nodes · {edges} edges · {sessions} sessions · {turns} turns · {memories} memories",
+    "summary": "{nodes} nodes · {edges} edges · {sessions} sessions · {turns} turns · {memories} memory entries",
     "loading": "Loading totals …",
     "unavailable": "Totals not available."
   },
@@ -18,7 +18,7 @@
     "graph": "Graph",
     "list": "List",
     "memory": "Memory",
-    "all_memories": "All memories · {count}",
+    "all_memories": "All memory entries · {count}",
     "all_sessions": "All sessions · {loaded}/{total}",
     "loading_sessions": "Loading sessions",
     "loading_session": "Loading session …",
@@ -30,7 +30,7 @@
     "crossRefs": "Cross-references",
     "mentions": "Mentions",
     "trace": "Trace",
-    "memories": "Memories",
+    "memories": "Memory entries",
     "topics": "Topics",
     "issues": "Issues",
     "plans": "Plans"
@@ -38,7 +38,7 @@
   "scope": {
     "all_sessions": "All sessions",
     "all_sessions_hint": "{count, plural, one {# session} other {# sessions}}",
-    "all_memories": "All memories",
+    "all_memories": "All memory entries",
     "all_memories_hint": "With provenance over two hops",
     "filter": "Filter sessions",
     "filtered": "{shown} of {total}",
@@ -72,21 +72,21 @@
     "expand": "Expand neighbours",
     "provenance": "Provenance",
     "level1_memory": "Level 1 · turn, person, entities",
-    "level1_excerpt": "Level 1 · memory",
+    "level1_excerpt": "Level 1 · memory entry",
     "level2_memory": "Level 2 · session",
     "level2_excerpt": "Level 2 · turn, person, entities",
     "none": "None",
     "neighbors": "{count, plural, one {# neighbour} other {# neighbours}}",
     "no_neighbors": "No neighbours.",
-    "memory": "Memory",
-    "open_memory": "Open memory",
+    "memory": "Memory entry",
+    "open_memory": "Open memory entry",
     "owners": "Owners",
     "audit": "Audit",
     "audit_empty": "No audit entries.",
     "loading": "Loading …",
-    "delete": "Delete memory",
-    "delete_title": "Delete memory?",
-    "delete_confirm": "Delete memory",
+    "delete": "Delete memory entry",
+    "delete_title": "Delete memory entry?",
+    "delete_confirm": "Delete memory entry",
     "delete_body": "This cannot be undone. The audit history stays."
   },
   "list": {
@@ -109,7 +109,7 @@
     "no_sessions_hint": "Ask something in the chat and the first session appears here."
   },
   "error": {
-    "dev_endpoints": "The graph explorer depends on the developer endpoints. Set DEV_ENDPOINTS_ENABLED=true in the middleware."
+    "dev_endpoints": "The knowledge graph depends on the developer endpoints. Set DEV_ENDPOINTS_ENABLED=true in the kernel."
   },
   "type": {
     "Session": "Session",
@@ -118,12 +118,12 @@
     "ConfluencePage": "Confluence page",
     "PluginEntity": "Plugin record",
     "User": "Person",
-    "ChannelIdentity": "Channel identity",
+    "ChannelIdentity": "Bot",
     "Run": "Run",
     "AgentInvocation": "Agent call",
     "ToolCall": "Tool call",
     "Fact": "Fact",
-    "MemorableKnowledge": "Memory",
+    "MemorableKnowledge": "Memory entry",
     "PalaiaExcerpt": "Excerpt",
     "Inconsistency": "Conflict",
     "MergeCandidate": "Duplicate",
@@ -156,7 +156,7 @@
     "DEPENDS_ON": "depends on"
   },
   "family": {
-    "conversation": "Conversation",
+    "conversation": "Chat",
     "knowledge": "Knowledge",
     "entity": "People and things",
     "plan": "Plan",

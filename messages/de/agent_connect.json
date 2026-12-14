@@ -24,26 +24,26 @@
   },
   "setup": {
     "config_required": "{count, plural, =0 {Die Einrichtung ist unvollständig.} one {Ein Pflichtfeld fehlt noch.} other {# Pflichtfelder fehlen noch.}}",
-    "connection_failed": "Das System hat die Zugangsdaten abgelehnt.",
-    "awaiting_llm": "Das Plugin wartet auf ein Sprachmodell mit gültigem Schlüssel.",
+    "connection_failed": "Das System hat die Secrets abgelehnt.",
+    "awaiting_llm": "Das Plugin wartet auf ein Sprachmodell mit gültigem API-Key.",
     "to_llm": "Zu den Sprachmodellen",
-    "secrets_note": "Geheimnisse gehen nur in den Tresor der Instanz. Sie stehen in keinem Plan und erreichen kein Modell."
+    "secrets_note": "Secrets gehen nur in den Vault der Instanz. Sie stehen in keinem Plan und erreichen kein Modell."
   },
   "check": {
     "button": "Verbindung prüfen",
     "running": "Prüfe …",
     "connected": "Die Verbindung steht.",
-    "rejected": "Das System hat die Zugangsdaten abgelehnt.",
+    "rejected": "Das System hat die Secrets abgelehnt.",
     "inconclusive": "Die Verbindung ließ sich nicht prüfen.",
     "no_probe": "Dieses Plugin bietet keine Verbindungsprüfung an."
   },
   "connected": {
     "title": "Verbunden mit",
     "unknown": "Womit das System verbunden ist, ließ sich nicht lesen.",
-    "nothing": "Dieses System braucht keine Zugangsdaten.",
-    "nothing_via": "{name} hat keine eigenen Zugangsdaten. Sie liegen bei {parents}.",
+    "nothing": "Dieses System braucht keine Secrets.",
+    "nothing_via": "{name} hat keine eigenen Secrets. Sie liegen bei {parents}.",
     "secret_stored": "hinterlegt",
-    "edit": "Zugangsdaten ändern",
+    "edit": "Secrets ändern",
     "edit_warning": "Das ändert den Zugang für alle Agenten",
     "edit_warning_body": "{name} hat genau einen Zugang. Speichern startet das Plugin neu und gilt für jeden Agenten, der es hält.",
     "more": "{count, plural, one {# weitere Einstellung} other {# weitere Einstellungen}}"
@@ -52,10 +52,10 @@
     "title": "Was die Agenten bekommen",
     "agents": "Erhalten das System: {agents}",
     "shared_title": "Ein Zugang für alle, das System als Ganzes",
-    "shared_body": "{name} hat auf dieser Instanz genau einen Zugang. Jeder Agent, der das System erhält, arbeitet mit diesen Zugangsdaten und bekommt alle seine Werkzeuge. Eigene Zugangsdaten je Agent oder nur lesender Zugriff lassen sich heute nicht einstellen. Soll ein Agent weniger sehen, begrenze die Rechte des verbundenen Kontos im System selbst.",
-    "shared_body_via": "{name} arbeitet über den einen Zugang von {parents}. Jeder Agent, der {name} erhält, nutzt diesen Zugang und bekommt alle Werkzeuge von {name}, aber nicht die übrigen Werkzeuge von {parents}. Eigene Zugangsdaten je Agent lassen sich heute nicht einstellen. Soll ein Agent weniger sehen, begrenze die Rechte des verbundenen Kontos im System selbst.",
-    "tools_unknown": "Das Plugin gibt nicht an, welche seiner Werkzeuge lesen oder schreiben.",
-    "tools_summary": "{count, plural, one {# Werkzeug} other {# Werkzeuge}}, davon {writes, plural, =0 {keines schreibend} one {eines schreibend} other {# schreibend}}.",
+    "shared_body": "{name} hat auf dieser Instanz genau einen Zugang. Jeder Agent, der das System erhält, arbeitet mit diesen Secrets und bekommt alle seine Tools. Eigene Secrets je Agent oder nur lesender Zugriff lassen sich heute nicht einstellen. Soll ein Agent weniger sehen, begrenze die Rechte des verbundenen Kontos im System selbst.",
+    "shared_body_via": "{name} arbeitet über den einen Zugang von {parents}. Jeder Agent, der {name} erhält, nutzt diesen Zugang und bekommt alle Tools von {name}, aber nicht die übrigen Tools von {parents}. Eigene Secrets je Agent lassen sich heute nicht einstellen. Soll ein Agent weniger sehen, begrenze die Rechte des verbundenen Kontos im System selbst.",
+    "tools_unknown": "Das Plugin gibt nicht an, welche seiner Tools lesen oder schreiben.",
+    "tools_summary": "{count, plural, one {# Tool} other {# Tools}}, davon {writes, plural, =0 {keines schreibend} one {eines schreibend} other {# schreibend}}.",
     "effect": {
       "read": "liest",
       "write": "schreibt",

@@ -22,7 +22,7 @@
     "auto_migrate": "Auto-Migration der Vektorspalten",
     "auto_on": "erlaubt",
     "auto_off": "verboten",
-    "auto_hint": "Beim Neustart passiert das nie, umgebaut wird nur durch einen bestätigten Wechsel. Schalter: Knowledge-Graph-Einstellung auto_migrate_vector_columns.",
+    "auto_hint": "Beim Neustart passiert das nie, umgebaut wird nur durch einen bestätigten Wechsel. Schalter: Wissensgraph-Einstellung auto_migrate_vector_columns.",
     "open_store": "Aus dem Store installieren",
     "stale_title": "Stand nicht aktualisiert",
     "stale_body": "Der letzte Abruf ist fehlgeschlagen. Angezeigt wird der letzte gute Stand."
@@ -93,7 +93,7 @@
     "discard_title": "Der gespeicherte Korpus wird verworfen",
     "discard_count": "{count, plural, =0 {Es ist nichts gespeichert.} one {{formatted} Vektor wird verworfen.} other {{formatted} Vektoren werden verworfen.}}",
     "discard_unknown": "Die Anzahl ist unbekannt. Geh von allen Vektoren aus.",
-    "discard_tenants": "Die Spalte ist geteilt: Alle Mandanten verlieren ihre Embeddings.",
+    "discard_tenants": "Die Spalte ist geteilt: Alle Tenants verlieren ihre Embeddings.",
     "discard_cost": "Re-Embedding kostet Geld, ein Provider-Aufruf pro Zeile.",
     "confirm": "Ich verstehe, dass die Vektoren verworfen und neu berechnet werden.",
     "action": "Provider wechseln",
@@ -114,13 +114,13 @@
     "applied": "Duplikat-Schwelle des Wissensgraphen auf {value} gesetzt, den Wert, den dieses Modell braucht. Wirksam beim nächsten Start des Wissensgraph-Plugins.",
     "kept": "Duplikat-Schwelle bleibt bei {current}, weil sie gesetzt ist. Für dieses Modell wären {recommended} passend.",
     "cleared": "Die Duplikat-Schwelle {previous}, die idaria für das vorherige Modell gesetzt hatte, wurde entfernt. Der Wissensgraph nutzt ab seinem nächsten Start wieder seinen Standardwert.",
-    "provenance_recommended": "Duplikat-Schwelle: {value}, von idaria als Empfehlung für {provider} gesetzt. Sie wird ersetzt oder entfernt, wenn der Anbieter wechselt.",
+    "provenance_recommended": "Duplikat-Schwelle: {value}, von idaria als Empfehlung für {provider} gesetzt. Sie wird ersetzt oder entfernt, wenn der Provider wechselt.",
     "provenance_operator": "Duplikat-Schwelle: {value}, in der Konfiguration des Wissensgraphen gesetzt. idaria ändert sie nicht.",
     "provenance_default": "Duplikat-Schwelle: Standardwert des Wissensgraphen (0,90)."
   },
   "installable": {
-    "intro": "Im Store verfügbar: Um auf einen davon zu wechseln, deinstalliere {active} im Store, installiere den neuen Anbieter und komm dann hierher zurück (beim schlüssellosen Anbieter: Modell laden, dann Anbieter neu aktivieren).",
-    "intro_no_active": "Im Store verfügbar: Installiere einen davon und komm dann hierher zurück (beim schlüssellosen Anbieter: Modell laden, dann Anbieter neu aktivieren).",
-    "keyless": "ohne Schlüssel, ohne Server"
+    "intro": "Im Store verfügbar: Um auf einen davon zu wechseln, deinstalliere {active} im Store, installiere den neuen Provider und komm dann hierher zurück (beim keylosen Provider: Modell laden, dann Provider neu aktivieren).",
+    "intro_no_active": "Im Store verfügbar: Installiere einen davon und komm dann hierher zurück (beim keylosen Provider: Modell laden, dann Provider neu aktivieren).",
+    "keyless": "ohne API-Key, ohne Server"
   }
 }

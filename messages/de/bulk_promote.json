@@ -5,14 +5,14 @@
     "parameters": "Parameter"
   },
   "description": {
-    "page": "Bewertet historische Turns ohne Signifikanz per LLM und befördert die hoch bewerteten zu Memories. Wiederholbar: Ein neuer Lauf erledigt nur neue Arbeit."
+    "page": "Bewertet historische Turns ohne Signifikanz per Modell und befördert die hoch bewerteten zu Erinnerungen. Wiederholbar: Ein neuer Lauf erledigt nur neue Arbeit."
   },
   "button": {
     "refresh_preview": "Vorschau aktualisieren",
-    "start": "Job starten"
+    "start": "Lauf starten"
   },
   "preview": {
-    "free": "Kostenlos, kein LLM-Aufruf.",
+    "free": "Kostenlos, kein Modell-Aufruf.",
     "loading": "Lädt …",
     "unscored": "Turns ohne Signifikanz",
     "eligible": "Beförderbar (≥ {threshold})",
@@ -29,16 +29,16 @@
   },
   "confirm": {
     "title": "Bis zu {count} Turns bewerten?",
-    "start": "Job starten",
+    "start": "Lauf starten",
     "limit": "Bewertungslimit",
-    "calls": "LLM-Aufrufe",
+    "calls": "Modell-Aufrufe",
     "calls_up_to": "bis zu {count}",
     "cost": "Geschätzte Kosten",
     "cost_about": "ca. {cost} $",
     "hint": "Ein Aufruf pro Turn. Über {threshold} fragt idaria immer nach."
   },
   "hint": {
-    "no_scorer": "Ohne Bewerter kann der Job nicht starten. Hinterlege einen LLM-Key.",
+    "no_scorer": "Ohne Bewerter kann der Lauf nicht starten. Hinterlege einen API-Key.",
     "idempotent": "Bereits Befördertes wird nicht doppelt angelegt.",
     "running": "Bewertet und befördert"
   },
@@ -57,7 +57,7 @@
   "error": {
     "unavailable": "Die Sammel-Beförderung ist in dieser Instanz nicht aktiv.",
     "limit": "Eine ganze Zahl von 1 bis 1.000.",
-    "failed": "Job fehlgeschlagen"
+    "failed": "Lauf fehlgeschlagen"
   },
   "retired": {
     "title": "Von der Übernahme ausgeschlossene Turns",
@@ -72,7 +72,7 @@
       "memory_deleted": "Eintrag gelöscht",
       "no_person_owner": "Keine Person besitzt ihn",
       "hygiene": "Agent-Erzählung",
-      "discretion": "Wissen aus einem anderen Gespräch"
+      "discretion": "Wissen aus einem anderen Chat"
     },
     "allow": "Wieder freigeben",
     "allow_aria": "Turn {turnId} wieder für die Übernahme freigeben",

@@ -1,7 +1,7 @@
 {
   "eyebrow": "Ersteinrichtung · einmal pro Installation",
-  "title": "Erster Admin",
-  "intro": "Leg das Konto an, mit dem du idaria verwaltest. Einen LLM-Key brauchst du dafür nicht, den verbindest du danach unter LLM-Zugang.",
+  "title": "Erster Administrator",
+  "intro": "Leg das Konto an, mit dem du idaria verwaltest. Einen API-Key für ein Modell brauchst du dafür nicht, den verbindest du danach unter Modell-Zugang.",
   "loading": "Ersteinrichtung wird geladen",
   "label": {
     "token": "Setup-Token",
@@ -11,18 +11,18 @@
     "repeat": "Wiederholen"
   },
   "hint": {
-    "token": "Steht im Middleware-Log beim Start oder in <code>ADMIN_SETUP_TOKEN</code>."
+    "token": "Steht im Kernel-Log beim Start oder in <code>ADMIN_SETUP_TOKEN</code>."
   },
   "button": {
-    "submit": "Admin anlegen und anmelden",
+    "submit": "Administrator anlegen und anmelden",
     "to_login": "Zur Anmeldung"
   },
   "error": {
     "title": "Das Konto wurde nicht angelegt.",
     "mismatch": "Stimmt nicht überein",
-    "token_invalid": "Das Setup-Token fehlt oder ist falsch. Kopiere es aus dem Middleware-Log und versuche es erneut.",
+    "token_invalid": "Das Setup-Token fehlt oder ist falsch. Kopiere es aus dem Kernel-Log und versuche es erneut.",
     "in_progress": "Eine andere Einrichtung läuft gerade. Warte einen Moment und versuche es erneut.",
-    "disabled": "Die Ersteinrichtung ist bei diesem Serverstart nicht verfügbar. Starte die Middleware neu und lade diese Seite dann erneut.",
+    "disabled": "Die Ersteinrichtung ist bei diesem Serverstart nicht verfügbar. Starte den Kernel neu und lade diese Seite dann erneut.",
     "locked": "Die Ersteinrichtung ist schon erledigt, ein anderes Konto wurde angelegt.",
     "busy": "Der Server ist gerade beschäftigt. Versuche es gleich noch einmal.",
     "rejected": "Der Server hat E-Mail oder Passwort abgelehnt. Prüf die Adresse und das Passwort.",

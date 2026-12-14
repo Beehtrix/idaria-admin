@@ -1,6 +1,6 @@
 {
   "page": {
-    "title": "LLM access",
+    "title": "Model access",
     "description": "Give agents and plugins a model: by API key with per-plugin assignment, or by vendor subscription.",
     "tab_keys": "API keys",
     "tab_subscriptions": "Subscriptions"
@@ -88,7 +88,7 @@
     "model": "Model",
     "provider_for": "Provider for {name}",
     "model_for": "Model for {name}",
-    "needs_tools": "needs tools, not for this role",
+    "needs_tools": "needs tools, not for this job",
     "needs_key": "needs an API key, not via subscription CLI",
     "key_rejected": "key rejected",
     "no_key": "no key",
@@ -132,9 +132,9 @@
   },
   "subscription": {
     "explainer_title": "Subscription or API key",
-    "explainer_body": "An API key bills per token. A subscription CLI runs on your existing plan: you sign in once with the official tool, idaria keeps using that session.",
-    "explainer_single": "Subscription credit belongs to one operator and cannot be shared. For a shared gateway use an API key.",
-    "explainer_verifier": "On the subscription path the answer verifier does not check. Everything else works as usual.",
+    "explainer_body": "An API key bills per token. A subscription CLI runs on your existing plan: you sign in once with the official tool, idaria keeps using that sign-in.",
+    "explainer_single": "Subscription credit belongs to one administrator and cannot be shared. For a shared gateway use an API key.",
+    "explainer_verifier": "On the subscription path the fact check does not run. Everything else works as usual.",
     "assign_link": "After signing in, assign the agent runtime under API keys. Automatic if no other provider is configured",
     "pane": "Detected CLIs",
     "recheck": "Check again",

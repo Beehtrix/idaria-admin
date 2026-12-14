@@ -106,7 +106,7 @@
     "fact_retention": "Retention: stored payloads are redacted after {payloadDays} days, delivery records deleted after {deliveryDays} days.",
     "fact_timestamp": "Replay window: {seconds} seconds ({mode}).",
     "inbound_off": "Inbound deliveries are switched off. Every request is answered 503.",
-    "inbound_off_detail": "The endpoints below accept nothing while CONDUCTOR_WEBHOOKS_ENABLED=false. Set it to true and restart the middleware.",
+    "inbound_off_detail": "The endpoints below accept nothing while CONDUCTOR_WEBHOOKS_ENABLED=false. Set it to true and restart the kernel.",
     "inbound_on": "Inbound deliveries are being processed.",
     "not_configured_detail": "This server has no Conductor database wired, so the webhook surface does not exist here.",
     "timestamp_optional": "senders without a timestamp are still accepted",

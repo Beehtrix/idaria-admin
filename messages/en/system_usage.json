@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "Usage and cost",
-    "description": "Tokens and cost of all LLM calls: agents, sub-agents, Builder, plugins and background tasks. The ledger is kept in USD; the euro view converts at the ECB rate.",
+    "description": "Tokens and cost of all model calls: agents, helpers, Builder, plugins and background tasks. The ledger is kept in USD; the euro view converts at the ECB rate.",
     "range": "Period"
   },
   "situation": {
@@ -43,7 +43,7 @@
     "as_table": "As table",
     "as_chart": "As chart",
     "empty": "No data in this period.",
-    "empty_hint": "LLM calls show up here once they run.",
+    "empty_hint": "Model calls show up here once they run.",
     "tooltip": "{cost} · {calls} calls",
     "aria_day": "Cost per day, {count} days, highest value {peak} {cost}",
     "aria_hour": "Cost per hour, {count} hours, highest value {peak} {cost}",

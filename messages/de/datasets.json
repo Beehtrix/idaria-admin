@@ -77,7 +77,7 @@
     "no_rows": "Dieses Dataset hat keine Zeilen."
   },
   "error": {
-    "unavailable": "Datasets brauchen den Knowledge Graph. Er ist in dieser Instanz nicht aktiv.",
+    "unavailable": "Datasets brauchen den Wissensgraphen. Er ist in dieser Instanz nicht aktiv.",
     "file_type": "Unterstützt sind .csv, .xlsx und .xlsm.",
     "file_size": "Die Datei ist größer als {size} MB.",
     "no_file": "Es kam keine Datei an.",

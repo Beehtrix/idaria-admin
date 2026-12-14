@@ -6,7 +6,7 @@
     "members": "Mitglieder"
   },
   "description": {
-    "list": "Automatische Cluster aller Memories, nach Ähnlichkeit gebildet und vom LLM benannt."
+    "list": "Automatische Cluster aller Erinnerungen, nach Ähnlichkeit gebildet und vom Modell benannt."
   },
   "button": {
     "reload": "Aktualisieren",
@@ -18,21 +18,21 @@
     "similarity": "Kosinus-Schwelle",
     "min_size": "Mindestgröße",
     "start": "Topics neu bilden",
-    "hint": "Bestehende Topics werden ersetzt. Das Benennen kostet LLM-Aufrufe.",
+    "hint": "Bestehende Topics werden ersetzt. Das Benennen kostet Modell-Aufrufe.",
     "running": "Bildet Topics neu",
     "failed": "Neu clustern fehlgeschlagen",
     "confirm_title": "{count} Topics löschen und neu bilden?",
-    "confirm_body": "Alle bestehenden Topics verschwinden. Die Memories selbst bleiben unverändert.",
+    "confirm_body": "Alle bestehenden Topics verschwinden. Die Erinnerungen selbst bleiben unverändert.",
     "confirm_start": "Topics neu bilden"
   },
   "receipt": {
     "label": "Ergebnis · {duration}",
     "created": "{count, plural, one {# neues Topic} other {# neue Topics}}",
     "deleted": "{count, plural, one {# Topic entfernt} other {# Topics entfernt}}",
-    "scanned": "Gescannte Memories",
+    "scanned": "Gescannte Erinnerungen",
     "with_embedding": "Mit Embedding",
     "unclustered": "Nicht zugeordnet",
-    "llm_calls": "LLM-Aufrufe"
+    "llm_calls": "Modell-Aufrufe"
   },
   "column": {
     "name": "Name",
@@ -45,7 +45,7 @@
   },
   "naming": {
     "fallback": "Fallback-Name",
-    "llm": "vom LLM benannt"
+    "llm": "vom Modell benannt"
   },
   "empty": {
     "none": "Keine Topics.",

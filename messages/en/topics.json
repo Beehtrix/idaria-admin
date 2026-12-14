@@ -6,7 +6,7 @@
     "members": "Members"
   },
   "description": {
-    "list": "Automatic clusters of all memories, grouped by similarity and named by the LLM."
+    "list": "Automatic clusters of all memory entries, grouped by similarity and named by the model."
   },
   "button": {
     "reload": "Refresh",
@@ -18,21 +18,21 @@
     "similarity": "Cosine threshold",
     "min_size": "Minimum size",
     "start": "Rebuild topics",
-    "hint": "Existing topics are replaced. Naming costs LLM calls.",
+    "hint": "Existing topics are replaced. Naming costs model calls.",
     "running": "Rebuilding topics",
     "failed": "Recluster failed",
     "confirm_title": "Delete and rebuild {count} topics?",
-    "confirm_body": "All existing topics disappear. The memories themselves stay unchanged.",
+    "confirm_body": "All existing topics disappear. The memory entries themselves stay unchanged.",
     "confirm_start": "Rebuild topics"
   },
   "receipt": {
     "label": "Result · {duration}",
     "created": "{count, plural, one {# new topic} other {# new topics}}",
     "deleted": "{count, plural, one {# topic removed} other {# topics removed}}",
-    "scanned": "Memories scanned",
+    "scanned": "Memory entries scanned",
     "with_embedding": "With embedding",
     "unclustered": "Unassigned",
-    "llm_calls": "LLM calls"
+    "llm_calls": "Model calls"
   },
   "column": {
     "name": "Name",
@@ -45,7 +45,7 @@
   },
   "naming": {
     "fallback": "Fallback name",
-    "llm": "named by the LLM"
+    "llm": "named by the model"
   },
   "empty": {
     "none": "No topics.",

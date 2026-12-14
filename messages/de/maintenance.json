@@ -7,7 +7,7 @@
     "detail": "Details"
   },
   "description": {
-    "page": "Widersprüche und Duplikate im Gedächtnis auflösen. Ein LLM erkennt Widersprüche, Duplikate findet idaria kostenlos über Embeddings."
+    "page": "Widersprüche und Duplikate im Gedächtnis auflösen. Ein Modell erkennt Widersprüche, Duplikate findet idaria kostenlos über Embeddings."
   },
   "button": {
     "reload": "Aktualisieren",
@@ -15,7 +15,7 @@
   },
   "tab": {
     "inconsistencies": "Widersprüche",
-    "memories": "Duplikate · Memories",
+    "memories": "Duplikate · Erinnerungen",
     "excerpts": "Duplikate · Excerpts"
   },
   "filter": {
@@ -48,19 +48,19 @@
     "start": "Altbestand prüfen",
     "running": "Prüft den Altbestand",
     "failed": "Prüflauf fehlgeschlagen",
-    "confirm_title_inconsistencies": "Widersprüche für {count} Memories suchen?",
-    "confirm_title_memories": "Duplikate für {count} Memories suchen?",
+    "confirm_title_inconsistencies": "Widersprüche für {count} Erinnerungen suchen?",
+    "confirm_title_memories": "Duplikate für {count} Erinnerungen suchen?",
     "confirm_title_excerpts": "Duplikate für {count} Excerpts suchen?",
     "confirm_start": "Suche starten",
     "fact_unchecked": "Ungeprüft",
     "fact_limit": "Limit dieses Laufs",
-    "fact_calls": "LLM-Aufrufe",
+    "fact_calls": "Modell-Aufrufe",
     "fact_cost": "Geschätzte Kosten",
     "calls_up_to": "bis zu {count}",
     "calls_none": "keine",
     "cost_about": "ca. {cost} $",
-    "cost_none": "keine LLM-Kosten",
-    "cost_hint_llm": "Bis zu fünf Aufrufe pro Memory. Über {threshold} fragt idaria immer nach.",
+    "cost_none": "keine Modell-Kosten",
+    "cost_hint_llm": "Bis zu fünf Aufrufe pro Erinnerung. Über {threshold} fragt idaria immer nach.",
     "cost_hint_embedding": "Reiner Embedding-Vergleich. Über {threshold} fragt idaria nach, weil der Lauf die Datenbank belastet.",
     "receipt_label": "Ergebnis · {duration}",
     "receipt_created_inconsistencies": "{count, plural, one {# neuer Widerspruch} other {# neue Widersprüche}}",
@@ -71,14 +71,14 @@
     "receipt_note": "{scanned} gescannt · {checked} geprüft"
   },
   "side": {
-    "not_accessible": "Memory nicht zugänglich: gelöscht oder du bist nicht Eigentümer.",
+    "not_accessible": "Erinnerung nicht zugänglich: gelöscht oder du bist nicht Eigentümer.",
     "excerpt_not_accessible": "Excerpt nicht zugänglich: gelöscht oder du bist nicht Eigentümer.",
     "hidden": "nicht zugänglich",
     "rationale": "Begründung: {rationale}",
     "owner": "Eigentümer: {owners} · {date}",
-    "open_memory": "Memory öffnen",
+    "open_memory": "Erinnerung öffnen",
     "excerpt_meta": "Position {position} · {source}",
-    "parent": "Memory: {summary}",
+    "parent": "Erinnerung: {summary}",
     "quoted": "„{text}“"
   },
   "duplicate": {
@@ -87,7 +87,7 @@
   "resolve": {
     "label": "Auflösung",
     "reason": "Begründung (optional, auditiert)",
-    "quote_hint": "Die Rückfrage zitiert die Memory, die gelöscht wird.",
+    "quote_hint": "Der Bestätigungsdialog zitiert die Erinnerung, die gelöscht wird.",
     "a_wins": "A ist korrekt",
     "a_wins_hint": "B wird gelöscht. Unumkehrbar.",
     "b_wins": "B ist korrekt",
@@ -111,10 +111,10 @@
     "submit_not_duplicate": "Als kein Duplikat verwerfen",
     "stale_title": "Dieses Paar wurde inzwischen aufgelöst.",
     "stale_body": "Jemand anderes war schneller. Die Liste ist neu geladen, nichts wurde geändert.",
-    "quote_hint_excerpt": "Die Rückfrage zitiert den Excerpt, der gelöscht wird."
+    "quote_hint_excerpt": "Der Bestätigungsdialog zitiert den Excerpt, der gelöscht wird."
   },
   "confirm": {
-    "delete_title": "Diese Memory löschen?",
+    "delete_title": "Diese Erinnerung löschen?",
     "delete_excerpt_title": "Diesen Excerpt löschen?",
     "delete_body": "Das lässt sich nicht rückgängig machen. Der Audit-Verlauf bleibt erhalten.",
     "resolve_title": "Als „{label}“ auflösen?"
@@ -132,9 +132,9 @@
   "empty": {
     "filtered": "Keine Einträge in dieser Auswahl.",
     "open_inconsistencies": "Keine offenen Widersprüche.",
-    "open_hint_inconsistencies": "Neue Memories werden automatisch geprüft. Der Altbestand läuft über „Altbestand prüfen“.",
+    "open_hint_inconsistencies": "Neue Erinnerungen werden automatisch geprüft. Der Altbestand läuft über „Altbestand prüfen“.",
     "open_memories": "Keine offenen Duplikate.",
-    "open_hint_memories": "Neue Memories werden automatisch verglichen. Der Altbestand läuft über „Altbestand prüfen“.",
+    "open_hint_memories": "Neue Erinnerungen werden automatisch verglichen. Der Altbestand läuft über „Altbestand prüfen“.",
     "open_excerpts": "Keine offenen Excerpt-Duplikate.",
     "open_hint_excerpts": "Der Altbestand läuft über „Altbestand prüfen“."
   },
@@ -145,7 +145,7 @@
   },
   "error": {
     "not_found": "Dieses Paar gibt es nicht mehr.",
-    "not_an_owner": "Das darf nur, wer Eigentümer der betroffenen Memory ist."
+    "not_an_owner": "Das darf nur, wer Eigentümer der betroffenen Erinnerung ist."
   },
   "notice": {
     "resolved": "Aufgelöst. Die Entscheidung steht im Audit."

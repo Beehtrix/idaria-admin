@@ -4,7 +4,7 @@
     "none": "Reichweite: kein angebundenes System",
     "unavailable": "Reichweite gerade nicht ermittelbar",
     "broad": "{summary} · alle angebundenen Systeme",
-    "base_only": "Reichweite: nur Basis-Module (Standard-Ansprechpartner der Instanz)",
+    "base_only": "Reichweite: nur Grundausstattung (Standard-Ansprechpartner der Instanz)",
     "inactive": "{count, plural, one {Eine zugewiesene Freigabe wirkt hier nicht} other {# zugewiesene Freigaben wirken hier nicht}}",
     "with_capabilities": "{summary} · Fähigkeiten: {capabilities}"
   },

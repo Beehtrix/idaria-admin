@@ -2,10 +2,10 @@
   "sign_in": {
     "meta_title": "Teams sign-in",
     "heading": "Teams sign-in for this tenant",
-    "why": "Microsoft only allows uploading a Teams app to the tenant catalogue on behalf of a signed-in person, application permissions are explicitly not supported for it. So a tenant admin signs in once, and every agent provisioned afterwards uses that sign-in automatically.",
+    "why": "Microsoft only allows uploading a Teams app to the tenant catalogue on behalf of a signed-in person, application permissions are explicitly not supported for it. So a tenant administrator signs in once, and every agent provisioned afterwards uses that sign-in automatically.",
     "loading": "Loading sign-in status …",
     "refresh": "Refresh",
-    "unsupported": "The installed Microsoft 365 connector does not know the delegated sign-in yet. Upgrade it to 0.6.0 or newer, it is already installed.",
+    "unsupported": "The installed Microsoft 365 integration does not know the delegated sign-in yet. Upgrade it to 0.6.0 or newer, it is already installed.",
     "technical_reason": "Technical reason:",
     "start": "Start sign-in",
     "start_busy": "Starting sign-in",
@@ -15,13 +15,13 @@
       "body": "Nobody is signed in for this tenant yet. Until that changes, provisioning gets as far as the catalogue upload and parks there, everything before it is kept and continues once the sign-in exists."
     },
     "pending": {
-      "instructions": "Open the sign-in page on any device and enter this code. The person signing in has to be a tenant admin.",
+      "instructions": "Open the sign-in page on any device and enter this code. The person signing in has to be a tenant administrator.",
       "code_label": "Sign-in code",
       "copy": "Copy code",
       "copied": "Copied",
       "open_verification": "Open Microsoft's sign-in page",
       "expires_in": "The code expires in {seconds} seconds.",
-      "consent_hint": "If the sign-in page asks for approval first: approve here, then enter the code.",
+      "consent_hint": "If the sign-in page asks for consent first: consent here, then enter the code.",
       "consent_link": "Open the consent page",
       "waiting": "idaria is waiting for the sign-in to finish. This page updates by itself."
     },
@@ -47,10 +47,10 @@
       "body": "Microsoft reports this both when someone cancels and when a policy blocks the attempt, Conditional Access or a device requirement, for instance. The technical reason below says which case this is."
     },
     "errors": {
-      "teams_sign_in_unavailable": "The Teams sign-in is not wired up in this deployment.",
-      "teams_provisioner_unavailable": "The Microsoft 365 connector is not installed, install and activate it first.",
-      "delegated_sign_in_unsupported": "The installed Microsoft 365 connector is too old for the delegated sign-in. Upgrade it to 0.6.0 or newer.",
-      "device_code_flow_failed": "Microsoft refused the sign-in flow. Check that the connector's publisher app allows device-code sign-ins as a public client, and that no Conditional Access policy blocks them.",
+      "teams_sign_in_unavailable": "The Teams sign-in is not wired up in this instance.",
+      "teams_provisioner_unavailable": "The Microsoft 365 integration is not installed, install and activate it first.",
+      "delegated_sign_in_unsupported": "The installed Microsoft 365 integration is too old for the delegated sign-in. Upgrade it to 0.6.0 or newer.",
+      "device_code_flow_failed": "Microsoft refused the sign-in flow. Check that the integration's publisher app allows device-code sign-ins as a public client, and that no Conditional Access policy blocks them.",
       "teams_sign_in_failed": "The Teams sign-in failed.",
       "unknown": "The Teams sign-in request failed: {detail}"
     }

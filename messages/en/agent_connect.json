@@ -24,8 +24,8 @@
   },
   "setup": {
     "config_required": "{count, plural, =0 {The setup is incomplete.} one {One required field is still missing.} other {# required fields are still missing.}}",
-    "connection_failed": "The system refused the credentials.",
-    "awaiting_llm": "The plugin waits for a language model with a valid key.",
+    "connection_failed": "The system refused the secrets.",
+    "awaiting_llm": "The plugin waits for a language model with a valid API key.",
     "to_llm": "To the language models",
     "secrets_note": "Secrets go to the instance's vault only. They are in no plan and reach no model."
   },
@@ -33,17 +33,17 @@
     "button": "Check connection",
     "running": "Checking …",
     "connected": "The connection works.",
-    "rejected": "The system refused the credentials.",
+    "rejected": "The system refused the secrets.",
     "inconclusive": "The connection could not be checked.",
     "no_probe": "This plugin offers no connection check."
   },
   "connected": {
     "title": "Connected with",
     "unknown": "What the system is connected with could not be read.",
-    "nothing": "This system needs no credentials.",
-    "nothing_via": "{name} has no credentials of its own. They are held by {parents}.",
+    "nothing": "This system needs no secrets.",
+    "nothing_via": "{name} has no secrets of its own. They are held by {parents}.",
     "secret_stored": "stored",
-    "edit": "Change credentials",
+    "edit": "Change secrets",
     "edit_warning": "This changes the access for every agent",
     "edit_warning_body": "{name} has exactly one connection. Saving restarts the plugin and applies to every agent that holds it.",
     "more": "{count, plural, one {# more setting} other {# more settings}}"
@@ -52,8 +52,8 @@
     "title": "What the agents get",
     "agents": "Get the system: {agents}",
     "shared_title": "One connection for all, the system as a whole",
-    "shared_body": "{name} has exactly one set of credentials on this instance. Every agent that gets the system works with these credentials and gets all of its tools. Credentials per agent or read-only access cannot be set today. If an agent should see less, limit the rights of the connected account in the system itself.",
-    "shared_body_via": "{name} works through the one set of credentials of {parents}. Every agent that gets {name} uses these credentials and gets all tools of {name}, but not the other tools of {parents}. Credentials per agent cannot be set today. If an agent should see less, limit the rights of the connected account in the system itself.",
+    "shared_body": "{name} has exactly one set of secrets on this instance. Every agent that gets the system works with these secrets and gets all of its tools. Secrets per agent or read-only access cannot be set today. If an agent should see less, limit the rights of the connected account in the system itself.",
+    "shared_body_via": "{name} works through the one set of secrets of {parents}. Every agent that gets {name} uses these secrets and gets all tools of {name}, but not the other tools of {parents}. Secrets per agent cannot be set today. If an agent should see less, limit the rights of the connected account in the system itself.",
     "tools_unknown": "The plugin does not say which of its tools read or write.",
     "tools_summary": "{count, plural, one {# tool} other {# tools}}, {writes, plural, =0 {none of them writing} one {one of them writing} other {# of them writing}}.",
     "effect": {

@@ -6,7 +6,7 @@
     "load_error": "Failed to load channels",
     "awaiting_runtime": "Channel routing becomes available once the agent runtime is running.",
     "empty_heading": "No channels known yet.",
-    "empty_explain": "Channel plugins (Teams, Telegram, …) report their keys during activation. As soon as a channel plugin is installed and active, its keys appear here.",
+    "empty_explain": "Channel plugins (Microsoft Teams, Telegram, …) report their keys during activation. As soon as a channel plugin is installed and active, its keys appear here.",
     "empty_directories_known": "Registered channel types: {types}",
     "fallback_hint": "Channels without an explicit binding fall through to the default agent ({fallback}).",
     "fallback_hint_none": "no standard set",
@@ -22,7 +22,7 @@
       "heading": "AI marking differs from the delivered state",
       "body": "Answers on these channels are marked differently than on delivery: {channels}.",
       "inert": "Configured but not yet in effect: {channels}. Turns on these channels do not report their channel type, so they use the global setting.",
-      "note": "This is your decision as the operator, nothing is blocked. Shown so a setting from a test setup does not go unnoticed.",
+      "note": "This is your decision as the administrator, nothing is blocked. Shown so a setting from a test setup does not go unnoticed.",
       "level": {
         "standard": "full marking",
         "concise": "short marking",
@@ -37,7 +37,7 @@
       "frequency_value": {
         "channel_default": "as delivered",
         "per_answer": "on every answer",
-        "per_conversation": "once per conversation"
+        "per_conversation": "once per chat"
       }
     },
     "bound_unavailable": "Bound to {name} ({status, select, deleted {deleted} other {disabled}})"

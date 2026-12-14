@@ -1,7 +1,7 @@
 {
   "title": "Sign in",
-  "subtitle": "idaria admin",
-  "subtitle_instance": "{instance} · idaria admin",
+  "subtitle": "idaria Admin",
+  "subtitle_instance": "{instance} · idaria Admin",
   "loading": "Loading sign-in",
   "label": {
     "email": "Email",
@@ -20,20 +20,20 @@
   "error": {
     "title": "Sign-in not possible.",
     "invalid_credentials": "Email or password is incorrect.",
-    "user_disabled": "This account is disabled. Ask an admin to enable it again.",
-    "not_whitelisted": "Your email is not on the admin list. Ask an admin to add it.",
+    "user_disabled": "This account is disabled. Ask an administrator to enable it again.",
+    "not_whitelisted": "Your email is not on the administrator list. Ask an administrator to add it.",
     "providers_unavailable": "The sign-in methods could not be loaded.",
-    "unknown_user": "Your email is not cleared for signing in with {provider}. Ask an admin to add it to <var>ADMIN_ALLOWED_EMAILS</var> on the middleware.",
+    "unknown_user": "Your email is not cleared for signing in with {provider}. Ask an administrator to add it to <var>ADMIN_ALLOWED_EMAILS</var> on the kernel.",
     "expired": "The sign-in with {provider} expired or was started in another window. Start it here again.",
-    "idp_error": "{provider} refused the sign-in. Try again; if it happens again, ask an admin to check the setup.",
-    "callback_failed": "The sign-in with {provider} stopped with <var>{code}</var>. Try again; if it happens again, give an admin the code.",
-    "unknown_user_email": "{email} is not cleared for signing in with {provider}. Ask an admin to add the address to <var>ADMIN_ALLOWED_EMAILS</var> on the middleware.",
+    "idp_error": "{provider} refused the sign-in. Try again; if it happens again, ask an administrator to check the setup.",
+    "callback_failed": "The sign-in with {provider} stopped with <var>{code}</var>. Try again; if it happens again, give an administrator the code.",
+    "unknown_user_email": "{email} is not cleared for signing in with {provider}. Ask an administrator to add the address to <var>ADMIN_ALLOWED_EMAILS</var> on the kernel.",
     "provider_unknown": "SSO",
     "details": "Original message"
   },
   "no_providers": {
     "title": "No sign-in methods set up.",
-    "body": "Set <code>AUTH_PROVIDERS</code> in the middleware environment and restart it."
+    "body": "Set <code>AUTH_PROVIDERS</code> in the kernel environment and restart it."
   },
   "setup_done": {
     "title": "First setup is already done.",

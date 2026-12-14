@@ -35,7 +35,7 @@ describe("zoneErrorText", () => {
       t,
     );
     expect(text).toBe(
-      "Auslöser tr (event): Eine Zeitzone gibt es nur bei Zeitplan-Auslösern.",
+      "Trigger tr (event): Eine Zeitzone gibt es nur bei Zeitplan-Triggern.",
     );
   });
 

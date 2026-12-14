@@ -1,6 +1,6 @@
 {
   "warning": {
-    "title": "Your session is ending",
+    "title": "Your sign-in is ending",
     "body": "Unsaved input stays as long as you extend.",
     "refused": "Cannot be extended any further.",
     "failed": "Extending did not work.",
@@ -15,34 +15,34 @@
     "retry": "Try again",
     "dismiss": "Dismiss"
   },
-  "renewed": "Session until {time}",
+  "renewed": "Signed in until {time}",
   "expired": {
-    "title": "Session expired",
-    "body": "Your session has ended. Sign in again, you will land back on this page."
+    "title": "Sign-in expired",
+    "body": "Your sign-in has ended. Sign in again, you will land back on this page."
   },
   "ended": {
-    "title": "Session ended",
-    "body": "You were signed out on another device, or an admin ended the session."
+    "title": "Sign-in ended",
+    "body": "You were signed out on another device, or an administrator ended the sign-in."
   },
   "readiness": {
     "no_llm_access": {
       "title": "Agents are not responding right now.",
-      "body": "No LLM access set up. Chats and routines only run once a provider is connected.",
-      "action": "Set up LLM access"
+      "body": "No model access set up. Chats and routines only run once a provider is connected.",
+      "action": "Set up model access"
     },
     "no_assignment": {
       "title": "Agents are not responding right now.",
       "body": "Access exists, but the agent runtime is not assigned to a provider.",
-      "action": "Open LLM access"
+      "action": "Open model access"
     },
     "unknown": {
       "title": "Agents are not responding right now.",
       "body": "Access and assignment are in place, the runtime still does not respond.",
-      "action": "Open LLM access"
+      "action": "Open model access"
     },
     "unreachable": {
       "title": "Agents are not responding right now.",
-      "body": "The middleware is not reachable.",
+      "body": "The kernel is not reachable.",
       "action": "Open update"
     },
     "database_unavailable": {
@@ -58,7 +58,7 @@
   },
   "weak_passwords": {
     "title": "Weak local passwords accepted.",
-    "body": "This instance accepts passwords of {min} characters or more for local accounts, without refusing common ones.{source, select, setting { AUTH_PASSWORD_POLICY is set to relaxed.} node_env { The middleware runs with NODE_ENV=development.} other {}} This mode is meant for development. Set AUTH_PASSWORD_POLICY=strict or run with NODE_ENV=production.",
-    "action": "Open users"
+    "body": "This instance accepts passwords of {min} characters or more for local accounts, without refusing common ones.{source, select, setting { AUTH_PASSWORD_POLICY is set to relaxed.} node_env { The kernel runs with NODE_ENV=development.} other {}} This mode is meant for development. Set AUTH_PASSWORD_POLICY=strict or run with NODE_ENV=production.",
+    "action": "Open accounts"
   }
 }

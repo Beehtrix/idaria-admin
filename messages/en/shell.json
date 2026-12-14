@@ -13,7 +13,7 @@
     "open_nav": "Open navigation",
     "close_nav": "Close navigation"
   },
-  "session_until": "Session until {time}",
+  "session_until": "Signed in until {time}",
   "identity_unavailable": "Status not available",
   "count": {
     "approvals": "{count, plural, one {# open approval} other {# open approvals}}",
@@ -47,27 +47,27 @@
     "routines": "Routines",
     "webhooks": "Webhooks",
     "fields": "Field classification",
-    "evidence": "Receipts",
+    "evidence": "Evidence",
     "reports": "Reports",
-    "memories": "Memories",
+    "memories": "Memory entries",
     "context": "Context memory",
     "datasets": "Datasets",
     "maintenance": "Maintenance",
     "topics": "Topics",
     "bulk_promote": "Bulk promotion",
-    "graph": "Graph explorer",
+    "graph": "Knowledge graph",
     "lifecycle": "Lifecycle",
     "priorities": "Priorities",
-    "llm": "LLM access",
+    "llm": "Model access",
     "embeddings": "Embeddings",
     "transcription": "Transcription",
     "storage": "Storage",
     "usage": "Usage & costs",
     "platform": "Platform",
     "update": "Update",
-    "registries": "Registries",
+    "registries": "Plugin sources",
     "domains": "Domains",
-    "users": "Users",
+    "users": "Accounts",
     "auth": "Sign-in methods",
     "api_keys": "API keys",
     "audit": "Audit log",
@@ -75,7 +75,7 @@
     "help": "Help",
     "report": "Report a problem",
     "directory": "Directory",
-    "credentials": "Credentials",
+    "credentials": "Secrets",
     "triggers": "Triggers",
     "sandboxes": "Sandboxes",
     "published_apps": "Published apps"
@@ -83,6 +83,6 @@
   "plugin_ui": {
     "meta_title": "{name} · Plugin surface",
     "frame_title": "Surface of the plugin {name}",
-    "disclosure": "This plugin surface runs with your session and the same rights. It is not isolated."
+    "disclosure": "This plugin surface runs with your sign-in and the same rights. It is not isolated."
   }
 }

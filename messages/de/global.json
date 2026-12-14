@@ -6,8 +6,8 @@
     "label": "Pfad"
   },
   "button": {
-    "acknowledge": "Risiko quittieren",
-    "acknowledge_confirm": "Wirklich quittieren",
+    "acknowledge": "Risiko bestätigen",
+    "acknowledge_confirm": "Wirklich bestätigen",
     "cancel": "Abbrechen",
     "copy": "Kopieren",
     "load_more": "Mehr laden",
@@ -29,7 +29,7 @@
     "support_details": "Details für den Support",
     "support_id": "Support-ID {id}",
     "unknown_failure": "Die Anfrage ist fehlgeschlagen, und der Server hat keinen Code geschickt, den diese Seite erklären kann.",
-    "too_large": "Die Datei ist zu groß: Diese Admin-Oberfläche leitet höchstens {size} MB pro Anfrage weiter.",
+    "too_large": "Die Datei ist zu groß: idaria Admin leitet höchstens {size} MB pro Anfrage weiter.",
     "too_large_next": "Wähle eine kleinere Datei. Hochgeladen wurde nichts."
   },
   "error_help": {
@@ -53,8 +53,8 @@
     },
     "auth": {
       "logout_revocation_failed": {
-        "what": "Du bist noch angemeldet. Der Server konnte deine Sitzung nicht beenden, sie gilt deshalb auf jedem Gerät weiter, das sie hat.",
-        "next": "Versuche gleich noch einmal, dich abzumelden. Klappt es weiterhin nicht, bitte einen Admin, dein Passwort zurückzusetzen oder dein Konto zu deaktivieren. Beides beendet jede Sitzung."
+        "what": "Du bist noch angemeldet. Der Server konnte deine Anmeldung nicht beenden, sie gilt deshalb auf jedem Gerät weiter, das sie hat.",
+        "next": "Versuche gleich noch einmal, dich abzumelden. Klappt es weiterhin nicht, bitte einen Administrator, dein Passwort zurückzusetzen oder dein Konto zu deaktivieren. Beides beendet jede Anmeldung."
       },
       "setup_password_common": {
         "what": "Das Passwort ist ein häufig genutztes Passwort oder ein sich wiederholendes Muster.",
@@ -83,8 +83,8 @@
         "next": "Lies die Inkompatibilitätsgründe in den Details unten, bevor du es erneut versuchst."
       },
       "capability_already_provided": {
-        "what": "Ein anderes installiertes Plugin liefert die Capability bereits, die dieses hier liefern will.",
-        "next": "Deinstalliere das Plugin, das die Capability hält, und installiere danach dieses."
+        "what": "Ein anderes installiertes Plugin liefert die Fähigkeit bereits, die dieses hier liefern will.",
+        "next": "Deinstalliere das Plugin, das die Fähigkeit hält, und installiere danach dieses."
       },
       "has_dependents": {
         "what": "Andere installierte Plugins hängen noch von diesem ab, deshalb lässt es sich nicht deinstallieren.",
@@ -119,7 +119,7 @@
         "next": "Versuch es gleich noch einmal."
       },
       "missing_capability": {
-        "what": "Das Plugin braucht Capabilities, die noch kein installiertes Plugin liefert.",
+        "what": "Das Plugin braucht Fähigkeiten, die noch kein installiertes Plugin liefert.",
         "next": "Installiere zuerst die Plugins, die sie liefern — der Installationsassistent kann sie verketten."
       },
       "missing_dependencies": {
@@ -145,23 +145,23 @@
       },
       "privacy_guard_required": {
         "what": "Dieses Plugin ist der einzige Privacy Shield, und die Org-Richtlinie IDARIA_PRIVACY_FORCE_GUARDED verlangt Maskierung, deshalb lässt es sich nicht deinstallieren.",
-        "next": "Installiere zuerst einen anderen Privacy-Shield-Provider oder schalte die Org-Richtlinie in der Middleware-Umgebung ab."
+        "next": "Installiere zuerst ein anderes Privacy-Shield-Plugin oder schalte die Org-Richtlinie in der Kernel-Umgebung ab."
       },
       "archetype_confirmation_required": {
-        "what": "Dieses Plugin fügt dieser Instanz eine neue Art von Agent hinzu (Archetyp). Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die ließ sich hier nicht einholen oder wurde nicht angenommen.",
+        "what": "Dieses Plugin fügt dieser Instanz eine neue Art von Agent hinzu (Blueprint). Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die ließ sich hier nicht einholen oder wurde nicht angenommen.",
         "next": "Lade die Seite neu und starte die Installation erneut. Wenn es wieder passiert, melde es dem Support."
       },
       "system_module_confirmation_required": {
-        "what": "Dieses Plugin ist ein Systemmodul, also Infrastruktur von idaria selbst. Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die wurde nicht angenommen.",
+        "what": "Dieses Plugin ist eine Systemfunktion, also Infrastruktur von idaria selbst. Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die wurde nicht angenommen.",
         "next": "Lade die Seite neu und starte die Installation erneut. Wenn es wieder passiert, melde es dem Support."
       },
       "persona_declared": {
-        "what": "Dieses Plugin legt eine eigene Persona oder einen eigenen Absender fest. Das ist in einem Plugin nicht erlaubt, deshalb wurde die Installation abgelehnt.",
-        "next": "Lade eine Version ohne eigene Persona hoch. Identität und Persönlichkeit gehören zu einem Agenten oder in eine Agentenvorlage."
+        "what": "Dieses Plugin legt eine eigene Persönlichkeit oder einen eigenen Absender fest. Das ist in einem Plugin nicht erlaubt, deshalb wurde die Installation abgelehnt.",
+        "next": "Lade eine Version ohne eigene Persönlichkeit hoch. Identität und Persönlichkeit gehören zu einem Agenten oder in eine Agentenvorlage."
       },
       "retired_kind": {
         "what": "Dieses Plugin hat eine ausgemusterte Art ('agent' oder 'extension') und lässt sich nicht mehr installieren.",
-        "next": "Ein Plugin liefert Fähigkeiten; einen Agenten legst du im Agent Builder an. Infrastruktur ist ein 'system-module', ein Modell-Anbieter ein 'model'."
+        "next": "Ein Plugin liefert Fähigkeiten; einen Agenten legst du im Agent Builder an. Infrastruktur ist ein 'system-module', ein Modell-Provider ein 'model'."
       }
     },
     "cli_install": {
@@ -195,7 +195,7 @@
     "providers": {
       "apply_failed": {
         "what": "Die Zuordnung wurde angenommen, konnte aber nicht ins Plugin geschrieben werden.",
-        "next": "Speichere erneut. Bleibt es dabei, kann die Middleware ihren Config-Store nicht schreiben."
+        "next": "Speichere erneut. Bleibt es dabei, kann der Kernel seinen Config-Store nicht schreiben."
       },
       "dependent_rebuild_failed": {
         "what": "Die Zuordnung wurde gespeichert, aber die Hintergrund-Gedächtnisfunktionen, die sie übernehmen, sind nicht neu gestartet.",
@@ -207,7 +207,7 @@
       },
       "key_rejected": {
         "what": "Der Provider hat diesen API-Key abgelehnt.",
-        "next": "Kopiere den Schlüssel noch einmal aus der Provider-Konsole und füge ihn hier ein."
+        "next": "Kopiere den API-Key noch einmal aus der Provider-Konsole und füge ihn hier ein."
       },
       "model_provider_mismatch": {
         "what": "Das gewählte Modell gehört zu einem anderen Provider als dem ausgewählten.",
@@ -231,7 +231,7 @@
         "next": "Gleich noch einmal versuchen. Hält es an, ist der OpenAI-Anmeldedienst von diesem Server aus evtl. nicht erreichbar."
       },
       "oauth_store_failed": {
-        "what": "Die Anmeldung wurde bestätigt, aber die Zugangsdaten konnten nicht vollständig gespeichert werden.",
+        "what": "Die Anmeldung wurde bestätigt, aber die Secrets konnten nicht vollständig gespeichert werden.",
         "next": "Starte die Anmeldung neu. Passiert es wieder, steht der Grund im Server-Log."
       },
       "oauth_too_many_flows": {
@@ -244,23 +244,23 @@
       },
       "read_failed": {
         "what": "Die Provider-Liste konnte nicht gelesen werden.",
-        "next": "Lade die Seite neu. Bleibt sie leer, erreicht die Middleware ihren Config-Store nicht."
+        "next": "Lade die Seite neu. Bleibt sie leer, erreicht der Kernel seinen Config-Store nicht."
       },
       "rebuild_failed": {
         "what": "Die Zuordnung wurde gespeichert, aber das Plugin ist damit nicht gestartet und läuft gerade nicht.",
         "next": "Starte es mit „Erneut versuchen“ neu. Bleibt es dabei, nennen die Support-Details seinen Aktivierungsfehler."
       },
       "subscription_cli_unsupported": {
-        "what": "Dieses Plugin kann nicht über die Abo-CLI laufen: Es braucht einen Provider mit API-Key. Mit der CLI würde es nicht starten — beim Antwort-Verifier gehen Antworten dann ungeprüft raus.",
-        "next": "Weise diesem Plugin einen Key-basierten Provider wie Anthropic zu. Für die Agenten und die Hintergrund-Jobs bleibt die Abo-CLI verfügbar."
+        "what": "Dieses Plugin kann nicht über die Abo-CLI laufen: Es braucht einen Provider mit API-Key. Mit der CLI würde es nicht starten — bei der Faktenprüfung gehen Antworten dann ungeprüft raus.",
+        "next": "Weise diesem Plugin einen Key-basierten Provider wie Anthropic zu. Für die Agenten und die Hintergrundaufgaben bleibt die Abo-CLI verfügbar."
       },
       "tool_incompatible": {
         "what": "Dieses Plugin braucht eine Tool-Schleife, die der gewählte Provider nicht kann.",
-        "next": "Gib diesem Plugin einen Key-basierten Provider und nutze die Abo-CLI für Tool-lose Rollen."
+        "next": "Gib diesem Plugin einen Key-basierten Provider und nutze die Abo-CLI für Tool-lose Aufgaben."
       },
       "discovery_unavailable": {
         "what": "Die Live-Modellerkennung ist auf diesem Server nicht eingerichtet, die Modell-Liste kann daher nicht aus der Provider-API aktualisiert werden.",
-        "next": "Der Provider behält seine mitgelieferte Modell-Liste. Starte die Middleware nach einem Update neu oder bitte einen Administrator, die Erkennung zu aktivieren."
+        "next": "Der Provider behält seine mitgelieferte Modell-Liste. Starte den Kernel nach einem Update neu oder bitte einen Administrator, die Erkennung zu aktivieren."
       },
       "unknown_plugin": {
         "what": "Diesem Plugin kann auf dieser Seite kein Provider zugeordnet werden.",
@@ -271,7 +271,7 @@
         "next": "Lade die Seite neu und wähle einen Provider aus der Liste."
       },
       "verify_failed": {
-        "what": "Die Schlüsselprüfung lief nicht zu Ende, das Ergebnis bleibt unverändert.",
+        "what": "Die API-Key-Prüfung lief nicht zu Ende, das Ergebnis bleibt unverändert.",
         "next": "Starte die Prüfung noch einmal. Wiederholte Fehlschläge heißen: der Provider ist von diesem Server nicht erreichbar."
       }
     },
@@ -317,8 +317,8 @@
         "next": "Schicke die vollständige Menge der Pfade, die du freigibst, als Liste von Strings."
       },
       "invalid_secrets_body": {
-        "what": "Die Zugangsdaten kamen in einer Form an, die der Server ablehnt.",
-        "next": "Lade die Seite neu und trage die Zugangsdaten erneut ein."
+        "what": "Die Secrets kamen in einer Form an, die der Server ablehnt.",
+        "next": "Lade die Seite neu und trage die Secrets erneut ein."
       },
       "invalid_tls_trust": {
         "what": "Das CA-Zertifikat wurde nicht angenommen: nicht lesbar, abgelaufen, zu viele Zertifikate oder ein privater Schlüssel dabei.",
@@ -338,23 +338,23 @@
       },
       "json_file_not_an_object": {
         "what": "Die Datei ist zwar gültiges JSON, aber kein JSON-Objekt — sie enthält also keine benannten Werte.",
-        "next": "Lade die Zugangsdatei hoch, die der Anbieter ausgestellt hat, keine Liste und keinen Ausschnitt davon."
+        "next": "Lade die Secret-Datei hoch, die das System ausgestellt hat, keine Liste und keinen Ausschnitt davon."
       },
       "json_file_not_json": {
         "what": "Die hochgeladene Datei ist kein gültiges JSON, es konnte also nichts daraus gelesen werden.",
-        "next": "Lade die Schlüsseldatei beim Anbieter erneut herunter und lade sie unverändert hoch."
+        "next": "Lade die Secret-Datei aus dem System erneut herunter und lade sie unverändert hoch."
       },
       "json_file_too_large": {
-        "what": "Die hochgeladene Datei ist größer, als der Server für eine Zugangsdatei akzeptiert.",
-        "next": "Prüfe, ob du die Schlüsseldatei selbst ausgewählt hast und kein Archiv oder einen Export."
+        "what": "Die hochgeladene Datei ist größer, als der Server für eine Secret-Datei akzeptiert.",
+        "next": "Prüfe, ob du die Secret-Datei selbst ausgewählt hast und kein Archiv oder einen Export."
       },
       "json_file_unexpected_document": {
-        "what": "Die hochgeladene Datei ist die falsche Art von Zugangsdatei — ihr Inhalt passt nicht zu dem, was dieses Feld erwartet.",
+        "what": "Die hochgeladene Datei ist die falsche Art von Secret-Datei — ihr Inhalt passt nicht zu dem, was dieses Feld erwartet.",
         "next": "Die Meldung unten nennt den abweichenden Wert; lade anschließend die richtige Datei hoch."
       },
       "kernel_capabilities_unavailable": {
-        "what": "Die Freigabe eingebauter Fähigkeiten liegt in der Datenbank, und in diesem Deployment ist keine verdrahtet.",
-        "next": "Richte im Deployment eine Datenbank ein und setze die Freigaben danach erneut."
+        "what": "Die Freigabe eingebauter Fähigkeiten liegt in der Datenbank, und in dieser Instanz ist keine verdrahtet.",
+        "next": "Richte in der Instanz eine Datenbank ein und setze die Freigaben danach erneut."
       },
       "kernel_capability_not_declared": {
         "what": "Eine dieser Fähigkeiten fordert das Plugin in seinem Manifest gar nicht an, und eine Freigabe kann nie weiter reichen als die Anforderung.",
@@ -375,11 +375,11 @@
       },
       "options_provider_bad_shape": {
         "what": "Das Plugin hat auf die Options-Anfrage etwas geantwortet, das keine Liste ist.",
-        "next": "Aktualisiere das Plugin. Sein Options-Provider liefert die falsche Form."
+        "next": "Aktualisiere das Plugin. Es liefert die Optionen in der falschen Form."
       },
       "options_provider_failed": {
         "what": "Das Plugin konnte die Optionen für dieses Feld nicht liefern.",
-        "next": "Prüfe die Zugangsdaten, die dieses Plugin braucht, und lade die Liste erneut."
+        "next": "Prüfe die Secrets, die dieses Plugin braucht, und lade die Liste erneut."
       },
       "options_provider_timeout": {
         "what": "Das Plugin hat für die Optionen zu lange gebraucht.",
@@ -394,8 +394,8 @@
         "next": "Gib nur die Pfade frei, die das Plugin deklariert, oder installiere eine Version, die den gewünschten Pfad deklariert."
       },
       "public_paths_unavailable": {
-        "what": "Die Freigabe öffentlicher Pfade liegt in der Datenbank, und in diesem Deployment ist keine verdrahtet.",
-        "next": "Richte im Deployment eine Datenbank ein und setze die freigegebenen Pfade danach erneut."
+        "what": "Die Freigabe öffentlicher Pfade liegt in der Datenbank, und in dieser Instanz ist keine verdrahtet.",
+        "next": "Richte in der Instanz eine Datenbank ein und setze die freigegebenen Pfade danach erneut."
       },
       "setup_field_invalid": {
         "what": "Einer der Werte passt nicht zum Format, das dieses Feld erwartet.",
@@ -418,15 +418,15 @@
         "next": "Lade die Liste neu und wähle aus den aktuellen Einträgen."
       },
       "vault_read_failed": {
-        "what": "Die gespeicherten Zugangsdaten konnten nicht aus dem Vault gelesen werden.",
+        "what": "Die gespeicherten Secrets konnten nicht aus dem Vault gelesen werden.",
         "next": "Lade neu, sobald der Vault wieder erreichbar ist."
       },
       "vault_unavailable": {
-        "what": "In diesem Deployment ist kein Secret-Vault verdrahtet, Zugangsdaten lassen sich nicht ablegen.",
-        "next": "Richte im Deployment einen Vault ein, bevor du hier Zugangsdaten einträgst."
+        "what": "In dieser Instanz ist kein Secret-Vault verdrahtet, Secrets lassen sich nicht ablegen.",
+        "next": "Richte in der Instanz einen Vault ein, bevor du hier Secrets einträgst."
       },
       "vault_write_failed": {
-        "what": "Die Zugangsdaten konnten nicht vollständig im Vault gespeichert werden.",
+        "what": "Die Secrets konnten nicht vollständig im Vault gespeichert werden.",
         "next": "Lade die Seite neu, um zu sehen, was gespeichert ist, und speichere erneut, sobald der Vault erreichbar ist."
       },
       "grants_in_flight": {
@@ -443,7 +443,7 @@
       },
       "sql_grants_unavailable": {
         "what": "Datenbank-Berechtigungen brauchen eine Datenbank, es ist aber keine konfiguriert.",
-        "next": "Setzen Sie DATABASE_URL, installieren Sie ein Postgres-Knowledge-Graph-Plugin und erteilen Sie die Freigabe danach erneut."
+        "next": "Setzen Sie DATABASE_URL, installieren Sie ein Postgres-Wissensgraph-Plugin und erteilen Sie die Freigabe danach erneut."
       },
       "ledger_already_owned": {
         "what": "Ein anderes Plugin besitzt bereits die Tabelle, die dieses Plugin migrieren möchte.",
@@ -458,8 +458,8 @@
         "next": "Versuch es erneut. Wenn es sich wiederholt, nennt das Detail unten, was im Server schiefging."
       },
       "provider_key_in_kernel_scope": {
-        "what": "Ein API-Schlüssel eines Modell-Anbieters wurde an den eigenen Bereich dieses Systemmoduls geschickt. Dort nimmt der Server ihn nicht an, die Schlüssel liegen in einem gemeinsamen Bereich.",
-        "next": "Trage den Schlüssel unter „LLM-Zugang“ ein."
+        "what": "Ein API-Key eines Modell-Providers wurde an den eigenen Bereich dieser Systemfunktion geschickt. Dort nimmt der Server ihn nicht an, die API-Keys liegen in einem gemeinsamen Bereich.",
+        "next": "Trage den API-Key unter „Modell-Zugang“ ein."
       }
     },
     "settings": {
@@ -477,11 +477,11 @@
       },
       "read_failed": {
         "what": "Die Einstellungen konnten nicht gelesen werden.",
-        "next": "Lade die Seite neu. Bleibt sie leer, erreicht die Middleware ihren Config-Store nicht."
+        "next": "Lade die Seite neu. Bleibt sie leer, erreicht der Kernel seinen Config-Store nicht."
       },
       "vault_unavailable": {
-        "what": "In diesem Deployment ist kein Secret-Vault verdrahtet, Secrets lassen sich nicht bearbeiten.",
-        "next": "Richte im Deployment einen Vault ein. Nicht-geheime Einstellungen funktionieren auch ohne."
+        "what": "In dieser Instanz ist kein Secret-Vault verdrahtet, Secrets lassen sich nicht bearbeiten.",
+        "next": "Richte in der Instanz einen Vault ein. Nicht-geheime Einstellungen funktionieren auch ohne."
       },
       "write_failed": {
         "what": "Die Einstellungen konnten nicht vollständig gespeichert werden.",
@@ -492,7 +492,7 @@
         "next": "Kopiere den Key erneut aus dem OpenAI-Dashboard und füge ihn vollständig ein."
       },
       "api_key_format": {
-        "next": "Kopiere den Key erneut aus der Konsole des Anbieters und füge ihn vollständig ein, ohne Leerzeichen oder Zeilenumbrüche.",
+        "next": "Kopiere den Key erneut aus der Konsole des Providers und füge ihn vollständig ein, ohne Leerzeichen oder Zeilenumbrüche.",
         "what": "Das sieht nicht nach einem API-Key aus: Er enthält Leerzeichen oder ist zu kurz."
       },
       "anthropic_key_format": {
@@ -515,7 +515,7 @@
       },
       "list_failed": {
         "what": "Die Plugin-Liste konnte nicht geladen werden.",
-        "next": "Lade die Seite neu. Bleibt sie leer, erreicht die Middleware ihre Registry nicht."
+        "next": "Lade die Seite neu. Bleibt sie leer, erreicht der Kernel seine Plugin-Quelle nicht."
       },
       "plugin_not_found": {
         "what": "Auf diesem Server gibt es kein Plugin mit dieser Id.",
@@ -527,8 +527,8 @@
         "next": "Lass zuerst den Code-Scan laufen und bestätige ihn danach."
       },
       "verdicts_unavailable": {
-        "what": "Code-Scan-Ergebnisse sind in diesem Deployment abgeschaltet.",
-        "next": "Aktiviere den Scanner in der Deployment-Konfiguration, wenn du Ergebnisse brauchst."
+        "what": "Code-Scan-Ergebnisse sind in dieser Instanz abgeschaltet.",
+        "next": "Aktiviere den Scanner in der Konfiguration der Instanz, wenn du Ergebnisse brauchst."
       }
     },
     "domains": {
@@ -545,13 +545,13 @@
     },
     "registry_config": {
       "internal": {
-        "what": "Die Registry-Einstellungen konnten nicht verarbeitet werden.",
+        "what": "Die Einstellungen der Plugin-Quellen konnten nicht verarbeitet werden.",
         "next": "Lade die Seite neu, um den gespeicherten Stand zu sehen, und versuch es dann erneut. Passiert es wieder, steht der Grund im Server-Log."
       }
     },
     "registry_install": {
       "internal": {
-        "what": "Das Paket konnte nicht aus der Registry übernommen werden.",
+        "what": "Das Paket konnte nicht aus der Plugin-Quelle übernommen werden.",
         "next": "Lade die Seite neu, um den aktuellen Stand zu sehen, und versuch es dann erneut. Passiert es wieder, steht der Grund im Server-Log."
       }
     },
@@ -609,11 +609,11 @@
     },
     "teams_uninstall_failed": {
       "what": "Das Entfernen ist fehlgeschlagen. Der Agent ist dort möglicherweise noch eingetragen.",
-      "next": "Die Antwort steht in den Details. Oft fehlt dem Microsoft-365-Connector eine Berechtigung."
+      "next": "Die Antwort steht in den Details. Oft fehlt der Microsoft-365-Integration eine Berechtigung."
     },
     "mcp_oauth_registration_failed": {
-      "what": "Die Registrierung beim OAuth-Anbieter hat keine Antwort bekommen.",
-      "next": "Der Grund steht in den Details. Prüfe die Verbindung zum Anbieter und versuch es erneut."
+      "what": "Die Registrierung beim OAuth-Server hat keine Antwort bekommen.",
+      "next": "Der Grund steht in den Details. Prüfe die Verbindung zum OAuth-Server und versuch es erneut."
     }
   },
   "field": {
@@ -667,25 +667,25 @@
     "ok": "ok"
   },
   "verdict": {
-    "acknowledged": "quittiert",
+    "acknowledged": "bestätigt",
     "flagged": "auffällig",
     "high_risk": "hohes Risiko",
     "no_signals": "keine Signale",
     "not_yet_scanned": "nicht gescannt",
     "pending": "Scan läuft …",
     "scan_failed": "Scan fehlgeschlagen",
-    "stale": "Quittung veraltet",
+    "stale": "Bestätigung veraltet",
     "too_large_to_scan": "zu groß zum Scannen"
   },
   "connect_teams": {
     "title": "Microsoft Teams verbinden",
-    "body": "Microsoft Teams ist auf dieser Instanz nicht eingerichtet. Dafür braucht es zwei Plugins, installiert und aktiv: den Teams-Kanal und den Microsoft-365-Connector. Installiert und eingerichtet werden sie im Plugin-Katalog.",
-    "link_channel": "Teams-Kanal im Katalog",
-    "link_connector": "Microsoft-365-Connector im Katalog"
+    "body": "Microsoft Teams ist auf dieser Instanz nicht eingerichtet. Dafür braucht es zwei Plugins, installiert und aktiv: den Teams-Kanal und die Microsoft-365-Integration. Installiert und eingerichtet werden sie im Store.",
+    "link_channel": "Teams-Kanal im Store",
+    "link_connector": "Microsoft-365-Integration im Store"
   },
   "not_set_up": {
     "message": "Auf dieser Instanz nicht eingerichtet.",
     "hint": "Das dafür nötige Plugin ist nicht installiert oder nicht aktiv.",
-    "link": "Zum Plugin-Katalog"
+    "link": "Zum Store"
   }
 }

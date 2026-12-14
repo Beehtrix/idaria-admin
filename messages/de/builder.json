@@ -49,7 +49,7 @@
     "days": "vor {count} {count, plural, one {Tag} other {Tagen}}"
   },
   "button": {
-    "import_bundle": "Bundle importieren",
+    "import_bundle": "Export importieren",
     "new_agent": "Neuer Agent",
     "rename": "Umbenennen",
     "delete": "Löschen",
@@ -64,13 +64,13 @@
     "back": "Zurück",
     "edit": "Bearbeiten",
     "try_preview": "Im Vorschau-Chat ausprobieren",
-    "back_to_chat": "Zurück zum Gespräch",
+    "back_to_chat": "Zurück zum Chat",
     "save_test_access": "Test-Zugang speichern",
     "apply": "Anwenden",
     "fix_with_builder": "Mit Builder beheben",
     "dismiss": "Verwerfen",
-    "credentials": "Credentials",
-    "credentials_count": "Credentials ({stored}/{declared})",
+    "credentials": "Secrets",
+    "credentials_count": "Secrets ({stored}/{declared})",
     "rebuild": "Vorschau neu bauen",
     "retry": "Erneut versuchen",
     "back_to_list": "Zurück zur Entwurfsliste",
@@ -79,7 +79,7 @@
   },
   "export": {
     "plugin": "Plugin-ZIP exportieren",
-    "bundle": "Bundle-ZIP exportieren",
+    "bundle": "Als ZIP exportieren",
     "preparing": "wird vorbereitet",
     "failed": "Export fehlgeschlagen"
   },
@@ -89,9 +89,9 @@
     "confirm": "Entwurf löschen"
   },
   "import": {
-    "title": "Bundle importieren",
-    "description": "Bundle-ZIP aus „Versionen“ eines anderen Entwurfs oder einer anderen Instanz. Daraus entsteht ein neuer Entwurf.",
-    "drop": "Bundle-ZIP ablegen",
+    "title": "Export importieren",
+    "description": "Export-ZIP aus „Versionen“ eines anderen Entwurfs oder einer anderen Instanz. Daraus entsteht ein neuer Entwurf.",
+    "drop": "Export-ZIP ablegen",
     "drop_hint": "oder Datei wählen",
     "size": "{size} KB",
     "not_zip": "Das muss eine .zip-Datei sein.",
@@ -152,7 +152,7 @@
     "read_only": "Archivierte oder gelöschte Entwürfe lassen sich nicht veröffentlichen.",
     "build": "Der letzte Build muss erfolgreich sein.",
     "slots": "{count, plural, one {# Pflicht-Slot fehlt} other {# Pflicht-Slots fehlen}}.",
-    "credentials": "{count, plural, one {# Test-Credential fehlt} other {# Test-Credentials fehlen}}."
+    "credentials": "{count, plural, one {# Test-Secret fehlt} other {# Test-Secrets fehlen}}."
   },
   "turn_status": {
     "preparing": "bereitet vor …",
@@ -179,23 +179,23 @@
     "short_id": "Kurz-ID"
   },
   "credential": {
-    "secret": "Geheimnis · Tresor",
+    "secret": "Secret · Vault",
     "stored": "gesetzt",
     "keep": "gesetzt, leer lassen zum Behalten",
     "not_set": "nicht gesetzt",
-    "title": "Test-Credentials",
-    "persistent": "Werte liegen verschlüsselt im Tresor und überleben einen Neustart.",
+    "title": "Test-Secrets",
+    "persistent": "Werte liegen verschlüsselt im Vault und überleben einen Neustart.",
     "ephemeral": "Werte liegen nur im Speicher des Servers und sind nach einem Neustart weg.",
     "unknown": "Werte liegen im Puffer des Servers.",
     "not_for_production": "Nicht für Produktion. Installierte Plugins nutzen ihre eigene Konfiguration.",
     "clear": "Alle löschen",
-    "clear_title": "Alle Test-Credentials löschen?",
+    "clear_title": "Alle Test-Secrets löschen?",
     "clear_body": "Alle gespeicherten Test-Werte dieses Entwurfs gehen verloren.",
     "no_fields": "Dieser Entwurf deklariert keine Setup-Felder."
   },
   "blueprint": {
     "title": "Bauplan",
-    "growing": "wächst mit dem Gespräch",
+    "growing": "wächst mit dem Chat",
     "what": "Was er tut",
     "what_empty": "Sobald du beschrieben hast, was der Agent können soll, steht es hier.",
     "ready_tools": "Bereit mit {count, plural, one {# Tool} other {# Tools}}",
@@ -213,7 +213,7 @@
     "access_hint": "Nur für Tests hier im Builder. Im Betrieb gilt die Konfiguration aus dem Store."
   },
   "chat": {
-    "label": "Gespräch mit dem Builder",
+    "label": "Chat mit dem Builder",
     "empty_title": "Was soll dein Agent können?",
     "empty_text": "Beschreib es in deinen Worten. Den Rest übernimmt der Builder.",
     "example_one": "Ein Agent, der Fragen zu unseren Confluence-Seiten beantwortet.",
@@ -228,9 +228,9 @@
     "stopping": "Wird gestoppt …"
   },
   "failure": {
-    "llm_missing": "Kein LLM-Zugang",
+    "llm_missing": "Kein Modell-Zugang",
     "llm_missing_detail": "Der Builder braucht einen API-Key oder ein verbundenes Abo.",
-    "llm_missing_action": "LLM-Zugang einrichten",
+    "llm_missing_action": "Modell-Zugang einrichten",
     "privacy_shield": "Privacy Shield erforderlich",
     "privacy_shield_detail": "Deine Organisation verlangt den Privacy Shield. Der Vorschau-Chat läuft ohne ihn und ist deshalb abgeschaltet.",
     "provider": "Antwort fehlgeschlagen",
@@ -341,7 +341,7 @@
     "short_id": "ID",
     "auto_fix": "Auto-Fix",
     "change_models": "Modelle ändern",
-    "note": "Der Builder-Chat bleibt im Einfach-Modus der Ort für Gespräche. Hier wird von Hand gearbeitet; „Mit Builder beheben“ schickt den Fehler dorthin."
+    "note": "Der Builder-Chat bleibt im Einfach-Modus der Ort für Chats. Hier wird von Hand gearbeitet; „Mit Builder beheben“ schickt den Fehler dorthin."
   },
   "issue": {
     "title": "Core-Fehler an idaria melden",
@@ -514,7 +514,7 @@
       "new_key_placeholder": "api_key",
       "add": "Feld hinzufügen",
       "type_string": "Text",
-      "type_secret": "Geheimnis",
+      "type_secret": "Secret",
       "type_url": "URL",
       "type_number": "Zahl",
       "type_boolean": "Ja/Nein",
@@ -665,15 +665,15 @@
     },
     "surface": {
       "description": "Oberflächen, die das Plugin nach der Veröffentlichung mitbringt.",
-      "admin_title": "Plugin-Admin-Seite",
-      "admin_description": "Eingebettete Seite im Plugin-Detail, nur für Operatoren.",
-      "admin_toggle": "Admin-Seite bereitstellen",
+      "admin_title": "Plugin-Verwaltungsseite",
+      "admin_description": "Eingebettete Seite im Plugin-Detail, nur für Administratoren.",
+      "admin_toggle": "Verwaltungsseite bereitstellen",
       "admin_toggle_hint": "Einschalten setzt den Standardpfad. Ausschalten entfernt ihn.",
-      "admin_off": "Aus. Das Plugin hat keine eigene Admin-Seite.",
+      "admin_off": "Aus. Das Plugin hat keine eigene Verwaltungsseite.",
       "admin_path": "Pfad",
       "admin_body": "HTML-Inhalt",
       "admin_body_hint": "Inhalt zwischen den Marker-Regionen. Inline style und script sind erlaubt.",
-      "admin_contract": "Operator-Vertrag: Fetches nutzen relative URLs, die Seite läuft hinter einem Proxy. JSON-Antworten tragen ok als Boolean, sonst meldet der Smoke-Test sie als kaputt.",
+      "admin_contract": "Administrator-Vertrag: Fetches nutzen relative URLs, die Seite läuft hinter einem Proxy. JSON-Antworten tragen ok als Boolean, sonst meldet der Smoke-Test sie als kaputt.",
       "admin_scaffold": "Bearbeite diesen Block hier oder lass ihn vom Builder füllen.",
       "pages_title": "Dashboard-Seiten",
       "pages_description": "Reihenfolge per Ziehen oder Alt und Pfeiltasten.",
@@ -758,7 +758,7 @@
       "empty": "Noch keine Snapshots",
       "empty_hint": "Ein Snapshot hält den Stand fest. Du kannst ihn vergleichen, herunterladen und zurückrollen.",
       "column_created": "Angelegt",
-      "column_hash": "Bundle-Hash",
+      "column_hash": "Export-Hash",
       "column_by": "Von",
       "column_note": "Notiz",
       "column_status": "Status",
@@ -768,7 +768,7 @@
       "diff": "Diff gegen live",
       "mark_ready": "Als deploy-bereit markieren",
       "download_plugin": "Plugin-ZIP herunterladen",
-      "download_bundle": "Bundle-ZIP herunterladen",
+      "download_bundle": "Export-ZIP herunterladen",
       "rollback": "Rollback",
       "rollback_title": "Auf diesen Snapshot zurückrollen?",
       "rollback_body": "Das stellt das Profil wieder her und überschreibt den aktuellen Stand. Das lässt sich nicht rückgängig machen.",

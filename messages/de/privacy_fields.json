@@ -2,7 +2,7 @@
   "page": {
     "section": "Datenschutz",
     "title": "Feldklassifizierung",
-    "description": "Welche Felder in Tool-Ergebnissen darf der Privacy Guard unmaskiert ans Modell geben? Standard ist maskiert, bis ein Feld nachweislich nicht personenbezogen ist."
+    "description": "Welche Felder in Tool-Ergebnissen darf der Privacy Shield unmaskiert ans Modell geben? Standard ist maskiert, bis ein Feld nachweislich nicht personenbezogen ist."
   },
   "field_status": {
     "suggested": "Vorgeschlagen",
@@ -33,7 +33,7 @@
     "accept_group": "{count} übernehmen",
     "confirm": "Unmaskiert freigeben",
     "confirm_again": "Erneut bestätigen",
-    "take_ownership": "Als Admin-Entscheidung übernehmen",
+    "take_ownership": "Als Administrator-Entscheidung übernehmen",
     "keep_masked": "Maskiert lassen",
     "revert": "Zurücknehmen",
     "sample_show": "Stichprobe",
@@ -89,7 +89,7 @@
     "revert": "Zurückgenommen von {by} am {when}",
     "auto_approve": "Automatisch freigegeben von {by} am {when}",
     "auto_revoke": "Auto-Freigabe widerrufen von {by} am {when}",
-    "unknown_actor": "einem Admin",
+    "unknown_actor": "einem Administrator",
     "system_actor": "System (Auto-Klassifizierer)"
   },
   "reason": {
@@ -118,10 +118,10 @@
     "unknown": "Anderer Grund ({code}).",
     "plugin_declared": "Das Plugin {plugin} erklärt diese Spalte als nicht personenbezogen. Das ist ein Vorschlag, die Spalte bleibt maskiert, bis Sie entscheiden.",
     "declaration_withdrawn": "Das Plugin {plugin} erklärt diese Spalte nicht mehr als nicht personenbezogen. Die Freigabe bleibt bestehen, bis Sie sie bestätigen oder zurücknehmen.",
-    "operator_override": "Von einem Admin trotz Einstufung als personenbezogen freigegeben."
+    "operator_override": "Von einem Administrator trotz Einstufung als personenbezogen freigegeben."
   },
   "sample": {
-    "real": "Stichprobe · echte Werte, nur für Admins, jede Ansicht wird auditiert",
+    "real": "Stichprobe · echte Werte, nur für Administratoren, jede Ansicht wird auditiert",
     "masked": "Stichprobe · nur formmaskiert, keine echten Werte gepuffert",
     "dataset": "Stichprobe · nur maskiert, die Zeilen gehören dem Uploader",
     "empty": "noch keine Stichprobe",
@@ -170,7 +170,7 @@
     "confirm_pending": "Übernehmen"
   },
   "receipt": {
-    "label": "Quittung",
+    "label": "Bestätigung",
     "applied": "{count} übernommen",
     "skipped": "{count} übersprungen",
     "remaining": "{count, plural, one {# weiteres möglich} other {# weitere möglich}}, erneut ausführen",
@@ -188,7 +188,7 @@
     "eligible": "würde automatisch freigeben",
     "would_revoke": "würde widerrufen",
     "auto_off": "Die Auto-Freigabe ist aus. Die Zahl zeigt, was sie täte.",
-    "cost": "Quellen ohne aktuelle Schema-Prüfung gehen ans Modell. Das verursacht LLM-Kosten je Quelle. Bestehende Prüfungen bleiben im Cache.",
+    "cost": "Quellen ohne aktuelle Schema-Prüfung gehen ans Modell. Das verursacht Modell-Kosten je Quelle. Bestehende Prüfungen bleiben im Cache.",
     "preview_error": "Die Vorschau ist nicht verfügbar. Neu berechnen geht trotzdem.",
     "running": "Felder werden neu berechnet. Das kann einen Moment dauern."
   },
@@ -237,7 +237,7 @@
     "confirm": "{count, plural, one {# Feld übernehmen} other {# Felder übernehmen}}",
     "confirm_body": "{count, plural, one {# Feld erhält seinen modellbezogenen Eintrag und geht danach unmaskiert ans Modell.} other {# Felder erhalten ihren modellbezogenen Eintrag und gehen danach unmaskiert ans Modell.}} Der Server prüft jedes Feld erneut. Die Sammelaktion lässt sich rückgängig machen, solange sie die letzte ist.",
     "confirm_personal": "{count, plural, one {# erklärtes Feld ist personenbezogen eingestuft und wird nicht übernommen.} other {# erklärte Felder sind personenbezogen eingestuft und werden nicht übernommen.}}",
-    "receipt_label": "Quittung · Erklärung von {plugin}",
+    "receipt_label": "Bestätigung · Erklärung von {plugin}",
     "receipt_personal": "{count, plural, one {# Feld ist personenbezogen eingestuft, es braucht die Einzelfreigabe mit „Trotzdem freigeben“.} other {# Felder sind personenbezogen eingestuft, sie brauchen die Einzelfreigabe mit „Trotzdem freigeben“.}}",
     "receipt_remaining": "{count, plural, one {# weiteres Feld offen, Erklärung erneut übernehmen.} other {# weitere Felder offen, Erklärung erneut übernehmen.}}",
     "needs_review": "{count} einzeln prüfen",

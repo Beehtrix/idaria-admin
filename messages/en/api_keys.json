@@ -18,7 +18,7 @@
   "secret": {
     "title": "Key “{label}” created",
     "title_unlabeled": "Key created",
-    "message": "Visible only now. After this it cannot be retrieved, not even by admins.",
+    "message": "Visible only now. After this it cannot be retrieved, not even by administrators.",
     "blocked": "New keys stay blocked until then."
   },
   "filter": {

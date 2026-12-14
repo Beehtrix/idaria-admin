@@ -1,9 +1,9 @@
 {
   "title": {
-    "list": "Memories",
-    "detail": "Memory",
+    "list": "Erinnerungen",
+    "detail": "Erinnerung",
     "content": "Inhalt",
-    "edit": "Memory bearbeiten",
+    "edit": "Erinnerung bearbeiten",
     "excerpts": "Quellzitate",
     "owners": "Eigentümer",
     "recheck": "Erneut prüfen",
@@ -15,11 +15,11 @@
   "button": {
     "reload": "Aktualisieren",
     "edit": "Bearbeiten",
-    "delete": "Memory löschen",
+    "delete": "Erinnerung löschen",
     "save": "Änderungen speichern",
     "save_excerpt": "Zitat speichern",
     "cancel": "Abbrechen",
-    "back_to_list": "Zu den Memories"
+    "back_to_list": "Zu den Erinnerungen"
   },
   "filter": {
     "label": "Nach Art filtern",
@@ -34,12 +34,12 @@
     "created_by": "Erstellt von",
     "rationale": "Begründung",
     "id": "ID",
-    "id_copy": "Memory-ID kopieren"
+    "id_copy": "Erinnerungs-ID kopieren"
   },
   "empty": {
-    "none": "Noch keine Memories.",
-    "none_of_kind": "Keine Memories dieser Art.",
-    "hint": "Memories entstehen im Chat: Bitte den Agenten, sich etwas zu merken, oder nimm eine Antwort als Memory auf.",
+    "none": "Noch keine Erinnerungen.",
+    "none_of_kind": "Keine Erinnerungen dieser Art.",
+    "hint": "Erinnerungen entstehen im Chat: Bitte den Agenten, sich etwas zu merken, oder nimm eine Antwort als Erinnerung auf.",
     "open_chat": "Chat öffnen"
   },
   "field": {
@@ -51,43 +51,43 @@
     "no_changes": "Noch keine Änderung."
   },
   "error": {
-    "not_found": "Diese Memory gibt es nicht, oder du hast keinen Zugriff.",
-    "not_found_todo": "Beides sieht hier gleich aus, weil die Berechtigung Teil der Suche ist. Prüfe die Liste deiner Memories.",
+    "not_found": "Diese Erinnerung gibt es nicht, oder du hast keinen Zugriff.",
+    "not_found_todo": "Beides sieht hier gleich aus, weil die Berechtigung Teil der Suche ist. Prüfe die Liste deiner Erinnerungen.",
     "summary_required": "Die Zusammenfassung darf nicht leer sein.",
     "last_owner": "Der letzte Eigentümer lässt sich nicht entfernen.",
-    "not_an_owner": "Das darf nur, wer Eigentümer dieser Memory ist."
+    "not_an_owner": "Das darf nur, wer Eigentümer dieser Erinnerung ist."
   },
   "confirm": {
-    "delete_title": "Memory löschen?",
-    "delete_confirm": "Memory löschen",
+    "delete_title": "Erinnerung löschen?",
+    "delete_confirm": "Erinnerung löschen",
     "delete_body": "Das lässt sich nicht rückgängig machen. Der Audit-Verlauf bleibt erhalten."
   },
   "excerpt": {
     "none": "Keine Quellzitate.",
-    "none_hint": "Zitate entstehen, wenn eine Memory aus dem Chat übernommen wird.",
+    "none_hint": "Zitate entstehen, wenn eine Erinnerung aus dem Chat übernommen wird.",
     "description": "Wörtliche Belege, höchstens fünf.",
     "position": "Zitat {position}",
     "edit": "Bearbeiten",
     "source": "Quelle"
   },
   "owner": {
-    "description": "{count, plural, one {# Eigentümer} other {# Eigentümer}}. Nur sie sehen und ändern diese Memory.",
+    "description": "{count, plural, one {# Eigentümer} other {# Eigentümer}}. Nur sie sehen und ändern diese Erinnerung.",
     "none": "Keine Eigentümer eingetragen.",
     "remove": "{id} entfernen",
-    "add_label": "Benutzer-UUID",
-    "add_hint": "Die neue Person sieht diese Memory ab sofort.",
+    "add_label": "Nutzer-UUID",
+    "add_hint": "Die neue Person sieht diese Erinnerung ab sofort.",
     "add": "Eigentümer hinzufügen",
     "invalid_id": "Das ist keine gültige UUID."
   },
   "recheck": {
-    "description": "Neue Erkennung für genau diese Memory. Die Sammelerkennung deckt nur Ungeprüftes ab.",
+    "description": "Neue Erkennung für genau diese Erinnerung. Die Sammelerkennung deckt nur Ungeprüftes ab.",
     "duplicates": "Auf Duplikate prüfen",
     "conflicts": "Auf Widersprüche prüfen",
-    "cost": "Widersprüche kosten bis zu fünf LLM-Aufrufe, Duplikate keine.",
+    "cost": "Widersprüche kosten bis zu fünf Modell-Aufrufe, Duplikate keine.",
     "result_duplicates": "{found, plural, one {# neues Duplikat} other {# neue Duplikate}} bei {scanned} Vergleichen",
     "result_conflicts": "{found, plural, one {# neuer Widerspruch} other {# neue Widersprüche}} bei {scanned} Vergleichen",
     "open_maintenance": "Zur Pflege",
-    "unavailable": "Der Detektor ist nicht verfügbar. Für Widersprüche braucht er einen LLM-Key."
+    "unavailable": "Der Detektor ist nicht verfügbar. Für Widersprüche braucht er einen API-Key für ein Modell."
   },
   "audit": {
     "empty": "Noch keine Audit-Einträge.",

@@ -58,8 +58,8 @@
     "deny_text": "Der Begriff wird künftig maskiert. Die Meldung ist damit erledigt.",
     "deny_listed": "Der Begriff steht schon auf der Deny-Liste.",
     "deny_separator": "Der Begriff enthält ein Semikolon oder einen Zeilenumbruch und lässt sich nicht als ein Eintrag speichern.",
-    "deny_masking_off": "Die Prompt-Maskierung ist aus. Der Begriff greift dann nur bei Tool-Fehlern, im Chat-Verlauf und im Antwort-Verifier, nicht in Prompts.",
+    "deny_masking_off": "Die Prompt-Maskierung ist aus. Der Begriff greift dann nur bei Tool-Fehlern, im Chat-Verlauf und in der Faktenprüfung, nicht in Prompts.",
     "guard_settings": "Prompt-Maskierung einstellen",
-    "deny_unavailable": "Die Deny-Liste ist nicht erreichbar. Prüfe, ob der Privacy Guard installiert ist."
+    "deny_unavailable": "Die Deny-Liste ist nicht erreichbar. Prüfe, ob der Privacy Shield installiert ist."
   }
 }

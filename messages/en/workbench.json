@@ -17,13 +17,13 @@
     "to_latest": "To latest"
   },
   "session": {
-    "title": "Sessions",
-    "new": "New session",
+    "title": "Chats",
+    "new": "New chat",
     "default_title": "New chat",
     "menu": "Actions for {title}",
     "rename": "Rename",
-    "delete": "Delete session",
-    "delete_title": "Delete session?",
+    "delete": "Delete chat",
+    "delete_title": "Delete chat?",
     "delete_body": "“{title}” is deleted in this browser and on the server. This cannot be undone. Memory and knowledge graph stay.",
     "ready": "ready",
     "failed": "failed",
@@ -33,7 +33,7 @@
   "agent": {
     "label": "Agent for the first turn",
     "pinned": "pinned to",
-    "pinned_hint": "This session is pinned. To move it, use “Drain sessions” on the agent.",
+    "pinned_hint": "This chat is pinned. To move it, use “Drain sessions” on the agent.",
     "default": "Default",
     "unavailable": "Agent list not available.",
     "only": "Agent",
@@ -42,23 +42,23 @@
     "none": "No agent is available to you here.",
     "open_list": "Open agents",
     "notice": {
-      "no_agent": "No agent is set up for you here. Ask an admin to make one available.",
+      "no_agent": "No agent is set up for you here. Ask an administrator to make one available.",
       "agent_not_available": "The default agent is not available to you here.",
       "agent_disabled": "The default agent is switched off.",
       "agent_deleted": "The default agent no longer exists.",
       "generic": "There is no default agent here. Choose one to start."
     },
-    "pinned_unknown": "The agent of this session is not known yet; it shows with the next answer."
+    "pinned_unknown": "The agent of this chat is not known yet; it shows with the next answer."
   },
   "recovery": {
     "none_title": "No agent is running",
-    "none_body": "No LLM provider is assigned to the agent runtime yet, so no agent can answer.",
-    "open_llm": "Open LLM access",
-    "unavailable_title": "This session’s agent is no longer available",
-    "unavailable_body": "<slug></slug> was deleted or disabled. How should this session continue?",
+    "none_body": "No provider is assigned to the agent runtime yet, so no agent can answer.",
+    "open_llm": "Open model access",
+    "unavailable_title": "This chat’s agent is no longer available",
+    "unavailable_body": "<slug></slug> was deleted or disabled. How should this chat continue?",
     "rebind": "Rebind to default",
-    "delete_body": "The session is deleted. This cannot be undone.",
-    "replaced_body": "<slug></slug> is now a different agent. The one this session was opened with was deleted, so it no longer reaches it. Rebind or delete it."
+    "delete_body": "The chat is deleted. This cannot be undone.",
+    "replaced_body": "<slug></slug> is now a different agent. The one this chat was opened with was deleted, so it no longer reaches it. Rebind or delete it."
   },
   "empty": {
     "title": "Ask the agent a question. The answer streams live, with every tool call.",
@@ -89,26 +89,26 @@
     "cleared": "Chat cleared. Memory stays.",
     "empty": "There is nothing to clear here.",
     "partial_title": "Cleared in this browser only",
-    "partial_body": "The server was not reachable and may still hold this conversation, at least its routine messages, which can come back here. Reset the chat again later."
+    "partial_body": "The server was not reachable and may still hold this chat, at least its routine messages, which can come back here. Reset the chat again later."
   },
   "error": {
     "title": "Answer failed",
-    "open_llm": "Open LLM access",
+    "open_llm": "Open model access",
     "support_ref": "Support ID: {id}",
     "support_ref_label": "Support ID",
     "aborted": "Aborted.",
-    "proxy": "Proxy error (HTTP {status}). Check the middleware logs.",
-    "upstream_page": "The server returned an error page instead of an answer (HTTP 500). The fault is on the server side, check the middleware logs.",
-    "agent_unavailable": "This session’s agent is no longer active.",
-    "no_agents_active": "No agent is running yet. Assign a provider under LLM access and try again.",
+    "proxy": "Proxy error (HTTP {status}). Check the kernel logs.",
+    "upstream_page": "The server returned an error page instead of an answer (HTTP 500). The fault is on the server side, check the kernel logs.",
+    "agent_unavailable": "This chat’s agent is no longer active.",
+    "no_agents_active": "No agent is running yet. Assign a provider under Model access and try again.",
     "provider_generic": "Something went wrong reaching the AI provider. Please try again.",
-    "provider_auth": "The AI provider rejected the stored API key. Check it under LLM access and store a new one if needed.",
+    "provider_auth": "The AI provider rejected the stored API key. Check it under Model access and store a new one if needed.",
     "provider_rate_limit": "The AI provider is throttling requests right now. Wait a moment and try again, no settings need changing.",
     "provider_overloaded": "The AI provider is overloaded right now. Try again shortly.",
     "turn_failed": {
-      "model": "The call to the AI provider failed: unreachable, overloaded, throttled or refused. No action was completed. Try again shortly. If it fails again, check the provider under LLM access.",
-      "limit": "The request hit a bound of its run, such as too many steps or too much time. No action was completed. Narrow the request or check the middleware logs.",
-      "internal": "An internal error occurred in the middleware. No action was completed. Check the middleware logs."
+      "model": "The call to the AI provider failed: unreachable, overloaded, throttled or refused. No action was completed. Try again shortly. If it fails again, check the provider under Model access.",
+      "limit": "The request hit a bound of its run, such as too many steps or too much time. No action was completed. Narrow the request or check the kernel logs.",
+      "internal": "An internal error occurred in the kernel. No action was completed. Check the kernel logs."
     }
   },
   "meta": {
@@ -126,7 +126,7 @@
     "dropped_attachments": "{count, plural, one {# attachment was} other {# attachments were}} left out of the web delivery.",
     "dropped_interactive": "{kind, select, choice {A choice} slots {A slot picker} topic {A topic question} routine_list {A routine list} mcp_input {An input form} other {An interactive element}} was left out of the web delivery.",
     "decision": {
-      "answered": "answered without LLM",
+      "answered": "answered without a model",
       "data": "data source",
       "model": "model needed",
       "direct": "learned query",
@@ -166,7 +166,7 @@
   "plan": {
     "title": "Plan",
     "counts": "{done} of {total} done",
-    "empty": "No plan in this session yet",
+    "empty": "No plan in this chat yet",
     "reused": "Reused from stored process {title}",
     "status": {
       "pending": "open",
@@ -177,7 +177,7 @@
     }
   },
   "recalled": {
-    "title": "From earlier sessions · {plans} plans · {processes} processes · {insights} insights",
+    "title": "From earlier chats · {plans} plans · {processes} processes · {insights} insights",
     "plans": "Open plans",
     "processes": "Stored processes",
     "insights": "Related insights",
@@ -192,7 +192,7 @@
     "failed": "error",
     "no_result": "no result",
     "foreign": "foreign tool",
-    "foreign_explain": "This call bypassed the idaria gateway. The subscription CLI used one of its own built-in tools, so idaria’s permission check did not apply. Please report this to your operator.",
+    "foreign_explain": "This call bypassed the idaria gateway. The subscription CLI used one of its own built-in tools, so idaria’s permission check did not apply. Please report this to your administrator.",
     "input": "Input",
     "output": "Output",
     "sub_calls": "{count, plural, one {# sub call} other {# sub calls}}",
@@ -216,7 +216,7 @@
     "authorize": "Connect",
     "disconnect": "Disconnect",
     "not_protected": "This server needs no authorization.",
-    "hint_brokered": "You are sent to the provider to sign in.",
+    "hint_brokered": "You are sent to the service to sign in.",
     "hint_delegated": "Sign-in runs through {host}.",
     "continue_login": "Sign in at {host}",
     "after_login": "Come back after signing in, the status then updates.",
@@ -227,14 +227,14 @@
     "client_id": "Client ID",
     "client_secret": "Client secret",
     "save_client": "Save and connect",
-    "delegation": "Delegation mode",
-    "delegation_user": "per user",
+    "delegation": "Sign-in mode",
+    "delegation_user": "as the user",
     "delegation_service": "service account",
     "to_service": "Switch to service account",
-    "to_user": "Switch to per user",
+    "to_user": "Switch to sign-in as the user",
     "delegation_user_why": "Each call runs with that user’s authorization. Applies to every agent with access to this server.",
     "delegation_service_why": "All calls run with one shared authorization. Applies to every agent with access to this server.",
-    "identity_missing": "This session has no identity, so calls fail."
+    "identity_missing": "This chat has no identity, so calls fail."
   },
   "nudge": {
     "title": "Suggestion",
@@ -247,15 +247,15 @@
     "tools": "Ran:"
   },
   "blocked": {
-    "title": "Answer withheld by the fact-check",
-    "body": "The fact-check could not confirm this answer, so it is not shown. Ask the question again, or check the details directly in the source system.",
+    "title": "Answer withheld by the fact check",
+    "body": "The fact check could not confirm this answer, so it is not shown. Ask the question again, or check the details directly in the source system.",
     "cause": {
-      "contradicted": "The fact-check found {count, plural, one {a contradiction} other {# contradictions}} with the source data, so the answer is not shown. Ask again, or check the details directly in the source system.",
+      "contradicted": "The fact check found {count, plural, one {a contradiction} other {# contradictions}} with the source data, so the answer is not shown. Ask again, or check the details directly in the source system.",
       "tool_not_called": "The answer stated data or an access problem without the data having been retrieved in this run, so it is not shown. Please ask again.",
       "citation_missing": "The answer relied on stored knowledge without naming the sources, so it could not be checked and is not shown. Please ask again.",
       "insufficient_evidence": "Not all of the answer's statements could be backed by the retrieved data, so it is not shown. Ask again, or check the details directly in the source system.",
-      "check_failed": "The fact-check could not be completed because of a technical fault, so the answer is not shown. Please try again; if it keeps happening, contact support.",
-      "not_checked": "The answer could not be passed to the fact-check, so it is not shown. Ask again, or check the details directly in the source system."
+      "check_failed": "The fact check could not be completed because of a technical fault, so the answer is not shown. Please try again; if it keeps happening, contact support.",
+      "not_checked": "The answer could not be passed to the fact check, so it is not shown. Ask again, or check the details directly in the source system."
     }
   },
   "prose": {
@@ -312,8 +312,8 @@
     "longer": "More detail"
   },
   "memory": {
-    "save": "Save as memory",
-    "title": "Save as memory",
+    "save": "Save as memory entry",
+    "title": "Save as memory entry",
     "kind": "Kind",
     "kind_value": {
       "decision": "Decision",
@@ -332,12 +332,12 @@
       "fallback": "Limited suggestion"
     },
     "saved_title": "Saved",
-    "open": "Open memory",
+    "open": "Open memory entry",
     "auto": "saved as {kind}",
     "view": "View",
     "discard": "Discard",
-    "discard_title": "Discard saved memory?",
-    "discard_body": "The memory is deleted for good. You can then save this turn again by hand."
+    "discard_title": "Discard saved memory entry?",
+    "discard_body": "The memory entry is deleted for good. You can then save this turn again by hand."
   },
   "footer": {
     "tools": "{count, plural, one {# tool} other {# tools}}",
@@ -359,21 +359,21 @@
       "unavailable": "check not available"
     },
     "hint": {
-      "verified": "The verifier checked {count, plural, one {# claim} other {# claims}} in this answer against the sources and confirmed all of them.",
+      "verified": "The fact check checked {count, plural, one {# claim} other {# claims}} in this answer against the sources and confirmed all of them.",
       "partial": "No contradiction with the sources was established, but {count, plural, one {# claim} other {# claims}} could not be confirmed.",
-      "partialUnchecked": "The verifier confirmed the other claims, but {count, plural, one {# claim} other {# claims}} in this answer could not be checked.",
-      "partialCoverage": "The verifier confirmed {count, plural, one {# claim} other {# claims}}, but did not check all of this answer.",
-      "corrected": "The first answer contradicted the sources; the verifier confirmed {count, plural, one {the # claim} other {all # claims}} in this corrected answer.",
+      "partialUnchecked": "The fact check confirmed the other claims, but {count, plural, one {# claim} other {# claims}} in this answer could not be checked.",
+      "partialCoverage": "The fact check confirmed {count, plural, one {# claim} other {# claims}}, but did not check all of this answer.",
+      "corrected": "The first answer contradicted the sources; the fact check confirmed {count, plural, one {the # claim} other {all # claims}} in this corrected answer.",
       "failed": "{count, plural, one {# claim contradicts} other {# claims contradict}} the sources.",
       "unverified": "Not verified: no check confirmed this answer.",
-      "noneConfirmed": "Not verified: the verifier checked {count, plural, one {# claim} other {# claims}} in this answer but could not confirm any.",
-      "noTrigger": "Not checked: the answer contains no figures, dates or references the verifier checks.",
-      "systemDataProse": "Not checked: the verifier screened only the text the model wrote, and found nothing in it to check. The values in the table come unchanged from the source system.",
-      "noClaims": "Not checked: the verifier found no factual claims in this answer.",
+      "noneConfirmed": "Not verified: the fact check checked {count, plural, one {# claim} other {# claims}} in this answer but could not confirm any.",
+      "noTrigger": "Not checked: the answer contains no figures, dates or references the fact check checks.",
+      "systemDataProse": "Not checked: the fact check screened only the text the model wrote, and found nothing in it to check. The values in the table come unchanged from the source system.",
+      "noClaims": "Not checked: the fact check found no factual claims in this answer.",
       "noCheckableClaims": "Not checked: none of the claims in this answer can be checked against a source.",
-      "incompleteCoverage": "Not checked: the verifier covered only part of this answer and found nothing it could check there.",
-      "unavailable": "The verifier could not run for this answer, so nothing was checked.",
-      "checkFailed": "The verifier's checks failed for this answer, so no claim was confirmed."
+      "incompleteCoverage": "Not checked: the fact check covered only part of this answer and found nothing it could check there.",
+      "unavailable": "The fact check could not run for this answer, so nothing was checked.",
+      "checkFailed": "The checks of the fact check failed for this answer, so no claim was confirmed."
     }
   },
   "receipt": {
@@ -394,12 +394,12 @@
     "yes": "yes",
     "no": "no",
     "prompt_masked": "Masked in your message",
-    "context_masked": "Masked from earlier conversations",
+    "context_masked": "Masked from earlier chats",
     "identity": "Names to the model, named by you",
-    "verifier": "Answer check",
+    "verifier": "Fact check",
     "verifier_requests": "{count, plural, one {# model request} other {# model requests}}",
-    "operator_cleared": "In clear by admin rule",
-    "bypassed": "Not masked, operator decision",
+    "operator_cleared": "In clear by administrator rule",
+    "bypassed": "Not masked, administrator decision",
     "structured": "Structured output received",
     "tool_errors": "Handled tool errors",
     "tool_error_withheld": "text withheld",
@@ -411,29 +411,29 @@
       "breach": "You named a person in your request — that name reached the model in cleartext.",
       "boundary": "Raw tool results stayed server-side behind the data-plane boundary — the model only ever saw an identity-free digest.",
       "mixed": "The interned tool results stayed server-side behind the data-plane boundary — the model saw only an identity-free digest of those. The bypassed tools listed above are the exception.",
-      "bypassed": "The operator set Privacy Mode to »Bypass« for at least one plugin — its tool results reached the model unmasked. Used for trusted internal sources whose content the Privacy Shield cannot usefully digest structurally.",
+      "bypassed": "The administrator set Privacy Mode to »Bypass« for at least one plugin — its tool results reached the model unmasked. Used for trusted internal sources whose content the Privacy Shield cannot usefully digest structurally.",
       "prompt_masked": "Identifiers detected in your own message were replaced with pseudonyms before the model call and restored in the answer.",
-      "context_masked": "Identifiers in recalled or replayed earlier conversations were replaced with pseudonyms before the model call and restored in the answer. Your own message is not part of this count.",
+      "context_masked": "Identifiers in recalled or replayed earlier chats were replaced with pseudonyms before the model call and restored in the answer. Your own message is not part of this count.",
       "name_detector_failed": "The name detector (C1) failed during this turn. Only the pattern detectors ran for the rest of it, so person names in this turn reached the model unmasked.",
       "name_detector_off": "Person names are not detected: no name detector (C1) is configured, so only fixed formats such as e-mail addresses and IBANs were masked. Names in this text reached the model unmasked.",
       "structured": "A connected tool returned structured data. It reached the browser — the trusted side — but never the model, which saw only the interned digest. Listed here for transparency; nothing was masked because none was owed on this path.",
-      "verifier": "The answer check sent its model requests under this turn's privacy rules: your message as the model saw it, the model's own answer, and knowledge-graph evidence with names and identifiers replaced by placeholders. This receipt was completed only after these requests.",
-      "tool_errors": "A tool failed this turn. The model never saw an exception's text — only the error class, a code and a reference an operator can look up in the server log. Error text a tool returned was checked for personal data and masked, or withheld when it could not be checked. A connected server's sign-in prompt passes unchanged; it carries no tool data."
+      "verifier": "The fact check sent its model requests under this turn's privacy rules: your message as the model saw it, the model's own answer, and knowledge-graph excerpts with names and identifiers replaced by placeholders. This evidence was completed only after these requests.",
+      "tool_errors": "A tool failed this turn. The model never saw an exception's text — only the error class, a code and a reference an administrator can look up in the server log. Error text a tool returned was checked for personal data and masked, or withheld when it could not be checked. A connected server's sign-in prompt passes unchanged; it carries no tool data."
     }
   },
   "report": {
     "title": "Report a missed value",
-    "hint": "The term you type here is stored as-is in the operator review queue, where it can be turned into a deny-list rule.",
+    "hint": "The term you type here is stored as-is in the administrator review queue, where it can be turned into a deny-list rule.",
     "term": "The value that should have been masked",
     "context": "Context",
     "submit": "Report",
     "sent_title": "Reported",
-    "sent": "An admin reviews the report under Privacy, Reports."
+    "sent": "An administrator reviews the report under Privacy, Reports."
   },
   "usage": {
     "title": "Agent usage",
     "calls": "{count, plural, one {# call} other {# calls}}",
-    "empty": "No calls in this session yet.",
+    "empty": "No calls in this chat yet.",
     "offset": "after {seconds} s",
     "iterations": "{count, plural, one {# inner iteration} other {# inner iterations}}",
     "note": "Top level only. Inner iterations do not count as calls of their own."
@@ -441,7 +441,7 @@
   "walk": {
     "title": "Graph walk",
     "counts": "{roots, plural, one {# root} other {# roots}} · {nodes} nodes · {inserted} newly written",
-    "empty": "No walk in this session yet",
+    "empty": "No walk in this chat yet",
     "graph_label": "Graph of the latest turn",
     "list": "Nodes by hop",
     "hop": "Hop {hop}",
@@ -514,8 +514,8 @@
     "avatar_alt": "Avatar of {name}"
   },
   "routines": {
-    "delete_paused": "{count, plural, one {The routine {names} delivers into this session and is paused.} other {The # routines {names} deliver into this session and are paused.}}",
-    "delete_unknown": "The routines of this session could not be checked. Any that deliver into it are paused.",
+    "delete_paused": "{count, plural, one {The routine {names} delivers into this chat and is paused.} other {The # routines {names} deliver into this chat and are paused.}}",
+    "delete_unknown": "The routines of this chat could not be checked. Any that deliver into it are paused.",
     "reset_continue": "{count, plural, one {The routine {names} keeps delivering into this chat.} other {The # routines {names} keep delivering into this chat.}}",
     "reset_unknown": "The routines of this chat could not be checked. Any that deliver into it keep running."
   }

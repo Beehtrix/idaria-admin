@@ -61,7 +61,7 @@
     "raw_names": "Tier- und Art-Namen bleiben roh, damit sie zu den Logs passen. {total} Turns insgesamt."
   },
   "error": {
-    "unavailable": "Verfügbar nur, wenn das Knowledge-Graph-Plugin auf Postgres läuft. Mit dem In-Memory-Graph gibt es keinen Lebenszyklus.",
+    "unavailable": "Verfügbar nur, wenn das Wissensgraph-Plugin auf Postgres läuft. Mit dem In-Memory-Graph gibt es keinen Lebenszyklus.",
     "run_failed": "Lauf fehlgeschlagen"
   }
 }

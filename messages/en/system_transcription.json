@@ -4,7 +4,7 @@
     "description": "Switch the active speech-to-text adapter live."
   },
   "consent": {
-    "title": "Raw audio leaves this deployment",
+    "title": "Raw audio leaves this instance",
     "body": "Audio from meetings and recordings goes to the provider's endpoint. Transcripts come back as untrusted input and get masked."
   },
   "state": {

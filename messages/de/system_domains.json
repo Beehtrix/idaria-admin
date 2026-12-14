@@ -21,7 +21,7 @@
     "body": "Sie landen automatisch in <code>{name}</code>. Ergänze <code>identity.domain</code> im Manifest oder lade das Plugin über den Builder neu hoch."
   },
   "empty": {
-    "message": "Der Katalog ist leer.",
+    "message": "Der Store ist leer.",
     "hint": "Sobald Plugins registriert sind, erscheinen sie hier."
   }
 }
