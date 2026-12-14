@@ -573,7 +573,7 @@
   "profile": {
     "apply": "Apply",
     "applying": "Applying the profile",
-    "bundled_blank": "Empty profile. Build the stack yourself in the plugin store; upload custom plugins as a ZIP under Plugins's \"Local\" tab.",
+    "bundled_blank": "Empty profile. Build the stack yourself in the plugin store; upload custom plugins as a ZIP in the \"Local\" tab under Plugins.",
     "bundled_minimal_dev": "Agent runtime stack without the fact check. Embeddings are included because orchestrator-extras needs them. The memory and knowledge-graph backend follows DATABASE_URL and is set up at startup. Add channel plugins from the store afterwards.",
     "bundled_production": "Full agent runtime stack with the fact check. Set DATABASE_URL so the startup selects the Postgres memory and knowledge-graph backend, and a model API key, before applying. Install channel plugins (Teams, Telegram, …) from the store afterwards.",
     "dismiss": "Later",
@@ -582,7 +582,7 @@
     "export": "Download profile export",
     "failed": "Profile {id} not applied.",
     "installed": "Installed",
-    "intro": "You have not installed anything yet. A profile registers its plugins in the right order. You set secrets per plugin afterwards.",
+    "intro": "You have not installed any plugins of your own yet. A profile registers its plugins in the right order. You set secrets per plugin afterwards.",
     "name_blank": "Blank Slate",
     "name_minimal_dev": "Minimal Dev",
     "name_production": "Recommended Production",

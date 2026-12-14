@@ -104,7 +104,7 @@ function Outcome({ outcome }: { outcome: ProfileApplyOutcome }) {
   );
 }
 
-/** Start profiles on a system nobody has installed anything on yet. */
+/** Start profiles while the operator has installed no plugin of their own. */
 export function ProfileModal({
   profiles,
   onClose,
@@ -117,6 +117,7 @@ export function ProfileModal({
   const t = useTranslations("plugins");
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const busy = phase.kind === "applying";
+  const choosing = phase.kind === "idle" || busy;
 
   const apply = async (id: string) => {
     setPhase({ kind: "applying", id });
@@ -134,7 +135,7 @@ export function ProfileModal({
       open
       width={640}
       title={t("profile.title")}
-      description={t("profile.intro")}
+      description={choosing ? t("profile.intro") : undefined}
       onClose={busy ? undefined : onClose}
       footer={
         <Row gap={12} justify="between" className="w-full">
