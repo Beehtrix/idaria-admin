@@ -135,7 +135,16 @@ export type ResolveOption<R extends string> = {
   deletes?: string | null;
   /** Says what happens. */
   submitLabel: string;
+  /** The choice keeps a side that no longer exists (`409 keeper_missing`). */
+  disabled?: boolean;
 };
+
+/** The first choice that can be made; the first one when none can. */
+export function firstEnabled<R extends string>(
+  options: readonly ResolveOption<R>[],
+): R {
+  return (options.find((option) => !option.disabled) ?? options[0]).value;
+}
 
 export type ResolveFormProps<R extends string> = {
   options: readonly ResolveOption<R>[];
@@ -163,7 +172,7 @@ export function ResolveForm<R extends string>({
   quoteHint,
 }: ResolveFormProps<R>) {
   const t = useTranslations("maintenance");
-  const [choice, setChoice] = useState<R>(options[0].value);
+  const [choice, setChoice] = useState<R>(() => firstEnabled(options));
   const [reason, setReason] = useState("");
   const [failure, setFailure] = useState<unknown>(undefined);
 
@@ -199,7 +208,16 @@ export function ResolveForm<R extends string>({
             key={option.value}
             value={option.value}
             label={option.label}
-            description={option.description}
+            disabled={option.disabled}
+            description={
+              option.disabled ? (
+                <>
+                  {option.description} {t("resolve.side_missing")}
+                </>
+              ) : (
+                option.description
+              )
+            }
           />
         ))}
       </RadioGroup>

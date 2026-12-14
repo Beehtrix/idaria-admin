@@ -51,3 +51,11 @@ export const middlewareReportsMissing = cache(
       .catch(() => false);
   },
 );
+
+/** A plugin the store does not know (or hides): `store.plugin_not_found`. */
+export function storePluginMissing(pluginId: string): Promise<boolean> {
+  return middlewareReportsMissing(
+    `/v1/store/plugins/${encodeURIComponent(pluginId)}`,
+    ["store.plugin_not_found"],
+  );
+}

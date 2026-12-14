@@ -111,7 +111,8 @@
     "submit_not_duplicate": "Als kein Duplikat verwerfen",
     "stale_title": "Dieses Paar wurde inzwischen aufgelöst.",
     "stale_body": "Jemand anderes war schneller. Die Liste ist neu geladen, nichts wurde geändert.",
-    "quote_hint_excerpt": "Der Bestätigungsdialog zitiert den Excerpt, der gelöscht wird."
+    "quote_hint_excerpt": "Der Bestätigungsdialog zitiert den Excerpt, der gelöscht wird.",
+    "side_missing": "Nicht möglich: Diese Seite gibt es nicht mehr."
   },
   "confirm": {
     "delete_title": "Diese Erinnerung löschen?",

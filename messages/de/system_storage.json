@@ -11,7 +11,8 @@
     "set": "gesetzt",
     "not_set": "nicht gesetzt",
     "restart_title": "Neustart ausstehend",
-    "restart_body": "Ein Wechsel ist gespeichert, aber noch nicht aktiv."
+    "restart_body": "Ein Wechsel ist gespeichert, aber noch nicht aktiv.",
+    "restart_body_named": "Gespeichert: {desired}. Bis zum Neustart läuft: {current}."
   },
   "choice": {
     "pane": "Backend wählen",
