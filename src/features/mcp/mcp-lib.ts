@@ -218,3 +218,16 @@ export function existingBinding(error: unknown): PublicMcpKeyBinding | null {
     return null;
   }
 }
+
+const DEAD_KEY_WARNINGS = new Set([
+  "key_revoked",
+  "key_expired",
+  "key_id_unknown",
+]);
+
+/** MCP-35 — a binding whose key cannot authenticate is never shown "Active". */
+export function bindingKeyInactive(binding: {
+  warnings?: readonly { code: string }[];
+}): boolean {
+  return (binding.warnings ?? []).some((w) => DEAD_KEY_WARNINGS.has(w.code));
+}

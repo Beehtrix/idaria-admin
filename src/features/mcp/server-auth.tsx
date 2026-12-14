@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import {
   Button,
+  ConfirmAction,
   CopyValue,
   DegradedSection,
   ErrorBlock,
@@ -23,6 +24,7 @@ import {
   authorizeMcpServer,
   disconnectMcpServer,
   type McpAuthStatus,
+  type McpRevocationOutcome,
   type McpServerNode,
   type McpSignInMode,
   setMcpOAuthClient,
@@ -58,6 +60,9 @@ export function ServerAuth({
   const [issuerOverride, setIssuerOverride] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
+  const [revocation, setRevocation] = useState<McpRevocationOutcome | null>(
+    null,
+  );
 
   const connected = status?.connected ?? false;
   useEffect(() => {
@@ -109,10 +114,13 @@ export function ServerAuth({
   const link = safeHttpUrl(authorizeUrl);
   const showClientForm =
     !connected && !link && (status.needsClient || askedClient);
+  // MCP-27 — under `service` one authorization serves every caller.
+  const shared = (status.signInMode ?? server.signInMode) === "service";
 
   const connect = async () => {
     setBusy(true);
     setError(undefined);
+    setRevocation(null);
     await authorizeMcpServer(server.id)
       .then((result) => {
         if (result.needsClient) {
@@ -149,11 +157,101 @@ export function ServerAuth({
     setBusy(true);
     setError(undefined);
     setAuthorizeUrl(undefined);
+    setRevocation(null);
     await disconnectMcpServer(server.id)
-      .then(auth.reload)
+      .then(async (result) => {
+        setRevocation(result?.revocation ?? null);
+        await auth.reload();
+        return result;
+      })
       .catch((cause: unknown) => setError(cause));
     setBusy(false);
   };
+
+  const connectButton = shared ? (
+    <ConfirmAction
+      level={1}
+      tone="warn"
+      title={t("auth.shared_connect_title", { name: server.name })}
+      confirmLabel={t("button.connect")}
+      confirmVariant="primary"
+      onConfirm={connect}
+      trigger={({ start }) => (
+        <Button size={32} loading={busy} onClick={start}>
+          {t("button.connect")}
+        </Button>
+      )}
+    >
+      {t("auth.shared_connect_body")}
+    </ConfirmAction>
+  ) : (
+    <Button size={32} loading={busy} onClick={() => void connect()}>
+      {t("button.connect")}
+    </Button>
+  );
+
+  // Saving the client starts the sign-in at once, so under `service` it asks
+  // like Connect does.
+  const saveDisabled = !clientId.trim() || !issuer;
+  const saveButton = shared ? (
+    <ConfirmAction
+      level={1}
+      tone="warn"
+      title={t("auth.shared_connect_title", { name: server.name })}
+      confirmLabel={t("button.save_and_connect")}
+      confirmVariant="primary"
+      onConfirm={saveClient}
+      trigger={({ start }) => (
+        <Button
+          variant="primary"
+          size={32}
+          loading={busy}
+          disabled={saveDisabled}
+          onClick={start}
+        >
+          {t("button.save_and_connect")}
+        </Button>
+      )}
+    >
+      {t("auth.shared_connect_body")}
+    </ConfirmAction>
+  ) : (
+    <Button
+      variant="primary"
+      size={32}
+      loading={busy}
+      disabled={saveDisabled}
+      onClick={() => void saveClient()}
+    >
+      {t("button.save_and_connect")}
+    </Button>
+  );
+
+  const disconnectButton = shared ? (
+    <ConfirmAction
+      level={1}
+      tone="warn"
+      title={t("auth.shared_disconnect_title", { name: server.name })}
+      confirmLabel={t("button.disconnect")}
+      onConfirm={disconnect}
+      trigger={({ start }) => (
+        <Button variant="ghost" size={32} loading={busy} onClick={start}>
+          {t("button.disconnect")}
+        </Button>
+      )}
+    >
+      {t("auth.shared_disconnect_body")}
+    </ConfirmAction>
+  ) : (
+    <Button
+      variant="ghost"
+      size={32}
+      loading={busy}
+      onClick={() => void disconnect()}
+    >
+      {t("button.disconnect")}
+    </Button>
+  );
 
   return (
     <Stack gap={10} className="min-w-0">
@@ -161,8 +259,22 @@ export function ServerAuth({
       {connected ? (
         <Status tone="ok">{t("auth.connected")}</Status>
       ) : (
-        <Status tone="warn">{t("auth.not_connected")}</Status>
+        <Status tone="warn">
+          {status.tokenInvalid
+            ? t(`auth.token_invalid_${status.tokenInvalid}`)
+            : t("auth.not_connected")}
+        </Status>
       )}
+      {shared && <Hint>{t("auth.shared_hint")}</Hint>}
+      {/* A failed reload keeps the old status: say it may be out of date. */}
+      {Boolean(auth.error) && <Hint>{t("auth.status_stale")}</Hint>}
+      {/* The receipt speaks for the finished Disconnect, so it stays hidden
+          once a refresh reads the server connected again. */}
+      {(!connected || Boolean(auth.error)) &&
+        revocation &&
+        revocation !== "not_connected" && (
+          <Hint>{t(`auth.revocation_${revocation}`)}</Hint>
+        )}
       {!hideAcquisition &&
         status.acquisitionMode &&
         status.acquisitionMode !== "stored" && (
@@ -221,32 +333,9 @@ export function ServerAuth({
         )}
 
       <Row gap={14}>
-        {connected && (
-          <Button
-            variant="ghost"
-            size={32}
-            loading={busy}
-            onClick={() => void disconnect()}
-          >
-            {t("button.disconnect")}
-          </Button>
-        )}
-        {showClientForm && (
-          <Button
-            variant="primary"
-            size={32}
-            loading={busy}
-            disabled={!clientId.trim() || !issuer}
-            onClick={() => void saveClient()}
-          >
-            {t("button.save_and_connect")}
-          </Button>
-        )}
-        {!connected && !showClientForm && !link && (
-          <Button size={32} loading={busy} onClick={() => void connect()}>
-            {t("button.connect")}
-          </Button>
-        )}
+        {connected && disconnectButton}
+        {showClientForm && saveButton}
+        {!connected && !showClientForm && !link && connectButton}
         {!connected && link && (
           <>
             <TextLink href={link} external icon="external">

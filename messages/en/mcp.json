@@ -174,7 +174,19 @@
     "after_login": "Opens a new tab. The status checks itself when you return.",
     "continue_login_unknown": "Continue to login",
     "not_detected": "no sign-in detected",
-    "not_detected_hint": "If the server does require sign-in, it did not answer in time. idaria asks again after about 5 minutes."
+    "not_detected_hint": "If the server does require sign-in, it did not answer in time. idaria asks again after about 5 minutes.",
+    "shared_hint": "Sign-in mode “Service”: this authorization is shared by every chat, routine and workflow that uses the server.",
+    "shared_connect_title": "Connect {name} for all callers?",
+    "shared_connect_body": "Under “Service” the account you sign in with is used by every chat, routine and workflow that calls this server. A new sign-in replaces the one stored for all of them. The change is audited.",
+    "shared_disconnect_title": "Disconnect {name} for all callers?",
+    "shared_disconnect_body": "Under “Service” this removes the one authorization every chat, routine and workflow uses. Calls to the server fail until someone signs in again. The change is audited.",
+    "token_invalid_expired": "not connected: the token expired and cannot be renewed",
+    "token_invalid_refresh_failed": "not connected: the provider refused to renew the token",
+    "token_invalid_rejected": "not connected: the server refused the stored token",
+    "revocation_revoked": "The provider confirmed the revocation.",
+    "revocation_unsupported": "The provider offers no revocation. Access stays live there until the token expires; the stored credentials are deleted.",
+    "revocation_failed": "The provider did not confirm the revocation. Access may stay live there until the token expires; the stored credentials are deleted.",
+    "status_stale": "The status could not be refreshed and may be out of date."
   },
   "sign_in_mode": {
     "title": "Acting identity",
@@ -315,7 +327,8 @@
     "parked_save_text": "Saving changes the binding but does not reactivate the key. Only “Restore access” does.",
     "replaced": "The existing binding of this key was replaced.",
     "warning_key_revoked": "The API key of this binding was revoked, so the binding reaches nothing.",
-    "warning_key_expired": "The API key of this binding has expired, so the binding reaches nothing."
+    "warning_key_expired": "The API key of this binding has expired, so the binding reaches nothing.",
+    "key_inactive": "Key inactive"
   },
   "audit": {
     "filter": "Filter by server",

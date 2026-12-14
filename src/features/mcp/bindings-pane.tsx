@@ -41,7 +41,7 @@ import { useResource } from "@/lib/use-resource";
 
 import { ArmOn } from "./arm-on";
 import { McpError } from "./mcp-error";
-import { existingBinding, parseToolList } from "./mcp-lib";
+import { bindingKeyInactive, existingBinding, parseToolList } from "./mcp-lib";
 
 const MAX_WRITE_RATE = 600;
 
@@ -105,7 +105,9 @@ function BindingRow({
         <Code color="text">{binding.agentId}</Code>
       </Td>
       <Td>
-        {binding.enabled ? (
+        {binding.enabled && bindingKeyInactive(binding) ? (
+          <Status tone="down">{t("binding.key_inactive")}</Status>
+        ) : binding.enabled ? (
           <Status tone="ok">{t("binding.active")}</Status>
         ) : (
           <Status tone="rest">{t("binding.parked")}</Status>

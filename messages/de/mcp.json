@@ -174,7 +174,19 @@
     "after_login": "Öffnet einen neuen Tab. Der Status prüft sich bei der Rückkehr selbst.",
     "continue_login_unknown": "Weiter zum Login",
     "not_detected": "keine Anmeldung erkannt",
-    "not_detected_hint": "Verlangt der Server trotzdem eine Anmeldung, hat er gerade nicht rechtzeitig geantwortet. idaria fragt nach rund 5 Minuten neu."
+    "not_detected_hint": "Verlangt der Server trotzdem eine Anmeldung, hat er gerade nicht rechtzeitig geantwortet. idaria fragt nach rund 5 Minuten neu.",
+    "shared_hint": "Anmeldemodus „Dienst“: Diese Autorisierung teilen alle Chats, Routinen und Workflows, die den Server nutzen.",
+    "shared_connect_title": "{name} für alle Aufrufer verbinden?",
+    "shared_connect_body": "Unter „Dienst“ nutzen alle Chats, Routinen und Workflows, die diesen Server aufrufen, das Konto, mit dem du dich anmeldest. Eine neue Anmeldung ersetzt die gespeicherte für alle. Die Änderung wird protokolliert.",
+    "shared_disconnect_title": "{name} für alle Aufrufer trennen?",
+    "shared_disconnect_body": "Unter „Dienst“ entfernt das die eine Autorisierung, die alle Chats, Routinen und Workflows nutzen. Aufrufe an den Server scheitern, bis sich wieder jemand anmeldet. Die Änderung wird protokolliert.",
+    "token_invalid_expired": "nicht verbunden: Das Token ist abgelaufen und lässt sich nicht erneuern",
+    "token_invalid_refresh_failed": "nicht verbunden: Der Anbieter hat die Erneuerung abgelehnt",
+    "token_invalid_rejected": "nicht verbunden: Der Server hat das gespeicherte Token abgelehnt",
+    "revocation_revoked": "Der Anbieter hat den Widerruf bestätigt.",
+    "revocation_unsupported": "Der Anbieter bietet keinen Widerruf an. Der Zugriff bleibt dort bis zum Ablauf des Tokens bestehen; die gespeicherten Zugangsdaten sind gelöscht.",
+    "revocation_failed": "Der Anbieter hat den Widerruf nicht bestätigt. Der Zugriff kann dort bis zum Ablauf des Tokens bestehen bleiben; die gespeicherten Zugangsdaten sind gelöscht.",
+    "status_stale": "Der Status ließ sich nicht neu laden und ist womöglich veraltet."
   },
   "sign_in_mode": {
     "title": "Handelnde Identität",
@@ -315,7 +327,8 @@
     "parked_save_text": "Speichern ändert die Bindung, reaktiviert den Key aber nicht. Das geht nur über „Zugriff wiederherstellen“.",
     "replaced": "Die bisherige Bindung dieses Keys wurde ersetzt.",
     "warning_key_revoked": "Der API-Key dieser Bindung wurde widerrufen, daher erreicht die Bindung nichts.",
-    "warning_key_expired": "Der API-Key dieser Bindung ist abgelaufen, daher erreicht die Bindung nichts."
+    "warning_key_expired": "Der API-Key dieser Bindung ist abgelaufen, daher erreicht die Bindung nichts.",
+    "key_inactive": "Schlüssel inaktiv"
   },
   "audit": {
     "filter": "Nach Server filtern",

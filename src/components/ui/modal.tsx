@@ -207,6 +207,9 @@ export function Modal({ open, onClose, top = 56, ...panel }: ModalProps) {
       onKeyDown={onKeyDown}
       onCancel={(event) => {
         event.preventDefault();
+        // React passes `cancel` on to an enclosing modal; Escape closes only
+        // the innermost one.
+        event.stopPropagation();
         if (open) onCloseRef.current?.();
       }}
       onMouseDown={(event) => {
