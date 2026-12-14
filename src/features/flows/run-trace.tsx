@@ -25,6 +25,11 @@ import { useResource } from "@/lib/use-resource";
 import { apiCode, type FlowAwait, listFlowAwaits } from "./api";
 import { useErrorCodeText } from "./run-chain";
 import { RunFollowUps, RunSourceLink } from "./run-chain-links";
+import {
+  readContentRemoval,
+  readDiscretionRefusal,
+  readRunLabels,
+} from "./run-discretion";
 import { type RunGraphInfo, RunResults } from "./run-results";
 import { actorLabel, isActiveRun, RunStatus } from "./run-status";
 import { useClickGuard } from "./use-click-guard";
@@ -196,23 +201,95 @@ function OpenStep({ item, seq }: { item: FlowAwait; seq: number }) {
 function Reason({
   code,
   message,
+  detail,
   empty,
 }: {
   code: string | null | undefined;
   message: string | null | undefined;
+  detail?: unknown;
   empty: string;
 }) {
   const text = useErrorCodeText();
   if (!code && !message) return <span>{empty}</span>;
+  const refusal = readDiscretionRefusal(code, detail);
   return (
     <span className="flex flex-col gap-2">
       <span>{text(code ?? null)}</span>
-      {message && (
-        <span className="text-13 break-words text-meta" title={message}>
-          {message}
-        </span>
+      {refusal ? (
+        <RefusalDetail refusal={refusal} />
+      ) : (
+        message && (
+          <span className="text-13 break-words text-meta" title={message}>
+            {message}
+          </span>
+        )
       )}
     </span>
+  );
+}
+
+/** ADR 0438 — where a refused flow was meant to go and why, per label. */
+function RefusalDetail({
+  refusal,
+}: {
+  refusal: NonNullable<ReturnType<typeof readDiscretionRefusal>>;
+}) {
+  const t = useTranslations("workflows");
+  const egressKey = `run.refused_egress.${refusal.egress ?? ""}`;
+  const reasonText = (reason: string) => {
+    const key = `run.refused_reason.${reason}`;
+    return t.has(key) ? t(key) : reason.replace(/_/g, " ");
+  };
+  return (
+    <span className="flex flex-col gap-2 text-13 text-meta">
+      {refusal.target && (
+        <span>
+          {t.has(egressKey) ? t(egressKey) : refusal.egress}{" "}
+          <Code size={13} color="text">
+            {refusal.target}
+          </Code>
+        </span>
+      )}
+      {refusal.reasons.map(({ label, reason }) => (
+        <span key={`${label}:${reason}`} className="break-words">
+          <Code size={13} color="text">
+            {label}
+          </Code>
+          {reason && ` · ${reasonText(reason)}`}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** ADR 0438 / ADR 0443 — the run's labels, or that the retention emptied it. */
+function RunDiscretionNotes({ run }: { run: ConductorRunResult["run"] }) {
+  const t = useTranslations("workflows");
+  const when = useWhen();
+  const removal = readContentRemoval(run);
+  if (removal) {
+    return (
+      <Hint>
+        {removal.days === null
+          ? t("run.content_removed_at", { removed: when(removal.removedAt) })
+          : t("run.content_removed", {
+              days: removal.days,
+              removed: when(removal.removedAt),
+            })}
+      </Hint>
+    );
+  }
+  const labels = readRunLabels(run);
+  if (!labels || labels.length === 0) return null;
+  return (
+    <Row gap={8}>
+      <Hint>{t("run.labels")}</Hint>
+      {labels.map((label) => (
+        <Code key={label.id} size={13} color="text">
+          {label.id}
+        </Code>
+      ))}
+    </Row>
   );
 }
 
@@ -275,6 +352,7 @@ export function RunTrace({
           />
         </Row>
       )}
+      <RunDiscretionNotes run={run} />
       <RunSourceLink run={run} />
       {slug && <RunFollowUps run={run} slug={slug} />}
       {run.cancelRequestedAt && isActiveRun(run.status) && (
@@ -357,6 +435,7 @@ function StepTable({
                     <Reason
                       code={step.errorCode}
                       message={step.errorMessage}
+                      detail={step.errorDetail}
                       empty="–"
                     />
                   </Td>

@@ -221,6 +221,9 @@ export function TemplateGallery({
               return count > 0 ? t(`template.slots_${kind}`, { count }) : null;
             }).filter(Boolean);
             const busy = pending === template.id;
+            // CON-15: the review names the version on the card; one published
+            // meanwhile is refused (409) instead of reviewed unseen.
+            const shownVersion = template.latestVersion ?? template.version;
             return (
               <Card key={template.id}>
                 <Stack gap={8}>
@@ -230,10 +233,7 @@ export function TemplateGallery({
                   <Hint>
                     {[
                       t(`template.${provenance(template)}`),
-                      t("template.version", {
-                        version:
-                          template.latestVersion ?? template.version ?? 1,
-                      }),
+                      t("template.version", { version: shownVersion ?? 1 }),
                       text(template.useCase),
                     ]
                       .filter(Boolean)
@@ -282,7 +282,10 @@ export function TemplateGallery({
                           disabled={pending !== null}
                           onClick={() =>
                             void act(template.id, () =>
-                              approveConductorTemplate(template.id),
+                              approveConductorTemplate(
+                                template.id,
+                                shownVersion,
+                              ),
                             )
                           }
                         >
@@ -294,7 +297,10 @@ export function TemplateGallery({
                           disabled={pending !== null}
                           onClick={() =>
                             void act(template.id, () =>
-                              rejectConductorTemplate(template.id),
+                              rejectConductorTemplate(
+                                template.id,
+                                shownVersion,
+                              ),
                             )
                           }
                         >

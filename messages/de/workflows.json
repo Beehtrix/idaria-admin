@@ -302,7 +302,8 @@
       "start_failed": "Geplanter Start gescheitert",
       "trigger_cycle": "Nicht gestartet: Der Workflow steht schon in der Kette",
       "trigger_chain_too_deep": "Nicht gestartet: Die Kette hat ihre größte Tiefe erreicht",
-      "trigger_rate_limited": "Nicht gestartet: zu viele Starts in der letzten Stunde"
+      "trigger_rate_limited": "Nicht gestartet: zu viele Starts in der letzten Stunde",
+      "discretion_refused": "Abgelehnt: was der Lauf enthält, darf nicht dorthin"
     },
     "error_disabled": "Der Workflow ist deaktiviert und startet nicht.",
     "error_not_found": "Dieser Workflow existiert nicht mehr.",
@@ -332,7 +333,26 @@
     "stuck_ambiguous_guards": "hängt: mehrere Guards passen",
     "stuck_fallback_transition_missing": "hängt: Fallback-Übergang fehlt",
     "stuck_no_transition_no_fallback": "hängt: kein Übergang, kein Fallback",
-    "stuck_postcondition_unmet_no_fallback": "hängt: Nachbedingung unerfüllt, kein Fallback"
+    "stuck_postcondition_unmet_no_fallback": "hängt: Nachbedingung unerfüllt, kein Fallback",
+    "content_removed": "Inhalt {days, plural, one {# Tag} other {# Tage}} nach dem Ende entfernt ({removed}), wie die Aufbewahrung des Workflows es vorsieht. Status, Zeiten und Ursachen bleiben.",
+    "content_removed_at": "Inhalt nach der Aufbewahrungsfrist des Workflows entfernt ({removed}). Status, Zeiten und Ursachen bleiben.",
+    "labels": "Diskretions-Labels des Laufs",
+    "refused_egress": {
+      "agent": "Ziel: Agent",
+      "integration": "Ziel: System",
+      "people": "Ziel: Personen"
+    },
+    "refused_reason": {
+      "readers_not_covered": "die Empfänger dürfen diesen Inhalt nicht lesen",
+      "agent_lacks_grant": "dem Agenten fehlt die Freigabe für diese Quelle",
+      "team_source_unreachable": "die Quelle des Teams ist für dieses Ziel nicht erreichbar",
+      "integration_undeclared": "das System hat nicht erklärt, wer seine Daten liest",
+      "integration_readership": "die Leser des Systems sind nicht abgedeckt",
+      "classification_not_accepted": "das Ziel nimmt diese Einstufung nicht an",
+      "readers_lack_field_right": "den Empfängern fehlt das Recht auf dieses Feld",
+      "readers_lack_access_scope": "den Empfängern fehlt der Zugriffsbereich",
+      "unreadable": "das Label ist nicht lesbar, also für niemanden freigegeben"
+    }
   },
   "save_template": {
     "add_text_slot": "Text-Slot hinzufügen",
@@ -370,7 +390,10 @@
     "use_case_de": "Anwendungsfall (Deutsch)",
     "use_case_en": "Anwendungsfall (Englisch)",
     "version_note": "Bestehende Instanzen behalten ihre Kopie und bekommen einen Update-Hinweis.",
-    "was": "war: {ref}"
+    "was": "war: {ref}",
+    "url_confirm_title": "Adressen in Aktions-Eingaben behalten?",
+    "url_confirm_body": "{count, plural, one {Ein Aktionsschritt enthält} other {# Aktionsschritte enthalten}} in der Eingabe eine HTTP(S)-Adresse. Die Vorlage nimmt sie mit, und jeder Workflow aus der Vorlage ruft sie auf. Prüfe, dass keine Adresse nur für diese Instanz gilt oder ein Geheimnis trägt.",
+    "url_confirm_acknowledge": "Ich habe die Adressen geprüft und will sie in der Vorlage behalten."
   },
   "schedule": {
     "day_of_month": "Tag im Monat",
@@ -456,6 +479,7 @@
     "search": "Vorlagen durchsuchen",
     "slot_missing": "Hier fehlt noch eine Zuordnung.",
     "slot_pick": "Auswählen",
+    "slot_event": "Event-ID eingeben oder aus der Liste wählen",
     "slots_actions": "{count, plural, one {# Aktion} other {# Aktionen}}",
     "slots_agents": "{count, plural, one {# Agent} other {# Agenten}}",
     "slots_channels": "{count, plural, one {# Kanal} other {# Kanäle}}",
