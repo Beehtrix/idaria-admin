@@ -35,7 +35,11 @@
     "capabilities": "Plus kernel capabilities: {capabilities}",
     "system_reads": "{name} (reads)",
     "system_writes": "{name} (reads and writes)",
-    "system_access_unknown": "{name}"
+    "system_access_unknown": "{name}",
+    "default_target": "The confirmation binds this entry: {who}, {where}.",
+    "target_everyone": "everyone",
+    "target_channel": "in channel {channel}",
+    "target_every_channel": "in every channel"
   },
   "declined_rest": "Access to every connected system was not confirmed, so the remaining tools were not granted."
 }

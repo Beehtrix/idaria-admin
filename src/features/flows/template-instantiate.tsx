@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 
 import {
   Button,
@@ -71,6 +71,7 @@ export function TemplateInstantiate({
   const router = useRouter();
   const text = (value: ConductorTemplate["name"]) =>
     resolveConductorText(value, locale);
+  const eventList = useId();
 
   const [slug, setSlug] = useState(template.defaultSlug);
   const [name, setName] = useState(() => text(template.name));
@@ -243,12 +244,7 @@ export function TemplateInstantiate({
         label: agent.name,
       }));
     }
-    const list =
-      kind === "actions"
-        ? catalogs.actions
-        : kind === "events"
-          ? catalogs.events
-          : CHANNELS;
+    const list = kind === "actions" ? catalogs.actions : CHANNELS;
     return list.map((value) => ({ value, label: value, mono: true }));
   };
 
@@ -280,6 +276,28 @@ export function TemplateInstantiate({
             invalid={slotEmpty("people", slot)}
             value={mapping.people[slot.key] ?? ""}
             onChange={(value) => setSlot("people", slot.key, value)}
+          />
+        </Field>
+      );
+    }
+    if (kind === "events") {
+      // Event ids belong to the sender (ADR 0042): the catalogue only suggests.
+      return (
+        <Field
+          key={slot.key}
+          label={text(slot.label)}
+          hint={slot.description ? text(slot.description) : undefined}
+          error={missing ? t("template.slot_missing") : undefined}
+        >
+          <TextInput
+            mono
+            list={eventList}
+            invalid={slotEmpty("events", slot)}
+            placeholder={t("template.slot_event")}
+            value={mapping.events[slot.key] ?? ""}
+            onChange={(event) =>
+              setSlot("events", slot.key, event.target.value)
+            }
           />
         </Field>
       );
@@ -384,6 +402,13 @@ export function TemplateInstantiate({
                 <div className={grid}>
                   {slots.map((slot) => renderSlot(kind, slot))}
                 </div>
+                {kind === "events" && (
+                  <datalist id={eventList}>
+                    {catalogs.events.map((event) => (
+                      <option key={event} value={event} />
+                    ))}
+                  </datalist>
+                )}
                 {kind === "groups" && catalogs.groups.length === 0 && (
                   <Hint>
                     {t("template.groups_empty")}{" "}

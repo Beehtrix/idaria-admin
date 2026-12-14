@@ -409,7 +409,8 @@
     "submit": "Install and activate",
     "success": "Installation successful",
     "title": "Install {name}",
-    "unexpected_state": "Unexpected job state: {state}"
+    "unexpected_state": "Unexpected job state: {state}",
+    "trust": "A plugin runs in the kernel process with the kernel's rights. The kernel cannot tell a foreign package from one by byte5: install only packages whose publisher you trust like the kernel itself."
   },
   "kernel_capability": {
     "body": {
@@ -582,6 +583,9 @@
     "failed": "Profile {id} not applied.",
     "installed": "Installed",
     "intro": "You have not installed any plugins of your own yet. A profile registers its plugins in the right order. You set secrets per plugin afterwards.",
+    "name_blank": "Blank Slate",
+    "name_minimal_dev": "Minimal Dev",
+    "name_production": "Recommended Production",
     "open_in_store": "Open in store",
     "plugin_count": "{count, plural, one {# plugin} other {# plugins}}",
     "reason_incompatible": "incompatible",
@@ -854,7 +858,8 @@
     "progress": "Uploading",
     "replaced": "Replaces version {previous}.",
     "size": "Size",
-    "title": "Upload plugin ZIP"
+    "title": "Upload plugin ZIP",
+    "trust": "A plugin runs in the kernel process with the kernel's rights. The kernel cannot tell a foreign package from one by byte5: install only packages whose publisher you trust like the kernel itself."
   },
   "upload_error": {
     "blueprint_confirmation_required": "Version {toVersion} of {pluginId} changes more than the version of the installed {fromVersion}. Confirm the update explicitly.",
@@ -1024,5 +1029,18 @@
       "nothing_to_confirm": "No update of this plugin waits for a confirmation any more.",
       "reactivate_failed": "Confirmed, but the plugin did not start. The page shows why after reloading."
     }
+  },
+  "mcp_dependency": {
+    "line": "{count, plural, one {Uses one MCP service from the catalogue} other {Uses # MCP services from the catalogue}}, with these tools:",
+    "grants_title": "MCP services",
+    "col_service": "Catalogue entry",
+    "col_requested": "Requested tools",
+    "col_granted": "Granted per server",
+    "col_state": "State",
+    "complete": "all granted",
+    "not_connected": "no server connected",
+    "missing": "{count, plural, one {# tool missing} other {# tools missing}}",
+    "connect": "Connect from the catalogue",
+    "grant": "Open the server"
   }
 }

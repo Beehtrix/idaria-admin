@@ -70,7 +70,9 @@
     "confirm_text": "The account is gone at once and cannot be restored. The audit entry stays.",
     "acknowledge": "I understand that this cannot be undone.",
     "confirm_text_routines": "The account is gone at once and cannot be restored. Its {count, plural, one {# routine is} other {# routines are}} deleted with it. The audit entry stays.",
-    "confirm_text_routines_unknown": "The account is gone at once and cannot be restored. Its routines could not be counted; any it owns are deleted with it. The audit entry stays."
+    "confirm_text_routines_unknown": "The account is gone at once and cannot be restored. Its routines could not be counted; any it owns are deleted with it. The audit entry stays.",
+    "memory_remains": "The person's memory and data stay: notes, chats and what plugins hold about them. To offboard someone, run the user purge first, then delete the account.",
+    "open_purge": "Open the memory purge"
   },
   "create": {
     "title": "Add account",

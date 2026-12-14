@@ -70,7 +70,9 @@
     "confirm_text": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. Der Audit-Eintrag bleibt.",
     "acknowledge": "Ich verstehe, dass das nicht rückgängig zu machen ist.",
     "confirm_text_routines": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. {count, plural, one {Die # Routine wird} other {Die # Routinen werden}} mit ihm gelöscht. Der Audit-Eintrag bleibt.",
-    "confirm_text_routines_unknown": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. Seine Routinen konnten nicht gezählt werden; vorhandene werden mit ihm gelöscht. Der Audit-Eintrag bleibt."
+    "confirm_text_routines_unknown": "Das Konto ist sofort weg und lässt sich nicht wiederherstellen. Seine Routinen konnten nicht gezählt werden; vorhandene werden mit ihm gelöscht. Der Audit-Eintrag bleibt.",
+    "memory_remains": "Gedächtnis und Daten der Person bleiben: Notizen, Chats und was Plugins über sie halten. Zum Verabschieden zuerst die Person aus dem Gedächtnis löschen, danach das Konto.",
+    "open_purge": "Gedächtnis löschen öffnen"
   },
   "create": {
     "title": "Konto anlegen",

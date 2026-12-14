@@ -111,7 +111,8 @@
     "submit_not_duplicate": "Dismiss as not a duplicate",
     "stale_title": "This pair was resolved in the meantime.",
     "stale_body": "Someone else was faster. The list is reloaded, nothing was changed.",
-    "quote_hint_excerpt": "The confirmation quotes the excerpt that gets deleted."
+    "quote_hint_excerpt": "The confirmation quotes the excerpt that gets deleted.",
+    "side_missing": "Not possible: this side no longer exists."
   },
   "confirm": {
     "delete_title": "Delete this memory entry?",

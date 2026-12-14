@@ -44,6 +44,8 @@ import {
 } from "./mcp-lib";
 import { refusedEnvKeys } from "./server-config-lib";
 import { ServerDetail } from "./server-detail";
+import { serverProvenance } from "./server-provenance";
+import { ProvenanceMark } from "./server-provenance-mark";
 
 /**
  * Servers that cannot have shown their tools yet: ask whether a login blocks.
@@ -126,6 +128,10 @@ function ServerRow({
         >
           {server.name}
         </button>
+        <ProvenanceMark
+          className="block font-normal"
+          provenance={serverProvenance(server)}
+        />
       </Td>
       <Td>
         <Code color="text">{server.transport}</Code>

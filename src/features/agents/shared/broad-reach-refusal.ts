@@ -56,6 +56,11 @@ export interface BroadReachCheck {
   leads: string[];
   /** Team cases: per member what everyone would reach. */
   exposed: TeamExposure[];
+  /**
+   * ADR-0410 — `default_agent`: the entry the confirmation binds (`null` =
+   * everyone / every channel). Absent on other checks and an older kernel.
+   */
+  target?: { principal: string | null; channelType: string | null };
 }
 
 /**
@@ -128,6 +133,22 @@ function checkOf(body: Record<string, unknown>): BroadReachCheck {
         systemAccess: accessOf(entry["systems"]),
       }))
       .filter((entry) => entry.member !== ""),
+    ...targetOf(body),
+  };
+}
+
+function targetOf(
+  body: Record<string, unknown>,
+): Pick<BroadReachCheck, "target"> {
+  const target = body["target"];
+  if (body["change"] !== "default_agent" || !isRecord(target)) return {};
+  const text = (value: unknown) =>
+    typeof value === "string" && value !== "" ? value : null;
+  return {
+    target: {
+      principal: text(target["principal"]),
+      channelType: text(target["channel_type"]),
+    },
   };
 }
 

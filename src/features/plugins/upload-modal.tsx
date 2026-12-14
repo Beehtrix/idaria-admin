@@ -189,6 +189,7 @@ export function UploadModal({
       }
     >
       <Stack gap={14}>
+        <Hint>{t("upload.trust")}</Hint>
         {(state.kind === "idle" || state.kind === "error") && (
           <DropZone
             label={t("upload.drop")}

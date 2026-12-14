@@ -39,7 +39,8 @@
     "fly_order": "In this order: the kernel runs migrations at start, so wait for its new version, then move the admin UI.",
     "fly_pin": "Then change the image line in fly.toml: --image only applies to this deploy.",
     "docs": "Kubernetes and other platforms: see <code>docs/upgrading.md</code>.",
-    "no_target": "There is no release newer than the running version, so the commands show vX.Y.Z. Put in the version you want to run."
+    "no_target": "There is no release newer than the running version, so the commands show vX.Y.Z. Put in the version you want to run.",
+    "no_comparison": "The running version cannot be compared with releases, or the latest release is unknown, so the commands show vX.Y.Z. Put in the version you want to run."
   },
   "confirm": {
     "title": "Update to {version}?",

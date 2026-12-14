@@ -56,6 +56,7 @@ Dateien und Ordner kebab-case. Komponenten PascalCase, benannte Exporte; nur `pa
 
 - next-intl, de und en. Keine Literale in Komponenten. Die deutschen Texte sind die aus dem Board, wörtlich.
 - Ein Namespace pro Datei: `messages/de/plugins.json` und `messages/en/plugins.json`, immer beide. `useTranslations("plugins")`.
+- Deutsch ist die Quelle. `npm run i18n:check` prüft neben Schlüsseln, dass jede Übersetzung dieselben ICU-Argumente (`{name}`, `{count, plural, …}`) und Rich-Tags (`<b>…</b>`) nennt wie der deutsche Text (`scripts/i18n-parity.mjs`). Ein Plural darf im Englischen zu `{count}` werden.
 - Schlüssel: `kategorie.inhalt` in snake_case, Kategorie im Singular (`button.save`, `title.privacy_shield`, `status.not_configured`). Generisches kommt in den Namespace `global`.
 - Englisch: sinngemäß, gleicher Ton. Bei Fachbegriffen hilft `web-ui/messages/en.json` aus dem Core bis Tag `v0.245.1`.
 - Begriffe nach `docs/terminology.md` im Core; die Terminologie geht vor Board-Text (Agent statt Orchestrator, Standard-Ansprechpartner, Agentenlaufzeit, Verfügbarkeit …). Sonst gilt die neue Benennung aus dem Design (Nachweise, Pflege, Freigaben …).

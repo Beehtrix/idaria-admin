@@ -2,7 +2,7 @@
   "page": {
     "section": "Privacy",
     "title": "Field classification",
-    "description": "Which fields in tool results may the Privacy Shield pass to the model unmasked? Fields stay masked until they are shown to be non-personal."
+    "description": "Which fields in tool results may the Privacy Shield pass to the model unmasked? Fields stay masked until they are shown to be non-personal. The identity booster (C0) detects no names: a released field that holds names sends them to the model."
   },
   "field_status": {
     "suggested": "Suggested",
@@ -222,7 +222,7 @@
     "body": "If you release it, the model sees the values of this column in clear text. Only release it if you have checked that the column holds no personal data. The release is recorded in the audit log and can be reverted.",
     "acknowledge": "I have checked that this column holds no personal data",
     "confirm": "Release unmasked anyway",
-    "still_masked": "Identity patterns and the fields the tool marks as personal stay masked by the Privacy Shield, also after the release."
+    "still_masked": "Identity patterns and the fields the tool marks as personal stay masked by the Privacy Shield, also after the release. The identity booster (C0) detects no names: a released field that holds names sends them to the model."
   },
   "declared": {
     "title": "Fields declared by plugins",

@@ -55,12 +55,17 @@ export function StorageScreen() {
 
   const state = resource.data;
   useHashScroll(state !== undefined);
-  const selected = choice ?? state?.current ?? "inmemory";
+  // MEM-25 — while a restart is pending the saved choice is preselected, the
+  // running backend stays shown apart.
+  const pendingChoice = state?.restartRequiredToApply
+    ? state.desired
+    : undefined;
+  const selected = choice ?? pendingChoice ?? state?.current ?? "inmemory";
   const databaseMissing = state !== undefined && !state.databaseUrlPresent;
   const canSave =
     state !== undefined &&
     !saving &&
-    selected !== state.current &&
+    selected !== (pendingChoice ?? state.current) &&
     !(selected === "postgres" && databaseMissing);
 
   const save = async () => {
@@ -136,7 +141,12 @@ export function StorageScreen() {
 
           {state.restartRequiredToApply && (
             <InlineNotice tone="warn" title={t("state.restart_title")}>
-              {t("state.restart_body")}
+              {state.desired && state.desired !== state.current
+                ? t("state.restart_body_named", {
+                    desired: t(`choice.${state.desired}`),
+                    current: t(`choice.${state.current}`),
+                  })
+                : t("state.restart_body")}
             </InlineNotice>
           )}
 

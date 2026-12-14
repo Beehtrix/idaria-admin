@@ -54,6 +54,8 @@ import {
   useRefusalTitle,
 } from "./install-confirm-body";
 import { KEPT_DATA_CODE } from "./install-kept-data";
+import { mcpDependenciesOf } from "./mcp-dependencies";
+import { McpDependencies } from "./mcp-dependencies-view";
 import { hasExistingDataHint } from "./plugin-data/existing-data";
 import { pluginDataHref } from "./plugin-data/plugin-data-paths";
 import {
@@ -531,6 +533,8 @@ export function InstallFlow({
               unavailable={unavailable}
             />
             <ConductorOnlyTools tools={plugin.conductor_only_tools} />
+            <McpDependencies dependencies={mcpDependenciesOf(plugin)} />
+            <Hint>{t("install.trust")}</Hint>
             {guide && (
               <Callout title={t("install.guide")}>
                 <PluginMarkdown source={guide} />

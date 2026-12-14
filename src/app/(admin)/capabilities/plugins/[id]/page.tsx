@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { PluginDetailScreen } from "@/features/plugins/plugin-detail-screen";
 import { decodePluginIdSegment } from "@/lib/core/plugin-id";
+import { storePluginMissing } from "@/lib/middleware-presence";
 
 type Params = Promise<{ id: string }>;
 
@@ -27,6 +28,8 @@ export default async function PluginDetailPage({
   const { id } = await params;
   const pluginId = decodePluginIdSegment(id);
   if (!pluginId) notFound();
+  // Before anything streams, so an unknown plugin answers 404 (ADR 0160).
+  if (await storePluginMissing(pluginId)) notFound();
   const { connected, reason } = await searchParams;
   return (
     <PluginDetailScreen

@@ -106,7 +106,8 @@ function PasswordForm({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [failure, setFailure] = useState<ReactNode>(null);
+  // The error, not its text: the notice follows a language switch.
+  const [failure, setFailure] = useState<{ error: unknown } | null>(null);
   const { busy, seconds, waiting, setLimit } = useLimit();
 
   const describe = (error: unknown): ReactNode => {
@@ -142,7 +143,7 @@ function PasswordForm({
       .catch((error: unknown) => {
         const wait = retryAfterSeconds(error);
         if (wait === null) {
-          setFailure(describe(error));
+          setFailure({ error });
         } else {
           setLimit({
             until: Date.now() + wait * 1000,
@@ -174,7 +175,7 @@ function PasswordForm({
         />
       </Field>
       {seconds !== null && <WaitNotice seconds={seconds} busy={busy} />}
-      {failure}
+      {failure && describe(failure.error)}
       <Button
         type="submit"
         variant="primary"

@@ -517,6 +517,19 @@ function CanvasBoard() {
     setBusy(false);
   }
 
+  /** A confirmed write: its failure goes back to the confirmation. */
+  async function runConfirmed(op: () => Promise<unknown>) {
+    setBusy(true);
+    setWriteError(null);
+    setRefusal(null);
+    const failure = await op()
+      .then(() => null)
+      .catch((cause: unknown) => ({ cause }));
+    await reloadAll();
+    setBusy(false);
+    if (failure) throw failure.cause;
+  }
+
   /** A dialog's write: its failure stays in the dialog, success closes it. */
   async function runDialog(op: () => Promise<unknown>) {
     setBusy(true);
@@ -1038,8 +1051,18 @@ function CanvasBoard() {
               actions={{
                 busy,
                 unbind: (channelType, channelKey) =>
-                  void run(() => clearChannelBinding(channelType, channelKey)),
+                  runConfirmed(() =>
+                    clearChannelBinding(channelType, channelKey),
+                  ),
                 setGrant,
+                grantOff: (agentSlug, pluginId) =>
+                  runConfirmed(() =>
+                    broadReach.guard(agentName(agentSlug), (confirm) =>
+                      toggleAgentPlugin(agentSlug, pluginId, false, {
+                        confirmBroadReach: confirm,
+                      }),
+                    ),
+                  ),
                 editConsultation: (grant) => {
                   setFormError(null);
                   setForm({ kind: "edit", grant });

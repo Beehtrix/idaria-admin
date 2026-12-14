@@ -302,7 +302,8 @@
       "start_failed": "Scheduled start failed",
       "trigger_cycle": "Not started: the workflow is already in the chain",
       "trigger_chain_too_deep": "Not started: the chain has reached its maximum depth",
-      "trigger_rate_limited": "Not started: too many starts in the last hour"
+      "trigger_rate_limited": "Not started: too many starts in the last hour",
+      "discretion_refused": "Refused: what the run holds may not go there"
     },
     "error_disabled": "The workflow is disabled and does not start.",
     "error_not_found": "This workflow no longer exists.",
@@ -332,7 +333,26 @@
     "stuck_ambiguous_guards": "stuck: several guards match",
     "stuck_fallback_transition_missing": "stuck: fallback transition missing",
     "stuck_no_transition_no_fallback": "stuck: no transition, no fallback",
-    "stuck_postcondition_unmet_no_fallback": "stuck: postcondition unmet, no fallback"
+    "stuck_postcondition_unmet_no_fallback": "stuck: postcondition unmet, no fallback",
+    "content_removed": "Content removed {days, plural, one {# day} other {# days}} after the run ended ({removed}), as the workflow's retention says. Status, times and causes remain.",
+    "content_removed_at": "Content removed after the workflow's retention period ({removed}). Status, times and causes remain.",
+    "labels": "Discretion labels of the run",
+    "refused_egress": {
+      "agent": "Target: agent",
+      "integration": "Target: system",
+      "people": "Target: people"
+    },
+    "refused_reason": {
+      "readers_not_covered": "the recipients may not read this content",
+      "agent_lacks_grant": "the agent lacks the grant for this source",
+      "team_source_unreachable": "the team's source cannot be reached from this target",
+      "integration_undeclared": "the system has not declared who reads its data",
+      "integration_readership": "the system's readers are not covered",
+      "classification_not_accepted": "the target does not accept this classification",
+      "readers_lack_field_right": "the recipients lack the right to this field",
+      "readers_lack_access_scope": "the recipients lack the access scope",
+      "unreadable": "the label cannot be read, so it is cleared for nobody"
+    }
   },
   "save_template": {
     "add_text_slot": "Add text slot",
@@ -370,7 +390,10 @@
     "use_case_de": "Use case (German)",
     "use_case_en": "Use case (English)",
     "version_note": "Existing instances keep their copy and get an update hint.",
-    "was": "was: {ref}"
+    "was": "was: {ref}",
+    "url_confirm_title": "Keep the addresses in action inputs?",
+    "url_confirm_body": "{count, plural, one {One action step holds} other {# action steps hold}} an HTTP(S) address in its input. The template carries it, and every workflow made from the template calls it. Check that no address belongs only to this instance or carries a secret.",
+    "url_confirm_acknowledge": "I checked the addresses and want to keep them in the template."
   },
   "schedule": {
     "day_of_month": "Day of month",
@@ -456,6 +479,7 @@
     "search": "Search templates",
     "slot_missing": "This still needs a mapping.",
     "slot_pick": "Choose",
+    "slot_event": "Type an event id or pick a suggestion",
     "slots_actions": "{count, plural, one {# action} other {# actions}}",
     "slots_agents": "{count, plural, one {# agent} other {# agents}}",
     "slots_channels": "{count, plural, one {# channel} other {# channels}}",

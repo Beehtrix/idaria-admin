@@ -2,7 +2,7 @@
   "page": {
     "section": "Datenschutz",
     "title": "Feldklassifizierung",
-    "description": "Welche Felder in Tool-Ergebnissen darf der Privacy Shield unmaskiert ans Modell geben? Standard ist maskiert, bis ein Feld nachweislich nicht personenbezogen ist."
+    "description": "Welche Felder in Tool-Ergebnissen darf der Privacy Shield unmaskiert ans Modell geben? Standard ist maskiert, bis ein Feld nachweislich nicht personenbezogen ist. Der Identitäts-Booster (C0) erkennt keine Namen: Ein freigegebenes Feld mit Namen gibt sie ans Modell weiter."
   },
   "field_status": {
     "suggested": "Vorgeschlagen",
@@ -222,7 +222,7 @@
     "body": "Wenn Sie es freigeben, sieht das Modell die Werte dieser Spalte im Klartext. Nur freigeben, wenn Sie geprüft haben, dass die Spalte keine Personendaten enthält. Die Freigabe wird im Audit-Log festgehalten und lässt sich zurücknehmen.",
     "acknowledge": "Ich habe geprüft, dass diese Spalte keine Personendaten enthält",
     "confirm": "Trotzdem unmaskiert freigeben",
-    "still_masked": "Identitätsmuster und die vom Tool als personenbezogen markierten Felder maskiert der Privacy Shield weiterhin, auch nach der Freigabe."
+    "still_masked": "Identitätsmuster und die vom Tool als personenbezogen markierten Felder maskiert der Privacy Shield weiterhin, auch nach der Freigabe. Der Identitäts-Booster (C0) erkennt keine Namen: Ein freigegebenes Feld mit Namen gibt sie ans Modell weiter."
   },
   "declared": {
     "title": "Von Plugins erklärte Felder",

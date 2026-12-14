@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 
 import {
   Button,
+  Code,
+  ConfirmAction,
   ErrorBlock,
   Field,
   Hint,
@@ -130,6 +132,7 @@ export function SaveAsTemplate(props: SaveAsTemplateProps) {
   const t = useTranslations("workflows");
   const { workflowSlug } = props;
   const [draft, setDraft] = useState<ConductorTemplate | null>(null);
+  const [urlSteps, setUrlSteps] = useState<string[]>([]);
   const [loadFailure, setLoadFailure] = useState<unknown>(undefined);
   const [requested, setRequested] = useState(false);
 
@@ -138,6 +141,7 @@ export function SaveAsTemplate(props: SaveAsTemplateProps) {
     void saveWorkflowAsTemplate(workflowSlug)
       .then((result) => {
         setDraft(result.draft);
+        setUrlSteps(result.urlInputStepIds ?? []);
         return result;
       })
       .catch((error: unknown) => setLoadFailure(error));
@@ -165,18 +169,31 @@ export function SaveAsTemplate(props: SaveAsTemplateProps) {
       </Pane>
     );
   }
-  return <SaveAsTemplateForm {...props} draft={draft} title={title} />;
+  return (
+    <SaveAsTemplateForm
+      {...props}
+      draft={draft}
+      urlSteps={urlSteps}
+      title={title}
+    />
+  );
 }
 
 function SaveAsTemplateForm({
   draft,
+  urlSteps,
   title,
   templates,
   viewer,
   viewerPending,
   onPublished,
   onCancel,
-}: SaveAsTemplateProps & { draft: ConductorTemplate; title: string }) {
+}: SaveAsTemplateProps & {
+  draft: ConductorTemplate;
+  /** Action steps whose input holds an HTTP(S) URL (ADR 0252). */
+  urlSteps: readonly string[];
+  title: string;
+}) {
   const t = useTranslations("workflows");
   const [meta, setMeta] = useState<Meta>({
     id: draft.id,
@@ -334,6 +351,10 @@ function SaveAsTemplateForm({
   };
 
   const taken = mode.kind === "taken" || idTaken;
+  const publishLabel =
+    mode.kind === "version"
+      ? t("save_template.publish_version", { version: mode.next })
+      : t("save_template.publish");
 
   return (
     <Pane title={title} description={t("save_template.hint")}>
@@ -454,16 +475,51 @@ function SaveAsTemplateForm({
         )}
         {failure !== undefined && <ErrorBlock error={failure} />}
         <Row gap={8}>
-          <Button
-            variant="primary"
-            loading={pending}
-            disabled={blocked}
-            onClick={() => void publish()}
-          >
-            {mode.kind === "version"
-              ? t("save_template.publish_version", { version: mode.next })
-              : t("save_template.publish")}
-          </Button>
+          {urlSteps.length > 0 ? (
+            <ConfirmAction
+              level={2}
+              tone="warn"
+              title={t("save_template.url_confirm_title")}
+              confirmLabel={publishLabel}
+              confirmVariant="primary"
+              acknowledgeLabel={t("save_template.url_confirm_acknowledge")}
+              onConfirm={publish}
+              trigger={({ start }) => (
+                <Button
+                  variant="primary"
+                  loading={pending}
+                  disabled={blocked}
+                  onClick={start}
+                >
+                  {publishLabel}
+                </Button>
+              )}
+            >
+              <Stack gap={8}>
+                <p className="m-0 text-14 leading-[1.5] text-text">
+                  {t("save_template.url_confirm_body", {
+                    count: urlSteps.length,
+                  })}
+                </p>
+                <Row gap={8}>
+                  {urlSteps.map((stepId) => (
+                    <Code key={stepId} size={13} color="text">
+                      {stepId}
+                    </Code>
+                  ))}
+                </Row>
+              </Stack>
+            </ConfirmAction>
+          ) : (
+            <Button
+              variant="primary"
+              loading={pending}
+              disabled={blocked}
+              onClick={() => void publish()}
+            >
+              {publishLabel}
+            </Button>
+          )}
           <Button variant="ghost" disabled={pending} onClick={onCancel}>
             {t("button.cancel")}
           </Button>

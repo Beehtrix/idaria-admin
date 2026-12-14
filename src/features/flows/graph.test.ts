@@ -48,3 +48,55 @@ describe("transition display label (ADR 0417)", () => {
     expect(readTransitionLabel(undefined, "de")).toBeUndefined();
   });
 });
+
+describe("human step keys the editor does not offer (ADR 0422)", () => {
+  it("keeps notifyOnOpen and unknown human keys through hydrate and save", () => {
+    const human = {
+      principal: { kind: "group", ref: "finance" },
+      channel: "teams",
+      message: "Please approve",
+      quorum: "any",
+      notifyOnOpen: false,
+      futureKey: { a: 1 },
+    };
+    const graph = hydrateGraph({
+      entryStepId: "h",
+      steps: [{ id: "h", kind: "human", human }],
+      transitions: [],
+    });
+    expect(graph).not.toBeNull();
+    const saved = serializeGraph(
+      graph!.steps,
+      graph!.edges,
+      graph!.trigger,
+    ) as {
+      steps: Record<string, unknown>[];
+    };
+    expect(saved.steps[0]!["human"]).toEqual(human);
+  });
+
+  it("lets the edited fields win over a kept key of the same name", () => {
+    const graph = hydrateGraph({
+      entryStepId: "h",
+      steps: [
+        {
+          id: "h",
+          kind: "human",
+          human: { principal: { kind: "user", ref: "u1" }, quorum: "all" },
+        },
+      ],
+      transitions: [],
+    });
+    const [step] = graph!.steps;
+    step!.data.human.quorum = "any";
+    const saved = serializeGraph(
+      graph!.steps,
+      graph!.edges,
+      graph!.trigger,
+    ) as {
+      steps: { human: Record<string, unknown> }[];
+    };
+    expect(saved.steps[0]!.human["quorum"]).toBe("any");
+    expect(saved.steps[0]!.human).not.toHaveProperty("notifyOnOpen");
+  });
+});

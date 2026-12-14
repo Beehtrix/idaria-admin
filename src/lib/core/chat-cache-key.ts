@@ -128,8 +128,9 @@ export function removeOtherChatCaches(
  * #53 — once the shell knows who is signed in, the chat caches of every other
  * account go, also when the chat was never opened: a session that ended
  * without the sign-out button (expiry, revocation, a closed browser) left the
- * previous account's cache behind. The account is the last key segment, the
- * `users.id` that `/auth/me` and the chat list both name.
+ * previous account's cache behind. The account is the last key segment: the
+ * session's `sub`, which `/auth/me` returns as `user.id` and the kernel's
+ * chat routes key their sessions by. It is not the `users.id` (claim `uid`).
  */
 export function removeOtherAccountsChatCaches(
   storage: Storage,

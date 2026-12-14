@@ -70,6 +70,7 @@ export function DuplicateDetail({ id, onResolved, onStale }: DetailProps) {
                   description: t("resolve.keep_a_hint"),
                   deletes: data.mkB?.props.summary ?? null,
                   submitLabel: t("resolve.delete_b"),
+                  disabled: !data.mkA,
                 },
                 {
                   value: "keep_b",
@@ -77,6 +78,7 @@ export function DuplicateDetail({ id, onResolved, onStale }: DetailProps) {
                   description: t("resolve.keep_b_hint"),
                   deletes: data.mkA?.props.summary ?? null,
                   submitLabel: t("resolve.delete_a"),
+                  disabled: !data.mkB,
                 },
                 {
                   value: "not_duplicate",

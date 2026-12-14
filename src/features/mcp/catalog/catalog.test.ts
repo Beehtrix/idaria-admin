@@ -84,9 +84,18 @@ describe("setting type mcp_server", () => {
       { id: "3", catalogId: "candis" },
     ] as CatalogServer[];
     expect(serversForField(field, servers).map((s) => s.id)).toEqual(["1"]);
-    expect(serversForField({ key: "y", type: "mcp_server" }, servers)).toEqual(
-      [],
-    );
+  });
+
+  it("offers every connected server when the field names no catalog entry", () => {
+    const servers = [
+      { id: "1", catalogId: "pleo" },
+      { id: "2", catalogId: null },
+    ] as CatalogServer[];
+    expect(
+      serversForField({ key: "y", type: "mcp_server" }, servers).map(
+        (s) => s.id,
+      ),
+    ).toEqual(["1", "2"]);
   });
 
   it("links into the wizard, optionally at the sign-in step", () => {

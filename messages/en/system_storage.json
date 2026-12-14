@@ -11,7 +11,8 @@
     "set": "set",
     "not_set": "not set",
     "restart_title": "Restart pending",
-    "restart_body": "A change is saved but not active yet."
+    "restart_body": "A change is saved but not active yet.",
+    "restart_body_named": "Saved: {desired}. Running until the restart: {current}."
   },
   "choice": {
     "pane": "Choose backend",

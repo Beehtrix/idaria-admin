@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import {
@@ -16,6 +16,13 @@ import {
   TextInput,
 } from "@/components/ui";
 import type { OAuthProvider, SetupField } from "@/lib/core/builder-types";
+
+import {
+  fieldHelp,
+  fieldLabel,
+  helpPatch,
+  labelPatch,
+} from "./setup-field-text";
 
 const KEY_PATTERN = /^[a-z][a-z0-9_]*$/;
 
@@ -55,21 +62,35 @@ function FieldRow({
   onRemove: () => void;
 }) {
   const t = useTranslations("builder.editor");
+  const locale = useLocale();
   const keyError = useKeyError(otherKeys);
   const [key, setKey] = useState(field.key);
-  const [label, setLabel] = useState(field.label ?? "");
-  const [description, setDescription] = useState(field.description ?? "");
+  const [label, setLabel] = useState(() => fieldLabel(field, locale));
+  const [description, setDescription] = useState(() =>
+    fieldHelp(field, locale),
+  );
   const [scopes, setScopes] = useState((field.scopes ?? []).join(", "));
   const error = key !== field.key ? keyError(key) : undefined;
   const type = field.type ?? "string";
+
+  // A language switch: both drafts belong to the old locale, so they start
+  // again from the new one before a blur could write them there.
+  const [seenLocale, setSeenLocale] = useState(locale);
+  if (seenLocale !== locale) {
+    setSeenLocale(locale);
+    setLabel(fieldLabel(field, locale));
+    setDescription(fieldHelp(field, locale));
+  }
 
   // Another window or the builder changed this field.
   const [seen, setSeen] = useState(field);
   if (seen !== field) {
     setSeen(field);
-    if (seen.label !== field.label) setLabel(field.label ?? "");
-    if (seen.description !== field.description) {
-      setDescription(field.description ?? "");
+    if (fieldLabel(seen, locale) !== fieldLabel(field, locale)) {
+      setLabel(fieldLabel(field, locale));
+    }
+    if (fieldHelp(seen, locale) !== fieldHelp(field, locale)) {
+      setDescription(fieldHelp(field, locale));
     }
     if (seen.scopes?.join() !== field.scopes?.join()) {
       setScopes((field.scopes ?? []).join(", "));
@@ -105,8 +126,8 @@ function FieldRow({
             disabled={disabled}
             onChange={(event) => setLabel(event.target.value)}
             onBlur={() => {
-              if (label !== (field.label ?? "")) {
-                onChange({ label: label || undefined });
+              if (label !== fieldLabel(field, locale)) {
+                onChange(labelPatch(field, locale, label));
               }
             }}
           />
@@ -136,8 +157,8 @@ function FieldRow({
           disabled={disabled}
           onChange={(event) => setDescription(event.target.value)}
           onBlur={() => {
-            if (description !== (field.description ?? "")) {
-              onChange({ description: description || undefined });
+            if (description !== fieldHelp(field, locale)) {
+              onChange(helpPatch(field, locale, description));
             }
           }}
         />

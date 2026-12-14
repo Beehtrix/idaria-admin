@@ -88,6 +88,7 @@ export function InconsistencyDetail({ id, onResolved, onStale }: DetailProps) {
                   description: t("resolve.a_wins_hint"),
                   deletes: data.mkB?.props.summary ?? null,
                   submitLabel: t("resolve.delete_b"),
+                  disabled: !data.mkA,
                 },
                 {
                   value: "b_wins",
@@ -95,6 +96,7 @@ export function InconsistencyDetail({ id, onResolved, onStale }: DetailProps) {
                   description: t("resolve.b_wins_hint"),
                   deletes: data.mkA?.props.summary ?? null,
                   submitLabel: t("resolve.delete_a"),
+                  disabled: !data.mkB,
                 },
                 {
                   value: "both",

@@ -32,6 +32,23 @@ describe("broadReachRefusalOf", () => {
     );
   });
 
+  it("reads the entry a default-agent check binds (ADR-0410)", () => {
+    expect(
+      broadReachRefusalOf(
+        refusal({
+          change: "default_agent",
+          slug: "mira",
+          target: { principal: null, channel_type: "teams" },
+        }),
+      )?.target,
+    ).toEqual({ principal: null, channelType: "teams" });
+    expect(
+      broadReachRefusalOf(
+        refusal({ change: "grant", slug: "mira", target: { principal: "x" } }),
+      )?.target,
+    ).toBeUndefined();
+  });
+
   it("reads the reach", () => {
     expect(
       broadReachRefusalOf(

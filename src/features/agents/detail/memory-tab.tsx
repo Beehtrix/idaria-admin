@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 
 import {
@@ -8,6 +8,7 @@ import {
   ConfirmAction,
   ErrorBlock,
   Hint,
+  InlineNotice,
   Pane,
   Radio,
   RadioGroup,
@@ -34,6 +35,7 @@ import {
 } from "./use-agent-error-text";
 
 const CONSEQUENCES = ["team", "agent", "api", "members"] as const;
+const OFF_CONSEQUENCES = ["everyone", "notes", "grants"] as const;
 
 function modeKey(mode: string) {
   return mode.replaceAll("-", "_");
@@ -41,6 +43,7 @@ function modeKey(mode: string) {
 
 export function MemoryTab({ slug }: { slug: string }) {
   const t = useTranslations("agents");
+  const format = useFormatter();
   const loadErrorText = useErrorText();
   const errorText = useAgentErrorText();
   const memory = useResource(() => getAgentContextMemory(slug), [slug]);
@@ -67,6 +70,7 @@ export function MemoryTab({ slug }: { slug: string }) {
   const saved = memory.data.mode;
   const revision = memory.data.revision;
   const value = draft ?? saved;
+  const switchedAt = memory.data.switchedFromOffAt;
   const dirty = value !== saved;
   const modes = (
     memory.data.modes.length > 0 ? memory.data.modes : CONTEXT_MEMORY_MODES
@@ -113,6 +117,15 @@ export function MemoryTab({ slug }: { slug: string }) {
     >
       <Stack gap={16}>
         <Hint>{t("context_memory.hint")}</Hint>
+        {switchedAt && (
+          <InlineNotice tone="warn" title={t("context_memory.switched_title")}>
+            {t("context_memory.switched_body", {
+              date: format.dateTime(new Date(switchedAt), {
+                dateStyle: "medium",
+              }),
+            })}
+          </InlineNotice>
+        )}
         <RadioGroup
           label={t("context_memory.mode_label")}
           value={value}
@@ -142,7 +155,33 @@ export function MemoryTab({ slug }: { slug: string }) {
         )}
         {error && !conflict && <ErrorBlock what={error} />}
         <Row>
-          {saved === "off" && value !== "off" ? (
+          {value === "off" && saved !== "off" ? (
+            <ConfirmAction
+              level={2}
+              tone="warn"
+              title={t("context_memory.off_heading")}
+              confirmLabel={t("context_memory.off_confirm")}
+              confirmVariant="primary"
+              acknowledgeLabel={t("context_memory.off_acknowledge")}
+              onConfirm={confirmSave}
+              trigger={({ start, busy: confirming }) => (
+                <Button
+                  variant="primary"
+                  disabled={busy}
+                  loading={confirming}
+                  onClick={start}
+                >
+                  {t("context_memory.save")}
+                </Button>
+              )}
+            >
+              <ul className="m-0 flex list-disc flex-col gap-8 pl-18 text-14 leading-[1.5] text-text">
+                {OFF_CONSEQUENCES.map((key) => (
+                  <li key={key}>{t(`context_memory.off_${key}`)}</li>
+                ))}
+              </ul>
+            </ConfirmAction>
+          ) : saved === "off" && value !== "off" ? (
             <ConfirmAction
               level={2}
               tone="warn"

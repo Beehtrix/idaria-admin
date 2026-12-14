@@ -2,14 +2,20 @@
 /* eslint-disable no-console -- a CLI reports on the console */
 /**
  * i18n catalogue check: every locale under messages/ has the same namespaces
- * (one JSON file each), the same keys in each namespace, and no empty values.
- * Exits 1 with one line per finding. `npm run i18n:check`, also run in CI.
+ * (one JSON file each), the same keys in each namespace, and no empty values;
+ * every translation names the same ICU arguments and rich tags as the German
+ * source (core WUI-23). Exits 1 with one line per finding.
+ * `npm run i18n:check`, also run in CI.
  */
 
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { messageShape, parityProblems } from "./i18n-parity.mjs";
+
 const ROOT = path.resolve(import.meta.dirname, "..", "messages");
+/** The source catalogue (`DEFAULT_LOCALE` in src/i18n/locales.ts). */
+const SOURCE_LOCALE = "de";
 
 /**
  * Leaf paths of a catalogue with their values, `a.b.c` style.
@@ -92,6 +98,36 @@ function checkNamespace(namespace, byLocale, problems) {
   for (const [locale, keys] of catalogues) {
     checkKeys(`${locale}/${namespace}`, keys, allKeys, problems);
   }
+  checkParity(namespace, catalogues, problems);
+}
+
+/**
+ * Arguments and rich tags of every translation against the source.
+ * @param {string} namespace
+ * @param {Map<string, Map<string, unknown>>} catalogues
+ * @param {string[]} problems
+ */
+function checkParity(namespace, catalogues, problems) {
+  const source = catalogues.get(SOURCE_LOCALE);
+  if (!source) return;
+  for (const [key, value] of source) {
+    if (typeof value !== "string") continue;
+    for (const error of messageShape(value).errors) {
+      problems.push(
+        `${SOURCE_LOCALE}/${namespace}: "${key}" cannot be read: ${error}`,
+      );
+    }
+  }
+  for (const [locale, keys] of catalogues) {
+    if (locale === SOURCE_LOCALE) continue;
+    for (const [key, value] of keys) {
+      const original = source.get(key);
+      if (typeof value !== "string" || typeof original !== "string") continue;
+      for (const problem of parityProblems(original, value)) {
+        problems.push(`${locale}/${namespace}: "${key}" ${problem}`);
+      }
+    }
+  }
 }
 
 /** @returns {string[]} */
@@ -122,5 +158,5 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(
-  "i18n catalogues: locales, namespaces and keys match, no empty values.",
+  "i18n catalogues: locales, namespaces, keys, ICU arguments and rich tags match, no empty values.",
 );
