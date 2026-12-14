@@ -23,6 +23,7 @@ import {
 } from "@/components/ui";
 import { TeamsSignInSection } from "@/features/agents/teams/teams-sign-in-section";
 import { ConnectTeamsCard } from "@/features/shared/connect-teams-card";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 import {
   type AdminAuthProvider,
   ApiError,
@@ -30,7 +31,6 @@ import {
   enableAdminAuthProvider,
   getAdminAuthProviders,
 } from "@/lib/core/api";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
 import { useHashScroll } from "@/lib/use-hash-scroll";
 import { useResource } from "@/lib/use-resource";
 

@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { AgentDot, Icon, IconButton, Skeleton, Stack } from "@/components/ui";
-import { ChatConversation } from "@/features/workbench/chat-conversation";
 import {
   CHAT_PATH,
   RequireChatSessions,
   useChatSessionsIfLive,
 } from "@/features/workbench/chat-runtime";
+import { ChatThread } from "@/features/workbench/chat-thread";
 import { cn } from "@/lib/cn";
 
 import type { DockChat, RunningChat } from "./canvas-chat-activity";
@@ -129,7 +129,7 @@ function DockWindow({
           {sessionId === null ? (
             <Loading />
           ) : (
-            <ChatConversation
+            <ChatThread
               key={sessionId}
               compact
               sessionId={sessionId}

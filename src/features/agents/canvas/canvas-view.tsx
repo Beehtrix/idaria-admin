@@ -180,7 +180,7 @@ function LinkEdge({
     : data.kind === "routing"
       ? [
           data.isDefault ? t("edge.default") : null,
-          data.ownIdentity ? t("edge.own_identity") : null,
+          data.ownBot ? t("edge.own_bot") : null,
         ]
           .filter(Boolean)
           .join(" · ")

@@ -147,8 +147,8 @@ function ApprovalCard({
             </code>
           </Hint>
           <Hint>
-            {item.principalKind === "role"
-              ? t("meta.to_role", { role: item.principalRef })
+            {item.principalKind === "group"
+              ? t("meta.to_group", { group: item.principalRef })
               : t("meta.to_user", { user: item.principalRef })}
           </Hint>
           {holders.length > 0 ? (

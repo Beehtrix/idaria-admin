@@ -15,7 +15,7 @@ export function inventory(
     named_outside_prefix: [],
     unattributed: [],
     contested: [],
-    archetype: {
+    blueprint: {
       schema: "plg_p",
       schema_exists: false,
       relations: [],

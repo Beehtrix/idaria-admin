@@ -7,6 +7,7 @@ import {
   PAIRING_DISCOVERY_WELL_KNOWN_PATH,
 } from "./src/lib/core/pairing-discovery-paths";
 import { PROXY_MAX_BODY_BYTES } from "./src/lib/core/proxy-body-limit";
+import { GLOSSARY_REDIRECTS } from "./src/lib/glossary-redirects";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -45,7 +46,7 @@ const config: NextConfig = {
     proxyClientMaxBodySize: PROXY_MAX_BODY_BYTES,
   },
   async redirects() {
-    return [...AGENT_LIST_REDIRECTS];
+    return [...AGENT_LIST_REDIRECTS, ...GLOSSARY_REDIRECTS];
   },
   // /bot-api/* and /p/* are route handlers, not rewrites: rewrites are frozen
   // at build time, MIDDLEWARE_URL must stay a runtime setting (ADR-0161).

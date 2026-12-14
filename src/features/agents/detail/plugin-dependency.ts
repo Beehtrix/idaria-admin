@@ -20,7 +20,7 @@ export type PluginDependency = {
   stage: DependencyStage;
 };
 
-/** A dependency the operator has to act on before the plugin can work. */
+/** A dependency the administrator has to act on before the plugin can work. */
 export function dependencyNeedsAction(dependency: PluginDependency): boolean {
   return dependency.stage === "install" || dependency.stage === "setup";
 }

@@ -22,7 +22,7 @@ import {
   type VerifiedEntry,
 } from "./catalog-api";
 
-/** Origin line of an entry: vouched catalog with vendor, or a plain registry. */
+/** Origin line of an entry: vouched catalog with vendor, or a plain source. */
 export function CatalogOrigin({
   entry,
   verdict,
@@ -34,7 +34,7 @@ export function CatalogOrigin({
   if (isCatalogVerified(entry, verdict)) {
     return <Status tone="ok">{t("catalog.verified")}</Status>;
   }
-  if (entry.source === "registry") {
+  if (entry.origin === "plugin_source") {
     return <Status tone="warn">{t("catalog.not_from_vendor")}</Status>;
   }
   return (

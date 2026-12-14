@@ -40,7 +40,7 @@ type ScheduleRow = ScheduleNode & { until?: string | null };
 // Not in `lib/core`: #2082 renewal of a schedule whose deadline passed.
 function renewSchedule(slug: string, id: string): Promise<unknown> {
   return callJson(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/schedules/${encodeURIComponent(id)}/renew`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/schedules/${encodeURIComponent(id)}/renew`,
     { method: "POST" },
   );
 }

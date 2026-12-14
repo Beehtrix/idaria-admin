@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ApiError } from "@/lib/core/api";
 
 import {
-  archetypePluginNotRunning,
+  blueprintPluginNotRunning,
   isForeignTemplate,
   isSlugTaken,
   outcomeSteps,
@@ -47,21 +47,21 @@ describe("isSlugTaken", () => {
   });
 });
 
-describe("archetypePluginNotRunning", () => {
+describe("blueprintPluginNotRunning", () => {
   it("names the plugin", () => {
     expect(
-      archetypePluginNotRunning(
+      blueprintPluginNotRunning(
         new ApiError(
           409,
           "x",
           JSON.stringify({
-            error: "archetype_plugin_not_running",
-            plugin_id: "@idaria/facilitator",
+            error: "blueprint_plugin_not_running",
+            plugin_id: "@idaria/moderator",
           }),
         ),
       ),
-    ).toBe("@idaria/facilitator");
-    expect(archetypePluginNotRunning(new Error("x"))).toBeNull();
+    ).toBe("@idaria/moderator");
+    expect(blueprintPluginNotRunning(new Error("x"))).toBeNull();
   });
 });
 

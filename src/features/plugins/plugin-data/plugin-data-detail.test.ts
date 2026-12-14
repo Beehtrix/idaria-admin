@@ -1,7 +1,7 @@
 /**
  * #2574 (ADR 0425, D6) — the detail of an uninstalled plugin's data: the
  * selection re-reads the preview, the delete waits for the typed id, and a
- * refusal is shown in the operator's words, never the server's.
+ * refusal is shown in the administrator's words, never the server's.
  */
 import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -83,7 +83,7 @@ const RESULT = {
   plugin_id: ID,
   dropped: ["plg_p_a", "plg_p_old"],
   emptied_kernel_tables: [],
-  archetype_dropped: false,
+  blueprint_dropped: false,
   memory: { deleted: [], failed: ["/memories/agents/p"] },
   objects: { deleted: 0, failed: 0, not_deleted: 0, skipped: 2 },
 };

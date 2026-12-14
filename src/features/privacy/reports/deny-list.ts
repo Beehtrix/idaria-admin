@@ -2,7 +2,7 @@ import {
   getInstalledPlugin,
   updateInstalledPluginConfig,
 } from "@/lib/core/api";
-import { PRIVACY_GUARD_ID } from "@/lib/core/privacy-guard";
+import { PRIVACY_SHIELD_ID } from "@/lib/core/privacy-shield";
 
 const TERMS_KEY = "custom_terms";
 const PROMPT_MASKING_KEY = "mask_user_prompt";
@@ -30,7 +30,7 @@ export function listsTerm(list: DenyList, term: string): boolean {
 }
 
 export async function readDenyList(): Promise<DenyList> {
-  const { config } = await getInstalledPlugin(PRIVACY_GUARD_ID);
+  const { config } = await getInstalledPlugin(PRIVACY_SHIELD_ID);
   return {
     terms: termsOf(config[TERMS_KEY]),
     promptMasking: config[PROMPT_MASKING_KEY] === "on",
@@ -41,7 +41,7 @@ export async function readDenyList(): Promise<DenyList> {
 export async function addDenyTerm(term: string): Promise<void> {
   const list = await readDenyList();
   if (listsTerm(list, term)) return;
-  await updateInstalledPluginConfig(PRIVACY_GUARD_ID, {
+  await updateInstalledPluginConfig(PRIVACY_SHIELD_ID, {
     [TERMS_KEY]: [...list.terms, term.trim()].join("; "),
   });
 }

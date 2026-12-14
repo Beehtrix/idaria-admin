@@ -17,8 +17,8 @@ import {
   type FieldClassificationItem,
   listFieldClassifications,
 } from "@/lib/core/api";
-import { PRIVACY_GUARD_STORE_HREF } from "@/lib/core/privacy-guard";
 import type { MissReportDto } from "@/lib/core/privacy-reports";
+import { PRIVACY_SHIELD_STORE_HREF } from "@/lib/core/privacy-shield";
 import { getReceipt } from "@/lib/core/receipts";
 import { useResource } from "@/lib/use-resource";
 
@@ -141,7 +141,7 @@ function DenyListAction({
       {!data.promptMasking && (
         <Hint>
           {t("detail.deny_masking_off")}{" "}
-          <TextLink href={PRIVACY_GUARD_STORE_HREF}>
+          <TextLink href={PRIVACY_SHIELD_STORE_HREF}>
             {t("detail.guard_settings")}
           </TextLink>
         </Hint>

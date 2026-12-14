@@ -156,7 +156,7 @@
     "DEPENDS_ON": "depends on"
   },
   "family": {
-    "conversation": "Chat",
+    "chat": "Chat",
     "knowledge": "Knowledge",
     "entity": "People and things",
     "plan": "Plan",

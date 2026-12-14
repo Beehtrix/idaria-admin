@@ -4,16 +4,16 @@ import { useTranslations } from "next-intl";
 
 import { Code, ConfirmAction, Hint, Menu, Switch } from "@/components/ui";
 import {
+  type AdminAgentDto,
   type AgentChangeResult,
   drainAgentSessions,
   isModelRef,
   killAgentSessions,
-  type OperatorAgentDto,
 } from "@/lib/core/agents";
 
 import { fallbackRefOf, refLabel } from "../shared/agent-format";
 
-export function ModelCell({ agent }: { agent: OperatorAgentDto }) {
+export function ModelCell({ agent }: { agent: AdminAgentDto }) {
   const t = useTranslations("agents");
   const policy = agent.model_policy;
   const fallback = fallbackRefOf(policy);
@@ -50,13 +50,13 @@ export function RowActions({
   onToggle,
   onDelete,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   locked: boolean;
   run: (op: () => Promise<unknown>) => Promise<boolean>;
   reload: () => Promise<void>;
-  onToggle: (agent: OperatorAgentDto) => Promise<AgentChangeResult>;
+  onToggle: (agent: AdminAgentDto) => Promise<AgentChangeResult>;
   /** Rejects on failure: the dialog keeps the error. */
-  onDelete: (agent: OperatorAgentDto) => Promise<AgentChangeResult>;
+  onDelete: (agent: AdminAgentDto) => Promise<AgentChangeResult>;
 }) {
   const t = useTranslations("agents");
   const enabled = agent.status === "enabled";

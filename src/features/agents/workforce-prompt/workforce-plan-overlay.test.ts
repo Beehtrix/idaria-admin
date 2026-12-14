@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import de from "../../../../messages/de/agent_workforce.json";
 import en from "../../../../messages/en/agent_workforce.json";
@@ -14,7 +14,7 @@ import {
   planDrafts,
 } from "./workforce-plan-overlay";
 
-const existing = (slug: string): OperatorAgentDto => ({
+const existing = (slug: string): AdminAgentDto => ({
   id: slug,
   slug,
   name: slug,
@@ -76,7 +76,7 @@ describe("workforce plan on the org chart", () => {
     const agents = overlayAgents([existing("books")], PLAN, drafts);
     expect(agents.map((agent) => agent.slug)).toEqual(["books", "lead"]);
     expect(teamsOfAgents(agents)).toEqual([{ lead: "lead", member: "books" }]);
-    // A new agent is available to nobody until the operator says otherwise.
+    // A new agent is available to nobody until the administrator says otherwise.
     expect(agents[1]?.availability).toEqual({
       everyone: false,
       channels: null,

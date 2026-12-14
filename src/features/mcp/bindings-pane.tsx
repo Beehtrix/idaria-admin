@@ -29,7 +29,7 @@ import {
   Tr,
 } from "@/components/ui";
 import {
-  listMcpOrchestrators,
+  listMcpAgents,
   listPublicMcpKeyBindings,
   type PublicMcpKeyBinding,
   type PublicMcpKeyBindingWarning,
@@ -189,7 +189,7 @@ export function BindingsPane() {
     [],
   );
   const mcpAgents = useResource(
-    () => listMcpOrchestrators().then((r) => r.orchestrators),
+    () => listMcpAgents().then((r) => r.agents),
     [],
   );
   const [keyId, setKeyId] = useState("");
@@ -255,7 +255,7 @@ export function BindingsPane() {
     await submit(false)
       .then((binding) => afterSave(binding, false))
       .catch((cause: unknown) => {
-        // The form stays as typed: the operator decides in the dialog.
+        // The form stays as typed: the administrator decides in the dialog.
         const stored = existingBinding(cause);
         if (stored) {
           setConflict(stored);

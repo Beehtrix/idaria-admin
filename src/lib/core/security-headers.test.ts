@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
-  applyOperatorUiSecurityHeaders,
+  adminUiSecurityHeaders,
+  applyAdminUiSecurityHeaders,
   FRAME_ANCESTORS_ENV_KEY,
   isFramedProxyPath,
-  operatorUiSecurityHeaders,
   parseFrameAncestors,
 } from "./security-headers";
 
@@ -48,13 +48,13 @@ describe("isFramedProxyPath", () => {
   });
 });
 
-describe("operatorUiSecurityHeaders", () => {
+describe("adminUiSecurityHeaders", () => {
   it("pins the documented env knob name", () => {
     expect(FRAME_ANCESTORS_ENV_KEY).toBe("UI_FRAME_ANCESTORS");
   });
 
   it("defaults to no framing at all, nosniff and a cross-origin-safe referrer policy", () => {
-    expect(operatorUiSecurityHeaders({})).toEqual([
+    expect(adminUiSecurityHeaders({})).toEqual([
       [
         "Content-Security-Policy",
         "frame-ancestors 'none'; object-src 'none'; base-uri 'none'",
@@ -68,16 +68,15 @@ describe("operatorUiSecurityHeaders", () => {
   it("never ships a script or style policy (Next renders inline scripts and styles)", () => {
     for (const env of [{}, { UI_FRAME_ANCESTORS: "'self'" }]) {
       const csp =
-        new Map(operatorUiSecurityHeaders(env)).get(
-          "Content-Security-Policy",
-        ) ?? "";
+        new Map(adminUiSecurityHeaders(env)).get("Content-Security-Policy") ??
+        "";
       expect(csp).not.toMatch(/script-src|style-src|default-src/);
     }
   });
 
   it("uses the override as the frame-ancestors source list and drops X-Frame-Options", () => {
     const headers = new Map(
-      operatorUiSecurityHeaders({
+      adminUiSecurityHeaders({
         UI_FRAME_ANCESTORS:
           "  'self'   https://teams.microsoft.com\thttps://*.teams.microsoft.com ",
       }),
@@ -93,18 +92,16 @@ describe("operatorUiSecurityHeaders", () => {
   });
 
   it("treats an explicit 'none' like the default and keeps X-Frame-Options DENY", () => {
-    expect(operatorUiSecurityHeaders({ UI_FRAME_ANCESTORS: "'NONE'" })).toEqual(
-      operatorUiSecurityHeaders({}),
+    expect(adminUiSecurityHeaders({ UI_FRAME_ANCESTORS: "'NONE'" })).toEqual(
+      adminUiSecurityHeaders({}),
     );
   });
 
   it("falls back to the default for an invalid override and warns once per value", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const env = { UI_FRAME_ANCESTORS: "'self'; script-src *" };
-    expect(operatorUiSecurityHeaders(env)).toEqual(
-      operatorUiSecurityHeaders({}),
-    );
-    operatorUiSecurityHeaders(env);
+    expect(adminUiSecurityHeaders(env)).toEqual(adminUiSecurityHeaders({}));
+    adminUiSecurityHeaders(env);
     expect(warn).toHaveBeenCalledTimes(1);
     expect(String(warn.mock.calls[0]?.[0])).toContain("UI_FRAME_ANCESTORS");
   });
@@ -145,10 +142,10 @@ describe("parseFrameAncestors", () => {
   });
 });
 
-describe("applyOperatorUiSecurityHeaders", () => {
-  it("sets the headers on an operator route and returns the same response", () => {
+describe("applyAdminUiSecurityHeaders", () => {
+  it("sets the headers on an administrator route and returns the same response", () => {
     const res = new Response(null);
-    expect(applyOperatorUiSecurityHeaders("/login", res, {})).toBe(res);
+    expect(applyAdminUiSecurityHeaders("/login", res, {})).toBe(res);
     expect(res.headers.get("x-frame-options")).toBe("DENY");
   });
 
@@ -156,7 +153,7 @@ describe("applyOperatorUiSecurityHeaders", () => {
     const res = new Response(null, {
       headers: { "content-security-policy": "frame-ancestors 'self'" },
     });
-    applyOperatorUiSecurityHeaders("/p/demo/ui/index.html", res, {});
+    applyAdminUiSecurityHeaders("/p/demo/ui/index.html", res, {});
     expect(res.headers.get("content-security-policy")).toBe(
       "frame-ancestors 'self'",
     );

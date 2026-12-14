@@ -11,7 +11,7 @@ const DEFAULT = "__default";
 
 /**
  * A model from the installed providers. A stored value no provider serves any
- * more stays visible (and not selectable), so the operator sees what is set
+ * more stays visible (and not selectable), so the administrator sees what is set
  * instead of the field snapping to another model.
  */
 export function ModelSelect({

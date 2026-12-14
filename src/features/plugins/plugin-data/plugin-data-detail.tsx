@@ -17,7 +17,7 @@ import { useResource } from "@/lib/use-resource";
 
 import { pluginHref } from "../plugins-api";
 import {
-  ArchetypeSection,
+  BlueprintSection,
   ContestedSection,
   DeclarationsSection,
   InventoryWarnings,
@@ -75,7 +75,7 @@ function Inventory({
         onToggle={onToggle}
       />
       <ContestedSection relations={inventory.contested} />
-      <ArchetypeSection archetype={inventory.archetype} />
+      <BlueprintSection blueprint={inventory.blueprint} />
       <KernelTablesSection tables={inventory.kernel_tables} />
       <MemorySection trees={inventory.memory} />
       <DeclarationsSection rows={declarationRows(inventory)} />

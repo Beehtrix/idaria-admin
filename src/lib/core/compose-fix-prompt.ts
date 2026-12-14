@@ -11,7 +11,7 @@
  *
  * Output is byte-for-byte identical to the middleware helper so the
  * BuilderAgent's prompt parsing stays consistent regardless of whether
- * the prompt was composed by the operator (this file) or the backend
+ * the prompt was composed by the administrator (this file) or the backend
  * AutoFixOrchestrator (middleware file). If you change the wording, mirror
  * the change on both sides and bump the snapshot test on each.
  */

@@ -20,8 +20,8 @@ export interface AgentDirectoryEntry {
   /** Ready-to-use image URL, or `null` (the UI shows initials). */
   avatarUrl: string | null;
   shortDescription: string | null;
-  /** `standard`, or the id of an archetype an archetype plugin delivers. */
-  archetype: string;
+  /** `standard`, or the id of an blueprint an blueprint plugin delivers. */
+  blueprint: string;
   /** Names of the systems the agent can reach; `null` = not reported. */
   reach: readonly string[] | null;
   /** The default agent of the instance (answers what nobody addressed). */
@@ -64,7 +64,7 @@ export function toDirectoryEntry(
     name: nonEmpty(dto.display_name) ?? dto.slug,
     avatarUrl: directoryAvatarUrl(dto.avatar_url),
     shortDescription: nonEmpty(dto.short_description),
-    archetype: dto.archetype ?? "standard",
+    blueprint: dto.blueprint ?? "standard",
     reach: null,
     isDefault: dto.slug === defaultSlug,
   };

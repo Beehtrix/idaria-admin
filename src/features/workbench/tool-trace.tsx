@@ -185,7 +185,7 @@ function ToolRow({ tool, endedAt }: { tool: ToolEvent; endedAt?: number }) {
   );
 }
 
-/** Live call stack of a turn: tools, sub-agents, their inner calls. */
+/** Live call stack of a turn: tools, helpers, their inner calls. */
 export function ToolTrace({
   tools,
   endedAt,

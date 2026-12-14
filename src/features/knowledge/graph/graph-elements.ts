@@ -154,7 +154,7 @@ function addRuns(builder: GraphBuilder, input: GraphInput) {
       else builder.addEdge(turnId, entity.id, "PRODUCED");
     };
 
-    for (const call of run.orchestratorToolCalls) {
+    for (const call of run.agentToolCalls) {
       if (layers.trace) {
         builder.addNode(call.node);
         builder.addEdge(run.run.id, call.node.id, "CALLED");

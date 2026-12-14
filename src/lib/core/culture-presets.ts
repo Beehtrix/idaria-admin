@@ -1,7 +1,7 @@
 /**
  * Frontend mirror of `middleware/src/plugins/builder/culturePresets.ts`.
  *
- * Lets `PersonaPillar` show the culture/industry dropdown + diff modal
+ * Lets `PersonalityPillar` show the culture/industry dropdown + diff modal
  * without a server round-trip. Kept in sync manually until a shared
  * package lands — the snapshot tests in `culturePresets.test.ts` flag
  * drift on the middleware side; the count assertion in
@@ -10,7 +10,7 @@
  * @see Issue #59
  */
 
-import type { PersonaAxes } from "./persona-types";
+import type { PersonalityAxes } from "./personality-types";
 
 export type CulturePresetId =
   | "saas-startup"
@@ -23,7 +23,7 @@ export type CulturePresetId =
 export interface CulturePreset {
   id: CulturePresetId;
   labelKey: string;
-  dimensions: Partial<PersonaAxes>;
+  dimensions: Partial<PersonalityAxes>;
 }
 
 export const CULTURE_PRESETS: readonly CulturePreset[] = [
@@ -132,7 +132,7 @@ export function getCulturePreset(id: string): CulturePreset | undefined {
 }
 
 export interface CultureDiffEntry {
-  axis: keyof PersonaAxes;
+  axis: keyof PersonalityAxes;
   before: number | undefined;
   after: number;
 }
@@ -143,7 +143,7 @@ export interface CultureDiffEntry {
  * preset value. Unchanged axes are omitted.
  */
 export function diffCulturePreset(
-  existing: PersonaAxes | undefined,
+  existing: PersonalityAxes | undefined,
   presetId: string,
 ): CultureDiffEntry[] {
   const preset = getCulturePreset(presetId);
@@ -151,18 +151,18 @@ export function diffCulturePreset(
   const out: CultureDiffEntry[] = [];
   for (const [axis, after] of Object.entries(preset.dimensions)) {
     if (typeof after !== "number") continue;
-    const before = existing?.[axis as keyof PersonaAxes];
+    const before = existing?.[axis as keyof PersonalityAxes];
     if (before === after) continue;
-    out.push({ axis: axis as keyof PersonaAxes, before, after });
+    out.push({ axis: axis as keyof PersonalityAxes, before, after });
   }
   return out;
 }
 
 /** Apply preset overlay — preset values overwrite existing axes; unset axes pass through. */
 export function applyCulturePreset(
-  existing: PersonaAxes | undefined,
+  existing: PersonalityAxes | undefined,
   presetId: string,
-): PersonaAxes {
+): PersonalityAxes {
   const preset = getCulturePreset(presetId);
   if (!preset) return { ...(existing ?? {}) };
   return { ...(existing ?? {}), ...preset.dimensions };

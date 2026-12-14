@@ -1,6 +1,6 @@
 /**
  * ADR 0418 — setting type `mcp_server`: a plugin names the catalog entry it
- * needs (`catalog_id`), the operator picks one of the connected servers of
+ * needs (`catalog_id`), the administrator picks one of the connected servers of
  * that entry. Nobody types a server id.
  */
 import {
@@ -73,7 +73,7 @@ export async function planPluginServerSetting(
   return plan;
 }
 
-/** The keys a plan writes; replacements only with the operator's yes. */
+/** The keys a plan writes; replacements only with the administrator's yes. */
 export function settingKeysToWrite(
   plan: SettingPlan,
   replace: boolean,

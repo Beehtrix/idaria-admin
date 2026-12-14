@@ -14,7 +14,7 @@ import {
  */
 
 /** A directory hit; `similar` = found only by a part of the name. Such a
- *  candidate is a question to the operator, never preselected. */
+ *  candidate is a question to the administrator, never preselected. */
 export type BuilderPersonCandidate = ConductorPersonCandidate & {
   similar?: true;
 };
@@ -28,7 +28,7 @@ export type BuilderPersonSuggestion = Omit<
 export type TemplatePersonSuggestion = {
   templateId: string;
   slotKey: string;
-  /** the name as the operator wrote it. */
+  /** the name as the administrator wrote it. */
   query: string;
   candidates: BuilderPersonCandidate[];
   partial: boolean;
@@ -36,7 +36,7 @@ export type TemplatePersonSuggestion = {
 
 /** "Meinst du …?" for a name the directory knows only as something close,
  *  or not at all (`similar` empty). `text` is the kernel's sentence in the
- *  operator's language. */
+ *  admin's language. */
 export type PersonQuestion = {
   query: string;
   similar: string[];
@@ -62,7 +62,7 @@ type CoreTurnBody = Parameters<typeof conductorBuilderTurn>[0];
 
 /**
  * `POST /builder/turn` with the UI locale, so the kernel writes its person
- * questions in the operator's language. The core helper passes the body on
+ * questions in the administrator's language. The core helper passes the body on
  * as it is; its type only predates `locale`.
  */
 export async function builderTurn(body: {
@@ -104,7 +104,7 @@ export function candidateKey(candidate: ConductorPersonCandidate): string {
 /**
  * The people a question offers: every candidate of its lookups whose name it
  * names, once per person. Two people with the same name both come back, told
- * apart by their hint; the operator picks one.
+ * apart by their hint; the administrator picks one.
  */
 export function questionChoices(
   question: PersonQuestion,
@@ -141,7 +141,7 @@ export function hasQuestion(
   return questions.some((question) => sameName(question.query, query));
 }
 
-/** A person the operator picked for a template slot, and for which name. */
+/** A person the administrator picked for a template slot, and for which name. */
 export type SlotPick = {
   candidate: ConductorPersonCandidate;
   /** the name the pick answered; a later turn with another name drops it. */
@@ -166,7 +166,7 @@ export function currentSlotPick(
 }
 
 /**
- * The proposal's prefill with the people the operator picked for its slots.
+ * The proposal's prefill with the people the administrator picked for its slots.
  * Only current picks are added: an unpicked slot stays empty (ADR 0252).
  */
 export function prefillWithPeople(

@@ -280,7 +280,7 @@ export function GrantsPane({
         if (summary) return setExisting(summary);
         if (!isGrantsRevisionConflict(cause)) return setError(cause);
         // Changed elsewhere since this view loaded: show the stored state;
-        // the operator makes the change again on it. Should the reload
+        // the administrator makes the change again on it. Should the reload
         // fail, the error says so instead of claiming a fresh view.
         if (await load()) {
           setConflict(true);

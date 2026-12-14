@@ -12,10 +12,10 @@ import {
   TextLink,
 } from "@/components/ui";
 import {
+  type AdminAgentDto,
   drainAgentSessions,
   isSeededAgentDescription,
   killAgentSessions,
-  type OperatorAgentDto,
 } from "@/lib/core/agents";
 
 import { ChannelBindings } from "./channel-bindings";
@@ -27,7 +27,7 @@ export function AgentAdvanced({
   run,
   reload,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   channelTypes: readonly string[];
   locked: boolean;
   run: (op: () => Promise<unknown>) => Promise<boolean>;

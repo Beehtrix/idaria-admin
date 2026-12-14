@@ -103,7 +103,7 @@ function RunTrace({
   const iterations = Number(run.run.props["iterations"] ?? 0);
   const user = run.user ? String(run.user.props["userId"] ?? "") : null;
   const empty =
-    run.orchestratorToolCalls.length === 0 && run.agentInvocations.length === 0;
+    run.agentToolCalls.length === 0 && run.agentInvocations.length === 0;
   return (
     <div>
       <TraceRow
@@ -118,7 +118,7 @@ function RunTrace({
         durationMs={Number(run.run.props["durationMs"] ?? 0)}
         status={{ tone: tone(status), label: status }}
       >
-        {run.orchestratorToolCalls.map((call) => (
+        {run.agentToolCalls.map((call) => (
           <ToolRow
             key={call.node.id}
             call={call}

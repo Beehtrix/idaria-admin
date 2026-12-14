@@ -24,7 +24,7 @@ import { testPassed } from "./test-step";
 
 const ENTRY = {
   catalogId: "pleo",
-  source: "catalog",
+  origin: "catalog",
   tools: { read: ["list_people", "count_expenses"], write: [] },
   testTools: ["list_people", "count_expenses"],
 } as unknown as CatalogEntry;
@@ -42,7 +42,9 @@ describe("catalog entry (ADR 0418)", () => {
   it("is verified only from the vouched catalog with a verified verdict", () => {
     expect(isCatalogVerified(ENTRY, "verified")).toBe(true);
     expect(isCatalogVerified(ENTRY, "mismatch")).toBe(false);
-    expect(isCatalogVerified({ source: "registry" }, "verified")).toBe(false);
+    expect(isCatalogVerified({ origin: "plugin_source" }, "verified")).toBe(
+      false,
+    );
   });
 });
 

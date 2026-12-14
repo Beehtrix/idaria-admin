@@ -48,7 +48,7 @@ async function loadAgentDetail(slug: string): Promise<AgentDetail> {
   );
   // Team, channel and chat trees are named by their key: the kernel has no
   // display-name route for them (`listMemoryContextLabels` targets
-  // `/v1/operator/agents/:slug/memory/contexts`, which no kernel version
+  // `/v1/admin/agents/:slug/memory/contexts`, which no kernel version
   // mounts). Only a members tier is named, after its people.
   const members = await listMemoryMemberGroups(slug)
     .then((res) =>

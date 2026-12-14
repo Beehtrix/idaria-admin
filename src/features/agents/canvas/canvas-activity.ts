@@ -45,12 +45,12 @@ const ORIGIN_KINDS: ReadonlySet<string> = new Set<TurnOriginKind>([
   "discussion",
 ]);
 
-/** One turn as `GET /v1/operator/turns` lists it. */
+/** One turn as `GET /v1/admin/turns` lists it. */
 export type LiveTurnDto = {
   id: string;
   agent_slug: string;
   channel_type: string | null;
-  conversation_id: string | null;
+  chat_id: string | null;
   asked_by: string | null;
   started_at: string;
   ended_at: string | null;
@@ -100,7 +100,7 @@ export function turnActivitiesOf(
     kind: "turn" as const,
     agentSlug: turn.agent_slug,
     channelType: turn.channel_type,
-    channelKey: turn.conversation_id,
+    channelKey: turn.chat_id,
     askedBy: turn.asked_by,
     origin: originKindOf(turn),
     pluginIds: [
@@ -141,7 +141,7 @@ export function activitiesOf(
         kind: "process" as const,
         agentSlug: scope.agent_slug,
         channelType: held?.channel_type ?? null,
-        channelKey: held?.conversation_id ?? null,
+        channelKey: held?.chat_id ?? null,
       };
     });
   const discussions = (execution?.discussions ?? []).flatMap((run) =>
@@ -149,8 +149,8 @@ export function activitiesOf(
       id: `discussion:${run.workflow_id}:${slug}`,
       kind: "discussion" as const,
       agentSlug: slug,
-      channelType: run.conversation?.channel_type ?? null,
-      channelKey: run.conversation?.conversation_id ?? null,
+      channelType: run.chat?.channel_type ?? null,
+      channelKey: run.chat?.chat_id ?? null,
     })),
   );
   const scheduled = routines.flatMap((routine) =>
@@ -279,7 +279,7 @@ export function revealedEdgeIds(
 }
 
 /**
- * The drawn lines an activity travels. From the channel: the conversation's
+ * The drawn lines an activity travels. From the channel: the chat's
  * own line when it is drawn, else the channel's line to the agent, else the
  * folded stack. A consulted agent's turn travels the consultation's line
  * instead: the message reached the asking agent. A turn also travels to every

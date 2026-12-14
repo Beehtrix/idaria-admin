@@ -115,7 +115,7 @@
     "kept": "Duplikat-Schwelle bleibt bei {current}, weil sie gesetzt ist. Für dieses Modell wären {recommended} passend.",
     "cleared": "Die Duplikat-Schwelle {previous}, die idaria für das vorherige Modell gesetzt hatte, wurde entfernt. Der Wissensgraph nutzt ab seinem nächsten Start wieder seinen Standardwert.",
     "provenance_recommended": "Duplikat-Schwelle: {value}, von idaria als Empfehlung für {provider} gesetzt. Sie wird ersetzt oder entfernt, wenn der Provider wechselt.",
-    "provenance_operator": "Duplikat-Schwelle: {value}, in der Konfiguration des Wissensgraphen gesetzt. idaria ändert sie nicht.",
+    "provenance_admin": "Duplikat-Schwelle: {value}, in der Konfiguration des Wissensgraphen gesetzt. idaria ändert sie nicht.",
     "provenance_default": "Duplikat-Schwelle: Standardwert des Wissensgraphen (0,90)."
   },
   "installable": {

@@ -27,8 +27,8 @@ import {
   Tr,
 } from "@/components/ui";
 import {
-  grantMcpToolToOrchestrator,
-  listMcpOrchestrators,
+  grantMcpToolToAgent,
+  listMcpAgents,
   type McpGrantMatrixRow,
   type McpServerNode,
   revokeMcpGrant,
@@ -53,13 +53,13 @@ function groupGrants(rows: readonly McpGrantMatrixRow[]): GrantGroup[] {
   const groups = new Map<string, GrantGroup>();
   for (const row of rows) {
     const sub =
-      row.holderKind === "subagent" || row.holderKind === "skill"
-        ? row.subAgentName
+      row.holderKind === "helper" || row.holderKind === "skill"
+        ? row.helperName
         : null;
     const key = [
       row.holderKind,
       row.agentSlug ?? row.agentName ?? "",
-      row.subAgentId ?? sub ?? "",
+      row.helperId ?? sub ?? "",
       row.serverId ?? row.serverName ?? "",
     ].join("|");
     const group = groups.get(key) ?? {
@@ -80,7 +80,7 @@ type GrantReceipt = {
   applied: number;
   skipped: { count: number; code: string }[];
   failed: number;
-  /** The operator declined the broad-reach confirmation; the run stopped. */
+  /** The administrator declined the broad-reach confirmation; the run stopped. */
   declined: boolean;
 };
 
@@ -101,7 +101,7 @@ function ReleaseForm({
   const tr = useTranslations("agent_reach");
   const broadReach = useBroadReachConfirm();
   const mcpAgents = useResource(
-    () => listMcpOrchestrators().then((r) => r.orchestrators),
+    () => listMcpAgents().then((r) => r.agents),
     [],
   );
   const [pickedAgent, setPickedAgent] = useState("");
@@ -136,7 +136,7 @@ function ReleaseForm({
     setReceipt(undefined);
     await broadReach
       .guard(agentName, (confirm) =>
-        grantMcpToolToOrchestrator(agent, serverId, toolName, {
+        grantMcpToolToAgent(agent, serverId, toolName, {
           confirmBroadReach: confirm,
         }),
       )
@@ -168,7 +168,7 @@ function ReleaseForm({
     for (const [index, entry] of allowed.entries()) {
       const outcome = await broadReach
         .guard(agentName, (confirm) =>
-          grantMcpToolToOrchestrator(agent, serverId, entry.tool.name, {
+          grantMcpToolToAgent(agent, serverId, entry.tool.name, {
             confirmBroadReach: confirm,
           }),
         )
@@ -270,8 +270,8 @@ function ReleaseForm({
                         )}
                         {!granted.has(tool.name) && state.blocked && (
                           <Hint>
-                            {state.needsAck
-                              ? t("grant.blocked_ack")
+                            {state.needsAcknowledgement
+                              ? t("grant.blocked_acknowledgement")
                               : t("grant.blocked_scan")}
                           </Hint>
                         )}
@@ -341,7 +341,7 @@ function GrantToolRow({
   onChanged: () => Promise<void>;
 }) {
   const t = useTranslations("mcp");
-  const revocable = row.holderKind === "agent" || row.holderKind === "subagent";
+  const revocable = row.holderKind === "agent" || row.holderKind === "helper";
   return (
     <tr>
       <Td className="pl-40">
@@ -372,7 +372,7 @@ function GrantToolRow({
           >
             <Hint>
               {t("confirm.revoke_grant_text", {
-                holder: row.subAgentName ?? row.agentName ?? "?",
+                holder: row.helperName ?? row.agentName ?? "?",
               })}
             </Hint>
           </ConfirmAction>

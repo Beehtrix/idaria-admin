@@ -24,7 +24,7 @@ import { useResource } from "@/lib/use-resource";
 import type { BroadReachGuard } from "../shared/broad-reach";
 import { errorCodeOf, useErrorText } from "../shared/use-error-text";
 
-/** Refusals the operator answers with another name (the slug comes from it). */
+/** Refusals the administrator answers with another name (the slug comes from it). */
 const RENAME_CODES: ReadonlySet<string> = new Set([
   "slug_taken",
   "slug_state_remains",

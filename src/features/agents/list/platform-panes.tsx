@@ -15,7 +15,7 @@ import {
   TextInput,
 } from "@/components/ui";
 import {
-  type OperatorAgentDto,
+  type AdminAgentDto,
   resolveAgentForChannel,
   type ResolveChannelResponse,
   setInstanceDefaultAgent,
@@ -36,7 +36,7 @@ export function StandardPane({
   run,
   guard,
 }: {
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   defaultSlug: string | null;
   locked: boolean;
   run: (

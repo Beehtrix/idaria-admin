@@ -19,7 +19,7 @@
  * cookie flag and the advertised scheme disagreed on the same deployment.
  */
 
-/** `http` unless the operator declared otherwise — the safe end of the guess. */
+/** `http` unless the administrator declared otherwise — the safe end of the guess. */
 export type PublicScheme = "http" | "https";
 
 /**

@@ -97,7 +97,7 @@ export type TlsTrustRow =
   | { kind: "kept"; host: string; stored: PluginTlsTrustView }
   /** New or replaced; the kernel reads it on save. */
   | { kind: "added"; host: string; replaces: PluginTlsTrustView | null }
-  /** On record, taken out by the operator; goes on save. */
+  /** On record, taken out by the administrator; goes on save. */
   | { kind: "removed"; host: string; stored: PluginTlsTrustView }
   /** On record for a host the plugin no longer names; goes on save. */
   | { kind: "no_effect"; host: string; stored: PluginTlsTrustView };
@@ -129,7 +129,7 @@ export function tlsTrustRows(
 }
 
 /**
- * Whether a save has to send `tls_trust`: the operator added, replaced or
+ * Whether a save has to send `tls_trust`: the administrator added, replaced or
  * removed an entry, or stored entries that no longer apply are dropped. An
  * unchanged set stays out of the body, because the kernel re-checks every
  * certificate it is sent and would refuse one that expired since.

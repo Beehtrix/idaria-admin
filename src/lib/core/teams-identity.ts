@@ -1,10 +1,10 @@
 /**
  * #860 / W2a — the client-side view of a Teams provisioning identity.
  *
- * This is the boundary module for `GET /api/v1/operator/agents/:slug/teams-identity`
- * (`middleware/src/routes/operatorAgents.ts`): it validates the snake_case
+ * This is the boundary module for `GET /api/v1/admin/agents/:slug/teams-identity`
+ * (`middleware/src/routes/adminAgents.ts`): it validates the snake_case
  * envelope, projects it into a camelCase view model, and carries the two
- * things the operator screen needs beyond the raw fields — a readable label
+ * things the administrator screen needs beyond the raw fields — a readable label
  * per provisioning state, and the `teams_bots` config block to paste into
  * channel-teams.
  *
@@ -15,7 +15,7 @@
  *      `middleware/src/platform/agentTeamsIdentityStore.ts`, which is in turn
  *      the CHECK constraint of migration 0049, verbatim. An unknown state is
  *      rejected rather than rendered — a state with no label is a state with
- *      no meaning to the operator.
+ *      no meaning to the administrator.
  *
  *   2. THE `teams_bot` ENTRY SHAPE. Emitted verbatim as a `parseTeamsBotsConfig`
  *      entry (channel-teams `src/teamsBotsConfig.ts`): camelCase
@@ -34,12 +34,12 @@
  *
  * SINCE #910 THE PASTE IS A FALLBACK, NOT THE PATH. Provisioning writes this
  * entry into the channel-teams config itself and reloads the plugin. The block
- * stays — for operators who configure explicitly, and for every case where the
+ * stays — for administrators who configure explicitly, and for every case where the
  * automatic write could not land (plugin not installed, a value the sync
  * refuses to overwrite, a failed write). Which of the two applies is not
  * guessed here: the route reports the LIVE state as `teams_bots_sync`, and
  * {@link teamsBotConfigMessages} turns it into copy that either says "already
- * applied" or says why the operator still has to paste.
+ * applied" or says why the administrator still has to paste.
  */
 
 import {
@@ -52,7 +52,7 @@ import {
 /**
  * An i18n key plus its ICU arguments. Every user-facing string this module and
  * this module produces is one of these — a key relative
- * to the `operatorAgents.teamsIdentity` namespace, never a sentence.
+ * to the `adminAgents.teamsIdentity` namespace, never a sentence.
  */
 export interface LocalizedMessage {
   readonly key: string;
@@ -252,7 +252,7 @@ export function parseTeamsIdentityEnvelope(
 // outright, because a state with no label is a state this build cannot
 // explain. An event is the opposite case: it is decoration, it arrives in a
 // list, and a newer middleware emitting a step this build has never heard of
-// must cost the operator that ONE row — not the whole timeline, and certainly
+// must cost the administrator that ONE row — not the whole timeline, and certainly
 // not the panel. So unknown steps and malformed entries are dropped and the
 // rest renders.
 // ---------------------------------------------------------------------------
@@ -370,7 +370,7 @@ function parseEvent(value: unknown): TeamsProvisioningEventView | null {
  *
  * Absent (a middleware below migration 0053) and empty are the same answer
  * here: no timeline to show. That is deliberate — the difference is not
- * actionable for an operator, and the panel says "no events yet" either way
+ * actionable for an administrator, and the panel says "no events yet" either way
  * rather than inventing a version complaint.
  */
 export function parseTeamsProvisioningEvents(
@@ -454,7 +454,7 @@ export interface TeamsProvisioningRetryView {
  * `failed` after it — the honest definition of "still working on this",
  * derived from the log rather than guessed from the row's state. `startedAt`
  * is what the panel ticks a duration off, which is the whole point of this
- * feature: the operator sees a number moving even when three consecutive
+ * feature: the administrator sees a number moving even when three consecutive
  * polls return byte-identical data.
  *
  * `runStarted` distinguishes the two things that look alike when a row sits
@@ -525,7 +525,7 @@ export function summarizeProvisioningRun(
         break;
       case "progress":
         // Movement inside the same step. The elapsed clock deliberately keeps
-        // running from the step's start — an operator waiting on Entra
+        // running from the step's start — an administrator waiting on Entra
         // replication wants to know how long the STEP has taken, not how long
         // since the last heartbeat.
         if (activeStep === event.step) retry = null;
@@ -578,7 +578,7 @@ export function summarizeProvisioningRun(
  * (`parseTeamsBotsConfig`: "a JSON string when typed into the setup wizard's
  * string field"). Key ORDER is the declaration order of
  * {@link TeamsBotConfigEntry} — cosmetic for the parser, load-bearing for the
- * operator who diffs the block against what is already configured.
+ * admin who diffs the block against what is already configured.
  */
 export function formatTeamsBotsConfig(
   entries: readonly TeamsBotConfigEntry[],
@@ -596,7 +596,7 @@ export function formatTeamsBotsConfig(
 
 /**
  * Sync states in which provisioning has NOT put the entry into the plugin
- * config, so the operator still has to paste it. `synced` is the only state
+ * config, so the administrator still has to paste it. `synced` is the only state
  * where the manual step is genuinely done; every other state — including
  * `unknown`, where this build cannot tell — keeps the instructions visible,
  * because a missing instruction is worse than a redundant one.
@@ -611,7 +611,7 @@ export function isTeamsBotConfigApplied(state: TeamsBotsSyncState): boolean {
  * Since #910 the leading line is the ANSWER to "do I still have to do
  * something?": `applied` when provisioning wrote the entry itself, otherwise a
  * per-state reason followed by the paste instructions. The block itself is
- * rendered either way — an operator who configures explicitly, or who is
+ * rendered either way — an administrator who configures explicitly, or who is
  * diffing against what is live, wants to see it regardless.
  */
 export function teamsBotConfigMessages(
@@ -659,7 +659,7 @@ export function teamsBotConfigMessages(
 
 /**
  * Microsoft's own instructions for the step a consent failure blocks on. The
- * copy names the step; this is the link behind it, so the operator does not
+ * copy names the step; this is the link behind it, so the administrator does not
  * have to hunt for the Entra blade.
  */
 export const ENTRA_ADMIN_CONSENT_DOCS_URL =
@@ -667,11 +667,11 @@ export const ENTRA_ADMIN_CONSENT_DOCS_URL =
 
 export interface TeamsIdentityErrorLink {
   readonly href: string;
-  /** i18n key of the link label, relative to `operatorAgents.teamsIdentity`. */
+  /** i18n key of the link label, relative to `adminAgents.teamsIdentity`. */
   readonly labelKey: string;
 }
 
-/** The one external step a failure sends the operator to, when there is one. */
+/** The one external step a failure sends the administrator to, when there is one. */
 export function teamsIdentityErrorLink(
   detail: TeamsIdentityLastErrorDetailDto,
 ): TeamsIdentityErrorLink | null {
@@ -694,12 +694,12 @@ export function teamsIdentityErrorLink(
 }
 
 /**
- * Does this failure send the operator to the TENANT sign-in page (#924)?
+ * Does this failure send the administrator to the TENANT sign-in page (#924)?
  *
  * Three of the four delegated codes do, for three different reasons — nobody
  * has signed in, the sign-in expired, or consent is missing — and all three
  * need the same affordance: a link out of the agent panel to
- * `/operator/teams`. The fourth (`device_code_flow_failed`) does not: no
+ * `/admin/teams`. The fourth (`device_code_flow_failed`) does not: no
  * amount of clicking sign-in fixes a publisher app that will not do
  * device-code flows.
  */
@@ -717,13 +717,13 @@ export function needsTenantSignIn(
  * The localized sentences for a failure, in reading order: what happened, the
  * captured specifics (named scopes / fields / wait hint), what to do next.
  *
- * Keys are relative to the `operatorAgents.teamsIdentity` namespace. The
+ * Keys are relative to the `adminAgents.teamsIdentity` namespace. The
  * captured lists are passed as ICU arguments, never concatenated into copy.
  *
  * The `retryAfter` line is emitted ONLY when the connector actually sent a
  * `Retry-After` hint: a throttle can exhaust the retry budget without one
  * (`throttleHintOf` returns `{}`), and defaulting the argument to 0 would tell
- * the operator to retry "in about 0 seconds" at the exact moment the system
+ * the administrator to retry "in about 0 seconds" at the exact moment the system
  * gave up.
  */
 export function teamsIdentityErrorMessages(
@@ -807,14 +807,14 @@ export function teamsIdentityErrorMessages(
   messages.push({ key: `${base}.next` });
 
   // Registration-only is a legitimate END STATE, not a broken agent — say so
-  // last, where a worried operator stops reading.
+  // last, where a worried admin stops reading.
   if (detail.code === "arm_not_configured") {
     messages.push({ key: `${base}.keepsRegistration` });
   }
 
   // #924 — the same reassurance for the three PARKED delegated codes, and for
   // the same reason: the run stopped without failing, and everything it built
-  // is still there. Without this line an operator reads a red box and starts
+  // is still there. Without this line an administrator reads a red box and starts
   // cleaning up an Entra app the next run is about to reuse.
   if (needsTenantSignIn(detail)) {
     messages.push({ key: `${base}.keepsProgress` });

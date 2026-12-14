@@ -85,7 +85,7 @@ function detailRows(failure: PublishFailure): {
   return null;
 }
 
-/** Package refusals in the operator's locale, the server text otherwise. */
+/** Package refusals in the administrator's locale, the server text otherwise. */
 function usePackageText(): (failure: PublishFailure) => string {
   const t = useTranslations("plugins");
   return (failure) =>

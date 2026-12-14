@@ -20,7 +20,7 @@ export function parseUploadIngest(raw: unknown): UploadIngest {
 }
 
 function path(slug: string): string {
-  return `/v1/operator/agents/${encodeURIComponent(slug)}/upload-ingest`;
+  return `/v1/admin/agents/${encodeURIComponent(slug)}/upload-ingest`;
 }
 
 export async function getAgentUploadIngest(

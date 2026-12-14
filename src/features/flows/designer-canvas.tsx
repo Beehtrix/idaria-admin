@@ -60,7 +60,7 @@ export type CanvasView = {
   triggerKind: string;
   triggerValue: string;
   agentName: (slug: string) => string | undefined;
-  roleName: (key: string) => string | undefined;
+  groupName: (key: string) => string | undefined;
   /** Human name of an MCP server id, from the action catalog. */
   serverName?: (serverId: string) => string | undefined;
   overlay?: CanvasRunOverlay | null;
@@ -70,7 +70,7 @@ export const CanvasViewContext = createContext<CanvasView>({
   triggerKind: "manual",
   triggerValue: "",
   agentName: () => undefined,
-  roleName: () => undefined,
+  groupName: () => undefined,
 });
 
 const SUMMARY_TONE: Record<SummaryTone, StatusTone> = {
@@ -220,7 +220,7 @@ function StepNodeView({ data, selected }: NodeProps<StepNode>) {
         : data.kind === "human"
           ? data.human.principalRef
           : "";
-  const role = data.kind === "human" ? view.roleName(ref) : undefined;
+  const group = data.kind === "human" ? view.groupName(ref) : undefined;
   const display = readStepDisplay(data.raw, locale);
   const server = action?.server ? view.serverName?.(action.server) : undefined;
   const title =
@@ -228,8 +228,8 @@ function StepNodeView({ data, selected }: NodeProps<StepNode>) {
     (data.kind === "agent"
       ? view.agentName(data.agentId) || data.stepId
       : data.kind === "human"
-        ? role
-          ? t("designer.human_title", { role })
+        ? group
+          ? t("designer.human_title", { group })
           : data.human.message.trim() || data.stepId
         : ref || data.stepId);
   const technical = [

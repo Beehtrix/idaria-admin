@@ -6,12 +6,12 @@ import { useEffect } from "react";
 import { Button, Hint, InlineNotice, Skeleton, Stack } from "@/components/ui";
 import {
   getMcpAuthStatus,
-  setMcpServerDelegation,
+  setMcpServerSignInMode,
 } from "@/lib/core/agent-builder";
 import { useResource } from "@/lib/use-resource";
 
-import { ServerAuth, ServerDelegation } from "../server-auth";
-import { ServiceDelegationConfirm } from "../service-delegation-confirm";
+import { ServerAuth, ServerSignInMode } from "../server-auth";
+import { ServiceSignInModeConfirm } from "../service-sign-in-mode-confirm";
 import type { CatalogEntry, CatalogServer } from "./catalog-api";
 
 /**
@@ -32,7 +32,7 @@ export function AuthStep({
   const t = useTranslations("mcp");
   const auth = useResource(() => getMcpAuthStatus(server.id), [server.id]);
   const status = auth.data;
-  const delegation = status?.delegation ?? server.delegation;
+  const signInMode = status?.signInMode ?? server.signInMode;
   // An OAuth entry is signed in only when connected: a server that seems
   // unprotected now has not shown that it is the vendor's protected one.
   const ready = Boolean(
@@ -43,7 +43,7 @@ export function AuthStep({
   const summary = ready
     ? [
         who ? t("catalog.meta_auth_as", { who }) : t("catalog.meta_auth"),
-        delegation === "service" ? t("catalog.meta_auth_shared") : null,
+        signInMode === "service" ? t("catalog.meta_auth_shared") : null,
       ]
         .filter(Boolean)
         .join(" · ")
@@ -52,7 +52,7 @@ export function AuthStep({
 
   if (auth.loading && !status) return <Skeleton height={160} />;
   const recommendShared =
-    entry.recommendedDelegation === "service" && delegation !== "service";
+    entry.recommendedSignInMode === "service" && signInMode !== "service";
   return (
     <Stack gap={16}>
       <span className="max-w-[72ch] text-14 text-text">
@@ -63,10 +63,10 @@ export function AuthStep({
           tone="info"
           title={t("catalog.recommend_title")}
           actions={
-            <ServiceDelegationConfirm
+            <ServiceSignInModeConfirm
               serverName={server.name}
               onConfirm={async () => {
-                await setMcpServerDelegation(server.id, "service", {
+                await setMcpServerSignInMode(server.id, "service", {
                   confirm: true,
                 });
                 await auth.reload();
@@ -89,18 +89,18 @@ export function AuthStep({
       )}
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-28 max-md:grid-cols-1">
         <Stack gap={8}>
-          {delegation && (
-            <ServerDelegation
+          {signInMode && (
+            <ServerSignInMode
               server={server}
-              delegation={delegation}
+              signInMode={signInMode}
               identityResolved={status?.identityResolved}
               onChanged={async () => {
                 await auth.reload();
               }}
               explain={
-                delegation === "service"
-                  ? t("catalog.delegation_service_explained")
-                  : t("catalog.delegation_per_user_explained", {
+                signInMode === "service"
+                  ? t("catalog.sign_in_mode_service_explained")
+                  : t("catalog.sign_in_mode_per_user_explained", {
                       name: entry.name,
                     })
               }

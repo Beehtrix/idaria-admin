@@ -42,7 +42,7 @@ const FILTERS = [
   { key: "memory", action: "memory." },
   { key: "conductor", action: "conductor." },
   { key: "profile_snapshot", action: "profile_snapshot." },
-  { key: "registry", action: "registry." },
+  { key: "plugin_source", action: "plugin_source." },
   { key: "channel", action: "channel." },
   { key: "mcp_server", action: "mcp_server." },
   { key: "routine", action: "routine." },

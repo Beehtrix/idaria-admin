@@ -15,10 +15,10 @@ describe("availability logic", () => {
 
   it("accepts user: and role: principals only", () => {
     expect(addPrincipal(NEW_AGENT_AVAILABILITY, "mara").ok).toBe(false);
-    const added = addPrincipal(NEW_AGENT_AVAILABILITY, " role:hr ");
+    const added = addPrincipal(NEW_AGENT_AVAILABILITY, " group:hr ");
     expect(added).toEqual({
       ok: true,
-      next: { ...NEW_AGENT_AVAILABILITY, principals: ["role:hr"] },
+      next: { ...NEW_AGENT_AVAILABILITY, principals: ["group:hr"] },
     });
   });
 

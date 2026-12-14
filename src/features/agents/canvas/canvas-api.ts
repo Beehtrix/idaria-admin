@@ -3,9 +3,9 @@ import {
   getAgentIdentity,
 } from "@/lib/core/agent-identity";
 import {
+  type AdminAgentDto,
   callJson,
-  isFacilitatorAgent,
-  type OperatorAgentDto,
+  isModeratorAgent,
   revisionField,
 } from "@/lib/core/agents";
 import {
@@ -24,7 +24,7 @@ export async function listCanvasMcpServers(): Promise<McpServerInfo[]> {
       status?: unknown;
       endpoint?: unknown;
     }>;
-  }>("/v1/operator/mcp-servers");
+  }>("/v1/admin/mcp-servers");
   return (servers ?? []).flatMap((server) =>
     typeof server.id === "string" && typeof server.name === "string"
       ? [
@@ -51,11 +51,11 @@ export type CanvasConsultations = {
  * agent; each fails alone, so one agent never hides the lines of the others.
  */
 export async function loadCanvasConsultations(
-  agents: readonly OperatorAgentDto[],
+  agents: readonly AdminAgentDto[],
 ): Promise<CanvasConsultations> {
   const results = await Promise.all(
     agents
-      .filter((agent) => !isFacilitatorAgent(agent))
+      .filter((agent) => !isModeratorAgent(agent))
       .map((agent) =>
         getAgentConsultation(agent.slug)
           .then((state) => ({ slug: agent.slug, grants: state.consults }))
@@ -83,14 +83,14 @@ export async function saveAgentArea(
   area: string | null,
   expectedRevision: number | undefined,
 ): Promise<void> {
-  await callJson(`/v1/operator/agents/${encodeURIComponent(slug)}/area`, {
+  await callJson(`/v1/admin/agents/${encodeURIComponent(slug)}/area`, {
     method: "PUT",
     body: JSON.stringify({ area, ...revisionField(expectedRevision) }),
   });
 }
 
 /** Areas the instance already uses, for picking instead of retyping. */
-export function knownAreas(agents: readonly OperatorAgentDto[]): string[] {
+export function knownAreas(agents: readonly AdminAgentDto[]): string[] {
   return [
     ...new Set(
       agents.flatMap((agent) => {
@@ -104,7 +104,7 @@ export function knownAreas(agents: readonly OperatorAgentDto[]): string[] {
 }
 
 /** `false` on a kernel that predates areas: it does not send the field. */
-export function reportsArea(agent: OperatorAgentDto | undefined): boolean {
+export function reportsArea(agent: AdminAgentDto | undefined): boolean {
   return agent !== undefined && "area" in agent;
 }
 
@@ -150,7 +150,7 @@ function toIdentity(fields: IdentityFields): CanvasIdentity {
 
 /** The identity the agents list carries; `undefined` on an older kernel. */
 export function listedIdentity(
-  agent: OperatorAgentDto,
+  agent: AdminAgentDto,
 ): CanvasIdentity | undefined {
   const identity = (agent as { identity?: unknown }).identity;
   return typeof identity === "object" && identity !== null
@@ -164,7 +164,7 @@ export function listedIdentity(
  * route is asked, one read per agent, each failing alone.
  */
 export async function loadCanvasIdentities(
-  agents: readonly OperatorAgentDto[],
+  agents: readonly AdminAgentDto[],
 ): Promise<CanvasIdentities> {
   const results = await Promise.all(
     agents.map(async (agent) => {

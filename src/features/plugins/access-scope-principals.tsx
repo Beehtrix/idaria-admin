@@ -15,8 +15,8 @@ import {
   TextInput,
   TextLink,
 } from "@/components/ui";
-import type { ConductorRole } from "@/lib/core/api";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
+import type { ConductorGroup } from "@/lib/core/api";
 
 import {
   groupPrincipal,
@@ -26,13 +26,13 @@ import {
 } from "./access-scopes";
 import { DirectoryPersonSearch } from "./directory-people";
 
-/** Where groups are kept: the Conductor roles (ADR-0130). */
-export const GROUPS_HREF = "/flows/workflows?tab=roles";
+/** Where groups are kept: the Conductor groups (ADR-0130). */
+export const GROUPS_HREF = "/flows/workflows?tab=groups";
 
 /** The groups the picker offers; `null` while unknown, `"failed"` on error. */
-export type GroupList = readonly ConductorRole[] | null | "failed";
+export type GroupList = readonly ConductorGroup[] | null | "failed";
 
-/** A person or group as the operator recognises it. */
+/** A person or group as the administrator recognises it. */
 function PrincipalName({
   principal,
   groups,
@@ -50,14 +50,14 @@ function PrincipalName({
     );
   }
   if (ref.kind === "group") {
-    const role = Array.isArray(groups)
+    const group = Array.isArray(groups)
       ? groups.find((group) => group.key === ref.key)
       : undefined;
     return (
       <span className="text-13 text-ink">
-        {t("access_scope.group_prefix")} {role ? `${role.label} ` : ""}
+        {t("access_scope.group_prefix")} {group ? `${group.label} ` : ""}
         <Code size={12}>{ref.key}</Code>
-        {Array.isArray(groups) && !role && (
+        {Array.isArray(groups) && !group && (
           <span className="text-12 text-meta">
             {" "}
             {t("access_scope.group_unknown")}

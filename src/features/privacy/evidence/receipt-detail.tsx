@@ -33,7 +33,7 @@ function MaskingFacts({ item }: { item: TurnReceiptDto }) {
   const r = item.receipt;
   const prompt = r.maskedPromptSpans ?? [];
   const context = r.maskedContextSpans ?? [];
-  const verifier = r.verifierEgress;
+  const factCheck = r.verifierEgress;
   return (
     <div className="flex min-w-0 flex-col gap-0">
       <KeyValueRow label={t("detail.interned")}>
@@ -63,11 +63,11 @@ function MaskingFacts({ item }: { item: TurnReceiptDto }) {
       <KeyValueRow label={t("detail.context")}>
         {context.length > 0 ? spansText(context, t) : t("detail.zero")}
       </KeyValueRow>
-      <KeyValueRow label={t("detail.verifier")}>
-        {verifier && verifier.requests > 0
-          ? t("detail.verifier_value", {
-              requests: verifier.requests,
-              spots: verifier.maskedSpans.length,
+      <KeyValueRow label={t("detail.fact_check")}>
+        {factCheck && factCheck.requests > 0
+          ? t("detail.fact_check_value", {
+              requests: factCheck.requests,
+              spots: factCheck.maskedSpans.length,
             })
           : t("detail.zero")}
       </KeyValueRow>

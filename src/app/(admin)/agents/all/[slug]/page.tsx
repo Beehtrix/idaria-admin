@@ -15,7 +15,7 @@ export default async function AgentPage({
   const { tab } = await searchParams;
   // Before anything streams, so an unknown slug answers 404 (ADR 0160).
   const missing = await middlewareReportsMissing(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/graph`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/graph`,
     ["agent_not_found"],
   );
   if (missing) notFound();

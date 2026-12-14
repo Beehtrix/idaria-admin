@@ -6,12 +6,12 @@ import { describeConductorRunStartError } from "./conductor-run-start-error";
 function apiError(status: number, code: string, message: string): ApiError {
   return new ApiError(
     status,
-    `POST /v1/operator/conductors/onb-probe/runs failed: ${String(status)}`,
+    `POST /v1/admin/conductors/onb-probe/runs failed: ${String(status)}`,
     JSON.stringify({ code, message }),
   );
 }
 
-// #1711 — "Starten" rendered the engine's refusal verbatim, so the operator of a
+// #1711 — "Starten" rendered the engine's refusal verbatim, so the administrator of a
 // template instance saw `… failed: 409` instead of being told the workflow is
 // inactive and where the switch is.
 describe("describeConductorRunStartError (#1711)", () => {

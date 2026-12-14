@@ -2,8 +2,8 @@ import { ApiError, rscTimeoutSignal } from "./api";
 import type { PrivacyReceipt } from "./chat-sessions";
 
 /**
- * #757 — typed client for the operator receipts REST surface
- * (`/api/v1/operator/receipts`). Mirrors the `channels.ts` pattern: works
+ * #757 — typed client for the administrator receipts REST surface
+ * (`/api/v1/admin/receipts`). Mirrors the `channels.ts` pattern: works
  * from both server components (MIDDLEWARE_URL + forwarded cookies) and the
  * browser (`/bot-api` catch-all route).
  */
@@ -60,7 +60,7 @@ export async function listReceipts(opts?: {
   if (opts?.cursor) params.set("cursor", opts.cursor);
   if (opts?.limit) params.set("limit", String(opts.limit));
   const qs = params.size > 0 ? `?${params.toString()}` : "";
-  const res = await fetch(botApi(`/v1/operator/receipts${qs}`), {
+  const res = await fetch(botApi(`/v1/admin/receipts${qs}`), {
     headers: { ...(await forwardCookieHeader()) },
     // OM-96 — server-side read, so it needs a deadline; see `rscTimeoutSignal`.
     signal: rscTimeoutSignal(),
@@ -76,7 +76,7 @@ export async function listReceipts(opts?: {
 }
 
 /**
- * #1552 — one turn's receipt, for the `/operator/receipts?turn=<turnId>`
+ * #1552 — one turn's receipt, for the `/admin/receipts?turn=<turnId>`
  * deep link (miss reports and the chat's receipt card point there). Resolves
  * `null` on 404: a turn in which the shield did nothing writes no receipt,
  * and receipts age out after RECEIPT_RETENTION_DAYS.
@@ -85,7 +85,7 @@ export async function getReceipt(
   turnId: string,
 ): Promise<TurnReceiptDto | null> {
   const res = await fetch(
-    botApi(`/v1/operator/receipts/${encodeURIComponent(turnId)}`),
+    botApi(`/v1/admin/receipts/${encodeURIComponent(turnId)}`),
     {
       headers: { ...(await forwardCookieHeader()) },
       // OM-96 — server-side read, so it needs a deadline; see `rscTimeoutSignal`.
@@ -100,7 +100,7 @@ export async function getReceipt(
   return (await res.json()) as TurnReceiptDto;
 }
 
-/** #1552 — the deep link to one turn's receipt on the operator page. */
+/** #1552 — the deep link to one turn's receipt on the administrator page. */
 export function receiptHref(turnId: string): string {
   return `/privacy/evidence?turn=${encodeURIComponent(turnId)}`;
 }

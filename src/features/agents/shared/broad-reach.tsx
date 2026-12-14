@@ -6,8 +6,8 @@ import { type ReactElement, useCallback, useRef, useState } from "react";
 import { ConfirmDialog, Hint, Stack } from "@/components/ui";
 import {
   type BroadReachConfirmation,
+  listAdminAgents,
   listAgentPluginCatalog,
-  listOperatorAgents,
 } from "@/lib/core/agents";
 
 import {
@@ -34,7 +34,7 @@ const NO_LABELS: Labels = { agents: new Map(), plugins: new Map() };
  */
 async function readLabels(): Promise<Labels> {
   const [agents, plugins] = await Promise.all([
-    listOperatorAgents()
+    listAdminAgents()
       .then((list) => list.agents.map((a) => [a.slug, a.name] as const))
       .catch(() => []),
     listAgentPluginCatalog()
@@ -58,7 +58,7 @@ export type BroadReachGuard = <T>(
 
 /**
  * #2054, spec 2042 §5.7: a write that gives an agent every connected system
- * needs the operator's explicit confirmation. The kernel refuses it with
+ * needs the administrator's explicit confirmation. The kernel refuses it with
  * `broad_reach_confirmation_required`; `guard` turns that refusal into a
  * level-2 confirmation and repeats the write with `confirm = true`.
  *
@@ -70,7 +70,7 @@ export type BroadReachGuard = <T>(
  * dialog shows each one before the one confirmation that passes them.
  *
  * `guard(agentName, write)` runs `write(false)`. On the refusal it asks and
- * resolves with `write(true)`, or with `undefined` when the operator
+ * resolves with `write(true)`, or with `undefined` when the administrator
  * declined. Every other error is rethrown unchanged. Render `dialog` once.
  */
 export function useBroadReachConfirm(
@@ -115,7 +115,7 @@ export function useBroadReachConfirm(
       if (!refusal) throw result.cause;
       // The kernel names agents by slug and grants by id, and a caller may
       // know only the slug: read the names before asking, so the question
-      // is in the operator's words.
+      // is in the administrator's words.
       const labels = await readLabels();
       const confirmed = await new Promise<boolean>((resolve) => {
         const next = {
@@ -144,7 +144,7 @@ export function useBroadReachConfirm(
   const nameOf = (slug: string): string =>
     knownName?.(slug) ?? labels.agents.get(slug) ?? slug;
   // One confirmation passes every check of the write, so every check the
-  // kernel names is shown before the operator can confirm.
+  // kernel names is shown before the administrator can confirm.
   const checks = pending?.refusal.checks ?? [];
   const several = checks.length > 1;
   const kindOf = (check: BroadReachCheck): string =>

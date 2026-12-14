@@ -56,7 +56,7 @@ export type FlowWorkflow = ConductorWorkflow & {
   incident?: WorkflowIncident | null;
 };
 
-const BASE = "/v1/operator/conductors";
+const BASE = "/v1/admin/conductors";
 
 /** Narrows the kernel's incident; anything malformed counts as none. */
 export function readIncident(value: unknown): WorkflowIncident | null {

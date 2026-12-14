@@ -36,7 +36,7 @@ const agent = (slug: string): CanvasNodeSpec => ({
     slug,
     name: slug.toUpperCase(),
     enabled: true,
-    facilitator: false,
+    moderator: false,
     isDefault: false,
     model: null,
     description: null,
@@ -66,7 +66,7 @@ const system = (ref: string, hosts: string[] = []): CanvasNodeSpec => ({
 const channel = (type: string): CanvasNodeSpec => ({
   id: `channel:${type}`,
   type: "channel",
-  data: { channelType: type, pluginId: null, conversations: [] },
+  data: { channelType: type, pluginId: null, chats: [] },
 });
 
 const grant = (slug: string, ref: string): CanvasEdgeSpec => ({
@@ -232,7 +232,7 @@ describe("activity", () => {
       {
         id: "r1",
         channel_type: "teams",
-        conversation_id: "19:x",
+        chat_id: "19:x",
         process_id: "p1",
         agent_slug: "a",
       },
@@ -262,7 +262,7 @@ describe("activity", () => {
     id: "turn-1",
     agent_slug: "a",
     channel_type: "teams",
-    conversation_id: "19:x",
+    chat_id: "19:x",
     asked_by: null,
     started_at: "2026-12-02T10:00:00.000Z",
     ended_at: null,

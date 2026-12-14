@@ -9,7 +9,7 @@ FROM node:26.15.0-slim AS deps
 WORKDIR /app
 # `.npmrc` sets legacy-peer-deps; without it `npm ci` refuses the tree.
 COPY package.json package-lock.json .npmrc ./
-# A dropped registry connection fails the whole image build; retrying in npm
+# A dropped source connection fails the whole image build; retrying in npm
 # is cheaper than re-running the job.
 ENV NPM_CONFIG_FETCH_RETRIES=5 \
     NPM_CONFIG_FETCH_RETRY_MINTIMEOUT=20000 \

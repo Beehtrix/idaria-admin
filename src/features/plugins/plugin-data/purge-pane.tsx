@@ -34,7 +34,7 @@ const BLOCK_TEXT = {
 
 /**
  * The typed confirmation and the delete. The button stays off until the
- * operator typed the plugin id exactly and the preview belongs to the
+ * admin typed the plugin id exactly and the preview belongs to the
  * selection on screen.
  */
 export function PurgePane({

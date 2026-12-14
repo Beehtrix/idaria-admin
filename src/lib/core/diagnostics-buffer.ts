@@ -10,7 +10,7 @@
  * earlier version recorded every `ApiError` via a hook in the API client's
  * constructor, which meant any failed request anywhere in the admin UI —
  * including a secrets/vault-config PATCH on /admin/settings — silently fed
- * this buffer, and an operator could later attach that unrelated captured
+ * this buffer, and an administrator could later attach that unrelated captured
  * content to a PUBLIC GitHub issue on a completely different bug report.
  * `window` error/unhandledrejection events are page-level crashes, not the
  * outcome of one specific admin action, so they don't have that problem.

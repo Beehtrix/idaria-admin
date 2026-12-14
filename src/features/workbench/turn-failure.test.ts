@@ -91,8 +91,7 @@ describe("resolveStreamFailure", () => {
   });
 
   it("shows a fixed routing notice without a stage as it is", () => {
-    const message =
-      "the addressed agent is not available for this conversation";
+    const message = "the addressed agent is not available for this chat";
     expect(resolveStreamFailure({ message }, t)).toEqual({
       text: message,
       kind: "generic",

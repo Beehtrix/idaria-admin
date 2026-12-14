@@ -115,7 +115,7 @@
     "kept": "Duplicate threshold stays at {current} because it was set. {recommended} would suit this model.",
     "cleared": "The duplicate threshold {previous} that idaria had set for the previous model was removed. The knowledge graph uses its default again from its next start.",
     "provenance_recommended": "Duplicate threshold: {value}, set by idaria as a recommendation for {provider}. It is replaced or removed when the provider changes.",
-    "provenance_operator": "Duplicate threshold: {value}, set in the knowledge graph configuration. idaria does not change it.",
+    "provenance_admin": "Duplicate threshold: {value}, set in the knowledge graph configuration. idaria does not change it.",
     "provenance_default": "Duplicate threshold: the knowledge graph default (0.90)."
   },
   "installable": {

@@ -2,7 +2,7 @@ import { ApiError, rscTimeoutSignal } from "./api";
 
 /**
  * #760 — typed client for the privacy miss-report queue
- * (`/api/v1/operator/privacy/miss-reports`). Same dual-environment shape as
+ * (`/api/v1/admin/privacy/miss-reports`). Same dual-environment shape as
  * `receipts.ts`/`channels.ts`: browser via `/bot-api`, server via
  * MIDDLEWARE_URL + forwarded cookies.
  */
@@ -45,7 +45,7 @@ export interface MissReportDto {
 /** The list API's `?status=` filter (#1552). */
 export type MissReportStatusFilter = "open" | "resolved" | "all";
 
-const BASE = "/v1/operator/privacy/miss-reports";
+const BASE = "/v1/admin/privacy/miss-reports";
 
 export async function createMissReport(input: {
   term: string;

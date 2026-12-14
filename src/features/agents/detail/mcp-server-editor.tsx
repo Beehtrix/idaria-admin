@@ -26,7 +26,7 @@ import {
   Th,
 } from "@/components/ui";
 import {
-  ackMcpToolVerdict,
+  acknowledgeMcpToolVerdict,
   type McpDiscoveredTool,
   type McpServerNode,
   parseMcpGrantErrorCode,
@@ -44,7 +44,9 @@ function verdictOf(tool: McpDiscoveredTool): ScanVerdictValue {
 
 /** The acknowledgement counts only for the current tool content. */
 function isAcked(tool: McpDiscoveredTool): boolean {
-  return Boolean(tool.verdict?.acked && !tool.verdict.ackStale);
+  return Boolean(
+    tool.verdict?.acknowledged && !tool.verdict.acknowledgementStale,
+  );
 }
 
 export function isGrantable(tool: McpDiscoveredTool): boolean {
@@ -71,7 +73,7 @@ export function McpServerEditor({
     () => new Set(granted),
   );
   const [busy, setBusy] = useState(false);
-  const [acking, setAcking] = useState<string | null>(null);
+  const [acknowledging, setAcknowledging] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<string | null>(null);
 
@@ -110,12 +112,12 @@ export function McpServerEditor({
   }
 
   async function acknowledge(tool: string) {
-    setAcking(tool);
+    setAcknowledging(tool);
     setError(null);
-    await ackMcpToolVerdict(server.id, tool)
+    await acknowledgeMcpToolVerdict(server.id, tool)
       .then(() => onChanged())
       .catch((cause: unknown) => setError(grantError(cause)));
-    setAcking(null);
+    setAcknowledging(null);
   }
 
   return (
@@ -125,11 +127,11 @@ export function McpServerEditor({
           <McpAuthSection
             key={server.id}
             serverId={server.id}
-            delegation={t("tool.delegation_line", {
+            signInMode={t("tool.sign_in_mode_line", {
               mode: t(
-                server.delegation === "per_user"
-                  ? "mcp.delegation.mode_per_user"
-                  : "mcp.delegation.mode_service",
+                server.signInMode === "per_user"
+                  ? "mcp.sign_in_mode.mode_per_user"
+                  : "mcp.sign_in_mode.mode_service",
               ),
             })}
             manage={
@@ -138,8 +140,8 @@ export function McpServerEditor({
               </TextLink>
             }
           />
-          {server.delegation === "per_user" && (
-            <Hint>{t("mcp.delegation.per_user_fail_closed")}</Hint>
+          {server.signInMode === "per_user" && (
+            <Hint>{t("mcp.sign_in_mode.per_user_fail_closed")}</Hint>
           )}
           <InlineNotice
             tone="info"
@@ -220,13 +222,13 @@ export function McpServerEditor({
                         <ScanAcknowledge
                           verdict={verdict}
                           acknowledged={isAcked(tool)}
-                          busy={acking === tool.name}
+                          busy={acknowledging === tool.name}
                           onAcknowledge={() => void acknowledge(tool.name)}
                         />
                       </div>
-                      {tool.verdict?.ackStale && (
+                      {tool.verdict?.acknowledgementStale && (
                         <span className="text-12 text-meta">
-                          {t("tool.ack_stale")}
+                          {t("tool.acknowledgement_stale")}
                         </span>
                       )}
                     </Td>

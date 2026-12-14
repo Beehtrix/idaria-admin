@@ -40,9 +40,9 @@ const GRANTS: PluginGrantsView = {
 
 const EXISTING = {
   relations: [{ name: "plg_p_a", kind: "table", rows: 7, estimated: false }],
-  archetype_schema: null,
-  archetype_relations: 0,
-  archetype_roles: [],
+  blueprint_schema: null,
+  blueprint_relations: 0,
+  blueprint_roles: [],
   kernel_tables: [],
 };
 

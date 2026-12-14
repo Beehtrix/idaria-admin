@@ -128,7 +128,7 @@ export function TurnMeta({ message }: { message: Message }) {
   const [planChoice, setPlanChoice] = useState<boolean | null>(null);
   const planOpen = planChoice ?? running;
   const [stepsOpen, setStepsOpen] = useState(false);
-  const view = decisionBadgeView(message.fastPathDecision);
+  const view = decisionBadgeView(message.fastLaneDecision);
   const plan = message.plan;
   const proactive = message.proactive;
   const dropped = proactive?.droppedAttachments ?? 0;

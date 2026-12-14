@@ -12,13 +12,13 @@ import {
 } from "react";
 
 import { IconButton, Mark } from "@/components/ui";
+import {
+  type AdminCapabilities,
+  fetchAdminCapabilities,
+} from "@/lib/admin-capabilities";
+import { CapabilitiesProvider } from "@/lib/admin-capabilities-context";
 import { initDiagnosticsCapture } from "@/lib/core/diagnostics-buffer";
 import { fetchNavEntries, type NavEntryDto } from "@/lib/core/navigation";
-import {
-  fetchOperatorCapabilities,
-  type OperatorCapabilities,
-} from "@/lib/operator-capabilities";
-import { CapabilitiesProvider } from "@/lib/operator-capabilities-context";
 
 import { AccountPanel } from "./account-panel";
 import { lightForPath } from "./appearance";
@@ -59,13 +59,13 @@ function usePluginEntries(
  * known answer rather than falling back to "not known".
  */
 function useCapabilitiesState(
-  initial: OperatorCapabilities | null,
+  initial: AdminCapabilities | null,
   refreshKey: unknown,
 ) {
   const [capabilities, setCapabilities] = useState(initial);
   useEffect(() => {
     let cancelled = false;
-    void fetchOperatorCapabilities().then((next) => {
+    void fetchAdminCapabilities().then((next) => {
       if (!cancelled && next) setCapabilities(next);
       return next;
     });
@@ -82,7 +82,7 @@ function Frame({
   children,
 }: {
   initialEntries: readonly NavEntryDto[];
-  initialCapabilities: OperatorCapabilities | null;
+  initialCapabilities: AdminCapabilities | null;
   children: ReactNode;
 }) {
   const t = useTranslations("shell");
@@ -205,7 +205,7 @@ export function Shell({
   children,
 }: {
   initialEntries: readonly NavEntryDto[];
-  initialCapabilities: OperatorCapabilities | null;
+  initialCapabilities: AdminCapabilities | null;
   children: ReactNode;
 }) {
   return (

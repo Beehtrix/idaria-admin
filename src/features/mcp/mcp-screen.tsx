@@ -96,10 +96,10 @@ export function McpScreen() {
   const needsLogin = (servers.data ?? []).filter((server) =>
     loginNeeded?.has(server.id),
   );
-  const needsAck = (servers.data ?? [])
+  const needsAcknowledgement = (servers.data ?? [])
     .filter((server) => server.status === "enabled")
     .flatMap((server) => server.discoveredTools)
-    .filter((tool) => toolState(tool).needsAck);
+    .filter((tool) => toolState(tool).needsAcknowledgement);
   const situation =
     servers.data && !servers.error && loginNeeded
       ? {
@@ -112,8 +112,10 @@ export function McpScreen() {
                 count: needsLogin.length,
                 name: needsLogin[0].name,
               })
-            : needsAck.length > 0
-              ? t("situation.needs_ack", { count: needsAck.length })
+            : needsAcknowledgement.length > 0
+              ? t("situation.needs_acknowledgement", {
+                  count: needsAcknowledgement.length,
+                })
               : undefined,
         }
       : undefined;

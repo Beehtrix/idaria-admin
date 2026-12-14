@@ -11,7 +11,7 @@ const state = (patch: Partial<PermissionState> = {}): PermissionState => ({
   availability: {
     everyone: false,
     channels: ["teams"],
-    principals: ["role:vertrieb"],
+    principals: ["group:vertrieb"],
   },
   consultable: true,
   mayConsult: true,
@@ -26,7 +26,7 @@ describe("permission templates", () => {
       { field: "channels", from: ["teams"], to: null },
     ]);
     // Named people stay: they are not removed, „everyone“ covers them.
-    expect(plan.next.availability.principals).toEqual(["role:vertrieb"]);
+    expect(plan.next.availability.principals).toEqual(["group:vertrieb"]);
     expect(writesOf(plan)).toEqual({ availability: true, switches: false });
   });
 
@@ -37,7 +37,7 @@ describe("permission templates", () => {
         availability: {
           everyone: true,
           channels: null,
-          principals: ["role:hr"],
+          principals: ["group:hr"],
         },
       }),
     );
@@ -80,7 +80,7 @@ describe("permission templates", () => {
       availability: {
         everyone: false,
         channels: ["web", "teams"],
-        principals: ["role:x"],
+        principals: ["group:x"],
       },
     });
     expect(planTemplate("department", current).changes).toEqual([]);

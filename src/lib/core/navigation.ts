@@ -46,7 +46,7 @@ async function forwardCookieHeader(): Promise<Record<string, string>> {
 }
 
 /**
- * One entry in the operator nav, contributed by a plugin. `label` is
+ * One entry in the administrator nav, contributed by a plugin. `label` is
  * already resolved for the requested locale by the middleware.
  */
 export interface NavEntryDto {
@@ -87,7 +87,7 @@ function pluginUiHref(pluginId: string): string {
  * The localized name of a plugin's UI, as its nav entry shows it (#1479).
  *
  * The host page at `/plugin-ui/<id>` only knows the id from its URL. The
- * operator-facing name already exists — it is the label the plugin registered
+ * administrator-facing name already exists — it is the label the plugin registered
  * with `ctx.uiRoutes.registerNav` and the middleware resolved for this
  * locale — so the heading, tab and frame title take it from there instead of
  * printing `@idaria/dev-platform` next to a nav entry reading "Dev Platform".

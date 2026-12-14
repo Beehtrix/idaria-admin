@@ -10,7 +10,7 @@ import { ApiError } from "@/lib/core/api";
 export const DEFAULT_ENTRY_REFUSALS = [
   "agent_deleted",
   "agent_disabled",
-  "archetype_not_default",
+  "blueprint_not_default",
   "agent_not_available_in_every_channel",
   "agent_not_available_in_channel",
   "agent_not_available_to_everyone",
@@ -63,7 +63,7 @@ export function sortDefaultEntries<
 }
 
 /**
- * `PUT /v1/operator/default-agents` for any entry, with the answer to the
+ * `PUT /v1/admin/default-agents` for any entry, with the answer to the
  * broad-reach refusal (#2054). `lib/core`'s `putDefaultAgentEntry` does not
  * carry `confirmBroadReach`; this is the same request with it.
  */
@@ -75,7 +75,7 @@ export async function putDefaultEntry(
   },
   confirmBroadReach: BroadReachConfirmation,
 ): Promise<void> {
-  await callJson("/v1/operator/default-agents", {
+  await callJson("/v1/admin/default-agents", {
     method: "PUT",
     body: JSON.stringify({
       principal: input.principal,

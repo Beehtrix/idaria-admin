@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import {
   channelAccess,
@@ -10,7 +10,7 @@ import {
   withChannel,
 } from "./canvas-channel-logic";
 
-function agent(patch: Partial<OperatorAgentDto> = {}): OperatorAgentDto {
+function agent(patch: Partial<AdminAgentDto> = {}): AdminAgentDto {
   return {
     id: "id-mira",
     slug: "mira",
@@ -25,7 +25,7 @@ function agent(patch: Partial<OperatorAgentDto> = {}): OperatorAgentDto {
     plugins: [],
     bindings: [],
     ...patch,
-  } as OperatorAgentDto;
+  } as AdminAgentDto;
 }
 
 describe("channel dialog logic", () => {
@@ -50,7 +50,7 @@ describe("channel dialog logic", () => {
     const base = {
       everyone: false,
       channels: ["teams"],
-      principals: ["role:hr"],
+      principals: ["group:hr"],
     };
     expect(withChannel(base, "slack")).toEqual({
       ...base,
@@ -60,21 +60,21 @@ describe("channel dialog logic", () => {
     expect(withChannel({ ...base, channels: null }, "slack")).toBeNull();
   });
 
-  it("offers no routing to a facilitator", () => {
-    const facilitator = agent({
-      archetype: "facilitator" as never,
+  it("offers no routing to a moderator", () => {
+    const moderator = agent({
+      blueprint: "moderator" as never,
       availability: { everyone: true, channels: ["teams"], principals: [] },
     });
-    const meanings = meaningsFor(facilitator, "slack");
+    const meanings = meaningsFor(moderator, "slack");
     expect(meanings.access.offered).toBe(true);
-    expect(meanings.conversation).toEqual({
+    expect(meanings.chat).toEqual({
       offered: false,
-      reason: "facilitator",
+      reason: "moderator",
     });
     expect(firstOffered(meanings)).toBe("access");
   });
 
-  it("starts with a conversation when the channel is already allowed", () => {
+  it("starts with a chat when the channel is already allowed", () => {
     const meanings = meaningsFor(
       agent({
         availability: { everyone: true, channels: null, principals: [] },
@@ -82,7 +82,7 @@ describe("channel dialog logic", () => {
       "teams",
     );
     expect(meanings.access).toEqual({ offered: false, reason: "access_all" });
-    expect(firstOffered(meanings)).toBe("conversation");
+    expect(firstOffered(meanings)).toBe("chat");
   });
 
   it("knows an agent nobody may use", () => {

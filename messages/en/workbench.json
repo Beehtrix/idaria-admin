@@ -227,13 +227,13 @@
     "client_id": "Client ID",
     "client_secret": "Client secret",
     "save_client": "Save and connect",
-    "delegation": "Sign-in mode",
-    "delegation_user": "as the user",
-    "delegation_service": "service account",
+    "sign_in_mode": "Sign-in mode",
+    "sign_in_mode_user": "as the user",
+    "sign_in_mode_service": "service account",
     "to_service": "Switch to service account",
     "to_user": "Switch to sign-in as the user",
-    "delegation_user_why": "Each call runs with that user’s authorization. Applies to every agent with access to this server.",
-    "delegation_service_why": "All calls run with one shared authorization. Applies to every agent with access to this server.",
+    "sign_in_mode_user_why": "Each call runs with that user’s authorization. Applies to every agent with access to this server.",
+    "sign_in_mode_service_why": "All calls run with one shared authorization. Applies to every agent with access to this server.",
     "identity_missing": "This chat has no identity, so calls fail."
   },
   "nudge": {
@@ -349,7 +349,7 @@
     "evidence": "Evidence",
     "report": "Report a missed value"
   },
-  "verifier": {
+  "fact_check": {
     "label": {
       "verified": "verified · {count, plural, one {# claim} other {# claims}} confirmed",
       "partial": "partly checked",
@@ -396,9 +396,9 @@
     "prompt_masked": "Masked in your message",
     "context_masked": "Masked from earlier chats",
     "identity": "Names to the model, named by you",
-    "verifier": "Fact check",
-    "verifier_requests": "{count, plural, one {# model request} other {# model requests}}",
-    "operator_cleared": "In clear by administrator rule",
+    "fact_check": "Fact check",
+    "fact_check_requests": "{count, plural, one {# model request} other {# model requests}}",
+    "admin_cleared": "In clear by administrator rule",
     "bypassed": "Not masked, administrator decision",
     "structured": "Structured output received",
     "tool_errors": "Handled tool errors",
@@ -417,7 +417,7 @@
       "name_detector_failed": "The name detector (C1) failed during this turn. Only the pattern detectors ran for the rest of it, so person names in this turn reached the model unmasked.",
       "name_detector_off": "Person names are not detected: no name detector (C1) is configured, so only fixed formats such as e-mail addresses and IBANs were masked. Names in this text reached the model unmasked.",
       "structured": "A connected tool returned structured data. It reached the browser — the trusted side — but never the model, which saw only the interned digest. Listed here for transparency; nothing was masked because none was owed on this path.",
-      "verifier": "The fact check sent its model requests under this turn's privacy rules: your message as the model saw it, the model's own answer, and knowledge-graph excerpts with names and identifiers replaced by placeholders. This evidence was completed only after these requests.",
+      "fact_check": "The fact check sent its model requests under this turn's privacy rules: your message as the model saw it, the model's own answer, and knowledge-graph excerpts with names and identifiers replaced by placeholders. This evidence was completed only after these requests.",
       "tool_errors": "A tool failed this turn. The model never saw an exception's text — only the error class, a code and a reference an administrator can look up in the server log. Error text a tool returned was checked for personal data and masked, or withheld when it could not be checked. A connected server's sign-in prompt passes unchanged; it carries no tool data."
     }
   },

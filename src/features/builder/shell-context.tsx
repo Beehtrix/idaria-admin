@@ -33,7 +33,7 @@ export type ShellApi = {
   models: readonly BuilderModelInfo[];
   choice: PendingChoice | null;
   answerChoice: (value: string) => Promise<void>;
-  /** Answers the pending question in the operator's own words. */
+  /** Answers the pending question in the administrator's own words. */
   answerChoiceText: (answer: string) => Promise<void>;
   /** Closes the pending question without an answer. */
   dismissChoice: () => Promise<void>;
@@ -46,7 +46,7 @@ export type ShellApi = {
   missingSlots: number;
   fixBuild: () => void;
   fixSmoke: () => void;
-  /** Moves the operator to the conversation with the builder. */
+  /** Moves the administrator to the chat with the builder. */
   showChat: () => void;
   showPreview: () => void;
   mode: ViewMode;

@@ -104,8 +104,8 @@ describe("agent picker helpers", () => {
 describe("speakerAvatarUrl", () => {
   it("reaches the kernel avatar through the proxy and drops anything else", () => {
     expect(
-      speakerAvatarUrl("/api/v1/operator/agents/a1/identity/avatar?v=3"),
-    ).toBe("/bot-api/v1/operator/agents/a1/identity/avatar?v=3");
+      speakerAvatarUrl("/api/v1/admin/agents/a1/identity/avatar?v=3"),
+    ).toBe("/bot-api/v1/admin/agents/a1/identity/avatar?v=3");
     expect(speakerAvatarUrl("https://example.com/x.png")).toBeNull();
     expect(speakerAvatarUrl(undefined)).toBeNull();
   });

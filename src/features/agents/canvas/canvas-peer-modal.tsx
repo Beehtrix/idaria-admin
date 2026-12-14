@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button, Modal, Radio, RadioGroup } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import type { ConnectionRefusal } from "./canvas-model";
 import { teamRefusal, type TeamRelation } from "./canvas-team-api";
@@ -26,8 +26,8 @@ export function CanvasPeerModal({
   onAsk,
   onClose,
 }: {
-  from: OperatorAgentDto;
-  to: OperatorAgentDto;
+  from: AdminAgentDto;
+  to: AdminAgentDto;
   teams: readonly TeamRelation[];
   /** Why „may ask“ cannot be drawn between the two; `null` = it can. */
   askRefusal: ConnectionRefusal | null;

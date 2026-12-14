@@ -9,15 +9,15 @@ const CATALOG = [
 ];
 
 describe("stepAgents", () => {
-  it("drops facilitators and entries without slug", () => {
+  it("drops moderators and entries without slug", () => {
     expect(
       stepAgents(CATALOG, [
         { slug: "support" },
-        { slug: "moderator", archetype: "facilitator" },
+        { slug: "moderator", blueprint: "moderator" },
       ]).map((agent) => agent.slug),
     ).toEqual(["support"]);
   });
-  it("keeps every agent when the operator list is missing", () => {
+  it("keeps every agent when the administrator list is missing", () => {
     expect(stepAgents(CATALOG, undefined).map((agent) => agent.slug)).toEqual([
       "support",
       "moderator",

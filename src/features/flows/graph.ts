@@ -13,7 +13,7 @@ export type StepKind = "agent" | "action" | "human" | "timer";
 export type TriggerKind = "manual" | "event" | "cron" | "webhook" | "workflow";
 
 export type HumanDraft = {
-  principalKind: "user" | "role";
+  principalKind: "user" | "group";
   principalRef: string;
   channel: string;
   message: string;
@@ -109,7 +109,7 @@ export function emptyStep(kind: StepKind, n: number): StepDraft {
     actionId: "",
     input: "",
     human: {
-      principalKind: "role",
+      principalKind: "group",
       principalRef: "",
       channel: "teams",
       message: "",
@@ -176,7 +176,7 @@ function hydrateStep(
           ? ""
           : JSON.stringify(step["input"], null, 2),
       human: {
-        principalKind: principal["kind"] === "user" ? "user" : "role",
+        principalKind: principal["kind"] === "user" ? "user" : "group",
         principalRef: text(principal["ref"]),
         channel: text(human["channel"]) || "teams",
         message: text(human["message"]),

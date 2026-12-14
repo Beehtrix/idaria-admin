@@ -33,10 +33,10 @@ import { TemplatePreview } from "./template-preview";
 import type { Catalogs } from "./use-catalogs";
 
 type SlotKind =
-  "roles" | "people" | "agents" | "actions" | "events" | "channels";
+  "groups" | "people" | "agents" | "actions" | "events" | "channels";
 
 const SLOT_KINDS: readonly SlotKind[] = [
-  "roles",
+  "groups",
   "people",
   "agents",
   "actions",
@@ -53,8 +53,8 @@ export type TemplateInstantiateProps = {
   initialMapping?: ConductorTemplateSlotMapping;
   onCreated: () => void;
   onCancel: () => void;
-  /** Leaves the dialog for the groups (roles) tab. */
-  onOpenRoles: () => void;
+  /** Leaves the dialog for the groups (groups) tab. */
+  onOpenGroups: () => void;
 };
 
 export function TemplateInstantiate({
@@ -64,7 +64,7 @@ export function TemplateInstantiate({
   initialMapping,
   onCreated,
   onCancel,
-  onOpenRoles,
+  onOpenGroups,
 }: TemplateInstantiateProps) {
   const t = useTranslations("workflows");
   const locale = useLocale();
@@ -79,7 +79,7 @@ export function TemplateInstantiate({
     Record<SlotKind, Record<string, string>>
   >(() => {
     const seeded: Record<SlotKind, Record<string, string>> = {
-      roles: {},
+      groups: {},
       people: {},
       agents: {},
       actions: {},
@@ -231,10 +231,10 @@ export function TemplateInstantiate({
   };
 
   const catalogOptions = (kind: SlotKind) => {
-    if (kind === "roles") {
-      return catalogs.roles.map((role) => ({
-        value: role.key,
-        label: role.label ?? role.key,
+    if (kind === "groups") {
+      return catalogs.groups.map((group) => ({
+        value: group.key,
+        label: group.label ?? group.key,
       }));
     }
     if (kind === "agents") {
@@ -384,11 +384,11 @@ export function TemplateInstantiate({
                 <div className={grid}>
                   {slots.map((slot) => renderSlot(kind, slot))}
                 </div>
-                {kind === "roles" && catalogs.roles.length === 0 && (
+                {kind === "groups" && catalogs.groups.length === 0 && (
                   <Hint>
-                    {t("template.roles_empty")}{" "}
-                    <TextLink onClick={onOpenRoles}>
-                      {t("template.open_roles")}
+                    {t("template.groups_empty")}{" "}
+                    <TextLink onClick={onOpenGroups}>
+                      {t("template.open_groups")}
                     </TextLink>
                   </Hint>
                 )}

@@ -365,7 +365,7 @@ function Relations({
 
 /**
  * What the plan would replace on an agent that exists, old beside new. No
- * field is ticked until the operator ticks it, and only ticked fields are
+ * field is ticked until the administrator ticks it, and only ticked fields are
  * overwritten. A field that is empty today is filled without a tick
  * (`fills_empty`): it is listed without a checkbox, so nothing suggests
  * that unticking it would keep it empty.

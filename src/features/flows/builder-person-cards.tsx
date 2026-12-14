@@ -144,7 +144,7 @@ export function PersonCard({
 /**
  * The kernel's "Meinst du …?" for one name, with the close names as choices
  * or, when the directory knows nobody like it, a search. Whatever the
- * operator picks applies to every step and template slot with that name;
+ * admin picks applies to every step and template slot with that name;
  * nothing is chosen for them.
  */
 export function PersonQuestionCard({

@@ -23,7 +23,7 @@ import {
   type AgentAvailability,
   reachesAnybody,
 } from "@/lib/core/agent-availability";
-import { listOperatorChannels } from "@/lib/core/channels";
+import { listAdminChannels } from "@/lib/core/channels";
 import { useResource } from "@/lib/use-resource";
 
 import { useBroadReachConfirm } from "../shared/broad-reach";
@@ -246,12 +246,12 @@ function Editor({
 
 /**
  * The rooms the agent was given to by invitation or by a line (ADR 0389),
- * named as the channels report the conversations. A pane only when there is
+ * named as the channels report the chats. A pane only when there is
  * something to show.
  */
 function RoomAccessPane({ slug, name }: { slug: string; name: string }) {
   const t = useTranslations("agent_org");
-  const channels = useResource(() => listOperatorChannels(), []);
+  const channels = useResource(() => listAdminChannels(), []);
   const labelOf = roomLabelIndex(
     (channels.data?.channels ?? []).map((channel) => ({
       channelType: channel.channel_type,

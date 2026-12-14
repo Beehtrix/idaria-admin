@@ -193,7 +193,7 @@ export function isGrantsRevisionConflict(error: unknown): boolean {
  * What „Übernehmen“ does with this selection:
  * - `blocked`: the button is off (stale view, an invalid policy, no change);
  * - `confirm`: the save lets the plugin reach more of the directory, so the
- *   operator confirms the effect first (ADR-0420);
+ *   admin confirms the effect first (ADR-0420);
  * - `save`: it saves at once.
  */
 export type SaveGate =

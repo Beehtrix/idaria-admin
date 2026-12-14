@@ -4,7 +4,7 @@ import { failureFromEvent } from "./chat-failure";
 import { type BuilderChatItem, withAttachedUserLine } from "./use-builder-turn";
 
 describe("failureFromEvent", () => {
-  it("does not treat a stop the operator asked for as a failure", () => {
+  it("does not treat a stop the administrator asked for as a failure", () => {
     expect(failureFromEvent("builder.turn_stopped", "stopped")).toBeNull();
   });
 

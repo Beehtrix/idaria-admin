@@ -1,6 +1,6 @@
 /**
  * Typed client for the agent identity surface (#914) —
- * `/api/v1/operator/agents/:slug/identity*` in `routes/operatorAgents.ts`.
+ * `/api/v1/admin/agents/:slug/identity*` in `routes/adminAgents.ts`.
  *
  * The identity of a DEPLOYED agent: what it is called, what it says about
  * itself, how it behaves, what colour and face it wears. It
@@ -20,7 +20,10 @@
 
 import { ApiError, rscTimeoutSignal } from "./api";
 import type { QualityConfig } from "./builder-types";
-import type { PersonaAxisKey, PersonaConfig } from "./persona-types";
+import type {
+  PersonalityAxisKey,
+  PersonalityConfig,
+} from "./personality-types";
 
 function botApi(path: string): string {
   if (typeof window !== "undefined") {
@@ -102,7 +105,7 @@ export interface AgentIdentityFieldsDto {
    *  the installation language. Optional for a middleware without the column. */
   language?: string | null;
   /** The 12-axis character block — same shape the Agent Builder writes. */
-  persona: PersonaConfig | null;
+  personality: PersonalityConfig | null;
   /** Boundaries + sycophancy — same shape the Agent Builder writes. */
   quality: QualityConfig | null;
   revision: number;
@@ -126,12 +129,12 @@ export interface AgentIdentityDto {
   resolved: AgentIdentityResolvedDto;
   /**
    * The system prompt this identity currently compiles to — instructions,
-   * persona traits, boundaries and the sycophancy guard in one text. Read
+   * personality traits, boundaries and the sycophancy guard in one text. Read
    * only: it is derived, and showing it is what turns twelve sliders from a
-   * guess into something an operator can check.
+   * guess into something an administrator can check.
    */
   composed_prompt: string | null;
-  /** Model family the persona deltas were compiled against. */
+  /** Model family the personality deltas were compiled against. */
   composed_family: string | null;
   /**
    * #1890 — the identity head of the system prompt as the RUNNING agent
@@ -142,18 +145,18 @@ export interface AgentIdentityDto {
    */
   identity_prompt?: string | null;
   /**
-   * #1893 / ADR-0217 — the persona family of the model the agent runs on and
+   * #1893 / ADR-0217 — the personality family of the model the agent runs on and
    * that family's natural level per axis. A slider is a target level measured
    * against it: an unset axis sits on it and a value on it adds nothing to the
    * prompt. Absent from an older server.
    */
-  persona_baseline?: PersonaBaselineDto | null;
+  personality_baseline?: PersonalityBaselineDto | null;
 }
 
-/** #1893 — see {@link AgentIdentityDto.persona_baseline}. */
-export interface PersonaBaselineDto {
+/** #1893 — see {@link AgentIdentityDto.personality_baseline}. */
+export interface PersonalityBaselineDto {
   family: string;
-  axes: Partial<Record<PersonaAxisKey, number>>;
+  axes: Partial<Record<PersonalityAxisKey, number>>;
 }
 
 /** What a write did to the agent's published Teams package. */
@@ -172,7 +175,7 @@ const REPUBLISH_SET = new Set<string>(AGENT_IDENTITY_REPUBLISH_OUTCOMES);
 /**
  * Narrow the server's republish signal. An unrecognised value resolves to
  * `not_needed` — the branch that renders NOTHING. A UI that guessed
- * "queued" from an unknown code would tell the operator their edit is on its
+ * "queued" from an unknown code would tell the administrator their edit is on its
  * way to Teams without any evidence that it is.
  */
 export function parseRepublishOutcome(
@@ -203,7 +206,7 @@ export interface AgentIdentityInput {
   /** Absent = keep the stored language; `null` = clear it (installation
    *  language). The one field of this PUT that is not replaced wholesale. */
   language?: string | null;
-  persona: PersonaConfig | null;
+  personality: PersonalityConfig | null;
   quality: QualityConfig | null;
   /** #1889 / ADR-0216 — the `identity.revision` the form was read at (`0` =
    *  no identity saved yet); the server refuses a stale one with 409
@@ -255,7 +258,7 @@ async function callJson<T>(
 }
 
 function identityPath(slug: string, suffix = ""): string {
-  return `/v1/operator/agents/${encodeURIComponent(slug)}/identity${suffix}`;
+  return `/v1/admin/agents/${encodeURIComponent(slug)}/identity${suffix}`;
 }
 
 export async function getAgentIdentity(
@@ -329,7 +332,7 @@ export async function deleteAgentAvatar(
  * browser reaches the middleware through the `/bot-api` proxy prefix, exactly
  * as {@link botApi} does for every other call in this module. The etag rides
  * along as a query parameter because the replaced picture is already cached
- * under the same path — without it, an operator who just uploaded a new
+ * under the same path — without it, an administrator who just uploaded a new
  * avatar would keep looking at the old one.
  */
 export function avatarPreviewUrl(

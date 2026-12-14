@@ -44,7 +44,7 @@ export function refusedConfigKey(body: string): string | null {
 
 /**
  * `what` for `McpError` when the kernel refused a stdio schema, so the
- * operator reads the reason in plain words; empty for any other error.
+ * admin reads the reason in plain words; empty for any other error.
  */
 export function configErrorWhat(
   error: unknown,
@@ -103,7 +103,7 @@ export function envKeyProblem(
   return null;
 }
 
-/** A new field as the operator typed it; the label falls back to the key. */
+/** A new field as the administrator typed it; the label falls back to the key. */
 export function newEnvField(input: {
   key: string;
   label: string;

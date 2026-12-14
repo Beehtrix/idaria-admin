@@ -32,7 +32,7 @@ import {
 const PAGE_SIZE = 100;
 
 /**
- * Turns retired from promotion (ADR-0190) and the operator's way back:
+ * Turns retired from promotion (ADR-0190) and the administrator's way back:
  * allowing one again drops the mark so the next run may promote it. Ids and
  * reasons only; the turn's text is never shown.
  */

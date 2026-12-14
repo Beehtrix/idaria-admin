@@ -86,7 +86,7 @@ export interface NewerRemoteReconciliation {
  * #1071 — hydration: the server copy of a chat is NEWER than the browser's.
  *
  * The server copy only holds what the PUT schema declares (zod strips the
- * rest), so attachments, privacy receipts, routing, persona, follow-up
+ * rest), so attachments, privacy receipts, routing, personality, follow-up
  * options, … exist only in the browser's copy. A routine delivery bumps the
  * server `updatedAt`, so "newer" no longer means "ahead". Turns (the
  * non-proactive messages) are compared position by position: a remote turn
@@ -266,7 +266,7 @@ function sameFinishedTurn(remote: Message, local: Message): boolean {
 }
 
 /**
- * #1071 — a chat holding only routine deliveries has no conversation yet
+ * #1071 — a chat holding only routine deliveries has no chat yet
  * (the rule `buildOrchestrator` applies server-side): its first real turn
  * still names the chat and ships the selected agent.
  */

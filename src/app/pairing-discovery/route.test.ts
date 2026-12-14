@@ -169,7 +169,7 @@ describe("GET /pairing-discovery", () => {
   });
 
   it("does NOT take https/wss from a forwarded header the caller wrote (#1310)", async () => {
-    // `operatorOrigin` used to read `x-forwarded-proto`, so the caller chose
+    // `adminOrigin` used to read `x-forwarded-proto`, so the caller chose
     // the canvas URL and login base it was handed — the same defect as the
     // auth cookies' Secure flag, on the browser-facing descriptor. With no
     // declaration the answer is plain http, whatever the request claims.
@@ -236,7 +236,7 @@ describe("GET /pairing-discovery — providers cannot be determined", () => {
     const GET = await loadHandler({ MIDDLEWARE_URL: await closedPortUrl() });
 
     await expectAuthUnavailable(await GET(discoveryRequest()));
-    // The operator learns why pairing fails; the client only learns to retry.
+    // The administrator learns why pairing fails; the client only learns to retry.
     expect(warn).toHaveBeenCalledTimes(1);
   });
 

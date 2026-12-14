@@ -15,7 +15,7 @@ import {
  * Issue #1091 — every absolute timestamp in the admin UI rendered in the
  * SERVER's zone (UTC in the shipped container), because `i18n/request.ts`
  * resolved `Intl.DateTimeFormat().resolvedOptions().timeZone` inside the
- * request config, which runs server-side. The operator's browser zone now
+ * request config, which runs server-side. The administrator's browser zone now
  * travels in a cookie; this module is the contract for reading it back.
  *
  * The cookie is attacker-writable in the sense that anything on the client can
@@ -113,10 +113,10 @@ describe("#1091 — time-zone cookie contract", () => {
 
 /**
  * A deliberately configured container zone is not the #1091 bug. #1091 is about
- * PREFERRING the host zone over the operator's; a self-hoster who runs the image
+ * PREFERRING the host zone over the administrator's; a self-hoster who runs the image
  * with `TZ=Europe/Berlin` has stated a better guess than UTC for the requests
  * where no browser has spoken yet (first visit, blocked cookies, e2e runs).
- * Nothing in the repo sets TZ, so an explicit value is always operator intent.
+ * Nothing in the repo sets TZ, so an explicit value is always admin intent.
  */
 describe("#1091 — container TZ as the cookie-less fallback", () => {
   it("honours an explicitly configured TZ", () => {

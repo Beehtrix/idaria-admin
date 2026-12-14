@@ -77,7 +77,7 @@ describe("redactProviderInternals", () => {
     expect(out).not.toContain("sk-ant-api03-AAAABBBBCCCC");
   });
 
-  it("leaves an ordinary operator-facing sentence untouched", () => {
+  it("leaves an ordinary administrator-facing sentence untouched", () => {
     // A scrubber that eats normal prose would quietly destroy the genuine LLM
     // rationale, which is the field this runs on most of the time.
     const clean =

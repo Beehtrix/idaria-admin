@@ -18,7 +18,7 @@ export function dedupResultKey(
 ): "dedup.applied" | "dedup.kept" | "dedup.cleared" | null {
   if (!result) return null;
   if (result.reason === "applied") return "dedup.applied";
-  if (result.reason === "operator-set" && result.value !== null) {
+  if (result.reason === "admin-set" && result.value !== null) {
     return "dedup.kept";
   }
   if (result.reason === "cleared") return "dedup.cleared";
@@ -60,8 +60,8 @@ export function DedupThresholdProvenanceLine({
           value,
           provider: provenance.recommendedBy ?? "",
         })
-      : provenance.source === "operator"
-        ? t("dedup.provenance_operator", { value })
+      : provenance.source === "admin"
+        ? t("dedup.provenance_admin", { value })
         : t("dedup.provenance_default");
   return <Hint>{text}</Hint>;
 }

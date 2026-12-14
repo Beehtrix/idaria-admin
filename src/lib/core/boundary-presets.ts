@@ -15,7 +15,7 @@ export type BoundaryCategory = "data" | "scope" | "authority" | "communication";
 export interface BoundaryPreset {
   id: string;
   category: BoundaryCategory;
-  /** i18n leaf under `builder.persona.boundaries.presets.*`. */
+  /** i18n leaf under `builder.personality.boundaries.presets.*`. */
   labelKey: string;
 }
 

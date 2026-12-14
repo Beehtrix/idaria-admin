@@ -45,7 +45,7 @@ const fresh = (key: string): MorePages => ({
 
 /**
  * ADR 0417 — a run's positions and messages, page by page. The kernel never
- * serves all at once; the next page is the operator's choice.
+ * serves all at once; the next page is the administrator's choice.
  */
 export function useRunItems(
   slug: string,

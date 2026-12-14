@@ -16,11 +16,11 @@ import {
   Status,
 } from "@/components/ui";
 import {
-  archetypeOfAgent,
+  type AdminAgentDto,
+  blueprintOfAgent,
+  listAdminAgents,
   listAgentPluginCatalog,
-  listOperatorAgents,
-  type OperatorAgentDto,
-  STANDARD_ARCHETYPE,
+  STANDARD_BLUEPRINT,
   toggleAgentPlugin,
 } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
@@ -31,20 +31,20 @@ import { grantOrder } from "./grant-order";
 import { uploadTypesText } from "./turn-uploads";
 
 type Outcome = {
-  granted: OperatorAgentDto[];
-  /** The operator declined the broad-reach confirmation. */
-  refused: OperatorAgentDto[];
-  failed: { agent: OperatorAgentDto; error: unknown }[];
+  granted: AdminAgentDto[];
+  /** The administrator declined the broad-reach confirmation. */
+  refused: AdminAgentDto[];
+  failed: { agent: AdminAgentDto; error: unknown }[];
 };
 
 /**
  * Spec 2042 §5.2 / INV-8: installing a capability plugin grants it to no
- * agent; the operator picks the agents here, nothing is preselected.
- * Standard agents only: other archetypes hold no capabilities.
+ * agent; the administrator picks the agents here, nothing is preselected.
+ * Standard agents only: other blueprints hold no capabilities.
  *
  * A grant that would give an agent every connected system is refused with
  * `broad_reach_confirmation_required`; `useBroadReachConfirm` asks the
- * operator and repeats the grant with `confirmBroadReach`. A declined
+ * admin and repeats the grant with `confirmBroadReach`. A declined
  * confirmation leaves that agent ungranted.
  */
 export function GrantToAgents({
@@ -63,7 +63,7 @@ export function GrantToAgents({
   const broadReach = useBroadReachConfirm();
   const sources = useResource(
     () =>
-      Promise.all([listAgentPluginCatalog(), listOperatorAgents()]).then(
+      Promise.all([listAgentPluginCatalog(), listAdminAgents()]).then(
         ([catalog, agents]) => ({ catalog: catalog.items, agents }),
       ),
     [pluginId],
@@ -79,7 +79,7 @@ export function GrantToAgents({
   const agents = useMemo(
     () =>
       (sources.data?.agents.agents ?? []).filter(
-        (agent) => archetypeOfAgent(agent) === STANDARD_ARCHETYPE,
+        (agent) => blueprintOfAgent(agent) === STANDARD_BLUEPRINT,
       ),
     [sources.data],
   );
@@ -113,7 +113,7 @@ export function GrantToAgents({
   // Only capability plugins are offered; a channel or a model never is.
   if (!order.includes(pluginId)) return null;
 
-  const holds = (agent: OperatorAgentDto) =>
+  const holds = (agent: AdminAgentDto) =>
     agent.plugins.some((row) => row.id === pluginId && row.enabled);
 
   const toggle = (slug: string) =>
@@ -124,7 +124,7 @@ export function GrantToAgents({
       return next;
     });
 
-  const grantTo = async (agent: OperatorAgentDto, result: Outcome) => {
+  const grantTo = async (agent: AdminAgentDto, result: Outcome) => {
     for (const id of order) {
       const done = await broadReach
         .guard(agent.name, (confirmBroadReach) =>

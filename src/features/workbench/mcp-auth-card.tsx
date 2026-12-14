@@ -20,14 +20,14 @@ import {
   TextInput,
   TextLink,
 } from "@/components/ui";
-import { ServiceDelegationConfirm } from "@/features/mcp/service-delegation-confirm";
+import { ServiceSignInModeConfirm } from "@/features/mcp/service-sign-in-mode-confirm";
 import {
   authorizeMcpServer,
   disconnectMcpServer,
   getMcpAuthStatus,
   type McpAuthStatus,
   setMcpOAuthClient,
-  setMcpServerDelegation,
+  setMcpServerSignInMode,
 } from "@/lib/core/agent-builder";
 
 import type { McpAuthRequired } from "./chat-model";
@@ -88,7 +88,7 @@ function ClientForm({
   );
 }
 
-function Delegation({
+function SignInMode({
   status,
   serverName,
   busy,
@@ -103,16 +103,16 @@ function Delegation({
   onToUser: () => void;
 }) {
   const t = useTranslations("workbench");
-  const perUser = status.delegation === "per_user";
+  const perUser = status.signInMode === "per_user";
   return (
     <Stack gap={6}>
       <Row gap={8}>
         <span className="text-13 text-ink">
-          {t("mcp.delegation")}:{" "}
-          {t(perUser ? "mcp.delegation_user" : "mcp.delegation_service")}
+          {t("mcp.sign_in_mode")}:{" "}
+          {t(perUser ? "mcp.sign_in_mode_user" : "mcp.sign_in_mode_service")}
         </span>
         {perUser ? (
-          <ServiceDelegationConfirm
+          <ServiceSignInModeConfirm
             serverName={serverName}
             onConfirm={onToService}
             trigger={({ start, busy: confirming }) => (
@@ -133,7 +133,11 @@ function Delegation({
         )}
       </Row>
       <Hint>
-        {t(perUser ? "mcp.delegation_user_why" : "mcp.delegation_service_why")}
+        {t(
+          perUser
+            ? "mcp.sign_in_mode_user_why"
+            : "mcp.sign_in_mode_service_why",
+        )}
       </Hint>
       {perUser && status.identityResolved === false && (
         <Status tone="warn">{t("mcp.identity_missing")}</Status>
@@ -204,13 +208,13 @@ function ConnectBody({
   // ADR-0208 — only the dialog sends `confirm: true`; a refusal stays in it.
   // After the switch is stored, a failed status read shows below as usual.
   const toService = () =>
-    setMcpServerDelegation(serverId, "service", { confirm: true }).then(() => {
+    setMcpServerSignInMode(serverId, "service", { confirm: true }).then(() => {
       setError(undefined);
       void refresh();
     });
 
   const toUser = async () => {
-    await setMcpServerDelegation(serverId, "per_user");
+    await setMcpServerSignInMode(serverId, "per_user");
     await refresh();
   };
 
@@ -275,8 +279,8 @@ function ConnectBody({
           onSave={(id, secret) => void run(() => saveClient(id, secret))}
         />
       )}
-      {status.delegation && (
-        <Delegation
+      {status.signInMode && (
+        <SignInMode
           status={status}
           serverName={serverName}
           busy={busy}

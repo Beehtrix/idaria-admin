@@ -1,4 +1,4 @@
-import { isFacilitatorAgent, type OperatorAgentDto } from "@/lib/core/agents";
+import { type AdminAgentDto, isModeratorAgent } from "@/lib/core/agents";
 import type {
   ConsultationGrantDto,
   DisclosureLevel,
@@ -27,7 +27,7 @@ export function clampCalls(raw: string, max: number, fallback: number): number {
   return Math.min(Math.max(n, 1), max);
 }
 
-function enabledPlugins(agent: OperatorAgentDto | undefined): Set<string> {
+function enabledPlugins(agent: AdminAgentDto | undefined): Set<string> {
   return new Set(
     (agent?.plugins ?? []).filter((p) => p.enabled).map((p) => p.id),
   );
@@ -39,8 +39,8 @@ function enabledPlugins(agent: OperatorAgentDto | undefined): Set<string> {
  * shared — kept on save, they come back with the plugin.
  */
 export function offeredCapabilities(
-  self: OperatorAgentDto,
-  target: OperatorAgentDto | undefined,
+  self: AdminAgentDto,
+  target: AdminAgentDto | undefined,
   stored: readonly string[],
 ): { shared: string[]; stale: string[] } {
   const theirs = enabledPlugins(target);
@@ -51,18 +51,18 @@ export function offeredCapabilities(
   return { shared, stale };
 }
 
-/** Agents a new grant may name: enabled, not facilitators, not A, not granted. */
+/** Agents a new grant may name: enabled, not moderators, not A, not granted. */
 export function grantTargets(
-  agents: readonly OperatorAgentDto[],
+  agents: readonly AdminAgentDto[],
   selfSlug: string,
   consults: readonly ConsultationGrantDto[],
-): OperatorAgentDto[] {
+): AdminAgentDto[] {
   const granted = new Set(consults.map((grant) => grant.to));
   return agents.filter(
     (agent) =>
       agent.slug !== selfSlug &&
       agent.status === "enabled" &&
-      !isFacilitatorAgent(agent) &&
+      !isModeratorAgent(agent) &&
       !granted.has(agent.slug),
   );
 }

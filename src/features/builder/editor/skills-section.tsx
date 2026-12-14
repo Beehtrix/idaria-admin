@@ -81,7 +81,7 @@ export function SkillsSection() {
                         (skill.verdict?.severity ??
                           "not_yet_scanned") as ScanVerdictValue
                       }
-                      acknowledged={Boolean(skill.verdict?.ackedAt)}
+                      acknowledged={Boolean(skill.verdict?.acknowledgedAt)}
                     />
                   </Td>
                 </Tr>

@@ -88,7 +88,7 @@ const SIMPLE_REASONS = new Set([
   "changed_since_decision",
   "confirmed_conflict",
   "auto_revoked",
-  "operator_override",
+  "admin_override",
 ]);
 
 /** Reasons that explain the classifier's rating; the declaration has its

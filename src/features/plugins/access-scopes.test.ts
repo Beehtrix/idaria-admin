@@ -53,7 +53,7 @@ function scoped(extra: Record<string, unknown> = {}) {
     declared: { access_scopes: [ABSENCES, PAYROLL] },
     granted: {
       access_scopes: [
-        { scope: "hr.absences", principals: ["user:b@x.de", "role:hr"] },
+        { scope: "hr.absences", principals: ["user:b@x.de", "group:hr"] },
         { scope: "hr.payroll", principals: [] },
       ],
     },
@@ -72,7 +72,7 @@ describe("accessScopesOf", () => {
     const consent = accessScopesOf(scoped());
     expect(consent?.declared[1]?.label).toEqual({ en: "Payroll" });
     expect(consent?.granted).toEqual([
-      { scope: "hr.absences", principals: ["role:hr", "user:b@x.de"] },
+      { scope: "hr.absences", principals: ["group:hr", "user:b@x.de"] },
       { scope: "hr.payroll", principals: [] },
     ]);
     expect(showsAccessScopes(consent)).toBe(true);
@@ -83,11 +83,11 @@ describe("accessScopesOf", () => {
       view({
         declared: { access_scopes: [] },
         granted: { access_scopes: [] },
-        orphaned_access_scopes: [{ scope: "old", principals: ["role:x"] }],
+        orphaned_access_scopes: [{ scope: "old", principals: ["group:x"] }],
       }),
     );
     expect(consent?.orphaned).toEqual([
-      { scope: "old", principals: ["role:x"] },
+      { scope: "old", principals: ["group:x"] },
     ]);
     expect(showsAccessScopes(consent)).toBe(true);
   });
@@ -96,7 +96,7 @@ describe("accessScopesOf", () => {
     const consent = accessScopesOf(
       scoped({
         access_scopes_unreadable: true,
-        orphaned_access_scopes: [{ scope: "old", principals: ["role:x"] }],
+        orphaned_access_scopes: [{ scope: "old", principals: ["group:x"] }],
       }),
     );
     expect(consent?.unreadable).toBe(true);
@@ -119,10 +119,10 @@ describe("accessScopesOf", () => {
       accessScopesRequest(
         view(),
         consent!,
-        withPrincipal(draft, "constructor", "role:a"),
+        withPrincipal(draft, "constructor", "group:a"),
       ),
     ).toEqual({
-      access_scopes: { constructor: ["role:a"] },
+      access_scopes: { constructor: ["group:a"] },
       expected_revision: "r1",
     });
   });
@@ -131,7 +131,7 @@ describe("accessScopesOf", () => {
 describe("an instance that cannot hold bindings", () => {
   const grants = scoped({
     access_scopes_unavailable: true,
-    orphaned_access_scopes: [{ scope: "old", principals: ["role:x"] }],
+    orphaned_access_scopes: [{ scope: "old", principals: ["group:x"] }],
   });
   const consent = accessScopesOf(grants)!;
 
@@ -147,7 +147,7 @@ describe("an instance that cannot hold bindings", () => {
       accessSaveGate(
         grants,
         consent,
-        withPrincipal(draftOf(consent), "hr.payroll", "role:a"),
+        withPrincipal(draftOf(consent), "hr.payroll", "group:a"),
       ),
     ).toEqual({ kind: "blocked", reason: "bindings_unavailable" });
   });
@@ -167,10 +167,10 @@ describe("the draft and the save", () => {
       kind: "blocked",
       reason: "unchanged",
     });
-    expect(withPrincipal(draft, "hr.absences", "role:hr")).toBe(draft);
-    const added = withPrincipal(draft, "hr.payroll", "role:finance");
+    expect(withPrincipal(draft, "hr.absences", "group:hr")).toBe(draft);
+    const added = withPrincipal(draft, "hr.payroll", "group:finance");
     expect(accessSaveGate(grants, consent, added)).toEqual({ kind: "save" });
-    const back = withoutPrincipal(added, "hr.payroll", "role:finance");
+    const back = withoutPrincipal(added, "hr.payroll", "group:finance");
     expect(accessSaveGate(grants, consent, back).kind).toBe("blocked");
   });
 
@@ -178,7 +178,7 @@ describe("the draft and the save", () => {
     const draft = withoutPrincipal(
       withPrincipal(draftOf(consent), "hr.payroll", "user:a@x.de"),
       "hr.absences",
-      "role:hr",
+      "group:hr",
     );
     expect(accessScopesRequest(grants, consent, draft)).toEqual({
       access_scopes: {
@@ -191,7 +191,7 @@ describe("the draft and the save", () => {
 
   it("saves to drop orphaned bindings, which the body leaves out", () => {
     const withOrphan = scoped({
-      orphaned_access_scopes: [{ scope: "old", principals: ["role:x"] }],
+      orphaned_access_scopes: [{ scope: "old", principals: ["group:x"] }],
     });
     const orphaned = accessScopesOf(withOrphan)!;
     const draft = draftOf(orphaned);
@@ -212,7 +212,7 @@ describe("the draft and the save", () => {
       accessSaveGate(
         unreadable,
         blind,
-        withPrincipal(draftOf(blind), "hr.payroll", "role:a"),
+        withPrincipal(draftOf(blind), "hr.payroll", "group:a"),
       ),
     ).toEqual({ kind: "blocked", reason: "bindings_unreadable" });
     const stale = scoped({ revision: null });
@@ -220,7 +220,7 @@ describe("the draft and the save", () => {
       accessSaveGate(
         stale,
         consent,
-        withPrincipal(draftOf(consent), "hr.payroll", "role:a"),
+        withPrincipal(draftOf(consent), "hr.payroll", "group:a"),
       ),
     ).toEqual({ kind: "blocked", reason: "revision_unreadable" });
   });
@@ -248,7 +248,7 @@ describe("people and groups", () => {
   it("takes a typed e-mail or user reference, nothing else", () => {
     expect(typedPersonPrincipal(" A@B.de ")).toBe("user:a@b.de");
     expect(typedPersonPrincipal("user:Teams:29:abc")).toBe("user:teams:29:abc");
-    expect(typedPersonPrincipal("role:hr")).toBeNull();
+    expect(typedPersonPrincipal("group:hr")).toBeNull();
     expect(typedPersonPrincipal("user:")).toBeNull();
     expect(typedPersonPrincipal("user:a b")).toBeNull();
     expect(typedPersonPrincipal("mara")).toBeNull();
@@ -259,7 +259,7 @@ describe("people and groups", () => {
       kind: "person",
       ref: "a@b.de",
     });
-    expect(principalRef("role:hr")).toEqual({ kind: "group", key: "hr" });
+    expect(principalRef("group:hr")).toEqual({ kind: "group", key: "hr" });
     expect(principalRef("x")).toEqual({ kind: "other", raw: "x" });
   });
 });

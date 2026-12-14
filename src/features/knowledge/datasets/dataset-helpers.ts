@@ -87,7 +87,7 @@ function detectDelimiter(line: string): string {
 
 /**
  * Reads the head of a CSV in the browser. Nothing leaves the machine before
- * the operator confirms the import; the server parses the file again.
+ * the administrator confirms the import; the server parses the file again.
  */
 export async function readLocalPreview(
   file: File,

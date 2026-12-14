@@ -27,7 +27,7 @@ import {
   TEAMS_TARGET_EXAMPLES,
 } from "./teams-install-target";
 
-// The id an operator actually picked out of the chat list, and could not use.
+// The id an administrator actually picked out of the chat list, and could not use.
 const LEGACY = "19:abc8af8ec7fc471785d3b83c4d84b667@thread.skype";
 
 describe("the legacy @thread.skype group chat", () => {

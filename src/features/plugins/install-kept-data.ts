@@ -2,7 +2,7 @@
  * #2650 (ADR 0441 in the core) — an earlier installation of a plugin id left
  * memory trees, rows in its kernel tables and/or object-store files. The
  * kernel refuses the new install job with 409 `install.kept_data` until the
- * operator adopts that data (`adopt_kept_data: true`) or deletes it first.
+ * admin adopts that data (`adopt_kept_data: true`) or deletes it first.
  *
  * The summary is informational only: a shape this build does not know still
  * leaves the refusal confirmable, with a generic text.

@@ -54,7 +54,7 @@ export function TurnIncomplete({
   );
 }
 
-export function VerifierBlocked({
+export function FactCheckBlocked({
   hasAnswerText,
   cause,
   contradictionCount,

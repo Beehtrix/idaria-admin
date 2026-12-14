@@ -5,7 +5,9 @@ import type {
   AgentConsultation,
   ChatSession,
   DiagramAttachment,
+  FactCheckSummary,
   FollowUpOption,
+  HelperEvent,
   KgWalkEdge,
   KgWalkNode,
   KgWalkPayload,
@@ -16,15 +18,13 @@ import type {
   NudgeEvent,
   OutgoingFileAttachment,
   PalaiaExcerpt,
+  PendingClarifyingQuestion,
   PendingMcpInput,
-  PendingUserChoice,
   PlanSnapshot,
   PrivacyReceipt,
   RecalledContextSnapshot,
-  SubAgentEvent,
   ToolEvent,
   UseChatSessionsResult,
-  VerifierSummary,
 } from "./chat-sessions";
 import { parseTurnIncomplete } from "./turn-incomplete";
 
@@ -141,15 +141,15 @@ export type ChatStreamEvent =
       iterations: number;
       /** Model this turn ran on (per-turn router → Sonnet/Opus, or default). */
       model?: string;
-      /** The decision model's verdict (fast path, before any model call) —
-       *  see `Message.fastPathDecision`. Untrusted shape. */
-      fastPathDecision?: unknown;
+      /** The decision model's verdict (fast lane, before any model call) —
+       *  see `Message.fastLaneDecision`. Untrusted shape. */
+      fastLaneDecision?: unknown;
       turnId?: string;
       palaiaExcerpt?: PalaiaExcerpt;
       autoPromotedMkId?: string;
       attachments?: DiagramAttachment[];
       fileAttachments?: OutgoingFileAttachment[];
-      pendingUserChoice?: PendingUserChoice;
+      pendingClarifyingQuestion?: PendingClarifyingQuestion;
       /** #544 W2-1 — see `Message.pendingMcpInput`. Sibling of the above. */
       pendingMcpInput?: PendingMcpInput;
       followUpOptions?: FollowUpOption[];
@@ -190,25 +190,25 @@ export type ChatStreamEvent =
       correlationId?: string;
       /**
        * Where `answer` comes from (`AnswerSource` in `@idaria/channel-sdk`).
-       * `'verifier-blocked'`: the answer verifier withheld the answer in
+       * `'fact-check-blocked'`: the answer factCheck withheld the answer in
        * `enforce` mode and `answer` is the server's notice saying so; the
        * model's text never reached the stream.
        */
-      answerSource?: "model" | "privacy-render" | "verifier-blocked";
+      answerSource?: "model" | "privacy-render" | "fact-check-blocked";
       /** `answer` is not a result (a rendered failure, or the withheld-answer
        *  notice). */
       answerIsError?: boolean;
-      /** The verifier's verdict, on `done` itself in `enforce` mode (the
-       *  trailing `verifier` event carries the same summary). */
-      verifier?: VerifierSummary;
+      /** The fact check's verdict, on `done` itself in `enforce` mode (the
+       *  trailing `factCheck` event carries the same summary). */
+      factCheck?: FactCheckSummary;
     }
   /** #133 (E9) — opaque turn annotation the orchestrator forwarded from a
    *  turn-hook. `channel: 'plan'` carries a live PlanSnapshot. */
   | { type: "turn_annotation"; channel: string; payload: unknown }
-  /** Answer-verifier summary, emitted once AFTER `done` when the verifier is
-   *  enabled (in `enforce` mode `done.verifier` already carried it).
+  /** Fact check summary, emitted once AFTER `done` when the fact check is
+   *  enabled (in `enforce` mode `done.factCheck` already carried it).
    *  `skipped` / `unavailable` mean nothing was checked. */
-  | { type: "verifier"; summary: VerifierSummary }
+  | { type: "fact-check"; summary: FactCheckSummary }
   /** Mid-turn steering — a user message injected via `/chat/steer` was folded
    *  into the running turn at iteration `iteration`. */
   | { type: "steer_applied"; iteration: number; message: string }
@@ -426,7 +426,7 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
     case "sub_tool_result": {
       const tools = (m.tools ?? []).map((t) => {
         if (t.id !== event.parentId) return t;
-        const sub: SubAgentEvent = toSubAgentEvent(event);
+        const sub: HelperEvent = toHelperEvent(event);
         return { ...t, subEvents: [...(t.subEvents ?? []), sub] };
       });
       return { ...m, tools };
@@ -461,8 +461,8 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
           iterations: event.iterations,
         },
         ...(event.model ? { model: event.model } : {}),
-        ...(event.fastPathDecision
-          ? { fastPathDecision: event.fastPathDecision }
+        ...(event.fastLaneDecision
+          ? { fastLaneDecision: event.fastLaneDecision }
           : {}),
         ...(event.turnId ? { turnId: event.turnId } : {}),
         ...(event.palaiaExcerpt ? { palaiaExcerpt: event.palaiaExcerpt } : {}),
@@ -475,8 +475,8 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
         ...(event.fileAttachments && event.fileAttachments.length > 0
           ? { fileAttachments: event.fileAttachments }
           : {}),
-        ...(event.pendingUserChoice
-          ? { pendingUserChoice: event.pendingUserChoice }
+        ...(event.pendingClarifyingQuestion
+          ? { pendingClarifyingQuestion: event.pendingClarifyingQuestion }
           : {}),
         ...(event.pendingMcpInput
           ? { pendingMcpInput: event.pendingMcpInput }
@@ -511,13 +511,13 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
               },
             }
           : {}),
-        // Enforce-mode verifier: the verdict rides `done`, and a withheld
-        // answer is marked so the bubble says so (`VerifierBlockedNotice`)
+        // Enforce-mode fact check: the verdict rides `done`, and a withheld
+        // answer is marked so the bubble says so (`FactCheckBlockedNotice`)
         // instead of presenting the notice as an ordinary reply. Not an
-        // `error`: the turn ran; the verifier declined to deliver its answer.
-        ...(event.verifier ? { verifier: event.verifier } : {}),
-        ...(event.answerSource === "verifier-blocked"
-          ? { verifierBlocked: true as const }
+        // `error`: the turn ran; the fact check declined to deliver its answer.
+        ...(event.factCheck ? { factCheck: event.factCheck } : {}),
+        ...(event.answerSource === "fact-check-blocked"
+          ? { factCheckBlocked: true as const }
           : {}),
         // Privacy Shield v4 rendered the answer from the source system's data
         // — marked as such (`SystemDataBadge`). A rendered failure is not.
@@ -547,10 +547,10 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
       const steers = [...(m.steers ?? []), event.message];
       return { ...m, steers };
     }
-    case "verifier":
-      // Metadata about the answer, never content. `<VerifierBadge>` decides
+    case "fact-check":
+      // Metadata about the answer, never content. `<FactCheckBadge>` decides
       // what (if anything) it may claim — green only with evidence.
-      return { ...m, verifier: event.summary };
+      return { ...m, factCheck: event.summary };
     case "iteration_start":
     default:
       return m;
@@ -651,12 +651,12 @@ function mergeKgInsert(
   return { rootIds, nodes, edges };
 }
 
-function toSubAgentEvent(
+function toHelperEvent(
   event: Extract<
     ChatStreamEvent,
     { type: "sub_iteration" | "sub_tool_use" | "sub_tool_result" }
   >,
-): SubAgentEvent {
+): HelperEvent {
   switch (event.type) {
     case "sub_iteration":
       return {

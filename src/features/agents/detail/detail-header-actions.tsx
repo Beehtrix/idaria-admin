@@ -16,11 +16,11 @@ import {
   TextInput,
 } from "@/components/ui";
 import {
-  deleteOperatorAgent,
+  type AdminAgentDto,
+  deleteAdminAgent,
   drainAgentSessions,
   killAgentSessions,
-  type OperatorAgentDto,
-  patchOperatorAgent,
+  patchAdminAgent,
 } from "@/lib/core/agents";
 
 export function RenameModal({
@@ -28,7 +28,7 @@ export function RenameModal({
   onClose,
   onSaved,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   onClose: () => void;
   onSaved: () => Promise<void>;
 }) {
@@ -41,7 +41,7 @@ export function RenameModal({
   async function save() {
     setBusy(true);
     setError(undefined);
-    await patchOperatorAgent(agent.slug, {
+    await patchAdminAgent(agent.slug, {
       name: name.trim(),
       description: description.trim() || null,
     })
@@ -104,7 +104,7 @@ export function HeaderActions({
   onRename,
   onExport,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   reload: () => Promise<void>;
   onError: (cause: unknown) => void;
   onRename: () => void;
@@ -150,7 +150,7 @@ export function HeaderActions({
             typeValue={agent.slug}
             typeLabel={t("delete.type_label", { slug: agent.slug })}
             onConfirm={() =>
-              deleteOperatorAgent(agent.slug).then(() =>
+              deleteAdminAgent(agent.slug).then(() =>
                 router.push("/agents/all"),
               )
             }
@@ -165,7 +165,7 @@ export function HeaderActions({
                     disabled: busy,
                     onSelect: () =>
                       void run(() =>
-                        patchOperatorAgent(agent.slug, {
+                        patchAdminAgent(agent.slug, {
                           status: enabled ? "disabled" : "enabled",
                         }),
                       ),

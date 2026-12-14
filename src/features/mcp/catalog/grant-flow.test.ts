@@ -53,7 +53,7 @@ vi.mock("@/lib/core/api", async (importOriginal) => ({
 
 const ENTRY = {
   catalogId: "pleo",
-  source: "catalog",
+  origin: "catalog",
   recommendedAccess: "plugin_only",
   plugin: "@idaria/integration-pleo",
   tools: { read: ["list_people"], write: [] },
@@ -133,7 +133,7 @@ describe("grantPlugin", () => {
 
   it("never reserves a server without a catalog entry", async () => {
     vi.mocked(setPluginMcpTools).mockResolvedValue({ state: "active" });
-    const manual = { ...ENTRY, source: "manual" } as CatalogEntry;
+    const manual = { ...ENTRY, origin: "manual" } as CatalogEntry;
     await grantPlugin(manual, SERVER, GRANTS);
     expect(setMcpServerPluginOnly).not.toHaveBeenCalled();
     expect(setPluginMcpTools).toHaveBeenCalledOnce();
@@ -167,7 +167,7 @@ describe("entry without a plugin", () => {
     );
     expect(
       doneHintKey(
-        { ...noPlugin, source: "manual" } as CatalogEntry,
+        { ...noPlugin, origin: "manual" } as CatalogEntry,
         SERVER,
         [],
       ),
@@ -272,7 +272,7 @@ describe("refused reservation after granted tools", () => {
     ).toBe(true);
   });
 
-  it("lets the operator go on without the reservation", () => {
+  it("lets the administrator go on without the reservation", () => {
     expect(onlyReservationFailed([tools, refused, setting])).toBe(true);
     expect(grantSucceeded([tools, refused, setting])).toBe(false);
     expect(

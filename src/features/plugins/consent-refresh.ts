@@ -9,7 +9,7 @@ import type { PluginGrantsView } from "@/lib/core/api";
  * - `keep`: local edits made on a half that did not change since; take the
  *   new revision and keep them;
  * - `conflict`: its own half changed as well (another tab, another
- *   operator); the edits were made on a state that is gone, so the new state
+ *   admin); the edits were made on a state that is gone, so the new state
  *   is shown with the conflict notice, exactly as a refused save would.
  *
  * Taking the new revision with edits on a changed half would let a save

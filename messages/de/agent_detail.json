@@ -45,9 +45,9 @@
     "everyone": "Alle",
     "everyone_hint": "Jede Person kann diesen Agenten erreichen.",
     "principals_label": "Bestimmte Personen und Gruppen",
-    "principals_hint": "Zusätzlich zu „Alle“ oder stattdessen: user:'<ID>' für eine Person, role:'<Schlüssel>' für eine Gruppe.",
-    "principal_placeholder": "user:… oder role:…",
-    "principal_invalid": "Gib „user:“ mit einer Personen-ID oder „role:“ mit einem Gruppen-Schlüssel ein.",
+    "principals_hint": "Zusätzlich zu „Alle“ oder stattdessen: user:'<ID>' für eine Person, group:'<Schlüssel>' für eine Gruppe.",
+    "principal_placeholder": "user:… oder group:…",
+    "principal_invalid": "Gib „user:“ mit einer Personen-ID oder „group:“ mit einem Gruppen-Schlüssel ein.",
     "add_principal": "Hinzufügen",
     "remove_principal": "{principal} entfernen",
     "restrict_channels": "Nur in bestimmten Kanälen",
@@ -166,7 +166,7 @@
     "per_day": "Aufrufe pro Tag (höchstens {max, number})",
     "save": "Freigabe speichern",
     "error": {
-      "archetype_omits": "Moderatoren befragen niemanden und werden nicht befragt.",
+      "blueprint_omits": "Moderatoren befragen niemanden und werden nicht befragt.",
       "self_grant": "Ein Agent kann sich nicht selbst befragen.",
       "invalid_disclosure": "Der Server hat die Offenlegungsstufen abgelehnt.",
       "invalid_body": "Der Server hat die Anfrage abgelehnt.",
@@ -174,7 +174,7 @@
       "unknown": "Das hat nicht geklappt: {detail}"
     }
   },
-  "channel_identity": {
+  "bot": {
     "title": "Eigene Bots",
     "intro": "Gib diesem Agenten in einem Kanal einen eigenen Bot. Wer diesem Bot schreibt, spricht mit diesem Agenten, und der Agent schreibt unter eigenem Namen darüber. Ohne eigenen Bot erreicht man ihn über den gemeinsamen Bot des Kanals mit /agent.",
     "no_channels": "Kein aktives Kanal-Plugin kann einen Bot pro Agent betreiben.",
@@ -200,18 +200,18 @@
     "remove_body": "Das Kanal-Plugin hält den Bot an und vergisst seine Secrets. Danach erreicht man den Agenten wieder über den gemeinsamen Bot.",
     "not_released": "Der Bot gehört nicht mehr zu diesem Agenten. Das {channel}-Plugin war nicht aktiv und hat den Token womöglich noch: Widerrufe ihn auf der Plattform.",
     "error": {
-      "agent_identities_unavailable": "Die Agenten-Registry läuft nicht.",
+      "agent_bots_unavailable": "Die Agenten-Registry läuft nicht.",
       "not_found": "Diesen Agenten gibt es nicht mehr.",
       "invalid_channel_type": "Dieser Kanal kann keine Agenten-Bots haben.",
       "channel_not_available": "Das Kanal-Plugin ist nicht aktiv.",
       "invalid_input": "Ein Pflichtfeld fehlt oder ist ungültig.",
-      "agent_has_identity": "Der Agent hat in diesem Kanal schon einen Bot. Entferne ihn zuerst.",
+      "agent_has_bot": "Der Agent hat in diesem Kanal schon einen Bot. Entferne ihn zuerst.",
       "invalid_credentials": "Die Plattform hat diese Secrets abgelehnt.",
       "already_in_use": "Das ist der gemeinsame Bot des Kanals. Gib dem Agenten einen eigenen Bot.",
       "bot_taken": "Dieser Bot gehört einem anderen Agenten.",
       "unreachable": "Das Kanal-Plugin oder die Plattform war nicht erreichbar. Versuch es noch einmal.",
       "invalid_key": "Das Kanal-Plugin hat einen unbrauchbaren Bot geliefert.",
-      "identity_not_found": "Der Agent hat in diesem Kanal keinen Bot.",
+      "bot_not_found": "Der Agent hat in diesem Kanal keinen Bot.",
       "unknown": "Das hat nicht geklappt: {detail}"
     }
   },
@@ -265,7 +265,7 @@
     "confirm_body": "Der heuristische Scan zeigt Signale ({codes}). Als Arbeitsmodus prägt der Skill, wie der Agent mit seinem vollen Tool-Zugriff arbeitet.",
     "confirm_acknowledge": "Ich habe den Skill geprüft",
     "confirm_attach": "Trotzdem anhängen",
-    "facilitator": {
+    "moderator": {
       "title": "Arbeitsmodi",
       "hint": "Skills, die dieser Moderator als Moderationsmethoden nutzen kann, zum Beispiel eine Retrospektive oder eine Konsent-Runde. Pro Nachricht wird höchstens einer gewählt; er ändert, wie moderiert wird, nie, wer spricht, und der Neutralitätsvertrag gilt vorrangig.",
       "empty": "Noch kein Arbeitsmodus.",
@@ -307,7 +307,7 @@
       "helper_name_collision": "Dieser Name ist schon vergeben: Ein anderer Helfer oder ein Tool dieses Agenten nutzt denselben Tool-Namen.",
       "helper_grant_not_held_by_agent": "Der Agent hat dieses Tool selbst nicht. Weise es zuerst dem Agenten zu.",
       "helper_model_not_allowed": "Die Modell-Policy des Agenten erlaubt dieses Modell für einen Helfer nicht. Wähle das Modell des Agenten oder ein günstigeres.",
-      "subagent_not_found": "Diesen Helfer gibt es nicht mehr, lad die Seite neu.",
+      "helper_not_found": "Diesen Helfer gibt es nicht mehr, lad die Seite neu.",
       "unknown": "Das hat nicht geklappt: {detail}"
     }
   },
@@ -373,7 +373,7 @@
       }
     }
   },
-  "facilitator": {
+  "moderator": {
     "kind": "Moderator",
     "omitted_note": "Keine Plugins, Tools, MCP-Server, kein Gedächtnis, keine internen Helfer, Zeitpläne oder Chats mit anderen Agenten und nie der Standard-Ansprechpartner: Zugriff auf Unternehmensdaten oder auf die Interessen einer Person würde einen Moderator parteiisch machen. Arbeitsmodi sind nur als Moderationsmethoden erlaubt; keiner ändert, wer spricht.",
     "plugin_not_running": "Das Plugin {plugin}, das Agenten dieser Art betreibt, ist installiert, aber nicht gestartet. Öffne es, sieh nach dem Grund und behebe ihn zuerst.",
@@ -386,17 +386,17 @@
       "memory": "Ein Moderator hat kein allgemeines Gedächtnis. Er kennt nur das Protokoll der jeweiligen Moderation.",
       "default_agent": "Ein Moderator kann nicht der Standard-Ansprechpartner sein. Er antwortet nie für oder als jemand.",
       "channel_binding": "Ein Moderator lässt sich an keinen Kanal binden. Er nimmt unter eigener Identität an einem Chat teil.",
-      "persona_skill": "Ein Moderator bekommt nur Arbeitsmodi, die eine Moderationsmethode hinzufügen. Keiner ändert, wer spricht.",
-      "fast_path": "Ein Moderator nutzt die Schnellspur nicht.",
+      "working_mode": "Ein Moderator bekommt nur Arbeitsmodi, die eine Moderationsmethode hinzufügen. Keiner ändert, wer spricht.",
+      "fast_lane": "Ein Moderator nutzt die Schnellspur nicht.",
       "agent_to_agent": "Ein Moderator spricht nicht mit anderen Agenten und wird von ihnen nicht angesprochen.",
       "consultation": "Ein Moderator befragt keine anderen Agenten und wird von ihnen nicht befragt.",
-      "sub_agent": "Ein Moderator hat keine internen Helfer und lässt sich an keinen anderen Agenten anhängen.",
+      "helper": "Ein Moderator hat keine internen Helfer und lässt sich an keinen anderen Agenten anhängen.",
       "assistance": "Ein Moderator ist kein Assistent. Er moderiert ausschließlich.",
       "unknown": "Das steht für einen Moderator nicht zur Verfügung."
     },
     "issue": {
-      "persona_axis_above_bound": "{axis}: für einen Moderator höchstens {bound}.",
-      "persona_axis_below_bound": "{axis}: für einen Moderator mindestens {bound}.",
+      "personality_axis_above_bound": "{axis}: für einen Moderator höchstens {bound}.",
+      "personality_axis_below_bound": "{axis}: für einen Moderator mindestens {bound}.",
       "sycophancy_guard_off": "Die Schmeichel-Bremse lässt sich für einen Moderator nicht abschalten.",
       "partiality": "Verlangt vom Moderator, jemanden zu bevorzugen oder zu benachteiligen.",
       "takes_sides": "Verlangt vom Moderator, Partei zu ergreifen.",
@@ -432,14 +432,14 @@
       "not_ready": "nicht bereit",
       "teams_provisioning": "Die Teams-Identität wird noch eingerichtet.",
       "teams_failed": "Das Einrichten der Teams-Identität ist fehlgeschlagen.",
-      "no_identity": "Noch keine eigene Identität auf einem Kanal (eine Teams-Identität oder ein eigener Bot auf Slack, Discord oder Telegram).",
+      "no_bot": "Noch keine eigene Identität auf einem Kanal (eine Teams-Identität oder ein eigener Bot auf Slack, Discord oder Telegram).",
       "open_channels": "Kanäle öffnen",
-      "identity_on": "Eigene Identität auf {channels}.",
+      "bot_on": "Eigene Identität auf {channels}.",
       "engine_not_ready": "Auf dieser Instanz gibt es keine nutzbare Moderations-Engine. In einer Gruppe angesprochen, sagt dieser Moderator nur, dass Moderationen noch nicht eingerichtet sind.",
       "engine_missing": "Die Moderations-Engine ist diesem Moderator nicht angehängt, obwohl das normalerweise automatisch geschieht.",
       "engine_disabled": "Die Moderations-Engine ist für diesen Moderator abgeschaltet.",
       "fix": "Beheben",
-      "no_identity_without_teams": "Noch keine eigene Identität auf einem Kanal (ein eigener Bot auf Slack, Discord oder Telegram)."
+      "no_bot_without_teams": "Noch keine eigene Identität auf einem Kanal (ein eigener Bot auf Slack, Discord oder Telegram)."
     },
     "engine": {
       "title": "Moderations-Engine",

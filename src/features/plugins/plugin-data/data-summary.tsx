@@ -20,10 +20,10 @@ function useSummaryParts(summary: DataSummary): ReactNode[] {
     );
     parts.push(t("summary.tables", { count: summary.tables, rows }));
   }
-  if (summary.archetypeSchema !== null) {
+  if (summary.blueprintSchema !== null) {
     parts.push(
-      t.rich("summary.archetype", {
-        schema: summary.archetypeSchema,
+      t.rich("summary.blueprint", {
+        schema: summary.blueprintSchema,
         code: (chunks) => <Code color="text">{chunks}</Code>,
       }),
     );
@@ -38,7 +38,7 @@ function useSummaryParts(summary: DataSummary): ReactNode[] {
   return parts;
 }
 
-/** What a plugin keeps: tables (rows), archetype schema, idaria tables,
+/** What a plugin keeps: tables (rows), blueprint schema, idaria tables,
  *  attachments, memory. Renders nothing for an empty summary. */
 export function DataSummaryList({ summary }: { summary: DataSummary }) {
   const parts = useSummaryParts(summary);

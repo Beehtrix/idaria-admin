@@ -20,7 +20,7 @@ import { readPhases, readStepDisplay } from "./run-model";
 const TOKEN = {
   agents: "agent",
   actions: "action",
-  roles: "role",
+  groups: "group",
 } as const;
 
 function slotLabel(
@@ -76,7 +76,7 @@ export function TemplatePreview({
           ...step.data.human,
           principalRef: slotLabel(
             template,
-            "roles",
+            "groups",
             step.data.human.principalRef,
             locale,
           ),

@@ -18,7 +18,7 @@ import {
 export const MAX_WORKFORCE_PROMPT_CHARS = 8000;
 
 /**
- * Where a workforce plan starts: the operator says what should exist. The
+ * Where a workforce plan starts: the administrator says what should exist. The
  * plan itself is shown on the canvas, in the org chart, not in this dialog.
  * Cancelling while the model writes stops the plan (`onClose`).
  */

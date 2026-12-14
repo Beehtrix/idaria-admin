@@ -22,7 +22,7 @@ import {
   writePluginServerSetting,
 } from "./plugin-setting";
 
-/** A setting that names another server waits for the operator's answer. */
+/** A setting that names another server waits for the administrator's answer. */
 export type SettingQuestion = {
   writes: GrantWrite[];
   plan: SettingPlan;
@@ -108,7 +108,7 @@ export function useGrantFlow({
     }
     // A saved grant on a plugin that did not restart still gets its setting,
     // and so does one whose reservation was refused.
-    if (toolsWriteFailed(done) || !entry.plugin || entry.source === "manual") {
+    if (toolsWriteFailed(done) || !entry.plugin || entry.origin === "manual") {
       finish(done);
       return;
     }
@@ -137,7 +137,7 @@ export function useGrantFlow({
     busy,
     error,
     run,
-    /** The operator's answer to replacing another server in the setting. */
+    /** The administrator's answer to replacing another server in the setting. */
     answer: (replace: boolean) =>
       question
         ? writeSetting(question.writes, question.plan, replace)

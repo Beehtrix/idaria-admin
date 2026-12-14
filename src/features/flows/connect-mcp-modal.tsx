@@ -23,7 +23,7 @@ import {
   getMcpAuthStatus,
   listMcpServers,
   type McpServerNode,
-  setMcpServerDelegation,
+  setMcpServerSignInMode,
   setMcpServerStatus,
 } from "@/lib/core/agent-builder";
 import { ApiError } from "@/lib/core/api";
@@ -69,9 +69,9 @@ function ToolStep({
   const tGlobal = useTranslations("global");
   const tMcp = useTranslations("mcp");
   const [attempt, setAttempt] = useState(0);
-  const [delegation, setDelegation] = useState<string | undefined>();
-  const [delegationBusy, setDelegationBusy] = useState(false);
-  const [delegationError, setDelegationError] = useState<unknown>();
+  const [signInMode, setSignInMode] = useState<string | undefined>();
+  const [signInModeBusy, setSignInModeBusy] = useState(false);
+  const [signInModeError, setSignInModeError] = useState<unknown>();
   const found = useResource(() => connectAndDiscover(server), [attempt]);
   const notice = found.error ? discoverNotice(found.error, server.id) : null;
   // Core #2530 — the server config could not be read; nothing was started.
@@ -86,24 +86,24 @@ function ToolStep({
     [notice?.kind, server.id],
   );
   const discovered = found.data;
-  const serviceReady = (delegation ?? discovered?.delegation) === "service";
+  const serviceReady = (signInMode ?? discovered?.signInMode) === "service";
   const tools = sortByWanted(
     discovered?.discoveredTools ?? [],
     wantedTool(missingRef),
   );
 
   // A workflow run has no acting user, so its MCP steps only run on a server
-  // under service delegation; the switch is global, so it is an explicit click.
-  const switchToServiceDelegation = async () => {
-    setDelegationBusy(true);
-    setDelegationError(undefined);
-    await setMcpServerDelegation(server.id, "service", { confirm: true })
+  // under service sign-in mode; the switch is global, so it is an explicit click.
+  const switchToServiceSignInMode = async () => {
+    setSignInModeBusy(true);
+    setSignInModeError(undefined);
+    await setMcpServerSignInMode(server.id, "service", { confirm: true })
       .then((result) => {
-        setDelegation(result.delegation);
+        setSignInMode(result.signInMode);
         return result;
       })
-      .catch((cause: unknown) => setDelegationError(cause));
-    setDelegationBusy(false);
+      .catch((cause: unknown) => setSignInModeError(cause));
+    setSignInModeBusy(false);
   };
 
   return (
@@ -177,23 +177,23 @@ function ToolStep({
         {discovered && !serviceReady && tools.length > 0 && (
           <InlineNotice
             tone="warn"
-            title={t("chat.mcp_delegation_title")}
+            title={t("chat.mcp_sign_in_mode_title")}
             actions={
               <Button
                 size={32}
                 variant="primary"
-                loading={delegationBusy}
-                onClick={() => void switchToServiceDelegation()}
+                loading={signInModeBusy}
+                onClick={() => void switchToServiceSignInMode()}
               >
-                {t("chat.mcp_delegation_action")}
+                {t("chat.mcp_sign_in_mode_action")}
               </Button>
             }
           >
-            {t("chat.mcp_delegation_text")}
+            {t("chat.mcp_sign_in_mode_text")}
           </InlineNotice>
         )}
-        {delegationError !== undefined && (
-          <ErrorBlock error={delegationError} />
+        {signInModeError !== undefined && (
+          <ErrorBlock error={signInModeError} />
         )}
         {discovered && tools.length === 0 && (
           <Hint>{t("chat.mcp_no_tools")}</Hint>

@@ -203,7 +203,7 @@ describe("createMiddlewareProxy", () => {
     expect(captured?.headers["x-forwarded-proto"]).toBe("http");
   });
 
-  it("states https when the operator declared this hop is behind TLS", async () => {
+  it("states https when the administrator declared this hop is behind TLS", async () => {
     process.env.MIDDLEWARE_URL = baseUrl;
     process.env.WEB_UI_PUBLIC_SCHEME = "https";
     const proxy = createMiddlewareProxy("/api");

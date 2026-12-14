@@ -40,7 +40,7 @@ import { PLUGIN_DATA_PATH, pluginDataHref } from "./plugin-data-paths";
 /**
  * One line per plugin: what its leftover consists of. Row counts are the
  * planner's estimates (the listing never counts exactly). The ledger is named
- * only when no own table or archetype schema already stands for it.
+ * only when no own table or blueprint schema already stands for it.
  */
 function useLeftoverText() {
   const t = useTranslations("plugin_data");
@@ -53,11 +53,11 @@ function useLeftoverText() {
         t("count.rows", { count: entry.estimated_rows }),
       entry.ledger &&
         entry.relations === 0 &&
-        !entry.archetype_schema &&
+        !entry.blueprint_schema &&
         t("count.ledger"),
-      entry.archetype_schema && t("count.archetype_schema"),
-      entry.archetype_roles > 0 &&
-        t("count.archetype_roles", { count: entry.archetype_roles }),
+      entry.blueprint_schema && t("count.blueprint_schema"),
+      entry.blueprint_roles > 0 &&
+        t("count.blueprint_roles", { count: entry.blueprint_roles }),
       entry.kernel_tables_with_rows > 0 &&
         (entry.owned_rows > 0
           ? t("count.kernel_rows", {
@@ -164,7 +164,7 @@ function UnknownNamespaces({ names }: { names: UnknownNamespace[] }) {
   );
 }
 
-/** For a `plg_` name no known id accounts for: the operator names the id. */
+/** For a `plg_` name no known id accounts for: the administrator names the id. */
 function OpenById() {
   const t = useTranslations("plugin_data");
   const router = useRouter();

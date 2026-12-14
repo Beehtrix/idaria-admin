@@ -60,7 +60,7 @@ export function overlayFor(
 
 /**
  * ADR 0417 — the run laid over the canvas. Shows the newest run unless the
- * operator picks another one or none; a published workflow without runs
+ * admin picks another one or none; a published workflow without runs
  * shows the plain graph.
  */
 export function useCanvasRun(

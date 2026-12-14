@@ -65,7 +65,7 @@ describe("availabilityStanding", () => {
     expect(
       availabilityStanding(access("nobody"), [
         blocked,
-        { access: access("everyone"), asking: "archetype" },
+        { access: access("everyone"), asking: "blueprint" },
       ]),
     ).toBe("lead_cannot_ask");
     expect(availabilityStanding(access("nobody"), [blocked, blocked])).toBe(
@@ -94,7 +94,7 @@ describe("broadAvailability", () => {
       "everyone_all_channels",
     );
     expect(broadAvailability(availability(true, ["teams"]))).toBe("everyone");
-    expect(broadAvailability(availability(false, null, ["role:lead"]))).toBe(
+    expect(broadAvailability(availability(false, null, ["group:lead"]))).toBe(
       "all_channels",
     );
   });
@@ -121,10 +121,10 @@ describe("reachTotal", () => {
   it("names every person and role once, over all ways", () => {
     expect(
       reachTotal([
-        way(false, ["user:a", "role:x"]),
+        way(false, ["user:a", "group:x"]),
         way(false, ["user:b", "user:a"], ["teams"]),
       ]),
-    ).toEqual({ everyone: false, principals: ["user:a", "role:x", "user:b"] });
+    ).toEqual({ everyone: false, principals: ["user:a", "group:x", "user:b"] });
   });
 
   it("says everyone as soon as one way is open to all", () => {

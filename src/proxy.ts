@@ -5,7 +5,7 @@ import {
   PAIRING_DISCOVERY_HANDLER_PATH,
   PAIRING_DISCOVERY_WELL_KNOWN_PATH,
 } from "@/lib/core/pairing-discovery-paths";
-import { applyOperatorUiSecurityHeaders } from "@/lib/core/security-headers";
+import { applyAdminUiSecurityHeaders } from "@/lib/core/security-headers";
 import { isFreshSessionToken, SESSION_COOKIE } from "@/lib/core/session-token";
 
 /**
@@ -38,13 +38,13 @@ import { isFreshSessionToken, SESSION_COOKIE } from "@/lib/core/session-token";
  * deleted and bounces to `/login?return=<encoded original path>` instead of
  * rendering a broken page that 401s on every API call.
  *
- * Every response on an operator route also carries the security headers from
+ * Every response on an administrator route also carries the security headers from
  * `app/_lib/securityHeaders.ts` (frame policy, nosniff, Referrer-Policy),
  * set here per request so `UI_FRAME_ANCESTORS` works on a prebuilt image.
  * `/p/*` and `/bot-api/*` are left untouched; that module explains why.
  */
 export function proxy(req: NextRequest): NextResponse {
-  return applyOperatorUiSecurityHeaders(req.nextUrl.pathname, gateRequest(req));
+  return applyAdminUiSecurityHeaders(req.nextUrl.pathname, gateRequest(req));
 }
 
 function gateRequest(req: NextRequest): NextResponse {
@@ -115,7 +115,7 @@ function isPublicPath(pathname: string): boolean {
   // Teams SSO token in the iframe runtime). The next.config rewrite
   // forwards `/p/:path*` to middleware, which enforces the session on
   // every `auth: 'session'` plugin route (#1596) and answers 401 JSON.
-  // Bouncing to /login here would render the operator login form inside
+  // Bouncing to /login here would render the administrator login form inside
   // the Tab iframe.
   if (pathname.startsWith("/p/")) return true;
   return false;

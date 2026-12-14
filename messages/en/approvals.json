@@ -31,7 +31,7 @@
     "no_holder": "nobody responsible",
     "quorum_all": "everyone must answer",
     "quorum_any": "first answer is enough",
-    "to_role": "to group {role}",
+    "to_group": "to group {group}",
     "to_user": "to {user}",
     "unreachable": "Responsible people unreachable: no channel binding"
   },

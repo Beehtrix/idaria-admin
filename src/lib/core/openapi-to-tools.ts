@@ -8,7 +8,7 @@
 //
 // Out-of-scope: $ref resolution across files, polymorphic schemas (oneOf/
 // anyOf/allOf), discriminator-based unions, OAuth security flows. Edge
-// cases surface as `unsupported` import-errors so the operator can paste
+// cases surface as `unsupported` import-errors so the administrator can paste
 // them manually via the raw-JSON path.
 // -----------------------------------------------------------------------------
 

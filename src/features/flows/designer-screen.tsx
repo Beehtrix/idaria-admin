@@ -221,7 +221,7 @@ function Designer({ id, runId }: { id: string; runId?: string }) {
   const [previewFailure, setPreviewFailure] = useState<unknown>(undefined);
 
   const slugEdited = useRef(false);
-  // A new workflow stays off until the operator enables it (PublishState);
+  // A new workflow stays off until the administrator enables it (PublishState);
   // only a template instantiation may ask to enable it right away.
   const publishEnable = useRef(false);
   const nextId = useRef(0);
@@ -656,12 +656,12 @@ function Designer({ id, runId }: { id: string; runId?: string }) {
               : "",
       agentName: (agentSlug: string) =>
         catalogs.agents.find((agent) => agent.slug === agentSlug)?.name,
-      roleName: (key: string) =>
-        catalogs.roles.find((role) => role.key === key)?.label,
+      groupName: (key: string) =>
+        catalogs.groups.find((group) => group.key === key)?.label,
       serverName,
       overlay: canvasRun.overlay,
     }),
-    [catalogs.agents, catalogs.roles, canvasRun.overlay, serverName, trigger],
+    [catalogs.agents, catalogs.groups, canvasRun.overlay, serverName, trigger],
   );
 
   if (loadFailure !== undefined) {
@@ -1019,7 +1019,7 @@ function TriggerFields({
   const t = useTranslations("workflows");
   const eventList = "designer-event-list";
   // ADR 0435 — `channel` and `agent` never start a run and a new version
-  // refuses them; the operator replaces them here instead of keeping them.
+  // refuses them; the administrator replaces them here instead of keeping them.
   const refused =
     trigger.foreignKind !== null &&
     REFUSED_TRIGGER_KINDS.includes(trigger.foreignKind);

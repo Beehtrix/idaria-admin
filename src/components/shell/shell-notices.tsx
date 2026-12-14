@@ -54,7 +54,7 @@ function useReadiness() {
     const probe = async () => {
       sequence.current += 1;
       const run = sequence.current;
-      await fetch("/bot-api/v1/operator/agents", {
+      await fetch("/bot-api/v1/admin/agents", {
         credentials: "include",
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
       })

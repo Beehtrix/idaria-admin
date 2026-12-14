@@ -43,7 +43,7 @@ Dateien und Ordner kebab-case. Komponenten PascalCase, benannte Exporte; nur `pa
 
 ## Daten
 
-- **Microsoft-Funktionen (ADR 0398 im Core):** Directory, Teams-Anmeldung, Teams-Identität eines Agenten und Entra-Hinweise erscheinen nur, wenn der Kernel sie meldet (`GET /api/v1/operator/capabilities`, `src/lib/operator-capabilities.ts`). Die Shell lädt die Zusammenfassung einmal (Layout, danach bei jeder Navigation) und reicht sie über `useHasCapability` weiter; Nav-Einträge tragen `requires`. Unbekannt (älterer Kernel, Fehler) heißt: alles zeigen. Ein Direktlink auf eine ausgeblendete Seite zeigt `NotSetUp` (`src/features/shared/not-set-up.tsx`).
+- **Microsoft-Funktionen (ADR 0398 im Core):** Directory, Teams-Anmeldung, Teams-Identität eines Agenten und Entra-Hinweise erscheinen nur, wenn der Kernel sie meldet (`GET /api/v1/admin/capabilities`, `src/lib/admin-capabilities.ts`). Die Shell lädt die Zusammenfassung einmal (Layout, danach bei jeder Navigation) und reicht sie über `useHasCapability` weiter; Nav-Einträge tragen `requires`. Unbekannt (älterer Kernel, Fehler) heißt: alles zeigen. Ein Direktlink auf eine ausgeblendete Seite zeigt `NotSetUp` (`src/features/shared/not-set-up.tsx`).
 
 - Alles läuft im Browser über `src/lib/core/api.ts` und die Geschwister dort (`/bot-api/*` → Middleware `/api/*`). Fehlt eine Funktion, in der neuen Feature-Datei mit derselben Form ergänzen, `src/lib/core/` nicht ändern.
 - Laden: `useResource(() => api.fn(), [deps])`. Jede Datenquelle fällt einzeln aus. „Status nicht verfügbar“ ist nicht „leer“; Ersteinrichtung ist kein Fehler (Muster „Degradiert ist nicht leer“).
@@ -80,7 +80,7 @@ Dateien und Ordner kebab-case. Komponenten PascalCase, benannte Exporte; nur `pa
 | Feldklassifizierung, Nachweise, Meldungen | `/privacy/fields`, `/privacy/evidence`, `/privacy/reports` | feldklassifizierung, nachweise |
 | Wissen | `/knowledge/memories`, `/knowledge/memories/[id]`, `/knowledge/context`, `/knowledge/datasets`, `/knowledge/maintenance`, `/knowledge/topics`, `/knowledge/topics/[id]`, `/knowledge/bulk-promote` | pflege |
 | Wissen (Graph, Lebenszyklus, Prioritäten) | `/knowledge/graph`, `/knowledge/lifecycle`, `/knowledge/priorities` | – |
-| System | `/system/llm`, `/system/embeddings`, `/system/transcription`, `/system/storage`, `/system/usage`, `/system/platform`, `/system/update`, `/system/registries` (Tabs Plugins und MCP-Server), `/system/domains`, `/system/sandboxes`; `/system/danger-zone` leitet auf `/system/storage#memory-purge` | llm-zugang, nutzung, plattform, update, gedaechtnis-loeschen |
+| System | `/system/llm`, `/system/embeddings`, `/system/transcription`, `/system/storage`, `/system/usage`, `/system/platform`, `/system/update`, `/system/plugin-sources` (Tabs Plugins und MCP-Server), `/system/domains`, `/system/sandboxes`; `/system/danger-zone` leitet auf `/system/storage#memory-purge` | llm-zugang, nutzung, plattform, update, gedaechtnis-loeschen |
 | Zugang | `/access/users`, `/access/users/[id]`, `/access/directory`, `/access/credentials` (Schlüsselbund), `/access/credentials/asks` (Anfragen, `?ask=`; `/admin/credentials/asks` leitet dorthin), `/access/auth` (mit Teams-Anmeldung), `/access/api-keys`, `/access/audit` | benutzer, api-keys, audit-log |
 | Debug-Chat | `/workbench/chat`, erreichbar über die Bubble unten rechts (`ChatBubble`, Popover nur mit dem Chat) und ⌘K, kein Menüpunkt | debug-chat |
 | Plugin-Oberflächen | `/plugin-ui/[pluginId]` | – |

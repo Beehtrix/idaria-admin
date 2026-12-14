@@ -24,7 +24,7 @@ export function parseChannelList(raw: string): string[] {
 export type PrincipalAdd =
   { ok: true; next: AgentAvailability } | { ok: false; reason: "invalid" };
 
-/** Add a `user:…`/`role:…` entry; a duplicate leaves the value as it is. */
+/** Add a `user:…`/`group:…` entry; a duplicate leaves the value as it is. */
 export function addPrincipal(
   value: AgentAvailability,
   raw: string,
@@ -56,12 +56,12 @@ function normalize(a: AgentAvailability): AgentAvailability {
 // Not in `lib/core`: the core client sends no `expected_revision` and has no
 // read of the revision (availability has no GET of its own, ADR 0277).
 
-/** `GET /v1/operator/agents/:slug/config-revisions` — a missing key is 0. */
+/** `GET /v1/admin/agents/:slug/config-revisions` — a missing key is 0. */
 export async function getConfigRevisions(
   slug: string,
 ): Promise<Readonly<Record<string, number>>> {
   const res = await callJson<{ revisions?: unknown }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/config-revisions`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/config-revisions`,
   );
   const raw = res?.revisions;
   if (typeof raw !== "object" || raw === null) return {};
@@ -76,11 +76,11 @@ export async function saveAvailability(
   slug: string,
   availability: AgentAvailability,
   expectedRevision: number | undefined,
-  /** The operator confirmed what a lead for everyone opens through its team. */
+  /** The administrator confirmed what a lead for everyone opens through its team. */
   confirmBroadReach: BroadReachConfirmation = false,
 ): Promise<{ revision?: number }> {
   return callJson<{ revision?: number }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/availability`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/availability`,
     {
       method: "PUT",
       body: JSON.stringify({

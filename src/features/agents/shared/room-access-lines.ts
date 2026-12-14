@@ -6,30 +6,27 @@ import type {
   UncoveredPerson,
 } from "./room-access";
 
-/** The name a surface already knows for a conversation, if any. */
+/** The name a surface already knows for a chat, if any. */
 export type RoomLabelOf = (
   channelType: string,
-  conversationId: string,
+  chatId: string,
 ) => string | undefined;
 
-export type KnownConversation = {
+export type KnownChat = {
   channelType: string;
   key: string;
   label: string;
 };
 
-/** Looks conversation names up by channel type and key. */
-export function roomLabelIndex(
-  known: readonly KnownConversation[],
-): RoomLabelOf {
+/** Looks chat names up by channel type and key. */
+export function roomLabelIndex(known: readonly KnownChat[]): RoomLabelOf {
   const byKey = new Map(
     known
       // A label that only repeats the key is no name.
       .filter((entry) => entry.label !== "" && entry.label !== entry.key)
       .map((entry) => [`${entry.channelType}\u0000${entry.key}`, entry.label]),
   );
-  return (channelType, conversationId) =>
-    byKey.get(`${channelType}\u0000${conversationId}`);
+  return (channelType, chatId) => byKey.get(`${channelType}\u0000${chatId}`);
 }
 
 const SHORT_HEAD = 6;
@@ -43,11 +40,11 @@ const SHARED_PREFIX = /^19:/;
 const SHARED_SUFFIX = /@(?:thread\.(?:v2|tacv2|skype)|unq\.gbl\.spaces)$/;
 
 /**
- * A conversation id short enough for a line and still telling rooms apart:
+ * A chat id short enough for a line and still telling rooms apart:
  * the shared prefix and suffix dropped, then head … tail. The full id goes
  * into a title and a copy button.
  */
-export function shortConversationId(id: string): string {
+export function shortChatId(id: string): string {
   const core = id.replace(SHARED_SUFFIX, "").replace(SHARED_PREFIX, "");
   if (core.length <= SHORT_HEAD + SHORT_TAIL + 1) return core || id;
   return `${core.slice(0, SHORT_HEAD)}…${core.slice(-SHORT_TAIL)}`;
@@ -56,7 +53,7 @@ export function shortConversationId(id: string): string {
 /** One room as the availability words it. */
 export type RoomAccessLine = {
   channelType: string;
-  conversationId: string;
+  chatId: string;
   /** The known name; else the id, shortened. */
   label: string;
   /** `false`: `label` is the shortened id (shown in mono). */
@@ -110,17 +107,17 @@ export function roomAccessLine(
   room: RoomAccessRoom,
   labelOf: RoomLabelOf,
 ): RoomAccessLine {
-  const known = labelOf(room.channelType, room.conversationId);
+  const known = labelOf(room.channelType, room.chatId);
   const holding = room.covered.filter((person) => person.giverHolds);
   const resting = room.covered.filter((person) => !person.giverHolds);
   const giverOf = (person: RoomAccessRoom["covered"][number]) =>
-    person.givenBy ?? person.operator ?? [];
+    person.givenBy ?? person.admin ?? [];
   const outcome = room.lastInvitation?.outcome ?? null;
   const people = roomPeople(room.covered);
   return {
     channelType: room.channelType,
-    conversationId: room.conversationId,
-    label: known ?? shortConversationId(room.conversationId),
+    chatId: room.chatId,
+    label: known ?? shortChatId(room.chatId),
     named: known !== undefined,
     sources: SOURCE_ORDER.filter((source) => room.sources.includes(source)),
     active: people.active.length,

@@ -28,7 +28,7 @@ const TONE: Record<ScanVerdictValue, StatusTone> = {
   not_yet_scanned: "rest",
 };
 
-/** Verdicts an operator can acknowledge. */
+/** Verdicts an administrator can acknowledge. */
 export function canAcknowledge(verdict: ScanVerdictValue): boolean {
   return (
     verdict === "flagged" ||

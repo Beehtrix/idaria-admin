@@ -12,7 +12,7 @@ import {
   Skeleton,
   Stack,
 } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import {
   getAgentConsultation,
   setConsultationSwitches,
@@ -80,7 +80,7 @@ export function CanvasPermissionTemplatePane({
   errorText,
   onApplied,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   errorText: (cause: unknown) => string;
   onApplied: () => Promise<void>;
 }) {

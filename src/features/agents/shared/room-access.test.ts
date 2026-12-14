@@ -8,7 +8,7 @@ vi.mock("@/lib/core/agents", () => ({
 }));
 
 const {
-  bindConversation,
+  bindChat,
   getAgentRoomAccess,
   parseBindingRoomAccess,
   parseRoomAccess,
@@ -22,7 +22,7 @@ const {
   roomAccessTotal,
   roomLabelIndex,
   roomPeople,
-  shortConversationId,
+  shortChatId,
 } = await import("./room-access-lines");
 
 const CHAT = "19:a1b2c3d4e5f6a7b8c9d0@thread.v2";
@@ -35,8 +35,8 @@ const person = (
   giverHolds = true,
 ) => ({
   principal,
-  given_by: how === "operator" ? null : givenBy,
-  operator: how === "operator" ? givenBy : null,
+  given_by: how === "admin" ? null : givenBy,
+  admin: how === "admin" ? givenBy : null,
   how,
   source: how === "bound" ? "binding" : "invitation",
   giver_holds: giverHolds,
@@ -57,7 +57,7 @@ const BODY = {
   rooms: [
     {
       channel_type: "teams",
-      conversation_id: CHAT,
+      chat_id: CHAT,
       scope_id: null,
       bot_present: true,
       sources: ["invitation"],
@@ -71,7 +71,7 @@ const BODY = {
     },
     {
       channel_type: "teams",
-      conversation_id: BOUND,
+      chat_id: BOUND,
       scope_id: null,
       bot_present: false,
       sources: ["binding"],
@@ -95,7 +95,7 @@ describe("parseRoomAccess", () => {
     expect(rooms).toHaveLength(2);
     expect(rooms[0]).toMatchObject({
       channelType: "teams",
-      conversationId: CHAT,
+      chatId: CHAT,
       botPresent: true,
       sources: ["invitation"],
       addedBy: "user:marta@example.org",
@@ -122,7 +122,7 @@ describe("parseRoomAccess", () => {
         { channel_type: "teams" },
         {
           channel_type: "teams",
-          conversation_id: CHAT,
+          chat_id: CHAT,
           covered: [{ principal: "user:x@y", how: "teleported" }],
           last_invitation: { outcome: "maybe" },
           not_covered: [],
@@ -134,19 +134,19 @@ describe("parseRoomAccess", () => {
     expect(rooms[0]?.lastInvitation).toBeNull();
   });
 
-  it("reads an operator's access as resting on nobody", () => {
+  it("reads an administrator's access as resting on nobody", () => {
     const [room] = parseRoomAccess({
       rooms: [
         {
           channel_type: "teams",
-          conversation_id: CHAT,
-          covered: [person("user:a@x", "operator", "user:olga@example.org")],
+          chat_id: CHAT,
+          covered: [person("user:a@x", "admin", "user:olga@example.org")],
         },
       ],
     });
     expect(room?.covered[0]).toMatchObject({
       givenBy: null,
-      operator: "user:olga@example.org",
+      admin: "user:olga@example.org",
       giverHolds: true,
     });
     // No sources sent: taken from the people covered.
@@ -166,7 +166,7 @@ describe("roomAccessLine", () => {
       givers: ["user:marta@example.org"],
       refusal: null,
       named: false,
-      label: shortConversationId(CHAT),
+      label: shortChatId(CHAT),
     });
     expect(line.notCovered).toEqual([
       { principal: null, name: "dora", reason: "no_email" },
@@ -226,11 +226,7 @@ describe("roomAccessLine", () => {
               "user:marta@example.org",
               false,
             ),
-            person(
-              "user:carl@example.org",
-              "operator",
-              "user:olga@example.org",
-            ),
+            person("user:carl@example.org", "admin", "user:olga@example.org"),
           ],
         },
       ],
@@ -266,13 +262,13 @@ describe("roomAccessLine", () => {
   it("lists rooms with somebody covered first", () => {
     const rooms = parseRoomAccess({
       rooms: [
-        { channel_type: "teams", conversation_id: "a-empty", covered: [] },
+        { channel_type: "teams", chat_id: "a-empty", covered: [] },
         BODY.rooms[1],
       ],
     });
-    expect(
-      roomAccessLines(rooms, noLabels).map((line) => line.conversationId),
-    ).toEqual([BOUND, "a-empty"]);
+    expect(roomAccessLines(rooms, noLabels).map((line) => line.chatId)).toEqual(
+      [BOUND, "a-empty"],
+    );
   });
 });
 
@@ -282,7 +278,7 @@ describe("people of a room", () => {
       rooms: [
         {
           channel_type: "teams",
-          conversation_id: CHAT,
+          chat_id: CHAT,
           sources: ["binding", "invitation"],
           // The kernel's covered_count would say 4.
           covered_count: 4,
@@ -311,7 +307,7 @@ describe("people of a room", () => {
       rooms: [
         {
           channel_type: "teams",
-          conversation_id: CHAT,
+          chat_id: CHAT,
           covered: [
             person("user:a@x", "invited", "user:m@x", false),
             person("user:a@x", "bound", "user:o@x"),
@@ -342,7 +338,7 @@ describe("roomAccessTotal", () => {
       rooms: [
         {
           channel_type: "teams",
-          conversation_id: CHAT,
+          chat_id: CHAT,
           covered: [person("user:a@x", "invited", "user:m@x", false)],
         },
       ],
@@ -355,16 +351,16 @@ describe("roomAccessTotal", () => {
   });
 });
 
-describe("shortConversationId", () => {
+describe("shortChatId", () => {
   it("keeps short ids", () => {
-    expect(shortConversationId("C123")).toBe("C123");
+    expect(shortChatId("C123")).toBe("C123");
   });
 
   it("drops what every Teams id shares, then keeps head and tail", () => {
-    expect(shortConversationId(CHAT)).toBe("a1b2c3…b8c9d0");
-    expect(shortConversationId("19:meeting_abc@thread.v2")).toBe("meeting_abc");
+    expect(shortChatId(CHAT)).toBe("a1b2c3…b8c9d0");
+    expect(shortChatId("19:meeting_abc@thread.v2")).toBe("meeting_abc");
     expect(
-      shortConversationId("19:0f1e2d3c4b5a69788796a5b4c3d2e1f0@thread.tacv2"),
+      shortChatId("19:0f1e2d3c4b5a69788796a5b4c3d2e1f0@thread.tacv2"),
     ).toBe("0f1e2d…d2e1f0");
   });
 
@@ -374,11 +370,11 @@ describe("shortConversationId", () => {
       "19:4c1a7e0b9f2d4e6a8b3c5d7e9f1a2bff@thread.v2",
       "19:9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a@thread.v2",
     ];
-    expect(new Set(ids.map(shortConversationId)).size).toBe(3);
+    expect(new Set(ids.map(shortChatId)).size).toBe(3);
   });
 
   it("keeps an id that is nothing but the shared parts", () => {
-    expect(shortConversationId("@thread.v2")).toBe("@thread.v2");
+    expect(shortChatId("@thread.v2")).toBe("@thread.v2");
   });
 });
 
@@ -400,7 +396,7 @@ describe("kernel calls", () => {
     const rooms = await getAgentRoomAccess("lohn bert");
     expect(rooms).toHaveLength(2);
     expect(callJson).toHaveBeenCalledWith(
-      "/v1/operator/agents/lohn%20bert/room-access",
+      "/v1/admin/agents/lohn%20bert/room-access",
     );
   });
 
@@ -408,7 +404,7 @@ describe("kernel calls", () => {
     callJson.mockResolvedValueOnce({ ok: true, ended: 3 });
     await expect(revokeRoomAccess("lohnbert", "teams", CHAT)).resolves.toBe(3);
     expect(callJson).toHaveBeenCalledWith(
-      `/v1/operator/agents/lohnbert/room-access/teams/${encodeURIComponent(CHAT)}`,
+      `/v1/admin/agents/lohnbert/room-access/teams/${encodeURIComponent(CHAT)}`,
       { method: "DELETE" },
     );
   });
@@ -455,13 +451,13 @@ describe("kernel calls", () => {
       bound_to: "lohnbert",
       roomAccess: { status: "granted", covered: 4, notCovered: 1 },
     });
-    await expect(bindConversation("teams", CHAT, "lohnbert")).resolves.toEqual({
+    await expect(bindChat("teams", CHAT, "lohnbert")).resolves.toEqual({
       status: "granted",
       covered: 4,
       notCovered: 1,
       detail: null,
     });
-    expect(callJson).toHaveBeenCalledWith("/v1/operator/channels/binding", {
+    expect(callJson).toHaveBeenCalledWith("/v1/admin/channels/binding", {
       method: "PUT",
       body: JSON.stringify({
         channel_type: "teams",
@@ -473,9 +469,7 @@ describe("kernel calls", () => {
 
   it("binds on an older kernel without saying anything", async () => {
     callJson.mockResolvedValueOnce({ ok: true, bound_to: "lohnbert" });
-    await expect(
-      bindConversation("teams", CHAT, "lohnbert"),
-    ).resolves.toBeNull();
+    await expect(bindChat("teams", CHAT, "lohnbert")).resolves.toBeNull();
   });
 });
 

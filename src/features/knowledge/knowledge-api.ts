@@ -1,12 +1,12 @@
 import {
+  adminMemoryContextsFileUrl,
+  adminMemoryContextsListUrl,
   ApiError,
   type ExcerptMergeDetailDto,
   getExcerptMergeDetail,
   listExcerptMergeCandidates,
   type MemorableKnowledgeNode,
   type MemoryListResponse,
-  operatorMemoryContextsFileUrl,
-  operatorMemoryContextsListUrl,
   type PalaiaExcerptNode,
   type UpdateExcerptRequest,
   type UpdateMemoryRequest,
@@ -249,7 +249,7 @@ export function removePriority(
 export async function listContextDirectory(
   path: string,
 ): Promise<MemoryListResponse> {
-  const url = operatorMemoryContextsListUrl(path);
+  const url = adminMemoryContextsListUrl(path);
   const res = await fetch(url, { credentials: "include", cache: "no-store" });
   const text = await res.text().catch(() => "");
   if (!res.ok) throw new ApiError(res.status, `GET ${url} failed`, text);
@@ -257,7 +257,7 @@ export async function listContextDirectory(
 }
 
 export async function readContextFile(path: string): Promise<string> {
-  const url = operatorMemoryContextsFileUrl(path);
+  const url = adminMemoryContextsFileUrl(path);
   const res = await fetch(url, { credentials: "include", cache: "no-store" });
   const text = await res.text().catch(() => "");
   if (!res.ok) throw new ApiError(res.status, `GET ${url} failed`, text);

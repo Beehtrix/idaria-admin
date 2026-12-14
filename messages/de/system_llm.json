@@ -134,7 +134,7 @@
     "explainer_title": "Abo oder API-Key",
     "explainer_body": "Ein API-Key rechnet pro Token ab. Eine Abo-CLI läuft über deinen bestehenden Tarif: Du meldest dich einmal mit dem offiziellen Tool an, idaria nutzt diese Anmeldung weiter.",
     "explainer_single": "Abo-Guthaben gehört einem einzelnen Administrator und lässt sich nicht teilen. Für ein geteiltes Gateway nimm einen API-Key.",
-    "explainer_verifier": "Auf dem Abo-Pfad läuft die Faktenprüfung nicht. Alles andere funktioniert wie gewohnt.",
+    "explainer_fact_check": "Auf dem Abo-Pfad läuft die Faktenprüfung nicht. Alles andere funktioniert wie gewohnt.",
     "assign_link": "Nach der Anmeldung die Agentenlaufzeit unter API-Keys zuordnen. Automatisch, wenn kein anderer Provider konfiguriert ist",
     "pane": "Erkannte CLIs",
     "recheck": "Erneut prüfen",

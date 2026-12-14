@@ -119,8 +119,8 @@ export function devMasterKeysOf(
 /**
  * What the shared platform banner on the dashboard and `/admin` says. Only the
  * most severe state is shown: during an outage a dev-key warning is noise, and
- * the outage line already tells the operator where to look. `devMasterKey` is
- * a posture warning the operator may wave away for the page view; the other
+ * the outage line already tells the administrator where to look. `devMasterKey` is
+ * a posture warning the administrator may wave away for the page view; the other
  * two are outages.
  */
 export type PlatformNotice =

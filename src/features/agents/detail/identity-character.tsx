@@ -16,7 +16,7 @@ import {
   TextArea,
   TextLink,
 } from "@/components/ui";
-import type { PersonaBaselineDto } from "@/lib/core/agent-identity";
+import type { PersonalityBaselineDto } from "@/lib/core/agent-identity";
 import type { QualityConfig } from "@/lib/core/builder-types";
 import {
   applyCulturePreset,
@@ -24,28 +24,28 @@ import {
   diffCulturePreset,
 } from "@/lib/core/culture-presets";
 import {
-  clampFacilitatorAxes,
-  clampFacilitatorAxis,
-  facilitatorAxisBound,
-  facilitatorAxisDisplayValue,
-} from "@/lib/core/facilitators";
+  clampModeratorAxes,
+  clampModeratorAxis,
+  moderatorAxisBound,
+  moderatorAxisDisplayValue,
+} from "@/lib/core/moderators";
 import {
-  detectPersonaConflicts,
-  type PersonaConflictWarning,
-} from "@/lib/core/persona-conflicts";
+  detectPersonalityConflicts,
+  type PersonalityConflictWarning,
+} from "@/lib/core/personality-conflicts";
 import {
-  getPersonaTemplate,
-  PERSONA_TEMPLATES,
-} from "@/lib/core/persona-templates";
+  getPersonalityTemplate,
+  PERSONALITY_TEMPLATES,
+} from "@/lib/core/personality-templates";
 import {
-  ALL_PERSONA_AXES,
-  CORE_PERSONA_AXES,
-  EXTENDED_PERSONA_AXES,
-  PERSONA_AXIS_NEUTRAL,
-  PERSONA_CUSTOM_NOTES_MAX_LENGTH,
-  type PersonaAxisKey,
-  type PersonaConfig,
-} from "@/lib/core/persona-types";
+  ALL_PERSONALITY_AXES,
+  CORE_PERSONALITY_AXES,
+  EXTENDED_PERSONALITY_AXES,
+  PERSONALITY_AXIS_NEUTRAL,
+  PERSONALITY_CUSTOM_NOTES_MAX_LENGTH,
+  type PersonalityAxisKey,
+  type PersonalityConfig,
+} from "@/lib/core/personality-types";
 
 import { snakeKey } from "../shared/use-error-text";
 
@@ -55,49 +55,51 @@ export const INSTRUCTIONS_MAX = 20000;
 
 /**
  * ADR 0217: a slider is a target level; an unset axis sits where the model
- * family sits by itself (`persona_baseline`), else at the scale middle.
+ * family sits by itself (`personality_baseline`), else at the scale middle.
  */
 export function axisValue(
-  persona: PersonaConfig,
-  axis: PersonaAxisKey,
+  personality: PersonalityConfig,
+  axis: PersonalityAxisKey,
   bounded = false,
-  baseline?: PersonaBaselineDto | null,
+  baseline?: PersonalityBaselineDto | null,
 ) {
   const value =
-    persona.axes?.[axis] ?? baseline?.axes[axis] ?? PERSONA_AXIS_NEUTRAL;
-  return bounded ? facilitatorAxisDisplayValue(axis, value) : value;
+    personality.axes?.[axis] ??
+    baseline?.axes[axis] ??
+    PERSONALITY_AXIS_NEUTRAL;
+  return bounded ? moderatorAxisDisplayValue(axis, value) : value;
 }
 
-/** Server findings of a refused facilitator save, already localized. */
+/** Server findings of a refused moderator save, already localized. */
 export type CharacterIssues = {
-  axes: Partial<Record<PersonaAxisKey, string>>;
+  axes: Partial<Record<PersonalityAxisKey, string>>;
   instructions?: string;
   notes?: string;
 };
 
 /** Axes a rule touches; the hard rule wins for the flag. */
-export function usePersonaConflicts(
+export function usePersonalityConflicts(
   quality: QualityConfig,
-  persona: PersonaConfig,
+  personality: PersonalityConfig,
 ) {
   return useMemo(() => {
-    const warnings = detectPersonaConflicts(quality, persona);
-    const byAxis = new Map<PersonaAxisKey, PersonaConflictWarning>();
+    const warnings = detectPersonalityConflicts(quality, personality);
+    const byAxis = new Map<PersonalityAxisKey, PersonalityConflictWarning>();
     for (const warning of warnings) {
       for (const axis of warning.axes) {
-        if (!axis.startsWith("persona.")) continue;
-        const key = axis.slice("persona.".length) as PersonaAxisKey;
+        if (!axis.startsWith("personality.")) continue;
+        const key = axis.slice("personality.".length) as PersonalityAxisKey;
         const known = byAxis.get(key);
         if (!known || warning.severity === "hard") byAxis.set(key, warning);
       }
     }
     return { warnings, byAxis };
-  }, [quality, persona]);
+  }, [quality, personality]);
 }
 
 function Axis({
   axis,
-  persona,
+  personality,
   baseline,
   disabled,
   conflict,
@@ -105,18 +107,18 @@ function Axis({
   error,
   onChange,
 }: {
-  axis: PersonaAxisKey;
-  persona: PersonaConfig;
-  baseline?: PersonaBaselineDto | null;
+  axis: PersonalityAxisKey;
+  personality: PersonalityConfig;
+  baseline?: PersonalityBaselineDto | null;
   disabled: boolean;
   conflict: boolean;
   bounded: boolean;
   error?: string;
-  onChange: (axis: PersonaAxisKey, value: number) => void;
+  onChange: (axis: PersonalityAxisKey, value: number) => void;
 }) {
   const t = useTranslations("agents");
   const tDetail = useTranslations("agent_detail");
-  const bound = bounded ? facilitatorAxisBound(axis) : null;
+  const bound = bounded ? moderatorAxisBound(axis) : null;
   const flag = error ? (
     <Status tone="down" size={12}>
       {error}
@@ -127,24 +129,24 @@ function Axis({
     </Status>
   ) : bound ? (
     <span className="text-12 text-meta tabular-nums">
-      {tDetail("facilitator.bounds.range", { min: bound.min, max: bound.max })}
+      {tDetail("moderator.bounds.range", { min: bound.min, max: bound.max })}
     </span>
   ) : undefined;
   return (
-    <div id={`axis-${axis}`} title={t(`persona.axes.${axis}.description`)}>
+    <div id={`axis-${axis}`} title={t(`personality.axes.${axis}.description`)}>
       <AxisSlider
         label={t(`axis.${axis}.label`)}
         low={t(`axis.${axis}.low`)}
         high={t(`axis.${axis}.high`)}
-        value={axisValue(persona, axis, bounded, baseline)}
+        value={axisValue(personality, axis, bounded, baseline)}
         // The fill starts at the model's own level: only that distance is
         // written into the prompt.
-        origin={baseline?.axes[axis] ?? PERSONA_AXIS_NEUTRAL}
+        origin={baseline?.axes[axis] ?? PERSONALITY_AXIS_NEUTRAL}
         disabled={disabled}
         warn={conflict || error !== undefined}
         flag={flag}
         onChange={(value) =>
-          onChange(axis, bounded ? clampFacilitatorAxis(axis, value) : value)
+          onChange(axis, bounded ? clampModeratorAxis(axis, value) : value)
         }
       />
     </div>
@@ -152,26 +154,26 @@ function Axis({
 }
 
 export function CharacterEditor({
-  persona,
+  personality,
   instructions,
   disabled,
   byAxis,
-  facilitator = false,
+  moderator = false,
   issues,
   baseline,
-  onPersona: emitPersona,
+  onPersonality: emitPersonality,
   onInstructions,
 }: {
-  persona: PersonaConfig;
+  personality: PersonalityConfig;
   /** ADR 0217 — the natural level of the agent's model family. */
-  baseline?: PersonaBaselineDto | null;
+  baseline?: PersonalityBaselineDto | null;
   instructions: string;
   disabled: boolean;
-  byAxis: ReadonlyMap<PersonaAxisKey, PersonaConflictWarning>;
+  byAxis: ReadonlyMap<PersonalityAxisKey, PersonalityConflictWarning>;
   /** #2066 — keep every axis inside the neutrality contract's bounds. */
-  facilitator?: boolean;
+  moderator?: boolean;
   issues?: CharacterIssues;
-  onPersona: (next: PersonaConfig) => void;
+  onPersonality: (next: PersonalityConfig) => void;
   onInstructions: (next: string) => void;
 }) {
   const t = useTranslations("agents");
@@ -179,39 +181,44 @@ export function CharacterEditor({
   const [culture, setCulture] = useState("");
   const [fineOpen, setFineOpen] = useState(false);
 
-  // Archetypes and culture presets move many axes at once; a facilitator gets
+  // Blueprints and culture presets move many axes at once; a moderator gets
   // the result pulled into its bounds rather than a save that is refused.
-  function onPersona(next: PersonaConfig) {
-    emitPersona(
-      facilitator ? { ...next, axes: clampFacilitatorAxes(next.axes) } : next,
+  function onPersonality(next: PersonalityConfig) {
+    emitPersonality(
+      moderator ? { ...next, axes: clampModeratorAxes(next.axes) } : next,
     );
   }
 
   const templateLabel = (id: string) =>
-    t(`persona.gallery.templates.${snakeKey(id.replaceAll("-", "_"))}.label`);
+    t(
+      `personality.gallery.templates.${snakeKey(id.replaceAll("-", "_"))}.label`,
+    );
 
-  function setAxis(axis: PersonaAxisKey, value: number) {
-    onPersona({ ...persona, axes: { ...(persona.axes ?? {}), [axis]: value } });
+  function setAxis(axis: PersonalityAxisKey, value: number) {
+    onPersonality({
+      ...personality,
+      axes: { ...(personality.axes ?? {}), [axis]: value },
+    });
   }
 
   function chooseTemplate(id: string) {
     if (id === NO_TEMPLATE) {
       // Detaching keeps every value: only the label goes away.
-      const next = { ...persona };
+      const next = { ...personality };
       delete next.template;
-      onPersona(next);
+      onPersonality(next);
       return;
     }
-    const template = getPersonaTemplate(id);
+    const template = getPersonalityTemplate(id);
     if (!template) return;
-    onPersona({
-      ...persona,
+    onPersonality({
+      ...personality,
       template: id,
-      axes: { ...template.axes, ...(persona.axes ?? {}) },
+      axes: { ...template.axes, ...(personality.axes ?? {}) },
     });
   }
 
-  const diff = culture ? diffCulturePreset(persona.axes, culture) : [];
+  const diff = culture ? diffCulturePreset(personality.axes, culture) : [];
 
   return (
     <>
@@ -222,26 +229,26 @@ export function CharacterEditor({
         gap={16}
       >
         <Stack>
-          {facilitator && <Hint>{tDetail("facilitator.bounds.note")}</Hint>}
+          {moderator && <Hint>{tDetail("moderator.bounds.note")}</Hint>}
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-16">
             <Field
               label={t("character.template")}
               hint={
-                persona.template
+                personality.template
                   ? t("character.template_hint")
-                  : t("identity.persona.template.none")
+                  : t("identity.personality.template.none")
               }
             >
               <Select
-                value={persona.template ?? NO_TEMPLATE}
+                value={personality.template ?? NO_TEMPLATE}
                 disabled={disabled}
                 options={[
                   { value: NO_TEMPLATE, label: t("character.template_none") },
-                  ...PERSONA_TEMPLATES.map((template) => ({
+                  ...PERSONALITY_TEMPLATES.map((template) => ({
                     value: template.id,
                     label: templateLabel(template.id),
                     description: t(
-                      `persona.gallery.templates.${template.id.replaceAll("-", "_")}.description`,
+                      `personality.gallery.templates.${template.id.replaceAll("-", "_")}.description`,
                     ),
                   })),
                 ]}
@@ -252,9 +259,9 @@ export function CharacterEditor({
               label={t("character.culture")}
               hint={
                 !culture
-                  ? t("identity.persona.culture.hint")
+                  ? t("identity.personality.culture.hint")
                   : diff.length === 0
-                    ? t("persona.culture.no_change")
+                    ? t("personality.culture.no_change")
                     : t("character.culture_shift", {
                         count: diff.length,
                         axes: diff
@@ -267,13 +274,13 @@ export function CharacterEditor({
                   <TextLink
                     disabled={disabled}
                     onClick={() =>
-                      onPersona({
-                        ...persona,
-                        axes: applyCulturePreset(persona.axes, culture),
+                      onPersonality({
+                        ...personality,
+                        axes: applyCulturePreset(personality.axes, culture),
                       })
                     }
                   >
-                    {t("persona.culture.apply")}
+                    {t("personality.culture.apply")}
                   </TextLink>
                 ) : undefined
               }
@@ -285,10 +292,10 @@ export function CharacterEditor({
                 options={CULTURE_PRESETS.map((preset) => ({
                   value: preset.id,
                   label: t(
-                    `persona.culture.presets.${preset.id.replaceAll("-", "_")}.label`,
+                    `personality.culture.presets.${preset.id.replaceAll("-", "_")}.label`,
                   ),
                   description: t(
-                    `persona.culture.presets.${preset.id.replaceAll("-", "_")}.description`,
+                    `personality.culture.presets.${preset.id.replaceAll("-", "_")}.description`,
                   ),
                 }))}
                 onChange={setCulture}
@@ -302,15 +309,15 @@ export function CharacterEditor({
             </Hint>
           )}
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-26">
-            {CORE_PERSONA_AXES.map((axis) => (
+            {CORE_PERSONALITY_AXES.map((axis) => (
               <Axis
                 key={axis}
                 axis={axis}
-                persona={persona}
+                personality={personality}
                 baseline={baseline}
                 disabled={disabled}
                 conflict={byAxis.has(axis)}
-                bounded={facilitator}
+                bounded={moderator}
                 error={issues?.axes[axis]}
                 onChange={setAxis}
               />
@@ -324,21 +331,21 @@ export function CharacterEditor({
             <summary className="cursor-pointer text-14 text-ink">
               {t("character.fine_tuning")}{" "}
               <span className="text-meta">
-                {EXTENDED_PERSONA_AXES.map((axis) =>
+                {EXTENDED_PERSONALITY_AXES.map((axis) =>
                   t(`axis.${axis}.label`),
                 ).join(", ")}
               </span>
             </summary>
             <div className="mt-16 grid grid-cols-[repeat(2,minmax(0,1fr))] gap-26">
-              {EXTENDED_PERSONA_AXES.map((axis) => (
+              {EXTENDED_PERSONALITY_AXES.map((axis) => (
                 <Axis
                   key={axis}
                   axis={axis}
-                  persona={persona}
+                  personality={personality}
                   baseline={baseline}
                   disabled={disabled}
                   conflict={byAxis.has(axis)}
-                  bounded={facilitator}
+                  bounded={moderator}
                   error={issues?.axes[axis]}
                   onChange={setAxis}
                 />
@@ -352,8 +359,8 @@ export function CharacterEditor({
           <Field
             label={t("character.instructions")}
             hint={
-              facilitator
-                ? tDetail("facilitator.identity.instructions_hint")
+              moderator
+                ? tDetail("moderator.identity.instructions_hint")
                 : t("character.instructions_hint")
             }
             error={issues?.instructions}
@@ -381,22 +388,22 @@ export function CharacterEditor({
             aside={
               <span className="text-12 text-meta tabular-nums">
                 {t("label.counter", {
-                  used: (persona.custom_notes ?? "").length,
-                  max: PERSONA_CUSTOM_NOTES_MAX_LENGTH,
+                  used: (personality.custom_notes ?? "").length,
+                  max: PERSONALITY_CUSTOM_NOTES_MAX_LENGTH,
                 })}
               </span>
             }
           >
             <TextArea
               rows={2}
-              maxLength={PERSONA_CUSTOM_NOTES_MAX_LENGTH}
+              maxLength={PERSONALITY_CUSTOM_NOTES_MAX_LENGTH}
               disabled={disabled}
-              value={persona.custom_notes ?? ""}
+              value={personality.custom_notes ?? ""}
               onChange={(event) => {
-                const next = { ...persona };
+                const next = { ...personality };
                 if (event.target.value) next.custom_notes = event.target.value;
                 else delete next.custom_notes;
-                onPersona(next);
+                onPersonality(next);
               }}
             />
           </Field>
@@ -407,20 +414,20 @@ export function CharacterEditor({
 }
 
 /** All twelve values; choosing one jumps to its slider. */
-export function PersonaOverview({
-  persona,
+export function PersonalityOverview({
+  personality,
   byAxis,
-  facilitator = false,
+  moderator = false,
   baseline,
 }: {
-  facilitator?: boolean;
-  baseline?: PersonaBaselineDto | null;
-  persona: PersonaConfig;
-  byAxis: ReadonlyMap<PersonaAxisKey, PersonaConflictWarning>;
+  moderator?: boolean;
+  baseline?: PersonalityBaselineDto | null;
+  personality: PersonalityConfig;
+  byAxis: ReadonlyMap<PersonalityAxisKey, PersonalityConflictWarning>;
 }) {
   const t = useTranslations("agents");
 
-  function jump(axis: PersonaAxisKey) {
+  function jump(axis: PersonalityAxisKey) {
     const target = document.getElementById(`axis-${axis}`);
     const details = target?.closest("details");
     if (details) details.open = true;
@@ -436,7 +443,7 @@ export function PersonaOverview({
       gap={16}
     >
       <div className="flex min-w-0 flex-col gap-9">
-        {ALL_PERSONA_AXES.map((axis) => (
+        {ALL_PERSONALITY_AXES.map((axis) => (
           <button
             key={axis}
             type="button"
@@ -445,7 +452,7 @@ export function PersonaOverview({
           >
             <AxisMeter
               label={t(`axis.${axis}.short`)}
-              value={axisValue(persona, axis, facilitator, baseline)}
+              value={axisValue(personality, axis, moderator, baseline)}
               warn={byAxis.has(axis)}
             />
           </button>

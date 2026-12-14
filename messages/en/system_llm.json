@@ -134,7 +134,7 @@
     "explainer_title": "Subscription or API key",
     "explainer_body": "An API key bills per token. A subscription CLI runs on your existing plan: you sign in once with the official tool, idaria keeps using that sign-in.",
     "explainer_single": "Subscription credit belongs to one administrator and cannot be shared. For a shared gateway use an API key.",
-    "explainer_verifier": "On the subscription path the fact check does not run. Everything else works as usual.",
+    "explainer_fact_check": "On the subscription path the fact check does not run. Everything else works as usual.",
     "assign_link": "After signing in, assign the agent runtime under API keys. Automatic if no other provider is configured",
     "pane": "Detected CLIs",
     "recheck": "Check again",

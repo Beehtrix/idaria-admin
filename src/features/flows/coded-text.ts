@@ -50,9 +50,26 @@ export function zoneErrorText(item: CodedMessage, t: Translate): string | null {
   return null;
 }
 
+/** Codes that refuse a name the kernel retired (ADR 0463 in the core). */
+const RETIRED_NAME_CODES = [
+  "retired_principal_kind",
+  "template_retired_slot_kind",
+] as const;
+
+export function retiredNameText(
+  item: CodedMessage,
+  t: Translate,
+): string | null {
+  const code = RETIRED_NAME_CODES.find((known) => known === item.code);
+  return code ? t(`validation_code.${code}`) : null;
+}
+
 /** Validation text: our words where we have them, else the kernel's. */
 export function useCodedText(): (item: CodedMessage) => string {
   const t = useTranslations("workflows");
   return (item) =>
-    zoneErrorText(item, t) ?? workflowTriggerText(item, t) ?? item.message;
+    zoneErrorText(item, t) ??
+    workflowTriggerText(item, t) ??
+    retiredNameText(item, t) ??
+    item.message;
 }

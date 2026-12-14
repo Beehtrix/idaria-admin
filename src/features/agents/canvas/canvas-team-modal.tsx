@@ -14,7 +14,7 @@ import {
   Stack,
 } from "@/components/ui";
 import { reachesAnybody } from "@/lib/core/agent-availability";
-import { isFacilitatorAgent, type OperatorAgentDto } from "@/lib/core/agents";
+import { type AdminAgentDto, isModeratorAgent } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import { useBroadReachConfirm } from "../shared/broad-reach";
@@ -37,7 +37,7 @@ function LeadAccess({
   member,
   isDefault,
 }: {
-  lead: OperatorAgentDto | undefined;
+  lead: AdminAgentDto | undefined;
   slug: string;
   member: string;
   isDefault: boolean;
@@ -90,7 +90,7 @@ export function CanvasTeamModal({
   move?: boolean;
   /** `false`: an older kernel, an agent has one lead and adding one moves it. */
   manyLeads: boolean;
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   teams: readonly TeamRelation[];
   /** The instance's default agent; as a lead it cannot ask over the team. */
   defaultSlug: string | null;
@@ -160,7 +160,7 @@ export function CanvasTeamModal({
   /** Who can stand at the open end, with the reason where one cannot. */
   const choices = (end: "lead" | "member") =>
     agents
-      .filter((agent) => !isFacilitatorAgent(agent))
+      .filter((agent) => !isModeratorAgent(agent))
       .map((agent) => {
         const reason =
           end === "lead"

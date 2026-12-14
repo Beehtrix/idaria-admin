@@ -3,7 +3,7 @@ import { adminJson, arrayField } from "./admin-json";
 /**
  * #2320 / #2319 — typed client for an agent's credential grants
  * (`credentialBroker@1`, ADR-0290/ADR-0355):
- * `GET|PUT|DELETE /v1/operator/agents/:slug/credential-grants[/:credentialId]`.
+ * `GET|PUT|DELETE /v1/admin/agents/:slug/credential-grants[/:credentialId]`.
  * A grant names one credential and never carries a secret; it only narrows
  * what the turn's account may already use.
  */
@@ -19,7 +19,7 @@ export interface AgentCredentialGrantDto {
 }
 
 function grantsPath(slug: string): string {
-  return `/v1/operator/agents/${encodeURIComponent(slug)}/credential-grants`;
+  return `/v1/admin/agents/${encodeURIComponent(slug)}/credential-grants`;
 }
 
 export async function listAgentCredentialGrants(

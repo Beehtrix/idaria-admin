@@ -1,6 +1,6 @@
 "use client";
 
-import { getMcpServerSummary, listOperatorAgents } from "@/lib/core/agents";
+import { getMcpServerSummary, listAdminAgents } from "@/lib/core/agents";
 import {
   getCliBackends,
   getEmbeddingProviderStatus,
@@ -35,7 +35,7 @@ export function useDashboardData() {
   const privacy = useResource(() => getPrivacyPosture());
   const providers = useResource(() => getProviders());
   const plugins = useResource(() => listStorePlugins());
-  const agents = useResource(() => listOperatorAgents());
+  const agents = useResource(() => listAdminAgents());
   const mcp = useResource(() => getMcpServerSummary());
   const cli = useResource(() => getCliBackends());
   const embeddings = useResource(() => getEmbeddingProviderStatus());

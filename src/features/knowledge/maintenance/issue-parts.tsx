@@ -144,7 +144,7 @@ export type ResolveFormProps<R extends string> = {
   onResolved: (resolution: R) => void;
   /** Someone else was faster (409): the shown state is stale. */
   onStale: () => void;
-  /** Maps a failure code to operator language. */
+  /** Maps a failure code to administrator language. */
   describe: (error: ApiError) => ReactNode;
   confirmDeleteTitle: ReactNode;
   confirmResolveTitle: (label: ReactNode) => ReactNode;

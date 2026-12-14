@@ -128,7 +128,7 @@
     "privacy_action": "Privacy Shield öffnen",
     "shield_title": "Privacy Shield ist aus",
     "shield_off": "Es läuft kein Privacy Shield. Jeder Chat schickt Tool-Ergebnisse, Chatverlauf und abgerufenen Kontext unmaskiert ans Modell, es entsteht kein Nachweis. Installiere den Privacy Shield neu.",
-    "shield_forced": "Es läuft kein Privacy Shield, obwohl IDARIA_PRIVACY_FORCE_GUARDED gesetzt ist. Ohne ihn kann die Org-Richtlinie nichts maskieren. Installiere den Privacy Shield neu.",
+    "shield_forced": "Es läuft kein Privacy Shield, obwohl IDARIA_PRIVACY_FORCE_SHIELDED gesetzt ist. Ohne ihn kann die Org-Richtlinie nichts maskieren. Installiere den Privacy Shield neu.",
     "shield_not_running": "Der Privacy Shield ist installiert, läuft aber nicht. Nichts wird maskiert. Öffne ihn, um zu sehen, warum er nicht gestartet ist.",
     "detector_off_title": "Namen werden nicht maskiert",
     "detector_off_body": "Der Privacy Shield läuft ohne Namenserkennung. Feste Formate wie E-Mail-Adressen und IBANs werden maskiert, Personennamen gehen im Klartext an den Modell-Provider.",

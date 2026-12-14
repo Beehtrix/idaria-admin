@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
 
 import {
@@ -18,7 +18,7 @@ import {
 } from "./canvas-team-api";
 
 const agent = (slug: string, patch: Record<string, unknown> = {}) =>
-  ({ slug, name: slug, ...patch }) as unknown as OperatorAgentDto;
+  ({ slug, name: slug, ...patch }) as unknown as AdminAgentDto;
 
 const TEAMS: TeamRelation[] = [
   { lead: "top", member: "mid" },
@@ -52,10 +52,10 @@ describe("teamRefusal", () => {
     expect(teamRefusal(agent("leaf"), agent("top"), TEAMS)).toBe("cycle");
   });
 
-  it("refuses a facilitator on either end", () => {
-    const facilitator = agent("round", { archetype: "facilitator" });
-    expect(teamRefusal(facilitator, agent("new"), TEAMS)).toBe("facilitator");
-    expect(teamRefusal(agent("top"), facilitator, TEAMS)).toBe("facilitator");
+  it("refuses a moderator on either end", () => {
+    const moderator = agent("round", { blueprint: "moderator" });
+    expect(teamRefusal(moderator, agent("new"), TEAMS)).toBe("moderator");
+    expect(teamRefusal(agent("top"), moderator, TEAMS)).toBe("moderator");
   });
 
   it("says nothing while an end is still open", () => {
@@ -119,8 +119,8 @@ describe("teamAsking", () => {
     expect(
       asking({ ready: false, by: null, reason: "member_not_active" }),
     ).toBe("member_not_active");
-    expect(asking({ ready: false, by: null, reason: "archetype" })).toBe(
-      "archetype",
+    expect(asking({ ready: false, by: null, reason: "blueprint" })).toBe(
+      "blueprint",
     );
   });
 

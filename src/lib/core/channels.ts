@@ -1,10 +1,10 @@
 import { ApiError, rscTimeoutSignal } from "./api";
 
 /**
- * Typed client for the operator channels REST surface (Phase B+).
+ * Typed client for the administrator channels REST surface (Phase B+).
  *
  * Mirrors the agents.ts pattern: each export wraps the corresponding
- * `/api/v1/operator/channels/*` endpoint. `botApi` + `forwardCookieHeader`
+ * `/api/v1/admin/channels/*` endpoint. `botApi` + `forwardCookieHeader`
  * are inlined here (same reason as in `agents.ts` — `_lib/api.ts` keeps
  * those file-private).
  */
@@ -32,7 +32,7 @@ async function forwardCookieHeader(): Promise<Record<string, string>> {
   }
 }
 
-export interface OperatorChannelDto {
+export interface AdminChannelDto {
   channel_type: string;
   channel_key: string;
   label: string;
@@ -50,9 +50,9 @@ export interface OperatorChannelDto {
 }
 
 export interface ChannelsListDto {
-  channels: OperatorChannelDto[];
-  agents: Array<{ slug: string; name: string; archetype?: string }>;
-  /** #2055 — the instance default agent an unbound conversation reaches
+  channels: AdminChannelDto[];
+  agents: Array<{ slug: string; name: string; blueprint?: string }>;
+  /** #2055 — the instance default agent an unbound chat reaches
    *  (`null` = off). */
   instance_default_slug: string | null;
   directory_types: string[];
@@ -97,8 +97,8 @@ async function callJson<T>(
   }
 }
 
-export async function listOperatorChannels(): Promise<ChannelsListDto> {
-  return callJson<ChannelsListDto>("/v1/operator/channels");
+export async function listAdminChannels(): Promise<ChannelsListDto> {
+  return callJson<ChannelsListDto>("/v1/admin/channels");
 }
 
 export async function setChannelBinding(
@@ -106,7 +106,7 @@ export async function setChannelBinding(
   channel_key: string,
   agent_slug: string | null,
 ): Promise<void> {
-  await callJson("/v1/operator/channels/binding", {
+  await callJson("/v1/admin/channels/binding", {
     method: "PUT",
     body: JSON.stringify({ channel_type, channel_key, agent_slug }),
   });
@@ -116,7 +116,7 @@ export async function clearChannelBinding(
   channel_type: string,
   channel_key: string,
 ): Promise<void> {
-  await callJson("/v1/operator/channels/binding", {
+  await callJson("/v1/admin/channels/binding", {
     method: "DELETE",
     body: JSON.stringify({ channel_type, channel_key }),
   });

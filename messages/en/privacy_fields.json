@@ -118,7 +118,7 @@
     "unknown": "Other reason ({code}).",
     "plugin_declared": "The plugin {plugin} declares this column not personal. This is a proposal, the column stays masked until you decide.",
     "declaration_withdrawn": "The plugin {plugin} no longer declares this column not personal. The approval stays until you acknowledge or revert it.",
-    "operator_override": "Released by an administrator override although rated personal."
+    "admin_override": "Released by an administrator override although rated personal."
   },
   "sample": {
     "real": "Sample · real values, administrators only, every view is audited",

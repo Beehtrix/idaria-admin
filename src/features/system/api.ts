@@ -90,7 +90,7 @@ export async function getUsageDashboard(query: {
 export type DomainPlugin = {
   id: string;
   name: string;
-  kind: "agent" | "tool" | "integration" | "channel" | "extension";
+  kind: string;
   domain: string;
   version: string;
   installState: string;

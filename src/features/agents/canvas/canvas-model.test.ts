@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import type {
-  OperatorAgentDto,
-  PluginCatalogEntryDto,
-} from "@/lib/core/agents";
-import type { OperatorChannelDto } from "@/lib/core/channels";
+import type { AdminAgentDto, PluginCatalogEntryDto } from "@/lib/core/agents";
+import type { AdminChannelDto } from "@/lib/core/channels";
 
 import {
   AGENT_IN,
@@ -13,21 +10,21 @@ import {
   buildCanvasGraph,
   type CanvasSources,
   channelNodeId,
+  CHAT_LIMIT,
+  chatHandle,
   classifyConnection,
   CONSULT_IN,
   CONSULT_OUT,
-  CONVERSATION_LIMIT,
-  conversationHandle,
   grantState,
   holdersOf,
   isKernelCapabilityRef,
   layoutCanvas,
   mcpNodeId,
   pluginNodeId,
-  visibleConversations,
+  visibleChats,
 } from "./canvas-model";
 
-function agent(slug: string, patch: Partial<OperatorAgentDto> = {}) {
+function agent(slug: string, patch: Partial<AdminAgentDto> = {}) {
   return {
     id: `id-${slug}`,
     slug,
@@ -42,7 +39,7 @@ function agent(slug: string, patch: Partial<OperatorAgentDto> = {}) {
     plugins: [],
     bindings: [],
     ...patch,
-  } satisfies OperatorAgentDto;
+  } satisfies AdminAgentDto;
 }
 
 function plugin(id: string, patch: Partial<PluginCatalogEntryDto> = {}) {
@@ -63,10 +60,10 @@ function plugin(id: string, patch: Partial<PluginCatalogEntryDto> = {}) {
   } satisfies PluginCatalogEntryDto;
 }
 
-function conversation(
+function chat(
   key: string,
-  patch: Partial<OperatorChannelDto> = {},
-): OperatorChannelDto {
+  patch: Partial<AdminChannelDto> = {},
+): AdminChannelDto {
   return {
     channel_type: "teams",
     channel_key: key,
@@ -99,7 +96,7 @@ const TEAMS = plugin("@idaria/channel-teams", {
 });
 
 describe("buildCanvasGraph", () => {
-  it("shows a channel of an installed channel plugin without any conversation", () => {
+  it("shows a channel of an installed channel plugin without any chat", () => {
     const graph = buildCanvasGraph(sources({ catalog: [TEAMS] }));
     expect(graph.nodes).toEqual([
       {
@@ -108,20 +105,20 @@ describe("buildCanvasGraph", () => {
         data: {
           channelType: "teams",
           pluginId: "@idaria/channel-teams",
-          conversations: [],
+          chats: [],
         },
       },
     ]);
   });
 
-  it("links a bound conversation to its agent and lists bound ones first", () => {
+  it("links a bound chat to its agent and lists bound ones first", () => {
     const graph = buildCanvasGraph(
       sources({
         agents: [agent("mira")],
         channels: {
           channels: [
-            conversation("a-open"),
-            conversation("b-bound", {
+            chat("a-open"),
+            chat("b-bound", {
               bound_agent_slug: "mira",
               bound_agent_status: "enabled",
             }),
@@ -134,14 +131,13 @@ describe("buildCanvasGraph", () => {
     );
     const channel = graph.nodes.find((node) => node.type === "channel");
     expect(
-      channel?.type === "channel" &&
-        channel.data.conversations.map((row) => row.key),
+      channel?.type === "channel" && channel.data.chats.map((row) => row.key),
     ).toEqual(["b-bound", "a-open"]);
     expect(graph.edges).toEqual([
       {
         id: "binding:teams:b-bound",
         source: channelNodeId("teams"),
-        sourceHandle: conversationHandle("b-bound"),
+        sourceHandle: chatHandle("b-bound"),
         target: agentNodeId("mira"),
         targetHandle: AGENT_IN,
         data: {
@@ -159,7 +155,7 @@ describe("buildCanvasGraph", () => {
       sources({
         channels: {
           channels: [
-            conversation("c", {
+            chat("c", {
               bound_agent_slug: "gone",
               bound_agent_status: "deleted",
             }),
@@ -173,17 +169,14 @@ describe("buildCanvasGraph", () => {
     expect(graph.edges).toEqual([]);
     const channel = graph.nodes[0];
     expect(
-      channel?.type === "channel" && channel.data.conversations[0]?.unavailable,
+      channel?.type === "channel" && channel.data.chats[0]?.unavailable,
     ).toBe(true);
   });
 
   it("derives one routing line per channel for the default and an own identity", () => {
     const graph = buildCanvasGraph(
       sources({
-        agents: [
-          agent("mira", { own_identity_channels: ["teams"] }),
-          agent("otto"),
-        ],
+        agents: [agent("mira", { own_bot_channels: ["teams"] }), agent("otto")],
         defaultAgentId: "id-mira",
         catalog: [TEAMS],
       }),
@@ -196,7 +189,7 @@ describe("buildCanvasGraph", () => {
           agentSlug: "mira",
           channelType: "teams",
           isDefault: true,
-          ownIdentity: true,
+          ownBot: true,
         },
       ],
     ]);
@@ -304,7 +297,7 @@ describe("buildCanvasGraph", () => {
         catalog: [
           plugin("@idaria/odoo", { capability: undefined }),
           plugin("@idaria/kg", {
-            kind: "system-module",
+            kind: "system-function",
             capability: undefined,
           }),
         ],
@@ -382,10 +375,7 @@ describe("buildCanvasGraph", () => {
     });
     const graph = buildCanvasGraph(
       sources({
-        agents: [
-          agent("mira"),
-          agent("otto", { own_identity_channels: ["teams"] }),
-        ],
+        agents: [agent("mira"), agent("otto", { own_bot_channels: ["teams"] })],
         consultations: [grant("mira", "otto"), grant("mira", "gone")],
       }),
     );
@@ -398,24 +388,24 @@ describe("buildCanvasGraph", () => {
   });
 });
 
-describe("visibleConversations", () => {
-  const rows = Array.from({ length: CONVERSATION_LIMIT + 3 }, (_, index) => ({
+describe("visibleChats", () => {
+  const rows = Array.from({ length: CHAT_LIMIT + 3 }, (_, index) => ({
     key: `k${index}`,
     label: `k${index}`,
-    boundSlug: index >= CONVERSATION_LIMIT ? "mira" : null,
+    boundSlug: index >= CHAT_LIMIT ? "mira" : null,
     unavailable: false,
     stale: false,
     quiet: false,
   }));
 
-  it("never hides a bound conversation behind the limit", () => {
-    const shown = visibleConversations(rows, false);
-    expect(shown).toHaveLength(CONVERSATION_LIMIT);
+  it("never hides a bound chat behind the limit", () => {
+    const shown = visibleChats(rows, false);
+    expect(shown).toHaveLength(CHAT_LIMIT);
     expect(shown.filter((row) => row.boundSlug !== null)).toHaveLength(3);
   });
 
   it("lists everything once expanded", () => {
-    expect(visibleConversations(rows, true)).toHaveLength(rows.length);
+    expect(visibleChats(rows, true)).toHaveLength(rows.length);
   });
 });
 
@@ -430,16 +420,16 @@ describe("classifyConnection", () => {
         agent("otto", {
           plugins: [{ id: "@idaria/odoo", config: {}, enabled: false }],
         }),
-        agent("fay", { archetype: "facilitator" }),
+        agent("fay", { blueprint: "moderator" }),
         agent("off", { status: "disabled" }),
       ],
       channels: {
         channels: [
-          conversation("c1", {
+          chat("c1", {
             bound_agent_slug: "mira",
             bound_agent_status: "enabled",
           }),
-          conversation("c2"),
+          chat("c2"),
         ],
         agents: [],
         instance_default_slug: null,
@@ -452,7 +442,7 @@ describe("classifyConnection", () => {
   const bind = (key: string, slug: string) =>
     classifyConnection(graph, {
       source: channelNodeId("teams"),
-      sourceHandle: conversationHandle(key),
+      sourceHandle: chatHandle(key),
       target: agentNodeId(slug),
       targetHandle: AGENT_IN,
     });
@@ -471,7 +461,7 @@ describe("classifyConnection", () => {
       targetHandle: CONSULT_IN,
     });
 
-  it("binds a conversation, also one bound elsewhere", () => {
+  it("binds a chat, also one bound elsewhere", () => {
     expect(bind("c2", "otto")).toEqual({
       ok: true,
       intent: {
@@ -484,11 +474,11 @@ describe("classifyConnection", () => {
     expect(bind("c1", "otto").ok).toBe(true);
   });
 
-  it("refuses a binding that exists and one to a facilitator", () => {
+  it("refuses a binding that exists and one to a moderator", () => {
     expect(bind("c1", "mira")).toEqual({ ok: false, reason: "exists" });
     expect(bind("c2", "fay")).toEqual({
       ok: false,
-      reason: "facilitator_binding",
+      reason: "moderator_binding",
     });
   });
 
@@ -501,7 +491,7 @@ describe("classifyConnection", () => {
     expect(grant("mira", odoo)).toEqual({ ok: false, reason: "exists" });
     expect(grant("fay", odoo)).toEqual({
       ok: false,
-      reason: "facilitator_grant",
+      reason: "moderator_grant",
     });
   });
 
@@ -520,7 +510,7 @@ describe("classifyConnection", () => {
     expect(consult("mira", "mira")).toEqual({ ok: false, reason: "self" });
     expect(consult("mira", "fay")).toEqual({
       ok: false,
-      reason: "facilitator_consultation",
+      reason: "moderator_consultation",
     });
     expect(consult("mira", "off")).toEqual({
       ok: false,
@@ -542,14 +532,14 @@ describe("classifyConnection", () => {
 
 describe("layoutCanvas", () => {
   it("stacks each kind in its own column and makes room for an expanded channel", () => {
-    const many = Array.from({ length: CONVERSATION_LIMIT + 4 }, (_, index) =>
-      conversation(`k${index}`),
+    const many = Array.from({ length: CHAT_LIMIT + 4 }, (_, index) =>
+      chat(`k${index}`),
     );
     const graph = buildCanvasGraph(
       sources({
         agents: [agent("mira"), agent("otto")],
         channels: {
-          channels: [...many, conversation("d1", { channel_type: "zulip" })],
+          channels: [...many, chat("d1", { channel_type: "zulip" })],
           agents: [],
           instance_default_slug: null,
           directory_types: [],

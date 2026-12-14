@@ -1,7 +1,7 @@
 import { ApiError } from "@/lib/core/api";
 import { extractProviderErrorMessage } from "@/lib/core/provider-error-message";
 
-/** What went wrong in a chat turn, sorted by what the operator can do. */
+/** What went wrong in a chat turn, sorted by what the administrator can do. */
 export type ChatFailure =
   | { kind: "llm_missing" }
   | { kind: "privacy_shield" }
@@ -19,7 +19,7 @@ export type ChatFailure =
 
 const LLM_MISSING = "builder.llm_access_missing";
 const PRIVACY_SHIELD = "builder.privacy_shield_required";
-/** #2214 — the operator pressed Stop; the turn ended as asked. */
+/** #2214 — the administrator pressed Stop; the turn ended as asked. */
 export const TURN_STOPPED = "builder.turn_stopped";
 const TURN_TIMEOUT = "builder.turn_timeout";
 

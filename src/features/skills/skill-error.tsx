@@ -28,7 +28,7 @@ export function SkillError({
       what={known ? t(`error_code.${code}.what`) : what}
       todo={known ? t(`error_code.${code}.next`) : undefined}
       action={
-        code === "multi_orchestrator_unavailable"
+        code === "management_layer_unavailable"
           ? { label: t(`error_code.${code}.action`), href: "/system/llm" }
           : undefined
       }

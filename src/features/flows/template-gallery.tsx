@@ -32,7 +32,7 @@ import type { Resource } from "@/lib/use-resource";
 import { apiCode } from "./api";
 
 const SLOT_KINDS: readonly (keyof ConductorTemplateSlots)[] = [
-  "roles",
+  "groups",
   "agents",
   "actions",
   "events",

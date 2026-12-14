@@ -12,7 +12,7 @@ import {
   type AgentGrantsDto,
   getAgentGrants,
   getAgentPlugins,
-  parseOperatorAgentErrorCode,
+  parseAdminAgentErrorCode,
   toggleAgentPlugin,
 } from "./agents";
 import { ApiError } from "./api";
@@ -20,9 +20,9 @@ import { ApiError } from "./api";
 /**
  * W0c (#861/#862) — the _lib layer for the per-agent grant/assignment UI.
  *
- * These callers mirror the REST contracts of `routes/operatorAgents.ts`
+ * These callers mirror the REST contracts of `routes/adminAgents.ts`
  * (per-agent grants read, plugin toggle) and `routes/agentBuilder.ts`
- * (allowlist replace + delegation surfacing) in the middleware. The tests pin
+ * (allowlist replace + sign-in mode surfacing) in the middleware. The tests pin
  * the URL/method/body wire shape and the error-code extraction the page units
  * build their i18n mapping on — never the middleware behavior itself (that
  * lives in middleware/test/).
@@ -58,7 +58,7 @@ describe("getAgentGrants (#861)", () => {
           id: "g1",
           tool_kind: "mcp",
           tool_ref: "mcp:odoo:read_employees",
-          sub_agent_id: null,
+          helper_id: null,
           mcp_server_id: "s1",
           server_name: "odoo",
           grant_epoch: "2026-08-25 17:00:00.000000+00",
@@ -68,7 +68,7 @@ describe("getAgentGrants (#861)", () => {
           id: "g2",
           tool_kind: "native",
           tool_ref: "web_search",
-          sub_agent_id: null,
+          helper_id: null,
           mcp_server_id: null,
           server_name: null,
           grant_epoch: null,
@@ -80,7 +80,7 @@ describe("getAgentGrants (#861)", () => {
           plugin_id: "@idaria/odoo",
           mcp_server_id: "s1",
           server_name: "odoo",
-          granted_by: "operator",
+          granted_by: "admin",
           granted_at: "2026-08-19T08:00:00.000Z",
         },
       ],
@@ -91,7 +91,7 @@ describe("getAgentGrants (#861)", () => {
     const grants = await getAgentGrants("hr-agent");
 
     const { url, init } = lastCall(fetchMock);
-    expect(url).toBe("/bot-api/v1/operator/agents/hr-agent/grants");
+    expect(url).toBe("/bot-api/v1/admin/agents/hr-agent/grants");
     expect(init.method).toBeUndefined();
     expect(grants.grant_epoch).toBe("2026-08-25 17:00:00.000000+00");
     expect(grants.tool_grants[0]?.grant_epoch).toBe(
@@ -115,7 +115,7 @@ describe("getAgentGrants (#861)", () => {
     await getAgentGrants("a b");
 
     expect(lastCall(fetchMock).url).toBe(
-      "/bot-api/v1/operator/agents/a%20b/grants",
+      "/bot-api/v1/admin/agents/a%20b/grants",
     );
   });
 });
@@ -133,7 +133,7 @@ describe("getAgentPlugins / toggleAgentPlugin (#861)", () => {
     const res = await getAgentPlugins("hr-agent");
 
     expect(lastCall(fetchMock).url).toBe(
-      "/bot-api/v1/operator/agents/hr-agent/plugins",
+      "/bot-api/v1/admin/agents/hr-agent/plugins",
     );
     expect(res.plugins[0]?.enabled).toBe(true);
   });
@@ -150,7 +150,7 @@ describe("getAgentPlugins / toggleAgentPlugin (#861)", () => {
     const res = await toggleAgentPlugin("hr-agent", "@idaria/odoo", false);
 
     const { url, init } = lastCall(fetchMock);
-    expect(url).toBe("/bot-api/v1/operator/agents/hr-agent/plugins");
+    expect(url).toBe("/bot-api/v1/admin/agents/hr-agent/plugins");
     expect(init.method).toBe("PATCH");
     expect(JSON.parse(String(init.body))).toEqual({
       id: "@idaria/odoo",
@@ -172,27 +172,27 @@ describe("getAgentPlugins / toggleAgentPlugin (#861)", () => {
     ).catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(ApiError);
-    expect(parseOperatorAgentErrorCode(err)).toBe("plugin_not_assigned");
+    expect(parseAdminAgentErrorCode(err)).toBe("plugin_not_assigned");
   });
 });
 
-describe("parseOperatorAgentErrorCode (i18n hard rule support)", () => {
+describe("parseAdminAgentErrorCode (i18n hard rule support)", () => {
   it("extracts a known { error } code from the ApiError body", () => {
     const err = new ApiError(404, "GET x failed: 404", '{"error":"not_found"}');
-    expect(parseOperatorAgentErrorCode(err)).toBe("not_found");
+    expect(parseAdminAgentErrorCode(err)).toBe("not_found");
   });
 
   it("is null for an unknown code, a non-JSON body, and a non-ApiError", () => {
     expect(
-      parseOperatorAgentErrorCode(
+      parseAdminAgentErrorCode(
         new ApiError(500, "x", '{"error":"something_else"}'),
       ),
     ).toBeNull();
     expect(
-      parseOperatorAgentErrorCode(new ApiError(502, "x", "<html>502</html>")),
+      parseAdminAgentErrorCode(new ApiError(502, "x", "<html>502</html>")),
     ).toBeNull();
-    expect(parseOperatorAgentErrorCode(new Error("plain"))).toBeNull();
-    expect(parseOperatorAgentErrorCode(undefined)).toBeNull();
+    expect(parseAdminAgentErrorCode(new Error("plain"))).toBeNull();
+    expect(parseAdminAgentErrorCode(undefined)).toBeNull();
   });
 });
 
@@ -203,11 +203,11 @@ describe("replaceMcpToolAllowlist (#862)", () => {
     toolNames: ["read_employees", "read_leaves"],
     granted: ["read_leaves"],
     revoked: ["delete_employee"],
-    delegation: "per_user",
-    delegationScope: "server",
+    signInMode: "per_user",
+    signInModeScope: "server",
   };
 
-  it("PUTs toolNames[] and omits delegation when not given", async () => {
+  it("PUTs toolNames[] and omits signInMode when not given", async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(result));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -217,7 +217,7 @@ describe("replaceMcpToolAllowlist (#862)", () => {
     ]);
 
     const { url, init } = lastCall(fetchMock);
-    expect(url).toBe("/bot-api/v1/operator/mcp-grants");
+    expect(url).toBe("/bot-api/v1/admin/mcp-grants");
     expect(init.method).toBe("PUT");
     expect(JSON.parse(String(init.body))).toEqual({
       agentSlug: "hr-agent",
@@ -225,22 +225,22 @@ describe("replaceMcpToolAllowlist (#862)", () => {
       toolNames: ["read_employees", "read_leaves"],
     });
     expect(res.revoked).toEqual(["delete_employee"]);
-    expect(res.delegationScope).toBe("server");
+    expect(res.signInModeScope).toBe("server");
   });
 
-  it("sends delegation when given (per-SERVER switch, global effect)", async () => {
+  it("sends signInMode when given (per-SERVER switch, global effect)", async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse(result));
     vi.stubGlobal("fetch", fetchMock);
 
     await replaceMcpToolAllowlist("hr-agent", "s1", ["read_employees"], {
-      delegation: "per_user",
+      signInMode: "per_user",
     });
 
     expect(JSON.parse(String(lastCall(fetchMock).init.body))).toEqual({
       agentSlug: "hr-agent",
       mcpServerId: "s1",
       toolNames: ["read_employees"],
-      delegation: "per_user",
+      signInMode: "per_user",
     });
   });
 
@@ -268,7 +268,7 @@ describe("parseMcpGrantErrorCode (i18n hard rule support)", () => {
   it("extracts the verdict-gate rejection (409 config_validation)", () => {
     const err = new ApiError(
       409,
-      "PUT /v1/operator/mcp-grants failed: 409",
+      "PUT /v1/admin/mcp-grants failed: 409",
       '{"error":"config_validation","message":"tool \\"x\\" is blocked"}',
     );
     expect(parseMcpGrantErrorCode(err)).toBe("config_validation");
@@ -277,8 +277,8 @@ describe("parseMcpGrantErrorCode (i18n hard rule support)", () => {
   it("covers the grant route codes and rejects unknown ones", () => {
     for (const code of [
       "invalid_grant",
-      "invalid_delegation",
-      "orchestrator_not_found",
+      "invalid_sign_in_mode",
+      "agent_not_found",
       "mcp_server_not_found",
       "grant_not_found",
     ]) {
@@ -302,7 +302,7 @@ describe("shared type surface (extended, not re-declared)", () => {
     const node: ToolGrantNode = {
       id: "g1",
       agentId: "a1",
-      subAgentId: null,
+      helperId: null,
       toolKind: "mcp",
       toolRef: "mcp:odoo:read_employees",
       mcpServerId: "s1",
@@ -313,7 +313,7 @@ describe("shared type surface (extended, not re-declared)", () => {
     expect(rejected).toBeDefined();
   });
 
-  it("McpServerNode carries an OPTIONAL per-server delegation next to discoveredTools", () => {
+  it("McpServerNode carries an OPTIONAL per-server signInMode next to discoveredTools", () => {
     const server: McpServerNode = {
       id: "s1",
       name: "odoo",
@@ -322,31 +322,31 @@ describe("shared type surface (extended, not re-declared)", () => {
       status: "enabled",
       lastDiscoveredAt: null,
       discoveredTools: [{ name: "read_employees", description: "list staff" }],
-      delegation: "service",
+      signInMode: "service",
     };
     expect(server.discoveredTools[0]?.name).toBe("read_employees");
-    expect(server.delegation).toBe("service");
+    expect(server.signInMode).toBe("service");
   });
 
-  it("McpGrantMatrixRow carries OPTIONAL delegation + grantEpoch decorations", () => {
+  it("McpGrantMatrixRow carries OPTIONAL signInMode + grantEpoch decorations", () => {
     const row: McpGrantMatrixRow = {
       grantId: "g1",
       holderKind: "agent",
       agentSlug: "hr-agent",
       agentName: "HR",
-      subAgentId: null,
-      subAgentName: null,
+      helperId: null,
+      helperName: null,
       serverId: "s1",
       serverName: "odoo",
       toolName: "read_employees",
       severity: null,
       notYetScanned: false,
-      acked: false,
+      acknowledged: false,
       blocked: false,
-      delegation: "per_user",
+      signInMode: "per_user",
       grantEpoch: null,
     };
-    expect(row.delegation).toBe("per_user");
+    expect(row.signInMode).toBe("per_user");
     expect(row.grantEpoch).toBeNull();
   });
 });

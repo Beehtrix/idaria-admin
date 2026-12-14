@@ -15,7 +15,7 @@ import type { TeamsTargetListingUnavailable } from "@/lib/core/agents";
 
 import { chatOptionLabel } from "../detail/teams-chat-search";
 import { useChatSearch, useTeamsTargets } from "../detail/use-teams-targets";
-import type { PickedConversation } from "./canvas-dialogs";
+import type { PickedChat } from "./canvas-dialogs";
 
 const SIGN_IN_HREF = "/access/auth#teams";
 const SIGN_IN_REASONS: readonly TeamsTargetListingUnavailable[] = [
@@ -40,7 +40,7 @@ function reasonKey(reason: TeamsTargetListingUnavailable) {
 /**
  * Finds a Teams chat the channel has not reported: the chats the instance's
  * bots are in, and a search over the tenant. A chat's id is the key the
- * channel holds the conversation under.
+ * channel holds the chat under.
  */
 export function CanvasTeamsSearch({
   slug,
@@ -50,10 +50,10 @@ export function CanvasTeamsSearch({
 }: {
   /** Any agent: the directory is the tenant's, the route hangs on an agent. */
   slug: string;
-  /** Conversations the dialog lists already. */
+  /** Chats the dialog lists already. */
   reportedKeys: readonly string[];
   disabled: boolean;
-  onPick: (chat: PickedConversation) => void;
+  onPick: (chat: PickedChat) => void;
 }) {
   const t = useTranslations("agent_canvas");
   const [text, setText] = useState("");

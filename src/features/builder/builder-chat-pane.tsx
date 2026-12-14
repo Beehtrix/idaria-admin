@@ -26,7 +26,7 @@ import {
   UserBubble,
 } from "./chat-parts";
 import { useShell } from "./shell-context";
-import { ChatSurface } from "./simple-conversation";
+import { ChatSurface } from "./simple-chat";
 import { ToolCallRow } from "./tool-call-row";
 import type { BuilderChatItem, ToolItem } from "./use-builder-turn";
 import { useWorkspace } from "./workspace-context";
@@ -64,7 +64,7 @@ function Telemetry() {
     turn.startedAt !== null && now !== null
       ? formatClock((now - turn.startedAt) / 1000)
       : "0:00";
-  // A turn that waits for the operator's choice is quiet on purpose.
+  // A turn that waits for the administrator's choice is quiet on purpose.
   const awaitingChoice = choice !== null;
   const stuck =
     !awaitingChoice && (liveness?.sinceLastActivityMs ?? 0) >= STUCK_AFTER_MS;

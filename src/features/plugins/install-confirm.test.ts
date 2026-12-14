@@ -17,19 +17,19 @@ function refusal(status: number, body: unknown): ApiError {
 }
 
 describe("installRefusal", () => {
-  it("reads the archetype descriptor out of the refusal", () => {
+  it("reads the blueprint descriptor out of the refusal", () => {
     const result = installRefusal(
       refusal(409, {
-        code: "install.archetype_confirmation_required",
+        code: "install.blueprint_confirmation_required",
         details: {
-          archetype: { id: "facilitator", omits: ["memory"], adds: [] },
+          blueprint: { id: "moderator", omits: ["memory"], adds: [] },
         },
       }),
     );
     expect(result).toEqual({
-      kind: "archetype",
-      archetype: {
-        id: "facilitator",
+      kind: "blueprint",
+      blueprint: {
+        id: "moderator",
         omits: ["memory"],
         adds: [],
         requires: [],
@@ -37,18 +37,18 @@ describe("installRefusal", () => {
     });
   });
 
-  it("knows the system-module refusal", () => {
+  it("knows the system-function refusal", () => {
     expect(
       installRefusal(
-        refusal(409, { code: "install.system_module_confirmation_required" }),
+        refusal(409, { code: "install.system_function_confirmation_required" }),
       ),
-    ).toEqual({ kind: "system_module" });
+    ).toEqual({ kind: "system_function" });
   });
 
   it("does not offer a confirmation it cannot describe", () => {
     expect(
       installRefusal(
-        refusal(409, { code: "install.archetype_confirmation_required" }),
+        refusal(409, { code: "install.blueprint_confirmation_required" }),
       ),
     ).toBeNull();
   });
@@ -59,7 +59,7 @@ describe("installRefusal", () => {
     ).toBeNull();
     expect(
       installRefusal(
-        refusal(500, { code: "install.system_module_confirmation_required" }),
+        refusal(500, { code: "install.system_function_confirmation_required" }),
       ),
     ).toBeNull();
     expect(installRefusal(new Error("x"))).toBeNull();
@@ -71,7 +71,7 @@ describe("updateRefusalReasons", () => {
     expect(
       updateRefusalReasons(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: { reasons: ["moves_database", "something_new"] },
         }),
       ),
@@ -81,7 +81,7 @@ describe("updateRefusalReasons", () => {
   it("still asks without reasons", () => {
     expect(
       updateRefusalReasons(
-        refusal(409, { code: "package.archetype_confirmation_required" }),
+        refusal(409, { code: "package.blueprint_confirmation_required" }),
       ),
     ).toEqual([]);
   });
@@ -96,22 +96,22 @@ describe("updateRefusalReasons", () => {
     expect(
       updateRefusalReasons(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: { reasons: ["adds_kernel_capabilities"] },
         }),
       ),
     ).toEqual(["adds_kernel_capabilities"]);
   });
 
-  it("knows the system-module reason (#50)", () => {
+  it("knows the system-function reason (#50)", () => {
     expect(
       updateRefusalReasons(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
-          details: { reasons: ["becomes_system_module"] },
+          code: "package.blueprint_confirmation_required",
+          details: { reasons: ["becomes_system_function"] },
         }),
       ),
-    ).toEqual(["becomes_system_module"]);
+    ).toEqual(["becomes_system_function"]);
   });
 });
 
@@ -131,7 +131,7 @@ describe("updateRefusalKernelCapabilities", () => {
     expect(
       updateRefusalKernelCapabilities(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: {
             reasons: ["adds_kernel_capabilities"],
             kernel_capabilities: ["kernel:sandbox", 7, ""],
@@ -145,7 +145,7 @@ describe("updateRefusalKernelCapabilities", () => {
     expect(
       updateRefusalKernelCapabilities(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: null,
         }),
       ),
@@ -166,7 +166,7 @@ describe("updateRefusalExtras", () => {
     expect(
       updateRefusalExtras(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: {
             reasons: ["adds_directory", "adds_direct_messages"],
             directory_resolve: ["email"],
@@ -186,7 +186,7 @@ describe("updateRefusalExtras", () => {
 
   it("reads what ADR-0415/0433 and ADR-0423 add to the refusal", () => {
     const error = refusal(409, {
-      code: "package.archetype_confirmation_required",
+      code: "package.blueprint_confirmation_required",
       details: {
         reasons: ["adds_turn_uploads", "removes_conductor_only"],
         turn_uploads: {
@@ -216,7 +216,7 @@ describe("updateRefusalExtras", () => {
     expect(
       updateRefusalExtras(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: {
             reasons: ["removes_conductor_only"],
             conductor_only_removed: ["a"],
@@ -230,7 +230,7 @@ describe("updateRefusalExtras", () => {
     expect(
       updateRefusalReasons(
         refusal(409, {
-          code: "package.archetype_confirmation_required",
+          code: "package.blueprint_confirmation_required",
           details: { reasons: ["adds_directory", "adds_direct_messages"] },
         }),
       ),

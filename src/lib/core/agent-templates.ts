@@ -3,7 +3,7 @@ import { callJson } from "./agents";
 
 /**
  * Spec 2042 §5.10 — agent templates: presets of identity, personality and
- * suggested capabilities that installed plugins ship and the operator turns
+ * suggested capabilities that installed plugins ship and the administrator turns
  * into agents in the Agent Builder. Read from the admin template API
  * (`middleware/src/routes/agentTemplates.ts`); the template itself creates
  * and grants nothing.
@@ -22,9 +22,9 @@ export interface AgentTemplateSummaryDto {
   plugin_name: string;
   plugin_version: string;
   template_id: string;
-  archetype: string;
-  /** The archetype's plugin is installed; without it no agent can be made. */
-  archetype_available: boolean;
+  blueprint: string;
+  /** The blueprint's plugin is installed; without it no agent can be made. */
+  blueprint_available: boolean;
   name: string;
   short_description: string | null;
   language: string | null;
@@ -34,7 +34,7 @@ export interface AgentTemplateSummaryDto {
 /** One template as the bodies of the create and identity routes. */
 export interface AgentTemplatePrefillDto {
   template: AgentTemplateSummaryDto;
-  agent: { name: string; description?: string; archetype: string };
+  agent: { name: string; description?: string; blueprint: string };
   identity: Pick<
     AgentIdentityInput,
     | "display_name"
@@ -42,12 +42,12 @@ export interface AgentTemplatePrefillDto {
     | "long_description"
     | "instructions"
     | "verbosity"
-    | "persona"
+    | "personality"
     | "quality"
   > & { language: string | null };
 }
 
-/** A capability the operator may choose to grant: installed and grantable. */
+/** A capability the administrator may choose to grant: installed and grantable. */
 export function isOfferedCapability(c: SuggestedCapabilityDto): boolean {
   return c.installed && c.grantable;
 }
@@ -71,17 +71,17 @@ export async function getAgentTemplatePrefill(
 
 // ── export (#2049) ───────────────────────────────────────────────────────
 
-/** One `agent_templates:` entry, as `GET /operator/agents/:slug/template` emits it. */
+/** One `agent_templates:` entry, as `GET /admin/agents/:slug/template` emits it. */
 export interface AgentTemplateEntryDto {
   id: string;
-  archetype?: string;
+  blueprint?: string;
   name: string;
   short_description?: string;
   long_description?: string;
   instructions?: string;
   language?: string;
   verbosity?: string;
-  persona?: Record<string, unknown>;
+  personality?: Record<string, unknown>;
   quality?: Record<string, unknown>;
   capabilities?: string[];
 }
@@ -90,7 +90,7 @@ export async function getAgentTemplateExport(
   slug: string,
 ): Promise<AgentTemplateEntryDto> {
   const res = await callJson<{ agent_templates: AgentTemplateEntryDto[] }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/template`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/template`,
   );
   const [entry] = res.agent_templates;
   if (!entry)
@@ -100,5 +100,5 @@ export async function getAgentTemplateExport(
 
 /** Same-origin URL of the YAML download (browser only). */
 export function agentTemplateDownloadUrl(slug: string): string {
-  return `/bot-api/v1/operator/agents/${encodeURIComponent(slug)}/template?format=yaml`;
+  return `/bot-api/v1/admin/agents/${encodeURIComponent(slug)}/template?format=yaml`;
 }

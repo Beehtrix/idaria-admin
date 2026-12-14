@@ -28,7 +28,7 @@ import {
   UserBubble,
 } from "./chat-parts";
 import { useShell } from "./shell-context";
-import { ChatSurface } from "./simple-conversation";
+import { ChatSurface } from "./simple-chat";
 import { failedSmokeTools, smokeOkSummary } from "./smoke-summary";
 import { TestCredentialsModal } from "./test-credentials-modal";
 import { ToolCallRow } from "./tool-call-row";
@@ -170,7 +170,7 @@ function StuckNotice() {
 
 /**
  * The test chat with the generated agent. `compact` is the simple mode: the
- * conversation without the extra signals.
+ * chat without the extra signals.
  */
 export function PreviewChatPane({ compact }: { compact?: boolean }) {
   const t = useTranslations("builder");

@@ -19,7 +19,7 @@ const TEXT = { 12: "text-12", 13: "text-13" };
 const SLOW_MS = 30_000;
 
 export type TraceRowProps = {
-  /** 0 iteration, 1 tool call or sub-agent, 2 nested call. */
+  /** 0 iteration, 1 tool call or helper, 2 nested call. */
   depth?: keyof typeof INDENT;
   /** 13 for traces in their own right, 12 inside a chat turn. */
   size?: 12 | 13;

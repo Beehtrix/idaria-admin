@@ -90,7 +90,7 @@ export function LlmSubscriptions({
         <Stack gap={8}>
           <span>{t("subscription.explainer_body")}</span>
           <span>{t("subscription.explainer_single")}</span>
-          <span>{t("subscription.explainer_verifier")}</span>
+          <span>{t("subscription.explainer_fact_check")}</span>
           <TextLink
             icon="arrow-right"
             onClick={onShowProviders}

@@ -29,14 +29,14 @@ const MODE_KEY = {
   manual: "mode_manual",
 } as const;
 
-/** OAuth connection of a protected server. Delegation stays read-only here. */
+/** OAuth connection of a protected server. SignInMode stays read-only here. */
 export function McpAuthSection({
   serverId,
-  delegation,
+  signInMode,
   manage,
 }: {
   serverId: string;
-  delegation: string;
+  signInMode: string;
   manage: ReactNode;
 }) {
   const t = useTranslations("agents");
@@ -69,7 +69,7 @@ export function McpAuthSection({
   if (!status?.protected) {
     return (
       <Row gap={14}>
-        <Hint>{delegation}</Hint>
+        <Hint>{signInMode}</Hint>
         {manage}
       </Row>
     );
@@ -130,7 +130,7 @@ export function McpAuthSection({
           )}
         </Status>
         <Hint>
-          {modeKey ? `${t(`mcp_auth.${modeKey}`)} · ${delegation}` : delegation}
+          {modeKey ? `${t(`mcp_auth.${modeKey}`)} · ${signInMode}` : signInMode}
         </Hint>
         {manage}
         {status.connected ? (

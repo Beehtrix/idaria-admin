@@ -33,7 +33,7 @@ import { useResource } from "@/lib/use-resource";
 
 import { channelName } from "./channel-names";
 import { ConductorOnlyTools } from "./conductor-only";
-import { ackPluginVerdict } from "./plugins-api";
+import { acknowledgePluginVerdict } from "./plugins-api";
 import { uploadTypesText } from "./turn-uploads";
 
 function PermissionRow({
@@ -242,12 +242,12 @@ export function ScanSection({
   const format = useFormatter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(undefined);
-  const acknowledged = verdict.ack !== null;
+  const acknowledged = verdict.acknowledgement !== null;
 
   const acknowledge = async () => {
     setBusy(true);
     setError(undefined);
-    await ackPluginVerdict(pluginId)
+    await acknowledgePluginVerdict(pluginId)
       .then(onChanged)
       .catch((cause: unknown) => setError(cause));
     setBusy(false);
@@ -279,11 +279,11 @@ export function ScanSection({
             ))}
           </Stack>
         )}
-        {verdict.ack && (
+        {verdict.acknowledgement && (
           <Hint>
-            {t("scan.acked", {
-              by: verdict.ack.by,
-              at: format.dateTime(new Date(verdict.ack.at), {
+            {t("scan.acknowledged", {
+              by: verdict.acknowledgement.by,
+              at: format.dateTime(new Date(verdict.acknowledgement.at), {
                 dateStyle: "short",
                 timeStyle: "short",
               }),
@@ -358,7 +358,7 @@ export function MetaSection({
           </Fact>
         )}
         {plugin.source && (
-          <Fact label={t("meta.origin")}>{plugin.source.registry}</Fact>
+          <Fact label={t("meta.origin")}>{plugin.source.name}</Fact>
         )}
         {plugin.source && (
           <Fact label={t("meta.sha256")}>
@@ -441,7 +441,7 @@ function detectorText(
   return t("detector.active");
 }
 
-/** Only on the Privacy Guard. Silent while unknown. */
+/** Only on the Privacy Shield. Silent while unknown. */
 export function NameDetectorSection() {
   const t = useTranslations("plugins");
   const format = useFormatter();

@@ -122,23 +122,23 @@ describe("profileKeptDataSkip", () => {
 
 describe("retry decisions", () => {
   const kept = refusal(409, { code: "install.kept_data" });
-  const archetype = refusal(409, {
-    code: "install.system_module_confirmation_required",
+  const blueprint = refusal(409, {
+    code: "install.system_function_confirmation_required",
   });
 
   it("asks again only for what was not confirmed yet", () => {
     expect(pendingRefusal(kept, {})?.kind).toBe("kept_data");
     expect(pendingRefusal(kept, { adoptKeptData: true })).toBeNull();
-    expect(pendingRefusal(archetype, { adoptKeptData: true })?.kind).toBe(
-      "system_module",
+    expect(pendingRefusal(blueprint, { adoptKeptData: true })?.kind).toBe(
+      "system_function",
     );
   });
 
   it("asks at configure time only about kept data", () => {
-    expect(configureRefusal(kept, { confirmArchetype: true })?.kind).toBe(
+    expect(configureRefusal(kept, { confirmBlueprint: true })?.kind).toBe(
       "kept_data",
     );
-    expect(configureRefusal(archetype, {})).toBeNull();
+    expect(configureRefusal(blueprint, {})).toBeNull();
     expect(configureRefusal(kept, { adoptKeptData: true })).toBeNull();
   });
 
@@ -186,24 +186,27 @@ describe("installRefusal with kept data", () => {
 describe("confirmInstallRefusal", () => {
   const kept = { kind: "kept_data", summary: null } as const;
 
-  it("adopts kept data and keeps an archetype confirmation", () => {
-    expect(confirmInstallRefusal(kept, { confirmArchetype: true })).toEqual({
-      confirmArchetype: true,
+  it("adopts kept data and keeps an blueprint confirmation", () => {
+    expect(confirmInstallRefusal(kept, { confirmBlueprint: true })).toEqual({
+      confirmBlueprint: true,
       adoptKeptData: true,
     });
   });
 
-  it("confirms an archetype and keeps an adoption", () => {
+  it("confirms an blueprint and keeps an adoption", () => {
     expect(
-      confirmInstallRefusal({ kind: "system_module" }, { adoptKeptData: true }),
-    ).toEqual({ confirmArchetype: true, adoptKeptData: true });
+      confirmInstallRefusal(
+        { kind: "system_function" },
+        { adoptKeptData: true },
+      ),
+    ).toEqual({ confirmBlueprint: true, adoptKeptData: true });
   });
 
   it("knows which refusals were already confirmed", () => {
-    expect(isRefusalConfirmed(kept, { confirmArchetype: true })).toBe(false);
+    expect(isRefusalConfirmed(kept, { confirmBlueprint: true })).toBe(false);
     expect(isRefusalConfirmed(kept, { adoptKeptData: true })).toBe(true);
     expect(
-      isRefusalConfirmed({ kind: "system_module" }, { adoptKeptData: true }),
+      isRefusalConfirmed({ kind: "system_function" }, { adoptKeptData: true }),
     ).toBe(false);
   });
 });
@@ -235,16 +238,16 @@ describe("createInstallJob", () => {
     expect(calls[0]?.body).toBeUndefined();
   });
 
-  it("sends adopt_kept_data alone or with confirm_archetype", async () => {
+  it("sends adopt_kept_data alone or with confirm_blueprint", async () => {
     const calls = stubFetch();
     await createInstallJob("p", { adoptKeptData: true });
     await createInstallJob("p", {
       adoptKeptData: true,
-      confirmArchetype: true,
+      confirmBlueprint: true,
     });
     expect(calls[0]?.body).toEqual({ adopt_kept_data: true });
     expect(calls[1]?.body).toEqual({
-      confirm_archetype: true,
+      confirm_blueprint: true,
       adopt_kept_data: true,
     });
   });

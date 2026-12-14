@@ -362,12 +362,12 @@ function Form({
 
 export function ModelTab({
   slug,
-  facilitator = false,
+  moderator = false,
 }: {
   slug: string;
-  /** A facilitator has no fast lane (spec 2043 §2.3); like the old page it
+  /** A moderator has no fast lane (spec 2043 §2.3); like the old page it
    *  shows the model policy only. */
-  facilitator?: boolean;
+  moderator?: boolean;
 }) {
   const t = useTranslations("agents");
   const errorText = useErrorText();
@@ -414,8 +414,8 @@ export function ModelTab({
         providers={providers}
         reload={policy.reload}
       />
-      {!facilitator && <ModelRoutingPane slug={slug} />}
-      {!facilitator && <FastLanePane slug={slug} />}
+      {!moderator && <ModelRoutingPane slug={slug} />}
+      {!moderator && <FastLanePane slug={slug} />}
       <UploadIngestPane slug={slug} />
     </Stack>
   );

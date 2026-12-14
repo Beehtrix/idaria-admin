@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   countReadiness,
+  isAdminInstalled,
   isInstalled,
-  isOperatorInstalled,
   isReady,
   storeTab,
 } from "./plugin-counts";
@@ -98,7 +98,7 @@ describe('store "Lokal" vs "Installiert" bucketing (OM-27)', () => {
   // The store page's partition, through the shared `storeTab`.
   function bucket(plugins: Countable[]) {
     return {
-      hub: plugins.filter((x) => storeTab(x) === "hub"),
+      sources: plugins.filter((x) => storeTab(x) === "sources"),
       installed: plugins.filter((x) => storeTab(x) === "installed"),
       local: plugins.filter((x) => storeTab(x) === "local"),
     };
@@ -112,7 +112,7 @@ describe('store "Lokal" vs "Installiert" bucketing (OM-27)', () => {
     expect(b.local).toHaveLength(1);
   });
 
-  it("every plugin lands in exactly one of installed/local when there is no hub source", () => {
+  it("every plugin lands in exactly one of installed/local when there is no plugin source", () => {
     const plugins = [
       p("installed"),
       p("update-available"),
@@ -123,20 +123,20 @@ describe('store "Lokal" vs "Installiert" bucketing (OM-27)', () => {
     expect(b.installed.length + b.local.length).toBe(plugins.length);
   });
 
-  it("an installed plugin the hub also offers counts once, under Installiert (#1469)", () => {
-    const hub = {
-      registry: "idaria-public",
+  it("an installed plugin a source also offers counts once, under Installiert (#1469)", () => {
+    const source = {
+      name: "idaria-public",
       download_url: "https://h/x.zip",
       sha256: "a",
     };
-    const installedFromHub = p("installed", undefined, hub);
-    const updatable = p("update-available", undefined, hub);
-    const offered = p("available", undefined, hub);
-    const plugins = [installedFromHub, updatable, offered, p("available")];
+    const installedFromSource = p("installed", undefined, source);
+    const updatable = p("update-available", undefined, source);
+    const offered = p("available", undefined, source);
+    const plugins = [installedFromSource, updatable, offered, p("available")];
     const b = bucket(plugins);
-    expect(b.installed).toEqual([installedFromHub, updatable]);
-    expect(b.hub).toEqual([offered]);
-    expect(b.hub.length + b.local.length + b.installed.length).toBe(
+    expect(b.installed).toEqual([installedFromSource, updatable]);
+    expect(b.sources).toEqual([offered]);
+    expect(b.sources.length + b.local.length + b.installed.length).toBe(
       plugins.length,
     );
   });
@@ -183,42 +183,42 @@ describe("countReadiness", () => {
   });
 });
 
-describe("isOperatorInstalled (#1089)", () => {
-  it("counts an operator install and not a bundled one", () => {
+describe("isAdminInstalled (#1089)", () => {
+  it("counts an administrator install and not a bundled one", () => {
     // The whole bug in two lines: a fresh Compose deployment holds 16 entries
     // the kernel wrote at boot, and the onboarding step read them as work the
-    // operator had done.
-    expect(isOperatorInstalled(o("installed", "operator"))).toBe(true);
-    expect(isOperatorInstalled(o("installed", "bundled"))).toBe(false);
+    // admin had done.
+    expect(isAdminInstalled(o("installed", "admin"))).toBe(true);
+    expect(isAdminInstalled(o("installed", "bundled"))).toBe(false);
   });
 
   it("counts update-available the same way isInstalled does", () => {
-    expect(isOperatorInstalled(o("update-available", "operator"))).toBe(true);
-    expect(isOperatorInstalled(o("update-available", "bundled"))).toBe(false);
+    expect(isAdminInstalled(o("update-available", "admin"))).toBe(true);
+    expect(isAdminInstalled(o("update-available", "bundled"))).toBe(false);
   });
 
   it("never counts a plugin that is not installed at all", () => {
-    expect(isOperatorInstalled(o("available", "operator"))).toBe(false);
-    expect(isOperatorInstalled(o("incompatible", "operator"))).toBe(false);
+    expect(isAdminInstalled(o("available", "admin"))).toBe(false);
+    expect(isAdminInstalled(o("incompatible", "admin"))).toBe(false);
   });
 
   it("falls back to isInstalled when the server sends no origin", () => {
     // An older middleware omits the field. Reporting "nothing installed" there
     // would be a worse lie than the pre-ticked step: it would pop the profile
     // modal over a fully configured deployment.
-    expect(isOperatorInstalled(o("installed"))).toBe(true);
-    expect(isOperatorInstalled(o("update-available"))).toBe(true);
-    expect(isOperatorInstalled(o("available"))).toBe(false);
+    expect(isAdminInstalled(o("installed"))).toBe(true);
+    expect(isAdminInstalled(o("update-available"))).toBe(true);
+    expect(isAdminInstalled(o("available"))).toBe(false);
   });
 
   it("leaves isInstalled alone — the health tile still counts built-ins", () => {
     const catalog = [
       o("installed", "bundled"),
       o("installed", "bundled"),
-      o("installed", "operator"),
+      o("installed", "admin"),
       o("available"),
     ];
     expect(catalog.filter(isInstalled).length).toBe(3);
-    expect(catalog.filter(isOperatorInstalled).length).toBe(1);
+    expect(catalog.filter(isAdminInstalled).length).toBe(1);
   });
 });

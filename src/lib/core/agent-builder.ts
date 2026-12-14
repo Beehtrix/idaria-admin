@@ -3,7 +3,7 @@ import { ApiError, rscTimeoutSignal } from "./api";
 
 /**
  * Typed client for the Agent-Builder visual-canvas REST surface
- * (`/api/v1/operator/agents/:slug/graph/*` and the sibling sub-agent /
+ * (`/api/v1/admin/agents/:slug/graph/*` and the sibling helper /
  * skill / mcp-server / schedule routes). Mirrors the cookie-forwarding +
  * URL conventions from `_lib/agents.ts` and `_lib/api.ts` verbatim so the
  * canvas works identically from RSC fetches and client-side writes.
@@ -125,8 +125,8 @@ export interface AgentNode {
    */
   effectiveModel: string | null;
   position: CanvasPosition | null;
-  /** Wave 8 — direct-answer persona-skill ids attached to this Agent. */
-  personaSkillIds?: string[];
+  /** Wave 8 — direct-answer working-mode ids attached to this Agent. */
+  workingModeIds?: string[];
 }
 
 export interface ChannelNode {
@@ -135,7 +135,7 @@ export interface ChannelNode {
   position: CanvasPosition | null;
 }
 
-export interface SubAgentNode {
+export interface HelperNode {
   id: string;
   parentAgentId: string;
   name: string;
@@ -155,7 +155,7 @@ export interface SubAgentNode {
   outOfService?: HelperOutOfService | null;
 }
 
-/** #2050 — the codes of {@link SubAgentNode.outOfService}. */
+/** #2050 — the codes of {@link HelperNode.outOfService}. */
 export type HelperOutOfServiceCode =
   "helper_model_not_allowed" | "helper_name_conflict";
 
@@ -187,7 +187,7 @@ export interface SkillNode {
  * Heuristic-signal severities (issue #436 — Nvidia OpenClaw/SkillSpector eval).
  * Deliberately never "clean"/"safe"/"verified": a regex/LLM scan is evidence,
  * not proof, and labeling its best case as an affirmative safety claim would
- * make operators *less* cautious than today's warn-only baseline.
+ * make administrators *less* cautious than today's warn-only baseline.
  */
 export type SkillVerdictSeverity =
   | "no_signals"
@@ -205,8 +205,8 @@ export interface SkillVerdict {
   severity: SkillVerdictSeverity | null;
   riskCodes: string[];
   computedAt?: string | null;
-  ackedBy?: string | null;
-  ackedAt?: string | null;
+  acknowledgedBy?: string | null;
+  acknowledgedAt?: string | null;
   /** Phase 1b LLM sub-result, surfaced by GET /skills/:id only. */
   llm?: {
     severity: SkillVerdictSeverity;
@@ -220,14 +220,14 @@ export type ToolKind = "native" | "mcp";
 export interface ToolGrantNode {
   id: string;
   agentId: string | null;
-  subAgentId: string | null;
+  helperId: string | null;
   toolKind: ToolKind;
   toolRef: string;
   mcpServerId: string | null;
   // NOTE deliberately NO `grantEpoch` here: the middleware's `toolGrantNode()`
   // serializer (canvas graph payload) does not emit it. The grant epoch is
   // surfaced by exactly two wire shapes — `AgentToolGrantRowDto.grant_epoch`
-  // (GET /v1/operator/agents/:slug/grants, agents.ts) and
+  // (GET /v1/admin/agents/:slug/grants, agents.ts) and
   // `McpGrantMatrixRow.grantEpoch` (GET /mcp-grants) — read it from those.
 }
 
@@ -237,9 +237,9 @@ export interface McpToolVerdictField {
   severity: SkillVerdictSeverity | null;
   riskCodes: string[];
   notYetScanned: boolean;
-  acked: boolean;
+  acknowledged: boolean;
   /** An ack exists but was given for different tool content — treated as absent. */
-  ackStale: boolean;
+  acknowledgementStale: boolean;
 }
 
 export interface McpDiscoveredTool {
@@ -248,7 +248,7 @@ export interface McpDiscoveredTool {
   inputSchema?: Record<string, unknown>;
   /** Issue #547 (W1-3) — the tool's declared JSON-Schema for its
    *  `structuredContent` payload. Present ⇒ the tool returns structured output
-   *  in addition to text. Read-only signal for the operator. */
+   *  in addition to text. Read-only signal for the administrator. */
   outputSchema?: Record<string, unknown>;
   verdict?: McpToolVerdictField;
 }
@@ -278,7 +278,7 @@ export interface McpServerNode {
   lastScanError?: string | null;
   /** Marketplace provenance (issue #455); absent on older middleware builds. */
   source?: "manual" | "marketplace";
-  registryId?: string | null;
+  mcpSourceId?: string | null;
   license?: string | null;
   author?: string | null;
   sourceUrl?: string | null;
@@ -286,18 +286,18 @@ export interface McpServerNode {
   privacyBypass?: boolean;
   /** Epic #459 — server opted into Knowledge-Graph ingestion of tool results. */
   kgIngest?: boolean;
-  /** Epic #459 — declared config fields (from placeholders or a registry). */
+  /** Epic #459 — declared config fields (from placeholders or a source). */
   configSchema?: McpConfigField[];
   /** Core #2529 / ADR 0402 — stored stdio config keys the kernel refuses as
    *  environment variables; a server with such a key and a value does not
    *  start. Empty for http/sse; absent on older middleware. */
   refusedEnvKeys?: McpRefusedEnvKey[];
-  /** Issue #862 — per-SERVER identity delegation mode (W0-1): every
+  /** Issue #862 — per-SERVER identity sign-in mode (W0-1): every
    *  assignment of this server acts under the same identity resolution, so
    *  an assignment UI shows this value read-only and changes it via
-   *  {@link setMcpServerDelegation} (global effect for every agent holding a
+   *  {@link setMcpServerSignInMode} (global effect for every agent holding a
    *  grant on the server); absent on older middleware. */
-  delegation?: McpDelegation;
+  signInMode?: McpSignInMode;
 }
 
 /** Core #2529 — a stored stdio config key the kernel refuses, and why. */
@@ -327,7 +327,7 @@ export async function getMcpServerConfig(
   id: string,
 ): Promise<McpServerConfigState> {
   return callJson<McpServerConfigState>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}/config`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}/config`,
   );
 }
 
@@ -352,20 +352,17 @@ export interface McpServerHeaderInput {
 export async function getMcpServerHeaders(
   id: string,
 ): Promise<{ headers: McpServerHeader[] }> {
-  return callJson(`/v1/operator/mcp-servers/${encodeURIComponent(id)}/headers`);
+  return callJson(`/v1/admin/mcp-servers/${encodeURIComponent(id)}/headers`);
 }
 
 export async function saveMcpServerHeaders(
   id: string,
   headers: McpServerHeaderInput[],
 ): Promise<{ headers: McpServerHeader[] }> {
-  return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}/headers`,
-    {
-      method: "PUT",
-      body: JSON.stringify({ headers }),
-    },
-  );
+  return callJson(`/v1/admin/mcp-servers/${encodeURIComponent(id)}/headers`, {
+    method: "PUT",
+    body: JSON.stringify({ headers }),
+  });
 }
 
 /** Save a server's config: schema (incl. per-field secret flags), non-secret
@@ -379,7 +376,7 @@ export async function saveMcpServerConfig(
   },
 ): Promise<McpServerNode> {
   return callJson<McpServerNode>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}/config`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}/config`,
     {
       method: "PUT",
       body: JSON.stringify(body),
@@ -399,11 +396,11 @@ export interface ScheduleNode {
 
 export type EdgeKind =
   | "channel_bind"
-  | "subagent"
+  | "helper"
   | "skill"
   | "tool_grant"
   | "schedule"
-  | "persona_skill";
+  | "working_mode";
 
 export interface CanvasEdge {
   id: string;
@@ -415,7 +412,7 @@ export interface CanvasEdge {
 export interface AgentGraph {
   agent: AgentNode;
   channels: ChannelNode[];
-  subAgents: SubAgentNode[];
+  helpers: HelperNode[];
   skills: SkillNode[];
   tools: ToolGrantNode[];
   mcpServers: McpServerNode[];
@@ -429,7 +426,7 @@ export interface AgentGraph {
 
 export async function getAgentGraph(slug: string): Promise<AgentGraph> {
   return callJson<AgentGraph>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/graph`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/graph`,
   );
 }
 
@@ -450,7 +447,7 @@ export async function createGraphEdge(
   input: CreateEdgeInput,
 ): Promise<CreateEdgeResponse> {
   return callJson<CreateEdgeResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/graph/edges`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/graph/edges`,
     { method: "POST", body: JSON.stringify(input) },
   );
 }
@@ -462,16 +459,16 @@ export async function deleteGraphEdge(
 ): Promise<void> {
   const params = new URLSearchParams({ kind });
   await callJson(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/graph/edges/${encodeURIComponent(edgeId)}?${params.toString()}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/graph/edges/${encodeURIComponent(edgeId)}?${params.toString()}`,
     { method: "DELETE" },
   );
 }
 
 // -----------------------------------------------------------------------------
-// Sub-agents
+// Helpers
 // -----------------------------------------------------------------------------
 
-export interface CreateSubAgentInput {
+export interface CreateHelperInput {
   name: string;
   skillId?: string | null;
   model?: string | null;
@@ -482,32 +479,32 @@ export interface CreateSubAgentInput {
   position?: CanvasPosition;
 }
 
-export async function createSubAgent(
+export async function createHelper(
   slug: string,
-  input: CreateSubAgentInput,
-): Promise<SubAgentNode> {
-  return callJson<SubAgentNode>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/subagents`,
+  input: CreateHelperInput,
+): Promise<HelperNode> {
+  return callJson<HelperNode>(
+    `/v1/admin/agents/${encodeURIComponent(slug)}/helpers`,
     { method: "POST", body: JSON.stringify(input) },
   );
 }
 
-export type PatchSubAgentInput = Partial<CreateSubAgentInput>;
+export type PatchHelperInput = Partial<CreateHelperInput>;
 
-export async function patchSubAgent(
+export async function patchHelper(
   slug: string,
   id: string,
-  patch: PatchSubAgentInput,
-): Promise<SubAgentNode> {
-  return callJson<SubAgentNode>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/subagents/${encodeURIComponent(id)}`,
+  patch: PatchHelperInput,
+): Promise<HelperNode> {
+  return callJson<HelperNode>(
+    `/v1/admin/agents/${encodeURIComponent(slug)}/helpers/${encodeURIComponent(id)}`,
     { method: "PATCH", body: JSON.stringify(patch) },
   );
 }
 
-export async function deleteSubAgent(slug: string, id: string): Promise<void> {
+export async function deleteHelper(slug: string, id: string): Promise<void> {
   await callJson(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/subagents/${encodeURIComponent(id)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/helpers/${encodeURIComponent(id)}`,
     { method: "DELETE" },
   );
 }
@@ -521,16 +518,16 @@ export async function patchModelRouting(
   modelRouting: ModelRoutingConfig | null,
 ): Promise<AgentNode> {
   return callJson<AgentNode>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/model-routing`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/model-routing`,
     { method: "PATCH", body: JSON.stringify({ modelRouting }) },
   );
 }
 
 // -----------------------------------------------------------------------------
-// Wave 8 — direct-answer persona skills
+// Wave 8 — direct-answer working modes
 // -----------------------------------------------------------------------------
 
-export interface PersonaSkillLink {
+export interface WorkingModeLink {
   agentId: string;
   skillId: string;
   position: number;
@@ -538,29 +535,29 @@ export interface PersonaSkillLink {
   risks: SkillRisk[];
 }
 
-export async function addPersonaSkill(
+export async function addWorkingMode(
   slug: string,
   skillId: string,
-): Promise<PersonaSkillLink> {
-  return callJson<PersonaSkillLink>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/persona-skills`,
+): Promise<WorkingModeLink> {
+  return callJson<WorkingModeLink>(
+    `/v1/admin/agents/${encodeURIComponent(slug)}/working-modes`,
     { method: "POST", body: JSON.stringify({ skillId }) },
   );
 }
 
-export async function removePersonaSkill(
+export async function removeWorkingMode(
   slug: string,
   skillId: string,
 ): Promise<void> {
   await callJson<void>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/persona-skills/${encodeURIComponent(skillId)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/working-modes/${encodeURIComponent(skillId)}`,
     { method: "DELETE" },
   );
 }
 
 export interface PositionsPatchInput {
   agent?: CanvasPosition;
-  subAgents?: Array<{ id: string; position: CanvasPosition }>;
+  helpers?: Array<{ id: string; position: CanvasPosition }>;
   channels?: Array<{
     channelType: string;
     channelKey: string;
@@ -572,7 +569,7 @@ export async function patchPositions(
   slug: string,
   input: PositionsPatchInput,
 ): Promise<void> {
-  await callJson(`/v1/operator/agents/${encodeURIComponent(slug)}/positions`, {
+  await callJson(`/v1/admin/agents/${encodeURIComponent(slug)}/positions`, {
     method: "PATCH",
     body: JSON.stringify(input),
   });
@@ -587,7 +584,7 @@ export interface SkillsListResponse {
 }
 
 export async function listSkills(): Promise<SkillsListResponse> {
-  return callJson<SkillsListResponse>("/v1/operator/skills");
+  return callJson<SkillsListResponse>("/v1/admin/skills");
 }
 
 export interface CreateSkillInput {
@@ -598,7 +595,7 @@ export interface CreateSkillInput {
 }
 
 export async function createSkill(input: CreateSkillInput): Promise<SkillNode> {
-  return callJson<SkillNode>("/v1/operator/skills", {
+  return callJson<SkillNode>("/v1/admin/skills", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -610,26 +607,26 @@ export async function patchSkill(
   id: string,
   patch: PatchSkillInput,
 ): Promise<SkillNode> {
-  return callJson<SkillNode>(`/v1/operator/skills/${encodeURIComponent(id)}`, {
+  return callJson<SkillNode>(`/v1/admin/skills/${encodeURIComponent(id)}`, {
     method: "PATCH",
     body: JSON.stringify(patch),
   });
 }
 
 export async function deleteSkill(id: string): Promise<void> {
-  await callJson(`/v1/operator/skills/${encodeURIComponent(id)}`, {
+  await callJson(`/v1/admin/skills/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 }
 
 export interface SkillDetail extends SkillNode {
   usedByCount: number;
-  /** Wave 8 — Agents that carry this skill as a direct-answer persona. */
+  /** Wave 8 — Agents that carry this skill as a direct-answer personality. */
   usedByAgentsCount: number;
 }
 
 export async function getSkill(id: string): Promise<SkillDetail> {
-  return callJson<SkillDetail>(`/v1/operator/skills/${encodeURIComponent(id)}`);
+  return callJson<SkillDetail>(`/v1/admin/skills/${encodeURIComponent(id)}`);
 }
 
 export type ImportOutcome = "created" | "updated" | "unchanged";
@@ -710,7 +707,7 @@ export async function listSkillResources(
 ): Promise<SkillResource[]> {
   const suffix = opts.withContent ? "" : "?names=1";
   const res = await callJson<{ resources: SkillResource[] }>(
-    `/v1/operator/skills/${encodeURIComponent(id)}/resources${suffix}`,
+    `/v1/admin/skills/${encodeURIComponent(id)}/resources${suffix}`,
   );
   return res.resources;
 }
@@ -718,7 +715,7 @@ export async function listSkillResources(
 export async function importSkill(
   input: ImportSkillInput,
 ): Promise<SkillImportResult> {
-  return callJson<SkillImportResult>("/v1/operator/skills/import", {
+  return callJson<SkillImportResult>("/v1/admin/skills/import", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -737,7 +734,7 @@ export async function previewImportSkill(
  */
 export async function forkSkill(id: string): Promise<SkillNode> {
   return callJson<SkillNode>(
-    `/v1/operator/skills/${encodeURIComponent(id)}/fork`,
+    `/v1/admin/skills/${encodeURIComponent(id)}/fork`,
     {
       method: "POST",
     },
@@ -753,7 +750,7 @@ export async function acknowledgeSkillVerdict(
   id: string,
 ): Promise<SkillVerdict> {
   return callJson<SkillVerdict>(
-    `/v1/operator/skills/${encodeURIComponent(id)}/verdict/ack`,
+    `/v1/admin/skills/${encodeURIComponent(id)}/verdict/acknowledgement`,
     {
       method: "POST",
     },
@@ -762,7 +759,7 @@ export async function acknowledgeSkillVerdict(
 
 /**
  * Explicit-trigger only (issue #436 Phase 1b) — an LLM call is a real cost,
- * so this never fires automatically; the operator asks for it. Returns just
+ * so this never fires automatically; the administrator asks for it. Returns just
  * the LLM sub-result — callers should re-fetch the skill via `getSkill()` to
  * pick up the recombined (deterministic ⊕ LLM) severity.
  */
@@ -774,7 +771,7 @@ export async function triggerSkillVerdictLlmScan(id: string): Promise<{
   };
 }> {
   return callJson(
-    `/v1/operator/skills/${encodeURIComponent(id)}/verdict/llm-scan`,
+    `/v1/admin/skills/${encodeURIComponent(id)}/verdict/llm-scan`,
     {
       method: "POST",
     },
@@ -784,21 +781,21 @@ export async function triggerSkillVerdictLlmScan(id: string): Promise<{
 /** One row of the read-only MCP grant matrix (issue #461). */
 export interface McpGrantMatrixRow {
   grantId: string;
-  holderKind: "agent" | "subagent" | "skill" | "plugin";
+  holderKind: "agent" | "helper" | "skill" | "plugin";
   agentSlug: string | null;
   agentName: string | null;
-  subAgentId: string | null;
-  subAgentName: string | null;
+  helperId: string | null;
+  helperName: string | null;
   serverId: string | null;
   serverName: string | null;
   toolName: string;
   severity: SkillVerdictSeverity | null;
   notYetScanned: boolean;
-  acked: boolean;
+  acknowledged: boolean;
   blocked: boolean;
-  /** Issue #862 — the granted server's per-SERVER delegation mode (`null`
+  /** Issue #862 — the granted server's per-SERVER sign-in mode (`null`
    *  when the row has no server); absent on older middleware. */
-  delegation?: McpDelegation | null;
+  signInMode?: McpSignInMode | null;
   /** Issue #862 — last verdict-epoch bump of this grant; `null` until the
    *  first bump (always `null` on skill-binding / plugin rows); absent on
    *  older middleware. */
@@ -813,9 +810,9 @@ export interface McpCallLogEntry {
   toolName: string;
   /** W2-3 (#542) — `api_key` is a call that arrived over the public MCP
    *  endpoint from a third party holding an API key: no orchestrator turn, no
-   *  sub-agent, no plugin. Migration 0033 widened the matching DB CHECK. */
+   *  helper, no plugin. Migration 0033 widened the matching DB CHECK. */
   callerKind:
-    "agent" | "subagent" | "skill" | "plugin" | "unattributed" | "api_key";
+    "agent" | "helper" | "skill" | "plugin" | "unattributed" | "api_key";
   callerAgent: string | null;
   turnId: string | null;
   ok: boolean;
@@ -839,30 +836,30 @@ export interface McpCallLogEntry {
 export async function listMcpGrants(): Promise<{
   grants: McpGrantMatrixRow[];
 }> {
-  return callJson("/v1/operator/mcp-grants");
+  return callJson("/v1/admin/mcp-grants");
 }
 
-export interface McpOrchestrator {
+export interface McpAgent {
   id: string;
   slug: string;
   name: string;
 }
 
-export async function listMcpOrchestrators(): Promise<{
-  orchestrators: McpOrchestrator[];
+export async function listMcpAgents(): Promise<{
+  agents: McpAgent[];
 }> {
-  return callJson("/v1/operator/mcp-orchestrators");
+  return callJson("/v1/admin/mcp-agents");
 }
 
-/** Grant one server tool to an orchestrator from the Control Center (W8).
+/** Grant one server tool to an agent from the Control Center (W8).
  *  Same fail-closed verdict gate as the Builder canvas. */
-export async function grantMcpToolToOrchestrator(
+export async function grantMcpToolToAgent(
   agentSlug: string,
   mcpServerId: string,
   toolName: string,
   opts?: { confirmBroadReach?: BroadReachConfirmation },
 ): Promise<true> {
-  await callJson("/v1/operator/mcp-grants", {
+  await callJson("/v1/admin/mcp-grants", {
     method: "PUT",
     body: JSON.stringify({
       agentSlug,
@@ -877,8 +874,8 @@ export async function grantMcpToolToOrchestrator(
 
 /**
  * Result of an allowlist replace via `PUT /mcp-grants` with `toolNames[]`
- * (issue #862). `delegationScope` is always `'server'`: delegation lives on
- * `mcp_servers`, not per assignment, so a `delegation` sent with the edit
+ * (issue #862). `signInModeScope` is always `'server'`: signInMode lives on
+ * `mcp_servers`, not per assignment, so a `signInMode` sent with the edit
  * changed the SERVER's mode — for every agent holding a grant on it.
  */
 export interface McpToolAllowlistResult {
@@ -890,9 +887,9 @@ export interface McpToolAllowlistResult {
   granted: string[];
   /** Tools this edit revoked (fell off the list). */
   revoked: string[];
-  /** The server's delegation mode after the edit. */
-  delegation: McpDelegation;
-  delegationScope: "server";
+  /** The server's sign-in mode after the edit. */
+  signInMode: McpSignInMode;
+  signInModeScope: "server";
 }
 
 /**
@@ -902,27 +899,27 @@ export interface McpToolAllowlistResult {
  * the same fail-closed verdict gate as a single grant (one rejection aborts
  * the whole edit; nothing is written).
  *
- * `delegation` optionally sets the SERVER's delegation mode in the same
+ * `signInMode` optionally sets the SERVER's signInMode mode in the same
  * call — a per-server switch with global effect, see
- * {@link McpToolAllowlistResult.delegationScope}.
+ * {@link McpToolAllowlistResult.signInModeScope}.
  */
 export async function replaceMcpToolAllowlist(
   agentSlug: string,
   mcpServerId: string,
   toolNames: string[],
   opts?: {
-    delegation?: McpDelegation;
+    signInMode?: McpSignInMode;
     confirmBroadReach?: BroadReachConfirmation;
   },
 ): Promise<McpToolAllowlistResult> {
-  return callJson<McpToolAllowlistResult>("/v1/operator/mcp-grants", {
+  return callJson<McpToolAllowlistResult>("/v1/admin/mcp-grants", {
     method: "PUT",
     body: JSON.stringify({
       agentSlug,
       mcpServerId,
       toolNames,
-      ...(opts?.delegation !== undefined
-        ? { delegation: opts.delegation }
+      ...(opts?.signInMode !== undefined
+        ? { signInMode: opts.signInMode }
         : {}),
       // #2054 — answers `broad_reach_confirmation_required`.
       ...confirmationFields(opts?.confirmBroadReach),
@@ -943,11 +940,11 @@ export const MCP_GRANT_ERROR_CODES = [
   // PUT /mcp-grants — the verdict gate (`assertMcpToolAllowed`) rejects
   // blocked / unscanned tools as a 409 `config_validation`.
   "config_validation",
-  "invalid_delegation",
+  "invalid_sign_in_mode",
   "invalid_grant",
   "mcp_server_not_found",
-  "multi_orchestrator_unavailable",
-  "orchestrator_not_found",
+  "management_layer_unavailable",
+  "agent_not_found",
   // DELETE /mcp-grants/:grantId
   "grant_not_found",
   "invalid_grant_id",
@@ -980,7 +977,7 @@ export function parseMcpGrantErrorCode(err: unknown): McpGrantErrorCode | null {
 }
 
 export async function revokeMcpGrant(grantId: string): Promise<void> {
-  await callJson(`/v1/operator/mcp-grants/${encodeURIComponent(grantId)}`, {
+  await callJson(`/v1/admin/mcp-grants/${encodeURIComponent(grantId)}`, {
     method: "DELETE",
   });
 }
@@ -998,17 +995,17 @@ export async function listMcpPluginCandidates(): Promise<{
   servers: { id: string; name: string; status: "enabled" | "disabled" }[];
   plugins: McpPluginCandidate[];
 }> {
-  return callJson("/v1/operator/mcp-plugin-candidates");
+  return callJson("/v1/admin/mcp-plugin-candidates");
 }
 
-/** #2054 — `confirmBroadReach`: the operator confirmed that the grant gives
+/** #2054 — `confirmBroadReach`: the administrator confirmed that the grant gives
  *  an agent holding the plugin every connected system (409 otherwise). */
 export async function grantPluginMcpServer(
   pluginId: string,
   mcpServerId: string,
   confirmBroadReach: BroadReachConfirmation = false,
 ): Promise<void> {
-  await callJson("/v1/operator/plugin-mcp-grants", {
+  await callJson("/v1/admin/plugin-mcp-grants", {
     method: "PUT",
     body: JSON.stringify({
       pluginId,
@@ -1022,7 +1019,7 @@ export async function revokePluginMcpServer(
   pluginId: string,
   mcpServerId: string,
 ): Promise<void> {
-  await callJson("/v1/operator/plugin-mcp-grants", {
+  await callJson("/v1/admin/plugin-mcp-grants", {
     method: "DELETE",
     body: JSON.stringify({ pluginId, mcpServerId }),
   });
@@ -1035,7 +1032,7 @@ export async function testCallMcpTool(
   args: Record<string, unknown>,
 ): Promise<{ result: string; ok: boolean; durationMs: number }> {
   return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/tools/${encodeURIComponent(toolName)}/test-call`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/tools/${encodeURIComponent(toolName)}/test-call`,
     { method: "POST", body: JSON.stringify({ args }) },
   );
 }
@@ -1046,7 +1043,7 @@ export async function rescanAllMcpServers(): Promise<{
   scannedTools: number;
   failures: { serverId: string; serverName: string; error: string }[];
 }> {
-  return callJson("/v1/operator/mcp-servers/rescan-all", { method: "POST" });
+  return callJson("/v1/admin/mcp-servers/rescan-all", { method: "POST" });
 }
 
 export async function listMcpCallLog(opts?: {
@@ -1059,7 +1056,7 @@ export async function listMcpCallLog(opts?: {
   if (opts?.serverId) params.set("serverId", opts.serverId);
   if (opts?.beforeId) params.set("beforeId", opts.beforeId);
   const qs = params.toString();
-  return callJson(`/v1/operator/mcp-call-log${qs ? `?${qs}` : ""}`);
+  return callJson(`/v1/admin/mcp-call-log${qs ? `?${qs}` : ""}`);
 }
 
 // ── Skill capability bindings (issue #456) ───────────────────────────────────
@@ -1080,7 +1077,7 @@ export async function listSkillToolBindings(
   skillId: string,
 ): Promise<{ contracts: SkillContractBinding[] }> {
   return callJson(
-    `/v1/operator/skills/${encodeURIComponent(skillId)}/tool-bindings`,
+    `/v1/admin/skills/${encodeURIComponent(skillId)}/tool-bindings`,
   );
 }
 
@@ -1092,7 +1089,7 @@ export async function bindSkillContract(
   input: { mcpServerId: string; toolName: string },
 ): Promise<void> {
   await callJson(
-    `/v1/operator/skills/${encodeURIComponent(skillId)}/tool-bindings/${encodeURIComponent(contract)}`,
+    `/v1/admin/skills/${encodeURIComponent(skillId)}/tool-bindings/${encodeURIComponent(contract)}`,
     { method: "PUT", body: JSON.stringify(input) },
   );
 }
@@ -1102,14 +1099,14 @@ export async function unbindSkillContract(
   contract: string,
 ): Promise<void> {
   await callJson(
-    `/v1/operator/skills/${encodeURIComponent(skillId)}/tool-bindings/${encodeURIComponent(contract)}`,
+    `/v1/admin/skills/${encodeURIComponent(skillId)}/tool-bindings/${encodeURIComponent(contract)}`,
     { method: "DELETE" },
   );
 }
 
 // ── MCP marketplace (issue #455) ─────────────────────────────────────────────
 
-export interface McpRegistryInfo {
+export interface McpSourceInfo {
   id: string;
   name: string;
   url: string;
@@ -1117,10 +1114,10 @@ export interface McpRegistryInfo {
   hasToken: boolean;
 }
 
-/** Where a search result actually came from. `cached-page` means the registry's
+/** Where a search result actually came from. `cached-page` means the source's
  *  own search was unavailable and the middleware substring-filtered the browse
  *  page it already held — correct, but limited to that page. */
-export type McpCatalogScope = "registry" | "cached-page";
+export type McpCatalogScope = "source" | "cached-page";
 
 export interface McpCatalogEntry {
   id: string;
@@ -1136,39 +1133,39 @@ export interface McpCatalogEntry {
   sourceUrl: string | null;
 }
 
-export async function listMcpRegistries(): Promise<{
-  registries: McpRegistryInfo[];
+export async function listMcpSources(): Promise<{
+  sources: McpSourceInfo[];
 }> {
-  return callJson("/v1/operator/mcp-registries");
+  return callJson("/v1/admin/mcp-sources");
 }
 
-export async function addMcpRegistry(input: {
+export async function addMcpSource(input: {
   name: string;
   url: string;
   authKind?: "none" | "bearer";
   token?: string;
-}): Promise<McpRegistryInfo> {
-  return callJson("/v1/operator/mcp-registries", {
+}): Promise<McpSourceInfo> {
+  return callJson("/v1/admin/mcp-sources", {
     method: "POST",
     body: JSON.stringify(input),
   });
 }
 
-export async function deleteMcpRegistry(id: string): Promise<void> {
-  await callJson(`/v1/operator/mcp-registries/${encodeURIComponent(id)}`, {
+export async function deleteMcpSource(id: string): Promise<void> {
+  await callJson(`/v1/admin/mcp-sources/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 }
 
 /**
- * @param opts.refresh Operator explicitly asked to re-dial — drops the
+ * @param opts.refresh Admin explicitly asked to re-dial — drops the
  *   server-side success cache AND the short "recently unreachable" note.
  * @param opts.signal Abort a superseded request (search-as-you-type, or the
- *   operator switching registries) instead of leaving it in flight against a
- *   registry that can take the full timeout to fail.
+ *   admin switching sources) instead of leaving it in flight against a
+ *   source that can take the full timeout to fail.
  */
 export async function searchMcpCatalog(
-  registryId: string,
+  mcpSourceId: string,
   q: string,
   opts?: { refresh?: boolean; signal?: AbortSignal },
 ): Promise<{ entries: McpCatalogEntry[]; scope?: McpCatalogScope }> {
@@ -1177,20 +1174,20 @@ export async function searchMcpCatalog(
   if (opts?.refresh === true) params.set("refresh", "1");
   const qs = params.toString();
   return callJson(
-    `/v1/operator/mcp-registries/${encodeURIComponent(registryId)}/catalog${qs ? `?${qs}` : ""}`,
+    `/v1/admin/mcp-sources/${encodeURIComponent(mcpSourceId)}/catalog${qs ? `?${qs}` : ""}`,
     opts?.signal ? { signal: opts.signal } : {},
   );
 }
 
 /** Gated import: the created server arrives DISABLED with provenance; the
- *  operator runs Discover (scan) and enables explicitly. */
-export async function importMcpServerFromRegistry(
-  registryId: string,
+ *  admin runs Discover (scan) and enables explicitly. */
+export async function importMcpServerFromSource(
+  mcpSourceId: string,
   catalogEntryId: string,
 ): Promise<McpServerNode> {
-  return callJson("/v1/operator/mcp-servers/from-registry", {
+  return callJson("/v1/admin/mcp-servers/from-source", {
     method: "POST",
-    body: JSON.stringify({ registryId, catalogEntryId }),
+    body: JSON.stringify({ mcpSourceId, catalogEntryId }),
   });
 }
 
@@ -1199,7 +1196,7 @@ export async function importMcpServerFromRegistry(
 /** Whose authority MCP calls to a server act under (W0-1). `per_user` requires
  *  each caller to have its own identity and fails closed without one;
  *  `service` is the explicit opt-in to one shared identity. */
-export type McpDelegation = "per_user" | "service";
+export type McpSignInMode = "per_user" | "service";
 
 export interface McpAuthStatus {
   protected: boolean;
@@ -1211,7 +1208,7 @@ export interface McpAuthStatus {
   tokenInvalid?: "expired" | "refresh_failed" | "rejected" | null;
   issuer: string | null;
   issuerHost?: string | null;
-  /** A client can be acquired with no operator setup — via a Client ID Metadata
+  /** A client can be acquired with no administrator setup — via a Client ID Metadata
    *  Document (W2-4) or working Dynamic Client Registration. */
   brokered?: boolean;
   /** W2-4 — which link of the client-acquisition chain this issuer resolves
@@ -1227,37 +1224,37 @@ export interface McpAuthStatus {
   cimdBlockedReason?: string | null;
   needsClient: boolean;
   redirectUri?: string;
-  /** W0-1 — the server's delegation mode. */
-  delegation?: McpDelegation;
+  /** W0-1 — the server's sign-in mode. */
+  signInMode?: McpSignInMode;
   /** W0-1 — whether this session has an identity to act as. False on a
    *  `per_user` server means every call fails closed until an identity is
-   *  available or the operator opts into `service` delegation. */
+   *  available or the administrator opts into `service` signInMode. */
   identityResolved?: boolean;
   /** The provider metadata could not be read right now; issuer and mode are
    *  placeholders while this is set. */
   discoveryUnavailable?: boolean;
   /** #1924 — the metadata was read and is unusable: why. */
   discoveryError?: string;
-  /** #1933 — `service` delegation: one authorization shared by every caller. */
+  /** #1933 — `service` signInMode: one authorization shared by every caller. */
   sharedAuthorization?: boolean;
   /** #2308 — under `service`: who stored the shared authorization, and when
    *  (ISO). Absent for tokens stored before the attribution existed. */
   sharedAuthorizationStoredBy?: { email: string | null; at: string };
 }
 
-/** Switch a server's delegation mode (W0-1). #1933 — switching to `service`
- *  needs `confirm: true`; the caller asks the operator first. */
-export async function setMcpServerDelegation(
+/** Switch a server's sign-in mode (W0-1). #1933 — switching to `service`
+ *  needs `confirm: true`; the caller asks the administrator first. */
+export async function setMcpServerSignInMode(
   serverId: string,
-  delegation: McpDelegation,
+  signInMode: McpSignInMode,
   opts: { readonly confirm?: boolean } = {},
-): Promise<{ id: string; delegation: McpDelegation }> {
+): Promise<{ id: string; signInMode: McpSignInMode }> {
   return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/delegation`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/sign-in-mode`,
     {
       method: "PUT",
       body: JSON.stringify({
-        delegation,
+        signInMode,
         ...(opts.confirm ? { confirm: true } : {}),
       }),
     },
@@ -1268,7 +1265,7 @@ export async function getMcpAuthStatus(
   serverId: string,
 ): Promise<McpAuthStatus> {
   return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/auth-status`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/auth-status`,
   );
 }
 
@@ -1281,7 +1278,7 @@ export async function authorizeMcpServer(serverId: string): Promise<{
 }> {
   try {
     return await callJson(
-      `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/authorize`,
+      `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/authorize`,
       {
         method: "POST",
       },
@@ -1305,7 +1302,7 @@ export async function setMcpOAuthClient(
   clientId: string,
   clientSecret: string,
 ): Promise<void> {
-  await callJson("/v1/operator/mcp-oauth-clients", {
+  await callJson("/v1/admin/mcp-oauth-clients", {
     method: "PUT",
     body: JSON.stringify({
       issuer,
@@ -1326,7 +1323,7 @@ export async function disconnectMcpServer(
   serverId: string,
 ): Promise<{ revocation: McpRevocationOutcome }> {
   return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/token`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/token`,
     {
       method: "DELETE",
     },
@@ -1339,7 +1336,7 @@ export async function setMcpServerStatus(
   status: "enabled" | "disabled",
 ): Promise<McpServerNode> {
   return callJson<McpServerNode>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}`,
     {
       method: "PATCH",
       body: JSON.stringify({ status }),
@@ -1354,7 +1351,7 @@ export async function setMcpServerPrivacyBypass(
   privacyBypass: boolean,
 ): Promise<McpServerNode> {
   return callJson<McpServerNode>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}`,
     {
       method: "PATCH",
       body: JSON.stringify({ privacyBypass }),
@@ -1370,7 +1367,7 @@ export async function setMcpServerKgIngest(
   kgIngest: boolean,
 ): Promise<McpServerNode> {
   return callJson<McpServerNode>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}`,
     {
       method: "PATCH",
       body: JSON.stringify({ kgIngest }),
@@ -1383,17 +1380,17 @@ export async function setMcpServerKgIngest(
  * pins the verdict's current content hash — a re-discover that changes the
  * tool's content invalidates it, mirroring the skill-side ack semantics.
  */
-export async function ackMcpToolVerdict(
+export async function acknowledgeMcpToolVerdict(
   serverId: string,
   toolName: string,
 ): Promise<{
   severity: SkillVerdictSeverity;
-  acked: boolean;
-  ackedBy: string;
-  ackedAt: string;
+  acknowledged: boolean;
+  acknowledgedBy: string;
+  acknowledgedAt: string;
 }> {
   return callJson(
-    `/v1/operator/mcp-servers/${encodeURIComponent(serverId)}/tools/${encodeURIComponent(toolName)}/verdict/ack`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(serverId)}/tools/${encodeURIComponent(toolName)}/verdict/acknowledgement`,
     { method: "POST" },
   );
 }
@@ -1401,7 +1398,7 @@ export async function ackMcpToolVerdict(
 /** Export a skill back to portable SKILL.md text (frontmatter + body). */
 export async function exportSkill(id: string): Promise<string> {
   const res = await fetch(
-    botApi(`/v1/operator/skills/${encodeURIComponent(id)}/export`),
+    botApi(`/v1/admin/skills/${encodeURIComponent(id)}/export`),
     {
       headers: { accept: "text/markdown" },
       cache: "no-store",
@@ -1469,7 +1466,7 @@ export interface UpsertPublicMcpKeyBindingInput {
 
 export async function listPublicMcpKeyBindings(): Promise<PublicMcpKeyBindingsResponse> {
   return callJson<PublicMcpKeyBindingsResponse>(
-    "/v1/operator/public-mcp-bindings",
+    "/v1/admin/public-mcp-bindings",
   );
 }
 
@@ -1477,7 +1474,7 @@ export async function upsertPublicMcpKeyBinding(
   input: UpsertPublicMcpKeyBindingInput,
 ): Promise<{ binding: PublicMcpKeyBinding }> {
   return callJson<{ binding: PublicMcpKeyBinding }>(
-    "/v1/operator/public-mcp-bindings",
+    "/v1/admin/public-mcp-bindings",
     {
       method: "POST",
       body: JSON.stringify(input),
@@ -1486,24 +1483,24 @@ export async function upsertPublicMcpKeyBinding(
 }
 
 /** Parks the binding. Deliberately not a delete — the configured reach stays
- *  visible so an operator can see what the integration used to have. */
+ *  visible so an administrator can see what the integration used to have. */
 export async function revokePublicMcpKeyBinding(
   keyId: string,
 ): Promise<{ binding: PublicMcpKeyBinding }> {
   return callJson<{ binding: PublicMcpKeyBinding }>(
-    `/v1/operator/public-mcp-bindings/${encodeURIComponent(keyId)}/revoke`,
+    `/v1/admin/public-mcp-bindings/${encodeURIComponent(keyId)}/revoke`,
     { method: "POST" },
   );
 }
 
 /** Un-parks a revoked binding, restoring the reach it already had on the row.
  *  Its own call, not a side effect of saving: a save that never mentions
- *  `enabled` deliberately CANNOT re-arm a key an operator revoked. */
+ *  `enabled` deliberately CANNOT re-arm a key an administrator revoked. */
 export async function restorePublicMcpKeyBinding(
   keyId: string,
 ): Promise<{ binding: PublicMcpKeyBinding }> {
   return callJson<{ binding: PublicMcpKeyBinding }>(
-    `/v1/operator/public-mcp-bindings/${encodeURIComponent(keyId)}/restore`,
+    `/v1/admin/public-mcp-bindings/${encodeURIComponent(keyId)}/restore`,
     { method: "POST" },
   );
 }
@@ -1523,7 +1520,7 @@ export interface McpServersListResponse {
 }
 
 export async function listMcpServers(): Promise<McpServersListResponse> {
-  return callJson<McpServersListResponse>("/v1/operator/mcp-servers");
+  return callJson<McpServersListResponse>("/v1/admin/mcp-servers");
 }
 
 export interface CreateMcpServerInput {
@@ -1536,21 +1533,21 @@ export interface CreateMcpServerInput {
 export async function createMcpServer(
   input: CreateMcpServerInput,
 ): Promise<McpServerNode> {
-  return callJson<McpServerNode>("/v1/operator/mcp-servers", {
+  return callJson<McpServerNode>("/v1/admin/mcp-servers", {
     method: "POST",
     body: JSON.stringify(input),
   });
 }
 
 export async function deleteMcpServer(id: string): Promise<void> {
-  await callJson(`/v1/operator/mcp-servers/${encodeURIComponent(id)}`, {
+  await callJson(`/v1/admin/mcp-servers/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 }
 
 export async function discoverMcpTools(id: string): Promise<McpServerNode> {
   return callJson<McpServerNode>(
-    `/v1/operator/mcp-servers/${encodeURIComponent(id)}/discover`,
+    `/v1/admin/mcp-servers/${encodeURIComponent(id)}/discover`,
     { method: "POST" },
   );
 }
@@ -1567,7 +1564,7 @@ export async function listSchedules(
   slug: string,
 ): Promise<SchedulesListResponse> {
   return callJson<SchedulesListResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/schedules`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/schedules`,
   );
 }
 
@@ -1583,14 +1580,14 @@ export async function createSchedule(
   input: CreateScheduleInput,
 ): Promise<ScheduleNode> {
   return callJson<ScheduleNode>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/schedules`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/schedules`,
     { method: "POST", body: JSON.stringify(input) },
   );
 }
 
 export async function deleteSchedule(slug: string, id: string): Promise<void> {
   await callJson(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/schedules/${encodeURIComponent(id)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/schedules/${encodeURIComponent(id)}`,
     { method: "DELETE" },
   );
 }
@@ -1603,7 +1600,7 @@ export async function deleteSchedule(slug: string, id: string): Promise<void> {
 // -----------------------------------------------------------------------------
 
 export type CanvasNodeKind =
-  "channel" | "agent" | "subagent" | "skill" | "tool" | "mcp" | "schedule";
+  "channel" | "agent" | "helper" | "skill" | "tool" | "mcp" | "schedule";
 
 interface EdgeRule {
   source: CanvasNodeKind;
@@ -1613,10 +1610,10 @@ interface EdgeRule {
 
 const EDGE_RULES: readonly EdgeRule[] = [
   { source: "channel", target: "agent", kind: "channel_bind" },
-  { source: "agent", target: "subagent", kind: "subagent" },
-  { source: "subagent", target: "skill", kind: "skill" },
+  { source: "agent", target: "helper", kind: "helper" },
+  { source: "helper", target: "skill", kind: "skill" },
   { source: "agent", target: "tool", kind: "tool_grant" },
-  { source: "subagent", target: "tool", kind: "tool_grant" },
+  { source: "helper", target: "tool", kind: "tool_grant" },
   { source: "schedule", target: "agent", kind: "schedule" },
 ];
 

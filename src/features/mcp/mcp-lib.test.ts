@@ -50,7 +50,7 @@ describe("existingBinding", () => {
 });
 
 describe("discoverNotice (core #2532)", () => {
-  it("turns a refused registry variable into a notice for the server", () => {
+  it("turns a refused source variable into a notice for the server", () => {
     const error = new ApiError(
       422,
       "refused",

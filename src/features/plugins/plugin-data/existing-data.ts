@@ -1,7 +1,7 @@
 /**
  * #2574 (ADR 0425, D4) — a first SQL grant over data an earlier installation
  * left is refused with 409 `runtime.sql_existing_data` and a summary (names
- * and counts, never row data). The operator adopts the data explicitly.
+ * and counts, never row data). The administrator adopts the data explicitly.
  *
  * Mirrors `sqlDataSummary` in `middleware/src/platform/pluginDataInventory.ts`.
  */
@@ -28,9 +28,9 @@ interface SummaryRelation {
  *  without those that may be an installed plugin's. */
 export interface ExistingDataSummary {
   relations: SummaryRelation[];
-  archetype_schema: string | null;
-  archetype_relations: number;
-  archetype_roles: string[];
+  blueprint_schema: string | null;
+  blueprint_relations: number;
+  blueprint_roles: string[];
   kernel_tables: { name: string; rows: number | null; estimated: boolean }[];
 }
 
@@ -62,14 +62,14 @@ export function existingDataOf(error: unknown): ExistingDataSummary | null {
   }
   const raw = isRecord(body) ? body["existing_data"] : undefined;
   const summary = isRecord(raw) ? raw : {};
-  const schema = summary["archetype_schema"];
-  const roles = summary["archetype_roles"];
-  const count = summary["archetype_relations"];
+  const schema = summary["blueprint_schema"];
+  const roles = summary["blueprint_roles"];
+  const count = summary["blueprint_relations"];
   return {
     relations: relationsOf(summary["relations"]),
-    archetype_schema: typeof schema === "string" ? schema : null,
-    archetype_relations: typeof count === "number" ? count : 0,
-    archetype_roles: Array.isArray(roles)
+    blueprint_schema: typeof schema === "string" ? schema : null,
+    blueprint_relations: typeof count === "number" ? count : 0,
+    blueprint_roles: Array.isArray(roles)
       ? roles.filter((r): r is string => typeof r === "string")
       : [],
     kernel_tables: relationsOf(summary["kernel_tables"]),
@@ -93,7 +93,7 @@ export function summarizeExistingData(
     tables: tables.length,
     rows: tables.reduce((sum, r) => sum + (r.rows ?? 0), 0),
     estimated: tables.some((r) => r.estimated || r.rows === null),
-    archetypeSchema: summary.archetype_schema,
+    blueprintSchema: summary.blueprint_schema,
     kernelTables: kernel.length,
     memoryTrees: 0,
     objectFiles: false,
@@ -101,7 +101,7 @@ export function summarizeExistingData(
 }
 
 /**
- * The grant body, plus `adopt_existing_data: true` only when the operator
+ * The grant body, plus `adopt_existing_data: true` only when the administrator
  * ticked the box after the kernel reported old data and SQL is still asked.
  */
 export function withAdoption<T extends { sql?: boolean }>(

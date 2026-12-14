@@ -89,15 +89,15 @@ function installKernel(stored: Stored) {
           headers: { "content-type": "application/json" },
         });
       const url = String(input);
-      if (url.includes("/roles")) {
+      if (url.includes("/groups")) {
         return json({
-          roles: [
+          groups: [
             {
               key: "hr",
               label: "Personal",
               description: null,
               scope: null,
-              holders: [],
+              members: [],
             },
           ],
         });
@@ -226,7 +226,7 @@ afterEach(() => {
 describe("AccessScopesPane", () => {
   it("shows each scope with its people and groups, empty as admins only", async () => {
     installKernel({
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     });
     await render({ onSaved: vi.fn() });
@@ -245,14 +245,14 @@ describe("AccessScopesPane", () => {
 
   it("saves the complete set with the revision of its view", async () => {
     const stored = {
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     };
     const puts = installKernel(stored);
     const onSaved = vi.fn();
     await render({ onSaved });
 
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
     expect(container.textContent).toContain(de.access_scope.unsaved);
     await act(async () => button(de.access_scope.save).click());
     await settle();
@@ -269,7 +269,7 @@ describe("AccessScopesPane", () => {
 
   it("shows the stored state after a change made elsewhere", async () => {
     const stored = {
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     };
     const puts = installKernel(stored);
@@ -277,15 +277,15 @@ describe("AccessScopesPane", () => {
     await render({ onSaved });
 
     // Changed in another tab after this view loaded.
-    stored.bindings = { "hr.absences": ["role:hr"] };
+    stored.bindings = { "hr.absences": ["group:hr"] };
     stored.revision = "r2";
 
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
     await act(async () => button(de.access_scope.save).click());
     await settle();
 
     expect(puts).toHaveLength(1);
-    expect(stored.bindings).toEqual({ "hr.absences": ["role:hr"] });
+    expect(stored.bindings).toEqual({ "hr.absences": ["group:hr"] });
     expect(container.textContent).toContain(de.grant.conflict_title);
     expect(container.textContent).not.toContain(de.access_scope.save_failed);
     expect(container.textContent).not.toContain("a@x.de");
@@ -294,7 +294,7 @@ describe("AccessScopesPane", () => {
 
   it("says so when the reload after a refused save fails", async () => {
     const stored: Stored = {
-      bindings: { "hr.absences": ["role:hr"] },
+      bindings: { "hr.absences": ["group:hr"] },
       revision: "r1",
     };
     installKernel(stored);
@@ -302,7 +302,7 @@ describe("AccessScopesPane", () => {
 
     stored.revision = "r2";
     stored.failGet = true;
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
     await act(async () => button(de.access_scope.save).click());
     await settle();
 
@@ -336,7 +336,7 @@ describe("AccessScopesPane", () => {
     const puts = installKernel({
       bindings: {},
       revision: "r1",
-      orphaned: [{ scope: "hr.old", principals: ["role:hr"] }],
+      orphaned: [{ scope: "hr.old", principals: ["group:hr"] }],
     });
     await render({ onSaved: vi.fn() });
     expect(container.textContent).toContain("hr.old");
@@ -377,12 +377,12 @@ describe("AccessScopesPane", () => {
 describe("AccessScopesPane after the grants pane saved", () => {
   it("keeps its edits when only the other half changed", async () => {
     const stored: Stored = {
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     };
     const puts = installKernel(stored);
     await render({ onSaved: vi.fn() });
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
 
     // The grants pane granted a public path: the revision moved.
     stored.publicPaths = ["/a"];
@@ -403,16 +403,16 @@ describe("AccessScopesPane after the grants pane saved", () => {
 
   it("drops its edits with a notice when its own half changed too", async () => {
     const stored: Stored = {
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     };
     const puts = installKernel(stored);
     await render({ onSaved: vi.fn() });
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
 
     // Another tab bound someone; then the grants pane here saved.
     stored.bindings = {
-      "hr.absences": ["role:hr", "user:a@x.de", "user:c@x.de"],
+      "hr.absences": ["group:hr", "user:a@x.de", "user:c@x.de"],
     };
     stored.publicPaths = ["/a"];
     stored.revision = "r2";
@@ -420,20 +420,20 @@ describe("AccessScopesPane after the grants pane saved", () => {
 
     expect(container.textContent).toContain(de.grant.conflict_title);
     expect(container.textContent).toContain("c@x.de");
-    expect(hasButton("role:hr entfernen")).toBe(true);
+    expect(hasButton("group:hr entfernen")).toBe(true);
     expect(button(de.access_scope.save).disabled).toBe(true);
     expect(puts).toEqual([]);
   });
 
   it("shows the new state when it had no edits", async () => {
     const stored: Stored = {
-      bindings: { "hr.absences": ["role:hr"] },
+      bindings: { "hr.absences": ["group:hr"] },
       revision: "r1",
     };
     installKernel(stored);
     await render({ onSaved: vi.fn() });
 
-    stored.bindings = { "hr.absences": ["role:hr", "user:c@x.de"] };
+    stored.bindings = { "hr.absences": ["group:hr", "user:c@x.de"] };
     stored.revision = "r2";
     await rerender({ onSaved: vi.fn(), refresh: 1 });
 
@@ -506,7 +506,7 @@ describe("AccessScopesPane adding people", () => {
 describe("AccessScopesPane reads that answer late", () => {
   it("drops a refresh that answers after its own save", async () => {
     const stored: Stored = {
-      bindings: { "hr.absences": ["role:hr", "user:a@x.de"] },
+      bindings: { "hr.absences": ["group:hr", "user:a@x.de"] },
       revision: "r1",
     };
     installKernel(stored);
@@ -532,14 +532,14 @@ describe("AccessScopesPane reads that answer late", () => {
       headers: { "content-type": "application/json" },
     });
 
-    await act(async () => button("role:hr entfernen").click());
+    await act(async () => button("group:hr entfernen").click());
     await act(async () => button(de.access_scope.save).click());
     await settle();
     expect(stored.bindings["hr.absences"]).toEqual(["user:a@x.de"]);
 
     await act(async () => answer(late));
     await settle();
-    expect(hasButton("role:hr entfernen")).toBe(false);
+    expect(hasButton("group:hr entfernen")).toBe(false);
     expect(container.textContent).not.toContain(de.grant.conflict_title);
   });
 });

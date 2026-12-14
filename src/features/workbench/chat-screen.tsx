@@ -9,8 +9,8 @@ import {
   useStreamStore,
 } from "@/lib/core/stream-store";
 
-import { ChatConversation } from "./chat-conversation";
 import { RequireChatSessions, useLiveChatSessions } from "./chat-runtime";
+import { ChatThread } from "./chat-thread";
 import { InsightPanel } from "./insight-panel";
 import { SessionList } from "./session-list";
 
@@ -111,7 +111,7 @@ function LiveChatScreen() {
           onRename={(id, title) => void renameSession(id, title)}
         />
         <section className="box-content flex h-[calc(var(--chat-height,calc(100dvh-42px))-40px)] min-w-0 flex-[1_1_420px] flex-col gap-18 px-28 py-20 xl:h-auto">
-          <ChatConversation />
+          <ChatThread />
         </section>
         <InsightPanel session={activeSession} running={sending} />
       </div>

@@ -15,7 +15,7 @@ import {
 } from "./teams-identity";
 
 /**
- * #860 / W2a — the operator screen must be able to say, in the operator's own
+ * #860 / W2a — the administrator screen must be able to say, in the administrator's own
  * language, what the Teams provisioning run did and what to do about it.
  *
  * WHAT IS **NOT** HERE, on purpose: a parser for the `last_error` sentence.
@@ -97,7 +97,7 @@ const CONFIG_SYNC_DETAIL_NO_REASON: TeamsIdentityLastErrorDetailDto = {
 // Envelope parsing + the teams_bot block
 // ---------------------------------------------------------------------------
 
-/** The GET envelope, shaped exactly as `operatorAgents.ts` emits it. */
+/** The GET envelope, shaped exactly as `adminAgents.ts` emits it. */
 function envelope(
   overrides: Record<string, unknown> = {},
 ): Record<string, unknown> {
@@ -149,7 +149,7 @@ describe("parseTeamsIdentityEnvelope", () => {
   });
 
   it("rejects an envelope whose state this build cannot name", () => {
-    // A state with no label is a state with no meaning to the operator —
+    // A state with no label is a state with no meaning to the administrator —
     // better an explicit "cannot read this" than a blank badge.
     expect(
       parseTeamsIdentityEnvelope(envelope({ state: "quantum_entangled" })),
@@ -271,7 +271,7 @@ describe("teamsBotConfigMessages reflects the live sync state", () => {
 
   it("treats an absent teams_bots_sync as unknown, never as synced", () => {
     // A middleware that predates #910 omits the field entirely. Claiming
-    // "already applied" there would strand the operator with a silent bot.
+    // "already applied" there would strand the administrator with a silent bot.
     const view = parseTeamsIdentityEnvelope(
       envelope({ teams_bots_sync: undefined }),
     )!;

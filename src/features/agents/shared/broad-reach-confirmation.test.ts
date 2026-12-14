@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { confirmationFields } from "@/lib/core/agents";
 
 describe("confirmationFields", () => {
-  it("adds nothing while the operator has not confirmed", () => {
+  it("adds nothing while the administrator has not confirmed", () => {
     expect(confirmationFields(false)).toEqual({});
     expect(confirmationFields(undefined)).toEqual({});
   });

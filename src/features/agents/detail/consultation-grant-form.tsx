@@ -15,7 +15,7 @@ import {
   Stack,
   TextInput,
 } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import {
   type ConsultationGrantDto,
   type ConsultationGrantInput,
@@ -50,8 +50,8 @@ export function ConsultationGrantForm({
   onSubmit,
   onClose,
 }: {
-  self: OperatorAgentDto;
-  targets: readonly OperatorAgentDto[];
+  self: AdminAgentDto;
+  targets: readonly AdminAgentDto[];
   editing: ConsultationGrantDto | null;
   /** A new grant whose target is already chosen (drawn on the canvas). */
   initialTo?: string;
@@ -157,7 +157,7 @@ export function ConsultationGrantForm({
         {target && (
           <ConsultationReach
             name={target.name}
-            ownChannels={target.own_identity_channels}
+            ownChannels={target.own_bot_channels}
           />
         )}
         <Field

@@ -1,10 +1,10 @@
 /**
- * #1401 — package upload rejections in the operator's locale.
+ * #1401 — package upload rejections in the administrator's locale.
  *
  * `packageUploadService.ts` writes its rejection messages in German (it has
  * no request locale), so the English UI showed e.g. "Version 0.3.3 von … ist
  * bereits hochgeladen." The response carries a stable `code` and, since
- * #1401, the `params` that text needs. This maps the codes an operator
+ * #1401, the `params` that text needs. This maps the codes an administrator
  * actually meets to catalog keys under `store.upload.errors`. Any other code
  * — or a known code whose params are missing (an older server) — keeps the
  * server's own message.
@@ -36,25 +36,31 @@ export const UPLOAD_ERRORS: Readonly<
   "package.id_conflict_builtin": ["idConflictBuiltin", ["pluginId"]],
   "package.duplicate_version": ["duplicateVersion", ["pluginId", "version"]],
   // #1455 — an older version than the installed one, refused unless the
-  // operator confirms the downgrade.
+  // admin confirms the downgrade.
   "package.downgrade_blocked": [
     "downgradeBlocked",
     ["pluginId", "fromVersion", "toVersion"],
   ],
-  // #2088 — an update that makes the installed plugin an archetype plugin,
+  // #2088 — an update that makes the installed plugin an blueprint plugin,
   // changes its descriptor or moves its tables, refused unless confirmed.
-  "package.archetype_confirmation_required": [
-    "archetypeConfirmationRequired",
+  "package.blueprint_confirmation_required": [
+    "blueprintConfirmationRequired",
     ["pluginId", "fromVersion", "toVersion"],
   ],
-  // Spec 2042 §5.10 — the agent/plugin boundary: no kind `agent`, no persona.
+  // Spec 2042 §5.10 — the agent/plugin boundary: no kind `agent`, no personality.
   "package.retired_kind": ["retiredKind", ["pluginId"]],
-  "package.persona_declared": ["personaDeclared", ["pluginId", "field"]],
+  // A manifest that still uses a name the kernel no longer reads.
+  "package.retired_manifest_name": [
+    "retiredManifestName",
+    ["field", "name", "renamed_to"],
+  ],
+  "package.retired_permission": ["retiredPermission", ["field"]],
+  "package.identity_declared": ["identityDeclared", ["pluginId", "field"]],
   "upload.no_file": ["noFile", []],
   // #1489 — a multipart body the server could not read (truncated, malformed).
   "upload.multipart": ["multipart", []],
   // #1488 — the archive itself. `entry` names the offending archive entry, so
-  // the operator knows what to remove when rebuilding the package.
+  // the administrator knows what to remove when rebuilding the package.
   "zip.invalid": ["zipInvalid", []],
   "zip.path_escape": ["zipPathEscape", ["entry"]],
   "zip.symlink": ["zipSymlink", ["entry"]],
@@ -96,7 +102,7 @@ export interface StoreErrorBody {
  * #1477 — one error text for every store surface that installs a package: the
  * upload dropzone, the install drawer, the update button. The Hub install now
  * answers ingest refusals with the same `code` + `params` as the upload, so the
- * drawer can say them in the operator's locale too; before, it printed the
+ * drawer can say them in the administrator's locale too; before, it printed the
  * server's German `message` in both locales.
  *
  * Order: an ingest code with its params (`store.upload.errors`), then the

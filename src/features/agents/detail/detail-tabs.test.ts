@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  FACILITATOR_TABS,
+  MODERATOR_TABS,
   parseDetailTab,
   resolveTab,
   STANDARD_TABS,
@@ -15,18 +15,18 @@ describe("detail tabs", () => {
     expect(parseDetailTab(undefined)).toBe("identity");
   });
 
-  it("offers a facilitator none of the tabs the kernel refuses", () => {
-    expect(tabsFor(true)).toBe(FACILITATOR_TABS);
+  it("offers a moderator none of the tabs the kernel refuses", () => {
+    expect(tabsFor(true)).toBe(MODERATOR_TABS);
     for (const refused of ["plugins", "tools", "peers", "memory", "work"]) {
-      expect(FACILITATOR_TABS).not.toContain(refused);
+      expect(MODERATOR_TABS).not.toContain(refused);
     }
     expect(STANDARD_TABS).not.toContain("engine");
     expect(STANDARD_TABS).not.toContain("moderation");
   });
 
   it("lands a deep link to a missing tab on the first one", () => {
-    expect(resolveTab("plugins", FACILITATOR_TABS)).toBe("identity");
-    expect(resolveTab("engine", FACILITATOR_TABS)).toBe("engine");
+    expect(resolveTab("plugins", MODERATOR_TABS)).toBe("identity");
+    expect(resolveTab("engine", MODERATOR_TABS)).toBe("engine");
     expect(resolveTab("engine", STANDARD_TABS)).toBe("identity");
   });
 });

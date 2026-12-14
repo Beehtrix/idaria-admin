@@ -9,11 +9,9 @@ describe("dedupResultKey", () => {
     expect(dedupResultKey({ ...base, applied: true, reason: "applied" })).toBe(
       "dedup.applied",
     );
-    expect(dedupResultKey({ ...base, reason: "operator-set" })).toBe(
-      "dedup.kept",
-    );
+    expect(dedupResultKey({ ...base, reason: "admin-set" })).toBe("dedup.kept");
     expect(
-      dedupResultKey({ ...base, value: null, reason: "operator-set" }),
+      dedupResultKey({ ...base, value: null, reason: "admin-set" }),
     ).toBeNull();
     expect(dedupResultKey({ ...base, reason: "cleared" })).toBe(
       "dedup.cleared",

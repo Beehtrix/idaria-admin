@@ -1,11 +1,11 @@
 /**
- * The decision model's verdict for a chat turn (`done.fastPathDecision`,
- * e.g. TypeSafe Jev): the fast path asked it BEFORE any model call whether
+ * The decision model's verdict for a chat turn (`done.fastLaneDecision`,
+ * e.g. TypeSafe Jev): the fast lane asked it BEFORE any model call whether
  * the turn needs a language model or one data source answers it. Pure view
  * logic for `DecisionBadge`; the input is untrusted (persisted messages).
  */
 
-export interface FastPathDecision {
+export interface FastLaneDecision {
   provider: string;
   model?: string;
   verdict: "data" | "model";
@@ -65,15 +65,15 @@ const MAX_TEXT = 80;
 const MAX_STEPS = 8;
 
 const TASKS: Readonly<Record<string, DecisionStepTask>> = {
-  "fast-path.gate": "gate",
-  "fast-path.source": "source",
-  "fast-path.direct-plan": "direct",
-  "fast-path.turn-gate.data": "data",
-  "fast-path.turn-gate.complex": "complex",
-  "fast-path.turn-gate.plan": "plan",
-  "fast-path.turn-gate.source": "source",
-  "fast-path.turn-gate.direct": "direct",
-  "fast-path.turn-gate.slot": "slot",
+  "fast-lane.gate": "gate",
+  "fast-lane.source": "source",
+  "fast-lane.direct-plan": "direct",
+  "fast-lane.turn-gate.data": "data",
+  "fast-lane.turn-gate.complex": "complex",
+  "fast-lane.turn-gate.plan": "plan",
+  "fast-lane.turn-gate.source": "source",
+  "fast-lane.turn-gate.direct": "direct",
+  "fast-lane.turn-gate.slot": "slot",
   "canvas.layout": "layout",
   "canvas.detail-tool": "detail",
 };

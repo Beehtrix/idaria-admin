@@ -197,7 +197,7 @@ export interface AgentSpecSkeleton {
   version: string;
   description: string;
   category: string;
-  /** #225 — operator-entered author/publisher. Optional in the type
+  /** #225 — administrator-entered author/publisher. Optional in the type
    *  because legacy drafts predate the field; codegen maps it to
    *  `identity.authors[0].name`. Empty → no author on the store page. */
   author?: string;
@@ -217,7 +217,7 @@ export interface AgentSpecSkeleton {
     example_prompts: string[];
   };
   network: { outbound: string[] };
-  /** S+7.7 — optional Operator-Admin-UI path (single iframe in store-detail
+  /** S+7.7 — optional idaria Admin path (single iframe in store-detail
    *  after install). Absolute path, recommended shape
    *  `/api/<slug>/admin/index.html`. Empty/undefined disables the
    *  iframe section in the store-detail-page. */
@@ -225,11 +225,11 @@ export interface AgentSpecSkeleton {
   /** B.12 — UI-Routes (Dashboard-Tabs). Optional, defaults to [] in spec. */
   ui_routes?: UiRoute[];
   slots: Record<string, string | undefined>;
-  /** Option-C, C-3: per-draft operator preferences. Optional in the
+  /** Option-C, C-3: per-draft admin preferences. Optional in the
    *  type because legacy drafts predate the field; readers default the
    *  flags to `false`. Mirrors middleware AgentSpecSkeleton. */
   builder_settings?: { auto_fix_enabled: boolean };
-  /** B.11-6: Operator-promoted tool-test records. */
+  /** B.11-6: Administrator-promoted tool-test records. */
   test_cases?: ToolTestCase[];
 }
 
@@ -321,7 +321,7 @@ export type SpecBusEvent =
       /**
        * B.7-6: Builder-Agent could not fix a slot after 3 retries within
        * one turn. The PreviewChatPane hangs an orange banner asking the
-       * operator to inspect the slot manually. Auto-clears on next
+       * admin to inspect the slot manually. Auto-clears on next
        * successful slot_patch for the same slotKey or at next turn start.
        */
       type: "agent_stuck";
@@ -356,7 +356,7 @@ export type SpecBusEvent =
        * `triggered` — backend just fired a synthetic Builder turn.
        * `stopped_loop` — same fingerprint hit `MAX_IDENTICAL_ATTEMPTS`
        *                  consecutive auto-attempts; toggle was flipped
-       *                  back to off; operator needs to step in.
+       *                  back to off; admin needs to step in.
        */
       type: "auto_fix_status";
       phase: "triggered" | "stopped_loop";
@@ -367,12 +367,12 @@ export type SpecBusEvent =
   | {
       /**
        * Builder-Agent invoked `ask_user_choice`. The UI renders a
-       * Smart-Card with 2-4 buttons; the operator's pick is POSTed to
-       * `/drafts/:id/user-choice/:choiceId` which resolves the pending
-       * tool call on the server. Mirror of `user_choice_required` in
+       * Smart-Card with 2-4 buttons; the administrator's pick is POSTed to
+       * `/drafts/:id/clarifying-question/:choiceId` which resolves the pending
+       * tool call on the server. Mirror of `clarifying_question_required` in
        * middleware/src/plugins/builder/specEventBus.ts.
        */
-      type: "user_choice_required";
+      type: "clarifying_question_required";
       choiceId: string;
       question: string;
       options: ReadonlyArray<{
@@ -383,12 +383,12 @@ export type SpecBusEvent =
     }
   | {
       /**
-       * Companion to `user_choice_required` — emitted once the choice
-       * has resolved (operator clicked, dismissed, or timed out). The
+       * Companion to `clarifying_question_required` — emitted once the choice
+       * has resolved (admin clicked, dismissed, or timed out). The
        * UI clears the Smart-Card on every open tab. `value` is `null`
        * when the choice was cancelled or timed out.
        */
-      type: "user_choice_resolved";
+      type: "clarifying_question_resolved";
       choiceId: string;
       value: string | null;
     }
@@ -396,7 +396,7 @@ export type SpecBusEvent =
       /**
        * Issue #206 (v1.2): the builder agent called `idaria_report_core_bug`.
        * The UI renders an IssueReportCard showing the `sanitizedBody` and
-       * requires an explicit operator confirm before anything is filed into
+       * requires an explicit admin confirm before anything is filed into
        * the public repo. Mirror of `issue_report_pending` in
        * middleware/src/plugins/builder/specEventBus.ts.
        *
@@ -624,7 +624,7 @@ export type BuilderTurnEvent = (
        * number.
        *
        * Theme E1 — `phase` and `tokensStreamedThisIter` are populated once
-       * the LocalSubAgent observer fires its first phase/token-chunk
+       * the LocalHelper observer fires its first phase/token-chunk
        * callback. They stay optional so existing E0 fixtures and any
        * pre-E1 ring-buffer replays remain valid. Keep in lockstep with
        * the middleware-side BuilderEvent in builderAgent.ts.

@@ -28,7 +28,7 @@
     "refusal": {
       "agent_deleted": "This agent was deleted.",
       "agent_disabled": "This agent is disabled.",
-      "archetype_not_default": "This kind of agent can never be the default.",
+      "blueprint_not_default": "This kind of agent can never be the default.",
       "agent_not_available_in_every_channel": "This agent is not available in every channel. Pick a channel or change its availability.",
       "agent_not_available_in_channel": "This agent is not available in that channel.",
       "agent_not_available_to_everyone": "This agent is not available to everyone. Name a person or change its availability.",
@@ -52,7 +52,7 @@
     "col_process": "Process",
     "col_limits": "Deadline and budget",
     "col_discussion": "Discussion",
-    "col_conversation": "Chat",
+    "col_chat": "Chat",
     "col_holder": "Held by",
     "kind": {
       "configuring": "being set up",
@@ -94,9 +94,9 @@
     "disabled": "“{name}” is disabled.",
     "deleted": "“{name}” is deleted. Its record stays under “Deleted agents” until you remove it for good.",
     "processes": "{count, plural, =0 {No running process had to be ended.} one {One running process was ended:} other {# running processes were ended:}}",
-    "outcome_aborted": "{channel}, chat {conversation}: ended by its blueprint plugin",
-    "outcome_reported": "{channel}, chat {conversation}: ended by its blueprint plugin, the chat was told",
-    "outcome_failed": "{channel}, chat {conversation}: could not be closed by its blueprint plugin",
+    "outcome_aborted": "{channel}, chat {chat}: ended by its blueprint plugin",
+    "outcome_reported": "{channel}, chat {chat}: ended by its blueprint plugin, the chat was told",
+    "outcome_failed": "{channel}, chat {chat}: could not be closed by its blueprint plugin",
     "plugin_failed": "The blueprint plugin did not end the agent's processes ({detail}). idaria stopped delivering messages for the agent, so nothing can go on.",
     "subscriptions": "{count, plural, =0 {The agent was not receiving the messages of any chat.} one {It no longer receives the messages of one chat.} other {It no longer receives the messages of # chats.}}",
     "notices_owed": "{count, plural, =0 {} one {One chat was not told by idaria itself, system notices are not available yet.} other {# chats were not told by idaria itself, system notices are not available yet.}}",
@@ -131,7 +131,7 @@
     "submit": "Create agent",
     "rename_hint": "The slug is derived from the name, so a different name gives a different slug."
   },
-  "archetype": {
+  "blueprint": {
     "col_agent": "Agent",
     "col_status": "Status",
     "col_readiness": "Readiness",
@@ -152,7 +152,7 @@
     "create": "Create {name}",
     "empty": "No agents of the blueprint “{name}” yet."
   },
-  "facilitator": {
+  "moderator": {
     "title": "{count, plural, one {# moderator} other {# moderators}}",
     "intro": "A moderator only moderates: decisions, votes, prioritisations, retrospectives. It works for no single person, holds no opinion on the content and speaks under its own name, in Teams or through its own bot on another channel.",
     "create": "Create moderator",
@@ -181,9 +181,9 @@
     "not_ready": "not ready",
     "teams_provisioning": "Its Teams bot is still being provisioned.",
     "teams_failed": "Provisioning its Teams bot failed.",
-    "no_identity": "No bot of its own on any channel yet.",
+    "no_bot": "No bot of its own on any channel yet.",
     "teams_link": "Open channels",
-    "identity_on": "Own bot on {channels}",
+    "bot_on": "Own bot on {channels}",
     "engine_not_ready": "No usable moderation engine on this instance.",
     "engine_missing": "The moderation engine is not attached.",
     "engine_disabled": "The moderation engine is switched off for this moderator.",
@@ -194,10 +194,10 @@
     "everyone": "Everyone",
     "principals_hint": "Or only these people and groups:",
     "principal": "Person or group",
-    "principal_placeholder": "user:… or role:…",
+    "principal_placeholder": "user:… or group:…",
     "add": "Add",
     "remove": "Remove {principal}",
-    "invalid": "Enter “user:” followed by a user id, or “role:” followed by a group key.",
+    "invalid": "Enter “user:” followed by a user id, or “group:” followed by a group key.",
     "restrict_channels": "Only in some channels",
     "channels": "Channels, comma-separated",
     "channels_placeholder": "teams, web",
@@ -210,7 +210,7 @@
     "loading": "Loading templates",
     "load_error": "The templates could not be loaded. Creating a blank one still works.",
     "empty": "No installed plugin ships a template.",
-    "archetype_unavailable": "This template is for the blueprint {archetype}, which is not installed here.",
+    "blueprint_unavailable": "This template is for the blueprint {blueprint}, which is not installed here.",
     "prefill_error": "The template could not be loaded.",
     "capabilities": "Capabilities",
     "capabilities_hint": "The template suggests these. Only what you tick is granted.",
@@ -222,9 +222,9 @@
   "create": {
     "enable": "Enable after creating",
     "enable_hint": "Otherwise it stays a draft that nobody reaches until you enable it.",
-    "archetype_title": "Create {name}",
-    "archetype_hint": "The blueprint is fixed once created. Avatar, personality and bot are set on the page that opens next.",
-    "archetype_plugin_not_running": "The plugin {plugin}, which runs agents of this kind, is installed but did not start. Until that is fixed, no such agent can be created.",
+    "blueprint_title": "Create {name}",
+    "blueprint_hint": "The blueprint is fixed once created. Avatar, personality and bot are set on the page that opens next.",
+    "blueprint_plugin_not_running": "The plugin {plugin}, which runs agents of this kind, is installed but did not start. Until that is fixed, no such agent can be created.",
     "failed": "Step “{step}” failed.",
     "declined": "You did not confirm access to every connected system, so no capability was granted.",
     "step": {

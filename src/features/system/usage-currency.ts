@@ -4,7 +4,7 @@ export type DisplayCurrency = "EUR" | "USD";
 
 export const DISPLAY_CURRENCIES: readonly DisplayCurrency[] = ["EUR", "USD"];
 
-/** EUR first for a German operator, the ledger's USD for everyone else. */
+/** EUR first for a German administrator, the ledger's USD for everyone else. */
 export function defaultCurrency(locale: string): DisplayCurrency {
   return locale === "de" ? "EUR" : "USD";
 }

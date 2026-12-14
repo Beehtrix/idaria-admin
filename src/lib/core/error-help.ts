@@ -4,7 +4,7 @@
  * WHY THIS EXISTS. The middleware has no request locale: nothing there reads
  * `Accept-Language`, and `NEXT_LOCALE` never leaves the Next.js layer. Every
  * `message` it puts on an error envelope is therefore English by construction,
- * and every screen that rendered one was showing a German operator an English
+ * and every screen that rendered one was showing a German administrator an English
  * sentence — or, in the worst case, the raw identifier next to it
  * (`runtime.vault_unavailable: vault not wired into runtime route`).
  *
@@ -48,16 +48,16 @@ export const ERROR_HELP_CODES = [
   "dev_graph.read_failed",
   "graph_lifecycle.read_failed",
   "graph_lifecycle.run_failed",
-  // agentBuilder.ts, operatorAgents.ts: the provider's or connector's answer
+  // agentBuilder.ts, adminAgents.ts: the provider's or connector's answer
   "mcp_oauth_registration_failed",
   "teams_uninstall_failed",
   // adminDomains.ts
   "domains.read_failed",
   // adminEmbeddingProvider.ts
   "embeddingProvider.read_failed",
-  // adminRegistries.ts, registryInstall.ts
-  "registry_config.internal",
-  "registry_install.internal",
+  // adminSources.ts, sourceInstall.ts
+  "source_config.internal",
+  "source_install.internal",
   // adminTranscriptionProvider.ts
   "transcriptionProvider.read_failed",
   // adminUpdate.ts. Not `audit_write_failed`: the update, memory purge and
@@ -89,7 +89,7 @@ export const ERROR_HELP_CODES = [
   // install.ts — the four it emits as literals, plus the eleven its handleError
   // re-emits from an InstallError thrown in plugins/installService.ts.
   "install.already_installed",
-  "install.archetype_confirmation_required",
+  "install.blueprint_confirmation_required",
   "install.blocked",
   "install.capability_already_provided",
   "install.has_dependents",
@@ -106,15 +106,18 @@ export const ERROR_HELP_CODES = [
   "install.missing_dependencies",
   "install.no_schema",
   "install.not_installed",
-  // #1507 — the last Privacy Shield provider under IDARIA_PRIVACY_FORCE_GUARDED.
-  "install.privacy_guard_required",
-  // Spec 2042 §5.10 — a stored package with a persona or speaker of its own
+  // #1507 — the last Privacy Shield provider under IDARIA_PRIVACY_FORCE_SHIELDED.
+  "install.privacy_shield_required",
+  // Spec 2042 §5.10 — a stored package with a personality or speaker of its own
   // (uploaded before the boundary existed) is not installed.
-  "install.persona_declared",
-  // Spec 2042 §5.10 — kind `agent` is never installed anew; a system module
+  "install.identity_declared",
+  // Spec 2042 §5.10 — kind `agent` is never installed anew; a system function
   // is installed on confirmation only.
   "install.retired_kind",
-  "install.system_module_confirmation_required",
+  // A stored package whose manifest still uses a retired name or permission.
+  "install.retired_manifest_name",
+  "install.retired_permission",
+  "install.system_function_confirmation_required",
   "install.unexpected",
   "install.wrong_state",
   // cli_install.* — set by startCliInstall in
@@ -182,12 +185,12 @@ export const ERROR_HELP_CODES = [
   // #603 (OM-17) — the `json_file` upload path. The `json_file_*` codes mirror
   // `JsonFileFailure` in `middleware/src/plugins/setupJsonFile.ts`; the two
   // spec-level ones say plainly that the fault is in the plugin, not in the
-  // operator's file, because that distinction is the whole difference between
+  // admin's file, because that distinction is the whole difference between
   // "try another file" and "report this".
   "runtime.invalid_json_file_body",
   "runtime.invalid_multiselect",
   // #470 C4/H1 — the public-path consent endpoint. `public_path_not_declared`
-  // is the one an operator is most likely to hit: consent is capped by what the
+  // is the one an administrator is most likely to hit: consent is capped by what the
   // manifest asks for, so a path the plugin never declared is refused rather
   // than quietly granted.
   "runtime.invalid_public_path",
@@ -217,7 +220,7 @@ export const ERROR_HELP_CODES = [
   "runtime.options_provider_failed",
   "runtime.options_provider_timeout",
   "runtime.options_unavailable",
-  // #2240 / ADR-0215 — a provider API key sent to the verifier's or extras'
+  // #2240 / ADR-0215 — a provider API key sent to the fact check's or extras'
   // own scope; the key belongs under LLM access.
   "runtime.provider_key_in_kernel_scope",
   "runtime.public_path_not_declared",
@@ -231,7 +234,7 @@ export const ERROR_HELP_CODES = [
   "runtime.vault_read_failed",
   "runtime.vault_unavailable",
   "runtime.vault_write_failed",
-  // #1453 — the operator-triggered connection check.
+  // #1453 — the administrator-triggered connection check.
   "runtime.verify_failed",
   // adminSettings.ts — the three `*_key_format` codes are per-field
   // rejections inside a `settings.invalid_values` envelope (#1330/#1331).
@@ -245,7 +248,7 @@ export const ERROR_HELP_CODES = [
   "settings.vault_unavailable",
   "settings.write_failed",
   // store.ts
-  "store.ack_failed",
+  "store.acknowledgement_failed",
   "store.get_failed",
   "store.invalid_id",
   "store.list_failed",
@@ -257,7 +260,7 @@ export const ERROR_HELP_CODES = [
 export type ErrorHelpCode = (typeof ERROR_HELP_CODES)[number];
 
 export interface ErrorHelp {
-  /** One sentence: what happened, in the operator's language. */
+  /** One sentence: what happened, in the administrator's language. */
   readonly what: string;
   /** One imperative sentence: the action that resolves it. */
   readonly next: string;
@@ -271,7 +274,7 @@ export interface ErrorHelp {
  * Routes only — a user-facing label would be a hardcoded string in a `.ts`
  * file, which `web-ui/CLAUDE.md` forbids; the label is `errorHelp.<code>.action`
  * in the message catalogue. Deliberately sparse: a link back to the page the
- * operator is already on is noise, not help.
+ * admin is already on is noise, not help.
  */
 export const ERROR_HELP_ACTIONS: Readonly<Record<string, string>> = {
   "install.not_installed": "/capabilities/plugins",

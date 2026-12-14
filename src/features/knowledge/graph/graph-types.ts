@@ -65,7 +65,7 @@ export type RunTraceView = {
   turn: GraphNode;
   run: GraphNode;
   user?: GraphNode;
-  orchestratorToolCalls: RunToolCallView[];
+  agentToolCalls: RunToolCallView[];
   agentInvocations: RunAgentInvocationView[];
 };
 

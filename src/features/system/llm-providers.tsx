@@ -197,7 +197,7 @@ export function LlmProviders({
       const value = next ? "true" : "false";
       begin(pluginId);
       await updateInstalledPluginConfig(pluginId, {
-        orchestrator_model_routing: value,
+        model_routing: value,
       })
         .then((res) => {
           // Stored either way; the reactivation behind it may still fail.

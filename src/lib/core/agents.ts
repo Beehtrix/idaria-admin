@@ -1,16 +1,13 @@
 import type { AgentAvailability } from "./agent-availability";
 import { ApiError, rscTimeoutSignal } from "./api";
-import {
-  type OperatorArchetypeDto,
-  parseOperatorArchetypes,
-} from "./archetypes";
+import { type AdminBlueprintDto, parseAdminBlueprints } from "./blueprints";
 import type { LocalizedMarkdown, PluginKind } from "./store-types";
 import type { TeamsTargetKind } from "./teams-install-target";
 
 /**
- * Typed client for the operator multi-orchestrator REST surface
- * (`/api/v1/operator/agents/*` — see `routes/operatorAgents.ts` in the
- * middleware). Used by `app/operator/agents/(index)/page.tsx` (RSC fetches) and
+ * Typed client for the administrator multi-orchestrator REST surface
+ * (`/api/v1/admin/agents/*` — see `routes/adminAgents.ts` in the
+ * middleware). Used by `app/admin/agents/(index)/page.tsx` (RSC fetches) and
  * the client-side dashboard component (writes).
  *
  * `botApi` + `forwardCookieHeader` are inlined here because `_lib/api.ts`
@@ -45,23 +42,23 @@ async function forwardCookieHeader(): Promise<Record<string, string>> {
 
 export type PrivacyProfile = "strict" | "default";
 export type AgentStatus = "enabled" | "disabled";
-/** #2088 — the archetype of an agent: `standard`, or one an archetype plugin
- *  registered (today `facilitator`). Fixed at creation, never switched. */
-export type AgentArchetype = string;
-export const STANDARD_ARCHETYPE: AgentArchetype = "standard";
-export const FACILITATOR_ARCHETYPE: AgentArchetype = "facilitator";
+/** #2088 — the blueprint of an agent: `standard`, or one an blueprint plugin
+ *  registered (today `moderator`). Fixed at creation, never switched. */
+export type AgentBlueprint = string;
+export const STANDARD_BLUEPRINT: AgentBlueprint = "standard";
+export const MODERATOR_BLUEPRINT: AgentBlueprint = "moderator";
 
-/** What an agent DTO says about its archetype. */
-export interface ArchetypeBearer {
-  archetype?: AgentArchetype;
+/** What an agent DTO says about its blueprint. */
+export interface BlueprintBearer {
+  blueprint?: AgentBlueprint;
 }
 
-/** The archetype of an agent; an agent without one is a standard agent. */
-export function archetypeOfAgent(agent: ArchetypeBearer): AgentArchetype {
-  return agent.archetype ?? STANDARD_ARCHETYPE;
+/** The blueprint of an agent; an agent without one is a standard agent. */
+export function blueprintOfAgent(agent: BlueprintBearer): AgentBlueprint {
+  return agent.blueprint ?? STANDARD_BLUEPRINT;
 }
 
-export interface OperatorAgentPluginDto {
+export interface AdminAgentPluginDto {
   id: string;
   config: Record<string, unknown>;
   enabled: boolean;
@@ -70,12 +67,12 @@ export interface OperatorAgentPluginDto {
   package_missing?: boolean;
 }
 
-export interface OperatorAgentBindingDto {
+export interface AdminAgentBindingDto {
   channel_type: string;
   channel_key: string;
 }
 
-export interface OperatorAgentDto {
+export interface AdminAgentDto {
   id: string;
   slug: string;
   name: string;
@@ -84,15 +81,15 @@ export interface OperatorAgentDto {
    *  runtime path — `strict` behaves like `default`. */
   privacy_profile: PrivacyProfile;
   status: AgentStatus;
-  /** #2088 — absent on a middleware that predates archetypes; read it
-   *  through `archetypeOfAgent` / `isFacilitatorAgent`. */
-  archetype?: AgentArchetype;
+  /** #2088 — absent on a middleware that predates blueprints; read it
+   *  through `blueprintOfAgent` / `isModeratorAgent`. */
+  blueprint?: AgentBlueprint;
   created_at: string;
   updated_at: string;
   active: boolean;
   memory_scope: string[];
-  plugins: OperatorAgentPluginDto[];
-  bindings: OperatorAgentBindingDto[];
+  plugins: AdminAgentPluginDto[];
+  bindings: AdminAgentBindingDto[];
   /** #1033 — the model the registry currently runs this agent on; `null`
    *  until built. Absent on a pre-W4 middleware. */
   effective_model?: string | null;
@@ -106,7 +103,7 @@ export interface OperatorAgentDto {
   availability?: AgentAvailability;
   /** #2066 — channel types the agent has its own identity (bot) on, as the
    *  kernel routes them. Absent on an older middleware. */
-  own_identity_channels?: string[];
+  own_bot_channels?: string[];
 }
 
 /** #2054 — one connected system an agent reaches (spec 2042 §5.7). */
@@ -178,10 +175,10 @@ export const BROAD_REACH_CONFIRMATION_REQUIRED =
   "broad_reach_confirmation_required";
 
 /**
- * The operator's answer to `broad_reach_confirmation_required`, as a write
+ * The administrator's answer to `broad_reach_confirmation_required`, as a write
  * carries it. `false`: not confirmed, the kernel may ask. An object: confirmed,
  * with the `confirmToken` of the refusal that was shown, so the kernel can
- * tell whether what it would do now is still what the operator saw. `true`
+ * tell whether what it would do now is still what the administrator saw. `true`
  * confirms without a token (a kernel that sends none).
  */
 export type BroadReachConfirmation = boolean | { token?: string };
@@ -203,8 +200,8 @@ export interface GrantWriteOptions {
   confirmBroadReach?: BroadReachConfirmation;
 }
 
-export interface OperatorAgentsListDto {
-  agents: OperatorAgentDto[];
+export interface AdminAgentsListDto {
+  agents: AdminAgentDto[];
   /** #2055 — the agent of the instance entry of the default-agent table
    *  (`null` = off): who answers an unaddressed message when no user or
    *  channel entry applies. */
@@ -252,21 +249,21 @@ export async function callJson<T>(
   }
 }
 
-export async function listOperatorAgents(): Promise<OperatorAgentsListDto> {
-  return callJson<OperatorAgentsListDto>("/v1/operator/agents");
+export async function listAdminAgents(): Promise<AdminAgentsListDto> {
+  return callJson<AdminAgentsListDto>("/v1/admin/agents");
 }
 
 /**
- * #2088 — the archetypes agents can be created of. `null` when the
+ * #2088 — the blueprints agents can be created of. `null` when the
  * middleware does not have the endpoint (it predates it) or does not answer:
  * the directory then shows what it always showed.
  */
-export async function listOperatorArchetypes(): Promise<
-  OperatorArchetypeDto[] | null
+export async function listAdminBlueprints(): Promise<
+  AdminBlueprintDto[] | null
 > {
   try {
-    return parseOperatorArchetypes(
-      await callJson<unknown>("/v1/operator/archetypes"),
+    return parseAdminBlueprints(
+      await callJson<unknown>("/v1/admin/blueprints"),
     );
   } catch {
     return null;
@@ -287,7 +284,7 @@ export interface McpServerSummary {
 export async function getMcpServerSummary(): Promise<McpServerSummary> {
   const { servers } = await callJson<{
     servers: Array<{ status?: string; discoveredTools?: unknown[] }>;
-  }>("/v1/operator/mcp-servers");
+  }>("/v1/admin/mcp-servers");
   const list = servers ?? [];
   const toolCount = (s: { discoveredTools?: unknown[] }): number =>
     Array.isArray(s.discoveredTools) ? s.discoveredTools.length : 0;
@@ -310,20 +307,20 @@ export interface CreateAgentInput {
   /** #2049 — `draft` only on create: never addressable until enabled. */
   status?: AgentStatus | "draft";
   /** #2088 — only on create. Omitted = `standard`. */
-  archetype?: AgentArchetype;
+  blueprint?: AgentBlueprint;
 }
 
-/** A facilitator only moderates (spec 2043 §2). */
-export function isFacilitatorAgent(agent: ArchetypeBearer): boolean {
-  return archetypeOfAgent(agent) === FACILITATOR_ARCHETYPE;
+/** A moderator only moderates (spec 2043 §2). */
+export function isModeratorAgent(agent: BlueprintBearer): boolean {
+  return blueprintOfAgent(agent) === MODERATOR_BLUEPRINT;
 }
 
-export async function createOperatorAgent(input: CreateAgentInput): Promise<{
+export async function createAdminAgent(input: CreateAgentInput): Promise<{
   id: string;
   slug: string;
-  archetype?: AgentArchetype;
+  blueprint?: AgentBlueprint;
 }> {
-  return callJson("/v1/operator/agents", {
+  return callJson("/v1/admin/agents", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -340,37 +337,37 @@ export interface PatchAgentInput {
 
 /**
  * #2088 — what ended with an agent when it was disabled or deleted (end of
- * service). `process_outcome`: `ended` = its archetype plugin closed its
- * processes; `not_supported` = the archetype has none to close (or no plugin
+ * service). `process_outcome`: `ended` = its blueprint plugin closed its
+ * processes; `not_supported` = the blueprint has none to close (or no plugin
  * that could); `failed` = the plugin did not answer, the kernel ended the
  * agent's message subscriptions anyway.
  */
 export interface EndOfServiceDto {
-  reason: "agent_disabled" | "agent_deleted" | "archetype_plugin_removed";
+  reason: "agent_disabled" | "agent_deleted" | "blueprint_plugin_removed";
   process_outcome: "ended" | "not_supported" | "failed";
   process_detail?: string;
   processes: Array<{
     process_id: string;
     channel_type: string;
-    conversation_id: string;
+    chat_id: string;
     outcome: "aborted" | "failed";
     report_posted?: boolean;
     detail?: string;
   }>;
-  subscriptions_ended: Array<{ channel_type: string; conversation_id: string }>;
-  /** #2090 — execution scopes the kernel ended, and conversations whose
+  subscriptions_ended: Array<{ channel_type: string; chat_id: string }>;
+  /** #2090 — execution scopes the kernel ended, and chats whose
    *  reservation it released. Absent on an older middleware. */
   execution_scopes_ended?: number;
-  reservations_released?: { channel_type: string; conversation_id: string }[];
+  reservations_released?: { channel_type: string; chat_id: string }[];
   system_notices_owed: number;
 }
 
-/** #2088 — a deleted agent: its record is kept until an operator purges it. */
+/** #2088 — a deleted agent: its record is kept until an administrator purges it. */
 export interface DeletedAgentDto {
   id: string;
   slug: string;
   name: string;
-  archetype: string;
+  blueprint: string;
   deleted_at: string;
   deleted_by: string | null;
   purgeable_from: string;
@@ -383,12 +380,12 @@ export interface AgentChangeResult {
   tombstone?: DeletedAgentDto;
 }
 
-export async function patchOperatorAgent(
+export async function patchAdminAgent(
   slug: string,
   patch: PatchAgentInput,
 ): Promise<AgentChangeResult> {
   return callJson<AgentChangeResult>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}`,
     {
       method: "PATCH",
       body: JSON.stringify(patch),
@@ -398,11 +395,11 @@ export async function patchOperatorAgent(
 
 /** Deletes an agent: it goes out of service and its record is kept as a
  *  deleted agent (#2088). `purgeDeletedAgent` removes it for good. */
-export async function deleteOperatorAgent(
+export async function deleteAdminAgent(
   slug: string,
 ): Promise<AgentChangeResult> {
   return callJson<AgentChangeResult>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}`,
     {
       method: "DELETE",
     },
@@ -413,7 +410,7 @@ export async function listDeletedAgents(): Promise<{
   retention_days: number;
   agents: DeletedAgentDto[];
 }> {
-  return callJson("/v1/operator/agents/deleted");
+  return callJson("/v1/admin/agents/deleted");
 }
 
 /** `confirm`: the agent's slug, required while it was deleted less than the
@@ -429,16 +426,13 @@ export async function purgeDeletedAgent(
   id: string,
   confirm?: string,
 ): Promise<PurgeDeletedAgentResult> {
-  return callJson(
-    `/v1/operator/agents/deleted/${encodeURIComponent(id)}/purge`,
-    {
-      method: "POST",
-      body: JSON.stringify(confirm !== undefined ? { confirm } : {}),
-    },
-  );
+  return callJson(`/v1/admin/agents/deleted/${encodeURIComponent(id)}/purge`, {
+    method: "POST",
+    body: JSON.stringify(confirm !== undefined ? { confirm } : {}),
+  });
 }
 
-// ── #2090 — execution scopes of archetype plugins and the kill switch ───
+// ── #2090 — execution scopes of blueprint plugins and the kill switch ───
 
 export type ExecutionScopeKind =
   "configuring" | "active" | "closing" | "scheduling" | "follow_up";
@@ -456,7 +450,7 @@ export interface ExecutionScopeDto {
   deadline_wait: boolean;
   budget: { actions: number; model_calls: number };
   used: { actions: number; model_calls: number };
-  conversations: number;
+  chats: number;
   people: number;
   opened_at: string;
   /** A set kill switch reaches this scope: nothing is authorized under it. */
@@ -473,7 +467,7 @@ export interface KillSwitchDto {
   set_at: string;
 }
 
-/** #2067 — a run agents started themselves (a discussion in a conversation).
+/** #2067 — a run agents started themselves (a discussion in a chat).
  *  It holds no execution scope; its stop is final. */
 export interface RunningDiscussionDto {
   workflow_id: string;
@@ -481,7 +475,7 @@ export interface RunningDiscussionDto {
   opened_by: string | null;
   participants: string[];
   topic: string | null;
-  conversation: { channel_type: string; conversation_id: string } | null;
+  chat: { channel_type: string; chat_id: string } | null;
   status: string | null;
   started_at: string | null;
   /** A stop was requested and takes effect at the run's next step. */
@@ -491,13 +485,13 @@ export interface RunningDiscussionDto {
   incomplete: boolean;
 }
 
-/** A conversation that is held right now: no other process or discussion
+/** A chat that is held right now: no other process or discussion
  *  starts there until it is released. */
 export interface HeldReservationDto {
   id: string;
   channel_type: string;
-  conversation_id: string;
-  holder_kind: "archetype_process" | "agent_discussion";
+  chat_id: string;
+  holder_kind: "blueprint_process" | "agent_discussion";
   agent_slug: string | null;
   plugin_id: string | null;
   process_id: string;
@@ -516,7 +510,7 @@ export interface ExecutionOverviewDto {
 }
 
 export async function getExecutionOverview(): Promise<ExecutionOverviewDto> {
-  return callJson("/v1/operator/execution");
+  return callJson("/v1/admin/execution");
 }
 
 /** Refuses every further action in the switch's reach until it is cleared.
@@ -527,7 +521,7 @@ export async function setKillSwitch(input: {
   process_id?: string;
   reason?: string;
 }): Promise<{ kill_switch: KillSwitchDto }> {
-  return callJson("/v1/operator/execution/kill-switches", {
+  return callJson("/v1/admin/execution/kill-switches", {
     method: "POST",
     body: JSON.stringify(input),
   });
@@ -535,26 +529,26 @@ export async function setKillSwitch(input: {
 
 export async function clearKillSwitch(id: string): Promise<{ ok: boolean }> {
   return callJson(
-    `/v1/operator/execution/kill-switches/${encodeURIComponent(id)}`,
+    `/v1/admin/execution/kill-switches/${encodeURIComponent(id)}`,
     { method: "DELETE" },
   );
 }
 
-/** Frees a held conversation for the next process. Ends no process and no
+/** Frees a held chat for the next process. Ends no process and no
  *  discussion. */
 export async function releaseReservation(id: string): Promise<{ ok: boolean }> {
   return callJson(
-    `/v1/operator/execution/reservations/${encodeURIComponent(id)}/release`,
+    `/v1/admin/execution/reservations/${encodeURIComponent(id)}/release`,
     { method: "POST" },
   );
 }
 
-/** Cancels a running agent discussion and releases its conversation. Final. */
+/** Cancels a running agent discussion and releases its chat. Final. */
 export async function stopDiscussion(
   workflowId: string,
 ): Promise<{ ok: boolean; cancelled_runs: number }> {
   return callJson(
-    `/v1/operator/execution/discussions/${encodeURIComponent(workflowId)}/stop`,
+    `/v1/admin/execution/discussions/${encodeURIComponent(workflowId)}/stop`,
     { method: "POST" },
   );
 }
@@ -563,17 +557,17 @@ export async function stopDiscussion(
 
 export interface AgentPluginsDto {
   slug: string;
-  plugins: OperatorAgentPluginDto[];
+  plugins: AdminAgentPluginDto[];
 }
 
 /**
  * Per-agent read of the plugin assignment (issue #861) — same row shape as
- * the `plugins` array on `GET /v1/operator/agents`, so the agent detail page
+ * the `plugins` array on `GET /v1/admin/agents`, so the agent detail page
  * does not have to filter the full dashboard payload.
  */
 export async function getAgentPlugins(slug: string): Promise<AgentPluginsDto> {
   return callJson<AgentPluginsDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/plugins`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/plugins`,
   );
 }
 
@@ -588,7 +582,7 @@ export interface ToggleAgentPluginResponse {
  * an Express path segment cannot carry without double-encoding. Server-side
  * the toggle preserves the row's existing per-agent config; disabling a
  * plugin that was never assigned yields a 404 with `error:
- * 'plugin_not_assigned'` (see {@link parseOperatorAgentErrorCode}).
+ * 'plugin_not_assigned'` (see {@link parseAdminAgentErrorCode}).
  */
 export async function toggleAgentPlugin(
   slug: string,
@@ -597,7 +591,7 @@ export async function toggleAgentPlugin(
   opts?: GrantWriteOptions,
 ): Promise<ToggleAgentPluginResponse> {
   return callJson<ToggleAgentPluginResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/plugins`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/plugins`,
     {
       method: "PATCH",
       body: JSON.stringify({
@@ -697,7 +691,7 @@ export async function getAgentModelPolicy(
   slug: string,
 ): Promise<ModelPolicyDto> {
   const res = await callJson<ModelPolicyDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/model-policy`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/model-policy`,
   );
   return { ...res, policy: parseModelPolicy(res.policy) };
 }
@@ -725,7 +719,7 @@ export async function setAgentModelPolicy(
   expectedRevision?: number,
 ): Promise<SetModelPolicyResponse> {
   const res = await callJson<SetModelPolicyResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/model-policy`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/model-policy`,
     {
       method: "PUT",
       body: JSON.stringify({ ...policy, ...revisionField(expectedRevision) }),
@@ -740,7 +734,7 @@ export interface AgentFastLaneDto {
   slug: string;
   /** The fast lane answers simple data questions for this agent. */
   enabled: boolean;
-  /** False for an archetype without one (a facilitator). */
+  /** False for an blueprint without one (a moderator). */
   available: boolean;
   /** #2315 (ADR-0277) — sent back as `expected_revision` on the next save. */
   revision?: number;
@@ -750,7 +744,7 @@ export async function getAgentFastLane(
   slug: string,
 ): Promise<AgentFastLaneDto> {
   const res = await callJson<AgentFastLaneDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/fast-lane`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/fast-lane`,
   );
   return {
     slug: res.slug,
@@ -766,7 +760,7 @@ export async function setAgentFastLane(
   expectedRevision?: number,
 ): Promise<{ ok: boolean; enabled: boolean; revision?: number }> {
   return callJson<{ ok: boolean; enabled: boolean; revision?: number }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/fast-lane`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/fast-lane`,
     {
       method: "PUT",
       body: JSON.stringify({ enabled, ...revisionField(expectedRevision) }),
@@ -789,7 +783,7 @@ export async function getAgentAutoMemory(
   slug: string,
 ): Promise<AgentAutoMemoryDto> {
   const res = await callJson<AgentAutoMemoryDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/auto-memory`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/auto-memory`,
   );
   return {
     slug: res.slug,
@@ -804,7 +798,7 @@ export async function setAgentAutoMemory(
   expectedRevision?: number,
 ): Promise<{ ok: boolean; enabled: boolean; revision?: number }> {
   return callJson<{ ok: boolean; enabled: boolean; revision?: number }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/auto-memory`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/auto-memory`,
     {
       method: "PUT",
       body: JSON.stringify({ enabled, ...revisionField(expectedRevision) }),
@@ -831,7 +825,7 @@ export async function getAgentAgentToAgent(
   slug: string,
 ): Promise<AgentToAgentDto> {
   const res = await callJson<AgentToAgentDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/agent-to-agent`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/agent-to-agent`,
   );
   return { ...res, mode: parseAgentToAgentMode(res.mode) };
 }
@@ -842,7 +836,7 @@ export async function setAgentAgentToAgent(
   expectedRevision?: number,
 ): Promise<{ ok: boolean; mode: AgentToAgentMode; revision?: number }> {
   return callJson<{ ok: boolean; mode: AgentToAgentMode; revision?: number }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/agent-to-agent`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/agent-to-agent`,
     {
       method: "PUT",
       body: JSON.stringify({ mode, ...revisionField(expectedRevision) }),
@@ -933,7 +927,7 @@ export async function getAgentPeerChannels(
   slug: string,
 ): Promise<PeerChannelsDto> {
   const res = await callJson<PeerChannelsWire>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/peer-channels`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/peer-channels`,
   );
   const { channel_types: types, available, ...rest } = res;
   return {
@@ -962,7 +956,7 @@ export async function setAgentPeerChannel(
   enabled: boolean;
 }> {
   return callJson(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/peer-channels/${encodeURIComponent(channelType)}/${encodeURIComponent(channelKey)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/peer-channels/${encodeURIComponent(channelType)}/${encodeURIComponent(channelKey)}`,
     { method: "PUT", body: JSON.stringify({ enabled }) },
   );
 }
@@ -973,7 +967,7 @@ export async function removeAgentPeerChannel(
   channelKey: string,
 ): Promise<{ ok: boolean }> {
   return callJson<{ ok: boolean }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/peer-channels/${encodeURIComponent(channelType)}/${encodeURIComponent(channelKey)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/peer-channels/${encodeURIComponent(channelType)}/${encodeURIComponent(channelKey)}`,
     { method: "DELETE" },
   );
 }
@@ -1025,7 +1019,7 @@ export interface ContextMemoryDto {
    *  constant so the control follows the middleware, not the bundle. */
   modes: readonly string[];
   /** #2290 / ADR-0261 — when migration 0122 moved this agent from `off` to
-   *  `members` (ISO string); `null`/absent once an operator chose a mode. */
+   *  `members` (ISO string); `null`/absent once an administrator chose a mode. */
   switchedFromOffAt?: string | null;
 }
 
@@ -1034,7 +1028,7 @@ export async function getAgentContextMemory(
   slug: string,
 ): Promise<ContextMemoryDto> {
   const res = await callJson<ContextMemoryDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/context-memory`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/context-memory`,
   );
   return { ...res, mode: parseContextMemoryMode(res.mode) };
 }
@@ -1042,7 +1036,7 @@ export async function getAgentContextMemory(
 /**
  * Set the W5 memory-ACL rollout mode of one agent (issue #899).
  *
- * A dedicated endpoint rather than a field on `patchOperatorAgent`: that call
+ * A dedicated endpoint rather than a field on `patchAdminAgent`: that call
  * is the dashboard's rename/enable form and sends whatever it holds, so
  * folding a memory-scope change into it would let an unrelated edit carry one
  * along. The server reloads the registry, so the next turn is already scoped.
@@ -1061,14 +1055,14 @@ export async function setAgentContextMemory(
     ...revisionField(expectedRevision),
   };
   return callJson<{ ok: boolean; mode: ContextMemoryMode; revision?: number }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/context-memory`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/context-memory`,
     { method: "PUT", body: JSON.stringify(body) },
   );
 }
 
 /** One `agent_tool_grants` row of the per-agent grant read model (issue
  *  #861). Snake_case mirrors the REST payload verbatim, like the other
- *  operator-agents DTOs in this file. */
+ *  admin-agents DTOs in this file. */
 export interface AgentToolGrantRowDto {
   id: string;
   tool_kind: "native" | "mcp";
@@ -1078,10 +1072,10 @@ export interface AgentToolGrantRowDto {
    *  compare verbatim against `discoveredTools[].name`. */
   tool_ref: string;
   /** Set when a SUB-AGENT of this agent holds the grant (agent_tool_grants is
-   *  a XOR table; the read model attributes sub-agent rows to the parent,
+   *  a XOR table; the read model attributes helper rows to the parent,
    *  like every graph read). The assignment editor must skip these rows —
    *  they are not part of the orchestrator's own top-level allowlist. */
-  sub_agent_id: string | null;
+  helper_id: string | null;
   mcp_server_id: string | null;
   /** Joined-in display name; null for native tools or a deleted server. */
   server_name: string | null;
@@ -1113,34 +1107,34 @@ export interface AgentGrantsDto {
 
 /**
  * Per-agent grant read model (issue #861): the agent's `agent_tool_grants`
- * rows — held directly or by one of its sub-agents (`sub_agent_id` tells them
+ * rows — held directly or by one of its helpers (`helper_id` tells them
  * apart) — plus the `plugin_mcp_grants` of every plugin assigned to it, one
  * response for the agent detail page. Read-only — grant WRITES stay on the
  * agent-builder surface (`_lib/agentBuilder.ts`).
  */
 export async function getAgentGrants(slug: string): Promise<AgentGrantsDto> {
   return callJson<AgentGrantsDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/grants`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/grants`,
   );
 }
 
 /**
- * Machine codes the operator-agents plugin/grant routes emit as
+ * Machine codes the administrator-agents plugin/grant routes emit as
  * `{ error: '<code>' }` (they predate the `{ code }` envelope; `ApiError.code`
  * falls back to `error` since #1333, this list is what limits the codes a page
  * may translate).
  *
  * i18n HARD RULE: these are NOT user-facing text. Pages map each code to a
  * message-catalogue key and render the localized copy; the raw body string
- * must never reach the UI. `parseOperatorAgentErrorCode` narrows to this
+ * must never reach the UI. `parseAdminAgentErrorCode` narrows to this
  * union so a page's mapping can be exhaustive with a typed fallback.
  */
-export const OPERATOR_AGENT_ERROR_CODES = [
+export const ADMIN_AGENT_ERROR_CODES = [
   "agent_graph_store_unavailable",
   "config_validation",
   "invalid_body",
   "invalid_slug",
-  "multi_orchestrator_unavailable",
+  "management_layer_unavailable",
   "not_found",
   "plugin_not_assigned",
   // #2054 — a grant that would give the agent every connected system, sent
@@ -1154,7 +1148,7 @@ export const OPERATOR_AGENT_ERROR_CODES = [
   "model_policy_tool_incompatible",
   // #914 — the agent identity routes. Listed here rather than in a second
   // catalogue so one page needs one mapping: the identity section renders
-  // `detailErrors.<code>` exactly like every other operator-agents surface.
+  // `detailErrors.<code>` exactly like every other admin-agents surface.
   "agent_identity_unavailable",
   "invalid_avatar",
   "payload_too_large",
@@ -1165,34 +1159,33 @@ export const OPERATOR_AGENT_ERROR_CODES = [
   // #2290 / ADR-0261 — `off` sent without `shared: true`.
   "context_memory_shared_required",
   // #1889 / ADR-0216 — `PUT …/identity` with an `expected_revision` the
-  // stored identity has moved past (another tab or operator saved first).
+  // stored identity has moved past (another tab or admin saved first).
   "identity_revision_conflict",
   // #2315 / ADR-0277 — the same for the other agent config writes.
   "config_revision_conflict",
 ] as const;
 
-export type OperatorAgentErrorCode =
-  (typeof OPERATOR_AGENT_ERROR_CODES)[number];
+export type AdminAgentErrorCode = (typeof ADMIN_AGENT_ERROR_CODES)[number];
 
-const OPERATOR_AGENT_ERROR_CODE_SET: ReadonlySet<string> = new Set(
-  OPERATOR_AGENT_ERROR_CODES,
+const ADMIN_AGENT_ERROR_CODE_SET: ReadonlySet<string> = new Set(
+  ADMIN_AGENT_ERROR_CODES,
 );
 
 /**
- * Extract the machine code from a failed operator-agents call, or `null`
+ * Extract the machine code from a failed admin-agents call, or `null`
  * when the error is not an {@link ApiError}, its body is not JSON, or the
  * code is not one this client knows. Total by construction — a proxy's HTML
  * 502 page yields `null`, never a throw.
  */
-export function parseOperatorAgentErrorCode(
+export function parseAdminAgentErrorCode(
   err: unknown,
-): OperatorAgentErrorCode | null {
+): AdminAgentErrorCode | null {
   if (!(err instanceof ApiError)) return null;
   try {
     const parsed = JSON.parse(err.body) as { error?: unknown };
     return typeof parsed.error === "string" &&
-      OPERATOR_AGENT_ERROR_CODE_SET.has(parsed.error)
-      ? (parsed.error as OperatorAgentErrorCode)
+      ADMIN_AGENT_ERROR_CODE_SET.has(parsed.error)
+      ? (parsed.error as AdminAgentErrorCode)
       : null;
   } catch {
     return null;
@@ -1254,14 +1247,14 @@ export const TEAMS_IDENTITY_LAST_ERROR_CODES = [
   "throttled",
   // #910 — the one code that is a WARNING, not a failure: the identity is
   // provisioned and installed, only the automatic `teams_bots` write did not
-  // land, so the operator falls back to the copy-paste block.
+  // land, so the administrator falls back to the copy-paste block.
   "config_sync_failed",
   // #921 — the Azure bot handle is taken in the GLOBAL Bot Service namespace.
-  // Terminal and deterministic: re-running changes nothing, the operator has
+  // Terminal and deterministic: re-running changes nothing, the administrator has
   // to rename the bot slug.
   "bot_handle_unavailable",
   // #924 — the four delegated codes. FOUR, not one, because each sends the
-  // operator somewhere else: start a tenant sign-in, send an admin to a
+  // admin somewhere else: start a tenant sign-in, send an admin to a
   // consent URL, sign in again, or go look at the publisher app's device-code
   // configuration. Three of them are PARKED runs, not failures — the chain
   // keeps everything it built and resumes once the human step is done.
@@ -1272,7 +1265,7 @@ export const TEAMS_IDENTITY_LAST_ERROR_CODES = [
   // Graph refused the install because this agent's app package declares
   // resource-specific permissions the installing identity may not consent to
   // — a tenant role grant, NOT a wrong target id, and worth its own code
-  // because reporting it as a generic bad request sends the operator back to
+  // because reporting it as a generic bad request sends the administrator back to
   // re-check an id that was correct all along
   "rsc_permissions_mismatch",
   // #2043 — the target's own resource-specific consent check refused the
@@ -1396,7 +1389,7 @@ export function parseTeamsIdentityLastErrorDetail(
 }
 
 /** `agent_teams_identities` row as the status route projects it. Snake_case
- *  mirrors the REST payload verbatim, like the other operator DTOs here. */
+ *  mirrors the REST payload verbatim, like the other admin DTOs here. */
 export interface TeamsIdentityDto {
   bot_slug: string;
   display_name: string;
@@ -1419,7 +1412,7 @@ export interface TeamsIdentityDto {
 /**
  * The channel-teams `teams_bots[]` projection — shaped EXACTLY like a
  * `parseTeamsBotsConfig` entry (hence camelCase inside an otherwise
- * snake_case payload), so an operator can paste it into the channel-teams
+ * snake_case payload), so an administrator can paste it into the channel-teams
  * config verbatim. Null until the Entra app exists. Never carries secret
  * material: `appPasswordSecretRef` is an opaque credential-store ref.
  */
@@ -1437,7 +1430,7 @@ export interface TeamsBotConfigEntryDto {
  * config right now?
  *
  * Derived server-side from the live plugin config on every read, never from a
- * stored "we synced it" flag: an operator can edit or delete the entry at any
+ * stored "we synced it" flag: an administrator can edit or delete the entry at any
  * time, and a remembered intention would then tell this screen a comfortable
  * lie. Additive — a middleware predating #910 omits the field, which the
  * boundary narrows to `unknown`.
@@ -1460,7 +1453,7 @@ const TEAMS_BOTS_SYNC_STATE_SET: ReadonlySet<string> = new Set(
 
 export interface TeamsBotsSyncDto {
   state: TeamsBotsSyncState;
-  /** The plugin the entry belongs to — named in the operator copy. */
+  /** The plugin the entry belongs to — named in the administrator copy. */
   plugin_id: string;
   /** The setup field the entry lives in (`teams_bots`). */
   config_key: string;
@@ -1511,20 +1504,20 @@ export interface TeamsIdentityStatusDto {
   provisioning_events?: unknown;
 }
 
-/** `GET /v1/operator/agents/:slug/teams-identity`. Rejects with a 404
+/** `GET /v1/admin/agents/:slug/teams-identity`. Rejects with a 404
  *  `teams_identity_not_found` when the agent has no identity row yet — that
  *  is the "show the create form" signal, not an error. */
 export async function getAgentTeamsIdentity(
   slug: string,
 ): Promise<TeamsIdentityStatusDto> {
   return callJson<TeamsIdentityStatusDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams-identity`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams-identity`,
   );
 }
 
 /**
  * `team_id` is REQUIRED — `TeamsIdentityProvisionSchema` in
- * `middleware/src/routes/operatorAgents.ts` declares it `z.string().min(1)`
+ * `middleware/src/routes/adminAgents.ts` declares it `z.string().min(1)`
  * and the runner port types `enqueue({ agentId, teamId: string })`. Only
  * `bot_slug` and `display_name` are optional; the server derives them from
  * the agent when omitted, and ignores them on a re-run.
@@ -1554,14 +1547,14 @@ export interface ProvisionTeamsIdentityResponse {
   running: boolean;
 }
 
-/** `POST /v1/operator/agents/:slug/teams-identity` — 202, create-if-absent
+/** `POST /v1/admin/agents/:slug/teams-identity` — 202, create-if-absent
  *  plus a fire-and-forget provisioning run. Idempotent on the server. */
 export async function provisionAgentTeamsIdentity(
   slug: string,
   input: ProvisionTeamsIdentityInput,
 ): Promise<ProvisionTeamsIdentityResponse> {
   return callJson<ProvisionTeamsIdentityResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams-identity`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams-identity`,
     { method: "POST", body: JSON.stringify(input) },
   );
 }
@@ -1569,7 +1562,7 @@ export async function provisionAgentTeamsIdentity(
 /**
  * Machine codes the teams-identity routes emit as `{ error: '<code>' }`.
  *
- * A separate union from {@link OPERATOR_AGENT_ERROR_CODES} on purpose: these
+ * A separate union from {@link ADMIN_AGENT_ERROR_CODES} on purpose: these
  * routes add codes (`bot_slug_taken`, the two 503 capability gates, the
  * `teams_identity_not_found` control signal) that the plugin/grant catalogues
  * have no copy for, and widening the shared union would force every existing
@@ -1589,14 +1582,14 @@ export async function provisionAgentTeamsIdentity(
  * catalog writes and for admins who want to read the manifest first.
  */
 export function agentTeamsPackageUrl(slug: string): string {
-  return `/bot-api/v1/operator/agents/${encodeURIComponent(slug)}/teams-identity/package`;
+  return `/bot-api/v1/admin/agents/${encodeURIComponent(slug)}/teams-identity/package`;
 }
 
 export const TEAMS_IDENTITY_ERROR_CODES = [
   "bot_slug_taken",
   "invalid_body",
   "invalid_slug",
-  "multi_orchestrator_unavailable",
+  "management_layer_unavailable",
   "not_found",
   "teams_identity_not_found",
   "teams_identity_unavailable",
@@ -1610,7 +1603,7 @@ const TEAMS_IDENTITY_ERROR_CODE_SET: ReadonlySet<string> = new Set(
   TEAMS_IDENTITY_ERROR_CODES,
 );
 
-/** Same contract as {@link parseOperatorAgentErrorCode}: total, `null` for
+/** Same contract as {@link parseAdminAgentErrorCode}: total, `null` for
  *  anything this client does not recognise. */
 export function parseTeamsIdentityErrorCode(
   err: unknown,
@@ -1630,8 +1623,8 @@ export function parseTeamsIdentityErrorCode(
 /** #1873 — what a replace-set PUT stored, as the server now holds it. */
 export interface ReplaceAgentPluginsResponse {
   ok: boolean;
-  plugins: OperatorAgentPluginDto[];
-  /** Held grants of a foreign archetype plugin the replace removed (S3c). */
+  plugins: AdminAgentPluginDto[];
+  /** Held grants of a foreign blueprint plugin the replace removed (S3c). */
   removed_invalid_grants?: string[];
 }
 
@@ -1645,7 +1638,7 @@ export async function replaceAgentPlugins(
   opts?: GrantWriteOptions,
 ): Promise<ReplaceAgentPluginsResponse> {
   return callJson<ReplaceAgentPluginsResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/plugins`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/plugins`,
     {
       method: "PUT",
       body: JSON.stringify({
@@ -1660,7 +1653,7 @@ export async function replaceAgentBindings(
   slug: string,
   bindings: Array<{ channel_type: string; channel_key: string }>,
 ): Promise<void> {
-  await callJson(`/v1/operator/agents/${encodeURIComponent(slug)}/bindings`, {
+  await callJson(`/v1/admin/agents/${encodeURIComponent(slug)}/bindings`, {
     method: "PUT",
     body: JSON.stringify({ bindings }),
   });
@@ -1670,19 +1663,19 @@ export async function replaceAgentBindings(
  * #2055 — set the instance entry of the default-agent table: the agent that
  * answers an unaddressed message when no user or channel entry applies.
  * `null` = off. The server answers 409 when the agent is not available to
- * everyone in every channel, or is a facilitator.
+ * everyone in every channel, or is a moderator.
  */
 export async function setInstanceDefaultAgent(
   slug: string | null,
   opts?: GrantWriteOptions,
 ): Promise<void> {
-  await callJson("/v1/operator/default-agents", {
+  await callJson("/v1/admin/default-agents", {
     method: "PUT",
     body: JSON.stringify({
       principal: null,
       channel_type: null,
       agent_slug: slug,
-      // #2054 — the operator confirmed a default agent with every connected system.
+      // #2054 — the administrator confirmed a default agent with every connected system.
       ...confirmationFields(opts?.confirmBroadReach),
     }),
   });
@@ -1711,7 +1704,7 @@ export async function listDefaultAgentEntries(): Promise<
   DefaultAgentEntryDto[]
 > {
   const res = await callJson<{ entries: DefaultAgentEntryDto[] }>(
-    "/v1/operator/default-agents",
+    "/v1/admin/default-agents",
   );
   return res.entries;
 }
@@ -1722,7 +1715,7 @@ export async function putDefaultAgentEntry(input: {
   channelType: string | null;
   agentSlug: string | null;
 }): Promise<void> {
-  await callJson("/v1/operator/default-agents", {
+  await callJson("/v1/admin/default-agents", {
     method: "PUT",
     body: JSON.stringify({
       principal: input.principal,
@@ -1733,7 +1726,7 @@ export async function putDefaultAgentEntry(input: {
 }
 
 export async function deleteDefaultAgentEntry(id: string): Promise<void> {
-  await callJson(`/v1/operator/default-agents/${encodeURIComponent(id)}`, {
+  await callJson(`/v1/admin/default-agents/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
 }
@@ -1741,7 +1734,7 @@ export async function deleteDefaultAgentEntry(id: string): Promise<void> {
 export async function drainAgentSessions(
   slug: string,
 ): Promise<{ affected: number }> {
-  return callJson(`/v1/operator/agents/${encodeURIComponent(slug)}/drain`, {
+  return callJson(`/v1/admin/agents/${encodeURIComponent(slug)}/drain`, {
     method: "POST",
   });
 }
@@ -1749,7 +1742,7 @@ export async function drainAgentSessions(
 export async function killAgentSessions(
   slug: string,
 ): Promise<{ affected: number }> {
-  return callJson(`/v1/operator/agents/${encodeURIComponent(slug)}/kill`, {
+  return callJson(`/v1/admin/agents/${encodeURIComponent(slug)}/kill`, {
     method: "POST",
   });
 }
@@ -1758,7 +1751,7 @@ export async function triggerAgentReload(): Promise<{
   actions: number;
   platform_changed: boolean;
 }> {
-  return callJson("/v1/operator/agents/reload", { method: "POST" });
+  return callJson("/v1/admin/agents/reload", { method: "POST" });
 }
 
 // ── Phase A — chat-picker surface ──────────────────────────────────────
@@ -1770,9 +1763,9 @@ export interface EnabledAgentDto {
   /** Reserved, not enforced (#978): persisted and reported, read by no
    *  runtime path — `strict` behaves like `default`. */
   privacy_profile: PrivacyProfile;
-  /** The archetype the middleware already reports on this route; absent on
-   *  one that predates archetypes (read it through `archetypeOfAgent`). */
-  archetype?: AgentArchetype;
+  /** The blueprint the middleware already reports on this route; absent on
+   *  one that predates blueprints (read it through `blueprintOfAgent`). */
+  blueprint?: AgentBlueprint;
   /** #2057 — `agent_identities.display_name`. Optional: the route does not
    *  deliver the identity yet, so the name falls back to `name`, then slug. */
   display_name?: string | null;
@@ -1794,10 +1787,10 @@ export interface EnabledAgentsListDto {
 /**
  * Minimal-metadata list of enabled Agents for the chat header picker
  * (Phase A). Does NOT reveal plugin/binding internals. Backed by
- * `GET /api/v1/operator/agents/enabled` in the middleware.
+ * `GET /api/v1/admin/agents/enabled` in the middleware.
  */
 export async function listEnabledAgents(): Promise<EnabledAgentsListDto> {
-  return callJson<EnabledAgentsListDto>("/v1/operator/agents/enabled");
+  return callJson<EnabledAgentsListDto>("/v1/admin/agents/enabled");
 }
 
 /**
@@ -1809,8 +1802,8 @@ export interface AgentDirectoryEntryDto {
   display_name: string;
   short_description: string | null;
   avatar_url: string | null;
-  /** `standard`, or the id of an archetype an archetype plugin delivers; `null` = standard. */
-  archetype: string | null;
+  /** `standard`, or the id of an blueprint an blueprint plugin delivers; `null` = standard. */
+  blueprint: string | null;
 }
 
 /** The agent that answers what nobody addressed, or why there is none. */
@@ -1835,7 +1828,7 @@ export async function getAgentDirectory(
   );
 }
 
-// ── Phase B — operator dashboard support surfaces ───────────────────────
+// ── Phase B — admin dashboard support surfaces ───────────────────────
 
 export type { PluginKind };
 
@@ -1901,10 +1894,10 @@ export interface PluginCatalogListDto {
 
 /**
  * Installed-plugin metadata for the B3a multi-select / B3c config editor.
- * Backed by `GET /api/v1/operator/agents/plugin-catalog`.
+ * Backed by `GET /api/v1/admin/agents/plugin-catalog`.
  */
 export async function listAgentPluginCatalog(): Promise<PluginCatalogListDto> {
-  return callJson<PluginCatalogListDto>("/v1/operator/agents/plugin-catalog");
+  return callJson<PluginCatalogListDto>("/v1/admin/agents/plugin-catalog");
 }
 
 export interface ResolveChannelResponse {
@@ -1930,16 +1923,13 @@ export async function resolveAgentForChannel(
   channelType: string,
   channelKey: string,
 ): Promise<ResolveChannelResponse> {
-  return callJson<ResolveChannelResponse>(
-    "/v1/operator/agents/resolve-channel",
-    {
-      method: "POST",
-      body: JSON.stringify({
-        channel_type: channelType,
-        channel_key: channelKey,
-      }),
-    },
-  );
+  return callJson<ResolveChannelResponse>("/v1/admin/agents/resolve-channel", {
+    method: "POST",
+    body: JSON.stringify({
+      channel_type: channelType,
+      channel_key: channelKey,
+    }),
+  });
 }
 
 // ── #2054 — first-run flow (spec 2042 §7 "Onboarding") ─────────────────
@@ -1951,20 +1941,20 @@ export interface FirstRunCapabilityDto {
 }
 
 export interface FirstRunOnboardingDto {
-  /** The instance has no agent of the operator's making yet. */
+  /** The instance has no agent of the administrator's making yet. */
   required: boolean;
   /** The installed capability plugins, offered with nothing preselected. */
   capabilities: FirstRunCapabilityDto[];
 }
 
 export async function getFirstRunOnboarding(): Promise<FirstRunOnboardingDto> {
-  return callJson<FirstRunOnboardingDto>("/v1/operator/agents/onboarding");
+  return callJson<FirstRunOnboardingDto>("/v1/admin/agents/onboarding");
 }
 
 export interface CreateFirstAgentInput {
   name: string;
   description?: string;
-  /** The capabilities the operator chose; zero is allowed. */
+  /** The capabilities the administrator chose; zero is allowed. */
   plugin_ids: string[];
 }
 
@@ -1972,7 +1962,7 @@ export async function createFirstAgent(
   input: CreateFirstAgentInput,
   opts?: GrantWriteOptions,
 ): Promise<{ slug: string; name: string; plugins: string[] }> {
-  return callJson("/v1/operator/agents/onboarding/first-agent", {
+  return callJson("/v1/admin/agents/onboarding/first-agent", {
     method: "POST",
     body: JSON.stringify({
       ...input,
@@ -1984,14 +1974,14 @@ export async function createFirstAgent(
 /**
  * #679 / I5 — the description the middleware seeds into the fallback Agent on
  * first boot (`FALLBACK_AGENT_SEED_DESCRIPTION` in
- * `packages/harness-orchestrator/src/registry/onboarding.ts`).
+ * `packages/harness-agent-runtime/src/registry/onboarding.ts`).
  *
  * Structural contract, same arrangement as the service-name literals: the
  * middleware writes it, this module only recognises it, and neither imports the
  * other. Keep the two spellings in sync.
  */
 const FALLBACK_AGENT_SEED_DESCRIPTION =
-  "Auto-seeded on first boot. Receives unbound channel traffic until the operator configures explicit bindings.";
+  "Auto-seeded on first boot. Receives unbound channel traffic until the administrator configures explicit bindings.";
 
 /**
  * Is this description the untouched server-written seed?
@@ -1999,9 +1989,9 @@ const FALLBACK_AGENT_SEED_DESCRIPTION =
  * The seed is written once, at boot, before any locale exists to write it in —
  * so it is a record of why the row exists, not UI copy, and the UI renders its
  * own localised sentence instead. Exact match on purpose: the moment an
- * operator edits the description, those are their words and they are shown
+ * admin edits the description, those are their words and they are shown
  * verbatim in whatever language they chose. A fuzzy match would silently
- * overwrite operator content that merely resembled the seed.
+ * overwrite admin content that merely resembled the seed.
  */
 export function isSeededAgentDescription(
   description: string | null | undefined,
@@ -2011,11 +2001,11 @@ export function isSeededAgentDescription(
 
 // ── W2a (#860) — team↔agent assignment read model ───────────────────────
 //
-// Backed by the wave's install routes in `routes/operatorAgents.ts`:
+// Backed by the wave's install routes in `routes/adminAgents.ts`:
 //
-//   GET    /v1/operator/agents/:slug/teams
-//   POST   /v1/operator/agents/:slug/teams
-//   DELETE /v1/operator/agents/:slug/teams/:teamId
+//   GET    /v1/admin/agents/:slug/teams
+//   POST   /v1/admin/agents/:slug/teams
+//   DELETE /v1/admin/agents/:slug/teams/:teamId
 //
 // The read model is DERIVED from the agent's `agent_teams_identities` row,
 // not enumerated from Graph: `teamsProvisioner@1` publishes no listing and no
@@ -2176,7 +2166,7 @@ export function parseTeamsAssignmentCapabilities(
 }
 
 /**
- * `GET /v1/operator/agents/:slug/teams` — the teams the agent's app is
+ * `GET /v1/admin/agents/:slug/teams` — the teams the agent's app is
  * installed in, plus consent status and what the platform can actually do.
  *
  * Rejects with 404 `teams_identity_not_found` when the agent has no identity
@@ -2202,7 +2192,7 @@ export const TEAMS_TARGET_LISTING_UNAVAILABLE = [
   /**
    * Somebody IS signed in, their access token is spent, and renewing it
    * failed. Kept apart from `sign_in_required` because the two send an
-   * operator to the same button with completely different expectations, and
+   * admin to the same button with completely different expectations, and
    * folding them together is what put "sign in once" in front of an admin
    * whose account was on screen.
    */
@@ -2221,7 +2211,7 @@ export type TeamsTargetListingUnavailable =
  * A RUNTIME check and not merely a cast, because the middleware ships
  * independently of this bundle: a server that learns a new reason code before
  * the UI does would otherwise hand it straight to `t()` and render a missing
- * translation key at the operator. Degrading to `lookup_failed` is honest —
+ * translation key at the administrator. Degrading to `lookup_failed` is honest —
  * we could not look, and we cannot say why — and it is exactly how
  * `sign_in_expired` itself would have surfaced on an older build.
  */
@@ -2239,7 +2229,7 @@ export function isTeamsTargetListingUnavailable(
  *
  * THE WHOLE POINT OF THE UNION. `available: true, items: []` means the tenant
  * genuinely has none; `available: false` means we could not look. Rendering
- * an empty dropdown for the second case tells the operator something false
+ * an empty dropdown for the second case tells the administrator something false
  * about their tenant and sends them looking in the wrong place.
  */
 export type TeamsTargetListingDto<T> =
@@ -2423,7 +2413,7 @@ function parseChatOption(raw: unknown): TeamsChatOptionDto | null {
 }
 
 /**
- * `GET /v1/operator/agents/:slug/teams/targets` — what the operator can pick
+ * `GET /v1/admin/agents/:slug/teams/targets` — what the administrator can pick
  * instead of type.
  */
 export async function getAgentTeamsTargets(
@@ -2432,7 +2422,7 @@ export async function getAgentTeamsTargets(
 ): Promise<AgentTeamsTargetsDto> {
   const q = query.q?.trim() ?? "";
   const dto = await callJson<AgentTeamsTargetsDto & { recent?: unknown }>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams/targets${
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams/targets${
       q !== "" ? `?q=${encodeURIComponent(q)}` : ""
     }`,
   );
@@ -2525,7 +2515,7 @@ export async function loadAgentTeamsTargets(
  * `'run'` empties Azure and returns the row to `pending`, keeping the bot
  * slug and display name so a retry is one button. `'identity'` does the same
  * Azure teardown and then removes the row, so the agent has no Teams identity
- * at all and the operator picks a new slug and name from an empty form —
+ * at all and the administrator picks a new slug and name from an empty form —
  * `bot_slug` is `UNIQUE`, so nothing less frees the name.
  */
 export type TeamsResetScope = "run" | "identity";
@@ -2562,7 +2552,7 @@ export interface ResetAgentTeamsIdentityResponse {
 }
 
 /**
- * `POST /v1/operator/agents/:slug/teams-identity/reset` — DESTRUCTIVE.
+ * `POST /v1/admin/agents/:slug/teams-identity/reset` — DESTRUCTIVE.
  *
  * Removes the Entra app registration (delete AND recycle-bin purge), the
  * Azure bot and the tenant catalog entry. What happens to the identity row
@@ -2576,7 +2566,7 @@ export interface ResetAgentTeamsIdentityResponse {
  *
  * A PARTIAL TEARDOWN RESOLVES, IT DOES NOT REJECT. `status: 'incomplete'`
  * comes back as a 200 with the per-step report, because "which of the three
- * are still in Azure" is the answer the operator needs and an exception would
+ * are still in Azure" is the answer the administrator needs and an exception would
  * collapse it into "reset failed".
  */
 export async function resetAgentTeamsIdentity(
@@ -2584,7 +2574,7 @@ export async function resetAgentTeamsIdentity(
   scope: TeamsResetScope = "run",
 ): Promise<ResetAgentTeamsIdentityResponse> {
   const dto = await callJson<ResetAgentTeamsIdentityResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams-identity/reset`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams-identity/reset`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2596,7 +2586,7 @@ export async function resetAgentTeamsIdentity(
 
 export async function getAgentTeams(slug: string): Promise<AgentTeamsDto> {
   const dto = await callJson<AgentTeamsDto>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams`,
   );
   return {
     ...dto,
@@ -2617,7 +2607,7 @@ export interface InstallAgentTeamResponse {
 }
 
 /**
- * `POST /v1/operator/agents/:slug/teams` — record the target team and hand
+ * `POST /v1/admin/agents/:slug/teams` — record the target team and hand
  * the chain to the provisioning runner (202). Answers 409
  * `team_install_conflict` for a SECOND team: migration 0049 records one
  * `team_id`, and no uninstall exists, so re-targeting would leave an
@@ -2630,7 +2620,7 @@ export async function installAgentTeam(
   targetKind?: TeamsTargetKind,
 ): Promise<InstallAgentTeamResponse> {
   return callJson<InstallAgentTeamResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams`,
     {
       method: "POST",
       body: JSON.stringify({
@@ -2642,7 +2632,7 @@ export async function installAgentTeam(
 }
 
 /**
- * `DELETE /v1/operator/agents/:slug/teams/:teamId`.
+ * `DELETE /v1/admin/agents/:slug/teams/:teamId`.
  *
  * Gated on `capabilities.uninstall`, which is `false` for as long as
  * `teamsProvisioner@1` publishes no uninstall method — the route answers 501
@@ -2667,7 +2657,7 @@ export async function uninstallAgentTeam(
   teamId: string,
 ): Promise<UninstallAgentTeamResponse> {
   return callJson<UninstallAgentTeamResponse>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/teams/${encodeURIComponent(teamId)}`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/teams/${encodeURIComponent(teamId)}`,
     { method: "DELETE" },
   );
 }
@@ -2689,7 +2679,7 @@ export async function uninstallAgentTeam(
 export const TEAMS_ASSIGNMENT_ERROR_CODES = [
   "invalid_body",
   "invalid_slug",
-  "multi_orchestrator_unavailable",
+  "management_layer_unavailable",
   "not_found",
   "team_install_conflict",
   "team_install_not_found",
@@ -2708,7 +2698,7 @@ const TEAMS_ASSIGNMENT_ERROR_CODE_SET: ReadonlySet<string> = new Set(
   TEAMS_ASSIGNMENT_ERROR_CODES,
 );
 
-/** Same contract as {@link parseOperatorAgentErrorCode}: total, `null` for
+/** Same contract as {@link parseAdminAgentErrorCode}: total, `null` for
  *  anything this client does not recognise. */
 export function parseTeamsAssignmentErrorCode(
   err: unknown,

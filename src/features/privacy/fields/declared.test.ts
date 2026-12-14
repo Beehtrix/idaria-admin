@@ -315,8 +315,8 @@ describe("declaration on a field", () => {
     expect(
       reasonText({ code: "declaration_withdrawn", pluginId: "p1" }, t, format),
     ).toBe('reason.declaration_withdrawn{"plugin":"p1"}');
-    expect(reasonText({ code: "operator_override" }, t, format)).toBe(
-      "reason.operator_override",
+    expect(reasonText({ code: "admin_override" }, t, format)).toBe(
+      "reason.admin_override",
     );
   });
 });

@@ -18,7 +18,7 @@ import {
   Td,
   Th,
 } from "@/components/ui";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { serverErrorMessage } from "@/lib/core/api-error-message";
 import {
   type ConsultationGrantDto,
@@ -65,7 +65,7 @@ export function ConsultationPane({ slug }: { slug: string }) {
   const t = useTranslations("agent_detail");
   const errorText = useConsultationErrorText();
   const consultation = useResource(() => getAgentConsultation(slug), [slug]);
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const [form, setForm] = useState<FormState>({ kind: "closed" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

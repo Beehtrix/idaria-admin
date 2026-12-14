@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { Pane, Row, Stack, TextLink } from "@/components/ui";
 import { pluginHref } from "@/features/plugins/plugins-api";
-import { connectTeamsLinks, TEAMS_PLUGINS } from "@/lib/operator-capabilities";
-import { useCapabilities } from "@/lib/operator-capabilities-context";
+import { connectTeamsLinks, TEAMS_PLUGINS } from "@/lib/admin-capabilities";
+import { useCapabilities } from "@/lib/admin-capabilities-context";
 
 /**
  * ADR 0412 (core) — where ADR 0398 hides the Teams surfaces, one card says

@@ -65,7 +65,7 @@
     "usage": "Nutzung & Kosten",
     "platform": "Plattform",
     "update": "Update",
-    "registries": "Plugin-Quellen",
+    "sources": "Plugin-Quellen",
     "domains": "Domänen",
     "users": "Konten",
     "auth": "Anmeldeverfahren",

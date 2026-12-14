@@ -2,7 +2,7 @@ import { adminJson, arrayField } from "./admin-json";
 
 /**
  * #2320 — typed client for the skill admin surface (ADR-0068):
- * `GET /v1/admin/skills` and `POST /v1/admin/skills/:id/promote`. A skill
+ * `GET /v1/admin/skill-promotions` and `POST /v1/admin/skill-promotions/:id/promote`. A skill
  * reaches a team (`group`) or organisation (`org`) home only by promotion of
  * an already published, owned skill; the server decides, `promotable` only
  * mirrors that rule.
@@ -29,7 +29,7 @@ export type SkillPromotionTarget =
   | { readonly kind: "group"; readonly groupRef: string }
   | { readonly kind: "org"; readonly orgId: string };
 
-const SKILLS = "/v1/admin/skills";
+const SKILLS = "/v1/admin/skill-promotions";
 
 export async function listAdminSkills(): Promise<AdminSkillDto[]> {
   return arrayField<AdminSkillDto>(await adminJson(SKILLS), "skills", SKILLS);

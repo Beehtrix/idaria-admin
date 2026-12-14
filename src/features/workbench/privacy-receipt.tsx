@@ -68,8 +68,8 @@ export function ReceiptSummary({
   const severity = receiptSeverity(receipt);
   const prompt = receipt.maskedPromptSpans ?? [];
   const context = receipt.maskedContextSpans ?? [];
-  const verifier = receipt.verifierEgress;
-  const operator = receipt.operatorClearedFields ?? [];
+  const factCheck = receipt.verifierEgress;
+  const admin = receipt.operatorClearedFields ?? [];
   return (
     <Pane
       pad={16}
@@ -107,15 +107,15 @@ export function ReceiptSummary({
             {receipt.identityValuesOnWire}
           </Fact>
         )}
-        {(verifier?.requests ?? 0) > 0 && (
-          <Fact label={t("receipt.verifier")}>
-            {t("receipt.verifier_requests", {
-              count: verifier?.requests ?? 0,
+        {(factCheck?.requests ?? 0) > 0 && (
+          <Fact label={t("receipt.fact_check")}>
+            {t("receipt.fact_check_requests", {
+              count: factCheck?.requests ?? 0,
             })}
           </Fact>
         )}
-        {operator.length > 0 && (
-          <Fact label={t("receipt.operator_cleared")}>{operator.length}</Fact>
+        {admin.length > 0 && (
+          <Fact label={t("receipt.admin_cleared")}>{admin.length}</Fact>
         )}
       </FactGrid>
       <Lines

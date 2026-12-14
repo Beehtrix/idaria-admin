@@ -1,11 +1,11 @@
 /**
- * Response security headers for the operator UI, applied per request by
+ * Response security headers for the idaria Admin, applied per request by
  * `proxy.ts`.
  *
  * WHY THE PROXY AND NOT next.config.ts `headers()`. Next evaluates
  * `headers()` at build time and freezes the result into the routes manifest,
  * the same trap that once baked the compose hostname into `rewrites()` (see
- * `middlewareProxy.ts`). An operator who has to allow framing sets
+ * `middlewareProxy.ts`). An administrator who has to allow framing sets
  * `UI_FRAME_ANCESTORS` on a published image, so the value must be read at
  * request time.
  *
@@ -26,11 +26,11 @@
  * hydration scripts, and rendered components carry inline `style` attributes.
  * A script policy would need `'unsafe-inline'` or a per-request nonce, which
  * forces every page into dynamic rendering. `object-src` and `base-uri` are
- * safe to lock down: the operator UI renders no `<object>`, `<embed>` or
+ * safe to lock down: the idaria Admin renders no `<object>`, `<embed>` or
  * `<base>`.
  */
 
-/** Env knob: the CSP `frame-ancestors` source list for operator pages. */
+/** Env knob: the CSP `frame-ancestors` source list for administrator pages. */
 export const FRAME_ANCESTORS_ENV_KEY = "UI_FRAME_ANCESTORS";
 
 /** Route-handler prefixes whose (partly framed) responses come from the middleware. */
@@ -106,12 +106,12 @@ function warnInvalidOnce(raw: string): void {
   console.warn(
     `[web-ui] ignoring ${FRAME_ANCESTORS_ENV_KEY}=${JSON.stringify(raw)}: expected a ` +
       "space-separated list of CSP sources such as 'self' https://portal.example.com; " +
-      "operator pages keep frame-ancestors 'none'.",
+      "admin pages keep frame-ancestors 'none'.",
   );
 }
 
-/** The header set for an operator page, read from `env` on every call. */
-export function operatorUiSecurityHeaders(
+/** The header set for an administrator page, read from `env` on every call. */
+export function adminUiSecurityHeaders(
   env: HeaderEnv = process.env,
 ): readonly SecurityHeader[] {
   const setting = parseFrameAncestors(env[FRAME_ANCESTORS_ENV_KEY]);
@@ -135,16 +135,16 @@ export function operatorUiSecurityHeaders(
 }
 
 /**
- * Put the operator-UI headers on a response the proxy just created, unless the
+ * Put the idaria Admin headers on a response the proxy just created, unless the
  * path is one of the framed proxy prefixes. Returns the same response.
  */
-export function applyOperatorUiSecurityHeaders<T extends Response>(
+export function applyAdminUiSecurityHeaders<T extends Response>(
   pathname: string,
   response: T,
   env: HeaderEnv = process.env,
 ): T {
   if (isFramedProxyPath(pathname)) return response;
-  for (const [name, value] of operatorUiSecurityHeaders(env)) {
+  for (const [name, value] of adminUiSecurityHeaders(env)) {
     response.headers.set(name, value);
   }
   return response;

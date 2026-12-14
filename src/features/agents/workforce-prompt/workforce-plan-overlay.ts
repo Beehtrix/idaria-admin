@@ -1,4 +1,4 @@
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { ConsultationGrantDto } from "@/lib/core/consultation";
 
 import type { WorkforcePlan, WorkforceStep } from "./workforce-plan-api";
@@ -33,7 +33,7 @@ export function planDrafts(
 
 type Team = { lead: string | null; members: string[] };
 
-const teamOf = (agent: OperatorAgentDto): Team => {
+const teamOf = (agent: AdminAgentDto): Team => {
   const team = (agent as { team?: Partial<Team> }).team;
   return {
     lead: typeof team?.lead === "string" ? team.lead : null,
@@ -48,13 +48,13 @@ const teamOf = (agent: OperatorAgentDto): Team => {
  * previewed in the same tree as the workforce.
  */
 export function overlayAgents(
-  agents: readonly OperatorAgentDto[],
+  agents: readonly AdminAgentDto[],
   plan: WorkforcePlan,
   drafts: ReadonlyMap<string, PlanDraftState>,
-): OperatorAgentDto[] {
+): AdminAgentDto[] {
   const created = plan.agents
     .filter((agent) => drafts.get(agent.slug) === "new")
-    .map((agent): OperatorAgentDto => ({
+    .map((agent): AdminAgentDto => ({
       id: `draft:${agent.slug}`,
       slug: agent.slug,
       name: agent.name,
@@ -110,7 +110,7 @@ export function overlayAgents(
 
 /**
  * Role and picture of the plan's agents. A new agent has no picture: its
- * card shows the initials until the operator uploads one on the agent's page.
+ * card shows the initials until the administrator uploads one on the agent's page.
  */
 export function overlayIdentities<T extends OverlayIdentity>(
   identities: ReadonlyMap<string, T>,

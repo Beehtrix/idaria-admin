@@ -5,7 +5,7 @@
  * Mirrors `ActivationErrorCode` / `PluginActivationResult` in middleware
  * `api/admin-v1.ts`. The raw `error` is the plugin API's message, written for
  * plugin AUTHORS and English in every locale — it is only ever shown as a
- * secondary "technical detail". What the operator reads comes from
+ * secondary "technical detail". What the administrator reads comes from
  * `store.activationError.<code>` in the catalog.
  */
 

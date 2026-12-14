@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 
 import { ConfirmDialog, Prose, Stack } from "@/components/ui";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import { channelName } from "./channel-names";
@@ -67,7 +67,7 @@ function OpenReachConfirm({
   const t = useTranslations("plugins");
   const format = useFormatter();
   const people = useActivePeople();
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const agentName = useMemo(() => {
     const list = agents.data?.agents ?? [];
     return (slug: string) =>

@@ -23,10 +23,10 @@ import {
   Th,
 } from "@/components/ui";
 import {
+  type AdminAgentDto,
   type DefaultAgentEntryDto,
   deleteDefaultAgentEntry,
   listDefaultAgentEntries,
-  type OperatorAgentDto,
 } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
@@ -71,8 +71,8 @@ export function DefaultAgentsPane({
   locked,
   guard,
 }: {
-  /** Enabled standard agents only: a facilitator is never a default agent. */
-  agents: readonly OperatorAgentDto[];
+  /** Enabled standard agents only: a moderator is never a default agent. */
+  agents: readonly AdminAgentDto[];
   channelTypes: readonly string[];
   locked: boolean;
   guard: BroadReachGuard;

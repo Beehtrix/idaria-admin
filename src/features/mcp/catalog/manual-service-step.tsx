@@ -19,7 +19,7 @@ export function isManualEndpoint(raw: string): boolean {
 }
 
 /**
- * Step „Dienst“ without a catalog entry (B2): the operator names the server
+ * Step „Dienst“ without a catalog entry (B2): the administrator names the server
  * and its address, prefilled from the plugin that needs it. Plain words on
  * what the catalog would have added and what is missing now.
  */

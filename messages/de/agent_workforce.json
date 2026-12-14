@@ -97,7 +97,7 @@
     "capability_unavailable": "Eine gewährte Fähigkeit ist installiert, aber gerade nicht aktiv.",
     "slug_reserved": "Ein Kürzel im Plan ist reserviert.",
     "slug_twice": "Ein Kürzel steht zweimal im Plan.",
-    "archetype": "Der Plan nennt einen Agenten, der kein Standard-Agent ist.",
+    "blueprint": "Der Plan nennt einen Agenten, der kein Standard-Agent ist.",
     "no_instructions": "Ein neuer Agent hat keine Anweisungen und würde ohne Aufgabe antworten.",
     "default_agent_base_only": "Der Standard-Ansprechpartner hält nur die Grundausstattung und kann keine Fähigkeiten bekommen.",
     "unknown_agent": "Eine Beziehung nennt einen Agenten, den es weder im Plan noch auf der Instanz gibt.",
@@ -154,8 +154,8 @@
     "long_description": "Beschreibung",
     "instructions": "Anweisungen",
     "language": "Sprache",
-    "persona": "Persönlichkeit",
-    "persona_notes": "Notiz der Persönlichkeit (ersetzt die bisherige)"
+    "personality": "Persönlichkeit",
+    "personality_notes": "Notiz der Persönlichkeit (ersetzt die bisherige)"
   },
   "systems": {
     "title": "Systeme verbinden",

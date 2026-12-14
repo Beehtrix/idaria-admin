@@ -15,8 +15,8 @@ const EVENT_NAMES: readonly SpecBusEvent["type"][] = [
   "agent_stuck",
   "runtime_smoke_status",
   "auto_fix_status",
-  "user_choice_required",
-  "user_choice_resolved",
+  "clarifying_question_required",
+  "clarifying_question_resolved",
   "issue_report_pending",
 ];
 

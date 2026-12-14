@@ -28,7 +28,7 @@
     "refusal": {
       "agent_deleted": "Dieser Agent wurde gelöscht.",
       "agent_disabled": "Dieser Agent ist deaktiviert.",
-      "archetype_not_default": "Diese Art von Agent kann nie Standard sein.",
+      "blueprint_not_default": "Diese Art von Agent kann nie Standard sein.",
       "agent_not_available_in_every_channel": "Dieser Agent ist nicht in jedem Kanal verfügbar. Wähle einen Kanal oder ändere seine Verfügbarkeit.",
       "agent_not_available_in_channel": "Dieser Agent ist in diesem Kanal nicht verfügbar.",
       "agent_not_available_to_everyone": "Dieser Agent ist nicht für alle verfügbar. Nenne eine Person oder ändere seine Verfügbarkeit.",
@@ -52,7 +52,7 @@
     "col_process": "Vorgang",
     "col_limits": "Frist und Budget",
     "col_discussion": "Diskussion",
-    "col_conversation": "Chat",
+    "col_chat": "Chat",
     "col_holder": "Belegt durch",
     "kind": {
       "configuring": "in Vorbereitung",
@@ -94,9 +94,9 @@
     "disabled": "„{name}“ ist deaktiviert.",
     "deleted": "„{name}“ ist gelöscht. Der Datensatz bleibt unter „Gelöschte Agenten“, bis du ihn endgültig entfernst.",
     "processes": "{count, plural, =0 {Es musste kein laufender Vorgang beendet werden.} one {Ein laufender Vorgang wurde beendet:} other {# laufende Vorgänge wurden beendet:}}",
-    "outcome_aborted": "{channel}, Chat {conversation}: vom Blueprint-Plugin beendet",
-    "outcome_reported": "{channel}, Chat {conversation}: vom Blueprint-Plugin beendet, der Chat wurde informiert",
-    "outcome_failed": "{channel}, Chat {conversation}: konnte vom Blueprint-Plugin nicht abgeschlossen werden",
+    "outcome_aborted": "{channel}, Chat {chat}: vom Blueprint-Plugin beendet",
+    "outcome_reported": "{channel}, Chat {chat}: vom Blueprint-Plugin beendet, der Chat wurde informiert",
+    "outcome_failed": "{channel}, Chat {chat}: konnte vom Blueprint-Plugin nicht abgeschlossen werden",
     "plugin_failed": "Das Blueprint-Plugin hat die Vorgänge des Agenten nicht beendet ({detail}). idaria stellt für den Agenten keine Nachrichten mehr zu, es kann also nichts weiterlaufen.",
     "subscriptions": "{count, plural, =0 {Der Agent hat die Nachrichten keines Chats erhalten.} one {Er erhält die Nachrichten eines Chats nicht mehr.} other {Er erhält die Nachrichten von # Chats nicht mehr.}}",
     "notices_owed": "{count, plural, =0 {} one {Ein Chat wurde von idaria selbst nicht informiert, Systemhinweise gibt es noch nicht.} other {# Chats wurden von idaria selbst nicht informiert, Systemhinweise gibt es noch nicht.}}",
@@ -131,7 +131,7 @@
     "submit": "Agent anlegen",
     "rename_hint": "Der Slug wird aus dem Namen gebildet, ein anderer Name ergibt also einen anderen Slug."
   },
-  "archetype": {
+  "blueprint": {
     "col_agent": "Agent",
     "col_status": "Status",
     "col_readiness": "Bereitschaft",
@@ -152,7 +152,7 @@
     "create": "{name} anlegen",
     "empty": "Noch keine Agenten des Blueprints „{name}“."
   },
-  "facilitator": {
+  "moderator": {
     "title": "{count, plural, one {# Moderator} other {# Moderatoren}}",
     "intro": "Ein Moderator moderiert ausschließlich: Entscheidungen, Abstimmungen, Priorisierungen, Retrospektiven. Er arbeitet für keine einzelne Person, hat keine inhaltliche Meinung und tritt unter eigenem Namen auf, in Teams oder mit eigenem Bot in einem anderen Kanal.",
     "create": "Moderator anlegen",
@@ -181,9 +181,9 @@
     "not_ready": "nicht bereit",
     "teams_provisioning": "Der Teams-Bot wird noch eingerichtet.",
     "teams_failed": "Das Einrichten des Teams-Bots ist fehlgeschlagen.",
-    "no_identity": "Noch kein eigener Bot auf einem Kanal.",
+    "no_bot": "Noch kein eigener Bot auf einem Kanal.",
     "teams_link": "Kanäle öffnen",
-    "identity_on": "Eigener Bot auf {channels}",
+    "bot_on": "Eigener Bot auf {channels}",
     "engine_not_ready": "Keine nutzbare Moderations-Engine auf dieser Instanz.",
     "engine_missing": "Die Moderations-Engine ist nicht angehängt.",
     "engine_disabled": "Die Moderations-Engine ist für diesen Moderator abgeschaltet.",
@@ -194,10 +194,10 @@
     "everyone": "Alle",
     "principals_hint": "Oder nur diese Personen und Gruppen:",
     "principal": "Person oder Gruppe",
-    "principal_placeholder": "user:… oder role:…",
+    "principal_placeholder": "user:… oder group:…",
     "add": "Hinzufügen",
     "remove": "{principal} entfernen",
-    "invalid": "Gib „user:“ mit einer Personen-ID oder „role:“ mit einem Gruppen-Schlüssel ein.",
+    "invalid": "Gib „user:“ mit einer Personen-ID oder „group:“ mit einem Gruppen-Schlüssel ein.",
     "restrict_channels": "Nur in bestimmten Kanälen",
     "channels": "Kanäle, durch Komma getrennt",
     "channels_placeholder": "teams, web",
@@ -210,7 +210,7 @@
     "loading": "Vorlagen werden geladen",
     "load_error": "Die Vorlagen konnten nicht geladen werden. Leer anlegen geht trotzdem.",
     "empty": "Kein installiertes Plugin bringt eine Vorlage mit.",
-    "archetype_unavailable": "Diese Vorlage ist für den Blueprint {archetype}, der hier nicht installiert ist.",
+    "blueprint_unavailable": "Diese Vorlage ist für den Blueprint {blueprint}, der hier nicht installiert ist.",
     "prefill_error": "Die Vorlage konnte nicht geladen werden.",
     "capabilities": "Fähigkeiten",
     "capabilities_hint": "Die Vorlage schlägt diese vor. Freigegeben wird nur, was du ankreuzt.",
@@ -222,9 +222,9 @@
   "create": {
     "enable": "Nach dem Anlegen aktivieren",
     "enable_hint": "Ohne bleibt er ein Entwurf, den niemand erreicht, bis du ihn aktivierst.",
-    "archetype_title": "{name} anlegen",
-    "archetype_hint": "Der Blueprint steht nach dem Anlegen fest. Avatar, Persönlichkeit und Bot stellst du auf der Seite ein, die sich danach öffnet.",
-    "archetype_plugin_not_running": "Das Plugin {plugin}, das Agenten dieser Art betreibt, ist installiert, aber nicht gestartet. Bis das behoben ist, lässt sich kein solcher Agent anlegen.",
+    "blueprint_title": "{name} anlegen",
+    "blueprint_hint": "Der Blueprint steht nach dem Anlegen fest. Avatar, Persönlichkeit und Bot stellst du auf der Seite ein, die sich danach öffnet.",
+    "blueprint_plugin_not_running": "Das Plugin {plugin}, das Agenten dieser Art betreibt, ist installiert, aber nicht gestartet. Bis das behoben ist, lässt sich kein solcher Agent anlegen.",
     "failed": "Schritt „{step}“ ist fehlgeschlagen.",
     "declined": "Du hast den Zugriff auf alle angebundenen Systeme nicht bestätigt, deshalb wurde keine Fähigkeit freigegeben.",
     "step": {

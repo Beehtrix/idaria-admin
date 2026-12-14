@@ -15,18 +15,18 @@ import {
  * The client boundary of the tenant Teams sign-in (byte5ai/idaria#924).
  *
  * These parsers sit between a middleware that may be older or newer than this
- * build and a panel an operator opens precisely when something is wrong. So
+ * build and a panel an administrator opens precisely when something is wrong. So
  * the contract they owe is TOTALITY: no input takes the page down, and the
  * fallback for every unreadable shape is the one that cannot mislead.
  *
  * Two of the assertions here are not shape checks but POLICY:
  *
  *   - SIGNED OUT IS THE SAFE DEFAULT. Claiming a sign-in that does not exist
- *     would leave an operator waiting for provisioning that will never move.
+ *     would leave an administrator waiting for provisioning that will never move.
  *     Offering a sign-in button to someone already signed in costs one click.
  *   - `accessTokenStale` SURVIVES PARSING AS ITS OWN FIELD, separate from
  *     `signedIn`. Collapsing the two would turn a self-healing condition into
- *     a signed-out state and send an operator to re-authenticate for nothing.
+ *     a signed-out state and send an administrator to re-authenticate for nothing.
  */
 
 describe("parseSignInState", () => {

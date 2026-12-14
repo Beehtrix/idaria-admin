@@ -20,9 +20,7 @@ export function ConsultationReach({
   const t = useTranslations("agent_detail");
   if (ownChannels === undefined) return null;
   const channels = ownChannels.map((type) =>
-    t.has(`channel_identity.channel.${type}`)
-      ? t(`channel_identity.channel.${type}`)
-      : type,
+    t.has(`bot.channel.${type}`) ? t(`bot.channel.${type}`) : type,
   );
   return (
     <Hint>

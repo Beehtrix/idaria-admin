@@ -8,7 +8,7 @@ function isPoint(value: unknown): value is Point {
   return Number.isFinite(point["x"]) && Number.isFinite(point["y"]);
 }
 
-/** Where the operator moved nodes to, per browser. Unreadable = nothing moved. */
+/** Where the administrator moved nodes to, per browser. Unreadable = nothing moved. */
 export function readStoredPositions(): Map<string, Point> {
   if (typeof window === "undefined") return new Map();
   try {

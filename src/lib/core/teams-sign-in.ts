@@ -1,5 +1,5 @@
 /**
- * Client boundary for the TENANT Teams sign-in (`/api/v1/operator/teams/*`,
+ * Client boundary for the TENANT Teams sign-in (`/api/v1/admin/teams/*`,
  * byte5ai/idaria#924).
  *
  * WHY IT IS NOT IN `teamsIdentity.ts`. That module is the view of ONE agent's
@@ -7,7 +7,7 @@
  * deployment shares: a single admin sign-in that every agent — including ones
  * that do not exist yet — provisions through. Keeping them apart in the client
  * mirrors the split the middleware already makes between
- * `/operator/agents/:slug/...` and `/operator/teams/...`, and it stops an
+ * `/admin/agents/:slug/...` and `/admin/teams/...`, and it stops an
  * agent-shaped mental model from creeping into a tenant-shaped feature.
  *
  * NOTHING HERE CAN SEE A SECRET, and that is a property of the SERVER, not of
@@ -16,14 +16,14 @@
  * there is no redaction to perform here — only parsing. What this module does
  * owe is TOTAL parsing: an older middleware, a proxy that mangles a field, a
  * payload shape from a future version — none of them may take the panel down,
- * because the panel is where an operator goes to fix things.
+ * because the panel is where an administrator goes to fix things.
  *
  * `declined` IS NOT "THE ADMIN CANCELLED". Microsoft returns that verdict for
  * a Conditional Access block, a device-compliance failure and an
  * authentication-method requirement just as readily as for someone pressing
  * cancel. {@link DeviceCodePollView} therefore keeps `reason` and the UI is
  * required to show it — a panel that narrates an intent nobody expressed sends
- * the operator to argue with a colleague instead of with a policy.
+ * the administrator to argue with a colleague instead of with a policy.
  */
 
 import { ApiError } from "./api";
@@ -268,7 +268,7 @@ export function parseSignInStatus(value: unknown): TeamsSignInStatusView {
  * Narrow a poll answer.
  *
  * An unrecognised status becomes `no_flow` rather than an error: the honest
- * consequence is "there is nothing to wait for", which puts the operator back
+ * consequence is "there is nothing to wait for", which puts the administrator back
  * on the start button instead of on a spinner that never resolves.
  */
 export function parsePollResult(value: unknown): DeviceCodePollView {
@@ -319,9 +319,7 @@ export function secondsRemaining(
 // ---------------------------------------------------------------------------
 
 export async function getTeamsSignInStatus(): Promise<TeamsSignInStatusView> {
-  return parseSignInStatus(
-    await callJson<unknown>("/v1/operator/teams/sign-in"),
-  );
+  return parseSignInStatus(await callJson<unknown>("/v1/admin/teams/sign-in"));
 }
 
 /** 202 — nothing has happened yet; a human still has to type the code. */
@@ -329,7 +327,7 @@ export async function startTeamsSignIn(
   displayName?: string,
 ): Promise<DeviceCodePendingView | null> {
   const body = await callJson<{ pending?: unknown }>(
-    "/v1/operator/teams/sign-in",
+    "/v1/admin/teams/sign-in",
     {
       method: "POST",
       body: JSON.stringify(displayName ? { display_name: displayName } : {}),
@@ -341,7 +339,7 @@ export async function startTeamsSignIn(
 /** NO ARGUMENTS BY DESIGN — the device code stays on the server. */
 export async function pollTeamsSignIn(): Promise<DeviceCodePollView> {
   const body = await callJson<{ poll?: unknown }>(
-    "/v1/operator/teams/sign-in/poll",
+    "/v1/admin/teams/sign-in/poll",
     {
       method: "POST",
     },
@@ -350,11 +348,8 @@ export async function pollTeamsSignIn(): Promise<DeviceCodePollView> {
 }
 
 export async function revokeTeamsSignIn(): Promise<TeamsSignInStatusView> {
-  const body = await callJson<{ signIn?: unknown }>(
-    "/v1/operator/teams/sign-in",
-    {
-      method: "DELETE",
-    },
-  );
+  const body = await callJson<{ signIn?: unknown }>("/v1/admin/teams/sign-in", {
+    method: "DELETE",
+  });
   return parseSignInStatus(body?.signIn);
 }

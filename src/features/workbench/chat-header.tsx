@@ -24,7 +24,7 @@ function entryFor(
       name: slug,
       avatarUrl: null,
       shortDescription: null,
-      archetype: "standard",
+      blueprint: "standard",
       reach: null,
       isDefault: false,
     }

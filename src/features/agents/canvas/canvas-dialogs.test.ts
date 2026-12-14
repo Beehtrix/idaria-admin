@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { ChannelsListDto } from "@/lib/core/channels";
 
 import {
   bindingInput,
-  conversationChoices,
+  chatChoices,
   holdsPlugin,
   linkableAgents,
   OTHER_KEY,
-  withPickedConversations,
+  withPickedChats,
 } from "./canvas-dialogs";
 
 const agent = (
   slug: string,
-  extra: Partial<OperatorAgentDto> = {},
-): OperatorAgentDto =>
+  extra: Partial<AdminAgentDto> = {},
+): AdminAgentDto =>
   ({
     id: `id-${slug}`,
     slug,
@@ -24,7 +24,7 @@ const agent = (
     plugins: [],
     bindings: [],
     ...extra,
-  }) as unknown as OperatorAgentDto;
+  }) as unknown as AdminAgentDto;
 
 const channels: ChannelsListDto = {
   channels: [
@@ -74,9 +74,9 @@ const channels: ChannelsListDto = {
   directory_types: [],
 };
 
-describe("conversationChoices", () => {
-  it("lists the live conversations of one type, by label", () => {
-    expect(conversationChoices(channels, "teams")).toEqual([
+describe("chatChoices", () => {
+  it("lists the live chats of one type, by label", () => {
+    expect(chatChoices(channels, "teams")).toEqual([
       {
         key: "19:a",
         label: "19:a",
@@ -95,22 +95,24 @@ describe("conversationChoices", () => {
   });
 
   it("is empty while the channels are unknown", () => {
-    expect(conversationChoices(undefined, "teams")).toEqual([]);
+    expect(chatChoices(undefined, "teams")).toEqual([]);
   });
 
-  it("offers a conversation the running channel has not listed yet", () => {
+  it("offers a chat the running channel has not listed yet", () => {
     const running = { ...channels, directory_types: ["teams"] };
-    expect(
-      conversationChoices(running, "teams").map((choice) => choice.key),
-    ).toEqual(["19:a", "19:old", "19:b"]);
+    expect(chatChoices(running, "teams").map((choice) => choice.key)).toEqual([
+      "19:a",
+      "19:old",
+      "19:b",
+    ]);
   });
 });
 
-describe("withPickedConversations", () => {
-  const reported = conversationChoices(channels, "teams");
+describe("withPickedChats", () => {
+  const reported = chatChoices(channels, "teams");
 
   it("appends a found chat the channel has not reported", () => {
-    const all = withPickedConversations(
+    const all = withPickedChats(
       reported,
       [{ key: "19:new@thread.v2", label: "Projekt", source: "found" }],
       channels,
@@ -131,7 +133,7 @@ describe("withPickedConversations", () => {
   });
 
   it("keeps the channel's own row and lists a picked chat once", () => {
-    const all = withPickedConversations(
+    const all = withPickedChats(
       reported,
       [
         { key: "19:b", label: "Vertrieb (Suche)", source: "found" },
@@ -161,7 +163,7 @@ describe("withPickedConversations", () => {
           : channel,
       ),
     };
-    const [old] = withPickedConversations(
+    const [old] = withPickedChats(
       [],
       [{ key: "19:old", label: "Alt", source: "found" }],
       stale,
@@ -172,8 +174,8 @@ describe("withPickedConversations", () => {
 });
 
 describe("linkableAgents", () => {
-  it("leaves out the facilitator", () => {
-    const list = [agent("a"), agent("f", { archetype: "facilitator" })];
+  it("leaves out the moderator", () => {
+    const list = [agent("a"), agent("f", { blueprint: "moderator" })];
     expect(linkableAgents(list).map((entry) => entry.slug)).toEqual(["a"]);
   });
 });
@@ -185,7 +187,7 @@ describe("holdsPlugin", () => {
         { id: "odoo", enabled: true },
         { id: "jira", enabled: false },
       ],
-    } as Partial<OperatorAgentDto>);
+    } as Partial<AdminAgentDto>);
     expect(holdsPlugin(holder, "odoo")).toBe(true);
     expect(holdsPlugin(holder, "jira")).toBe(false);
     expect(holdsPlugin(undefined, "odoo")).toBe(false);
@@ -195,12 +197,12 @@ describe("holdsPlugin", () => {
 describe("bindingInput", () => {
   const base = {
     channelType: "teams",
-    conversation: "19:a",
+    chat: "19:a",
     otherKey: "",
     agentSlug: "sales",
   };
 
-  it("takes the chosen conversation", () => {
+  it("takes the chosen chat", () => {
     expect(bindingInput(base)).toEqual({
       channelType: "teams",
       channelKey: "19:a",
@@ -208,16 +210,16 @@ describe("bindingInput", () => {
     });
   });
 
-  it("takes a typed key for a conversation the channel has not reported", () => {
+  it("takes a typed key for a chat the channel has not reported", () => {
     expect(
-      bindingInput({ ...base, conversation: OTHER_KEY, otherKey: " 19:new " }),
+      bindingInput({ ...base, chat: OTHER_KEY, otherKey: " 19:new " }),
     ).toMatchObject({ channelKey: "19:new" });
   });
 
   it("waits until type, key and agent are there", () => {
     expect(bindingInput({ ...base, agentSlug: "" })).toBeNull();
     expect(
-      bindingInput({ ...base, conversation: OTHER_KEY, otherKey: " " }),
+      bindingInput({ ...base, chat: OTHER_KEY, otherKey: " " }),
     ).toBeNull();
     expect(bindingInput({ ...base, channelType: " " })).toBeNull();
   });

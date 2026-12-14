@@ -4,11 +4,11 @@ import { ApiError, type MemoryContextAxis } from "@/lib/core/api";
 /**
  * Path algebra of the context memory. Layout:
  *   /memories/contexts/<slug>/<axis>/<ctxKey>/…
- * The operator endpoint can only read below `/memories/contexts`.
+ * The administrator endpoint can only read below `/memories/contexts`.
  */
 
 export const CONTEXTS_ROOT = "/memories/contexts";
-const ORCHESTRATORS_ROOT = "/memories/orchestrators";
+const PRIVATE_MEMORY_ROOT = "/memories/private";
 
 export const CONTEXT_AXES: readonly MemoryContextAxis[] = [
   "team",
@@ -40,7 +40,7 @@ export function isPromotableAxis(
 }
 
 export function agentTierRoot(agentSlug: string): string {
-  return `${ORCHESTRATORS_ROOT}/${agentSlug}`;
+  return `${PRIVATE_MEMORY_ROOT}/${agentSlug}`;
 }
 
 export function axisRoot(agentSlug: string, axis: MemoryContextAxis): string {

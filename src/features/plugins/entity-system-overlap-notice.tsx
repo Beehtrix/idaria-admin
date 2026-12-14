@@ -43,7 +43,7 @@ export function useEntitySystemOverlaps(subject: Subject): {
 
 /**
  * Nothing in the kernel ties a system to one plugin, so this is the
- * operator's only chance to notice before two plugins write the same nodes.
+ * admin's only chance to notice before two plugins write the same nodes.
  */
 export function EntitySystemOverlapNotice({
   overlaps,

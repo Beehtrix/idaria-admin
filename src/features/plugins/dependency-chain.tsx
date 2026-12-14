@@ -21,7 +21,7 @@ import {
   cancelInstallJob,
   configureInstallJob,
   createInstallJob,
-  installFromRegistry,
+  installFromSource,
 } from "@/lib/core/api";
 import { serverErrorMessage } from "@/lib/core/api-error-message";
 import type {
@@ -67,7 +67,7 @@ type Selection = {
 type ChainStep = {
   pluginId: string;
   label: string;
-  hub?: { version: string; update: boolean };
+  fromSource?: { version: string; update: boolean };
 };
 
 type Phase =
@@ -121,8 +121,8 @@ function ProviderNote({
         ? t("chain.active")
         : candidate.already_installed
           ? t("chain.installed_inactive")
-          : candidate.source === "registry"
-            ? t("chain.from_hub")
+          : candidate.origin === "plugin_source"
+            ? t("chain.from_source")
             : null,
     kindLabel(candidate.kind),
   ].filter(Boolean);
@@ -177,9 +177,9 @@ export function DependencyChain({
       return {
         pluginId: id,
         label: `${candidate?.name ?? id} (${selection.capability})`,
-        ...(candidate?.source === "registry"
+        ...(candidate?.origin === "plugin_source"
           ? {
-              hub: {
+              fromSource: {
                 version: candidate.version,
                 update: candidate.update_from !== undefined,
               },
@@ -190,7 +190,7 @@ export function DependencyChain({
     return [...steps, { pluginId: targetId, label: targetName }];
   };
 
-  /** Asks the operator; the confirmations to retry with, or throws. */
+  /** Asks the administrator; the confirmations to retry with, or throws. */
   const askConfirm = async (
     steps: ChainStep[],
     index: number,
@@ -210,7 +210,7 @@ export function DependencyChain({
   };
 
   /**
-   * Creates the install job. An archetype, a system module or kept data of
+   * Creates the install job. An blueprint, a system function or kept data of
    * an earlier installation (ADR 0441) goes on only with an explicit
    * confirmation: ask here instead of failing the chain. The kernel asks one
    * at a time, so every confirmation given rides along on the next try.
@@ -266,10 +266,10 @@ export function DependencyChain({
   ): Promise<string | null> => {
     const step = steps[index] as ChainStep;
     setPhase({ kind: "installing", steps, index, form: null });
-    if (step.hub) {
-      const ingested = await installFromRegistry(
+    if (step.fromSource) {
+      const ingested = await installFromSource(
         step.pluginId,
-        step.hub.version,
+        step.fromSource.version,
       );
       if (ingested.activation_error) {
         return t("chain.step_activation_failed", {
@@ -277,7 +277,7 @@ export function DependencyChain({
           error: ingested.activation_error,
         });
       }
-      if (step.hub.update) {
+      if (step.fromSource.update) {
         return ingested.activated
           ? null
           : t("chain.step_updated_not_started", { label: step.label });

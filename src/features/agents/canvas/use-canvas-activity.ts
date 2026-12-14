@@ -43,7 +43,7 @@ const NOTHING: Read = { activities: [], available: true };
 
 /** An instance older than the route answers 404: no turns, said as such. */
 async function readTurns(): Promise<Read> {
-  const turns = await callJson<LiveTurnsDto>("/v1/operator/turns").catch(
+  const turns = await callJson<LiveTurnsDto>("/v1/admin/turns").catch(
     () => undefined,
   );
   return {

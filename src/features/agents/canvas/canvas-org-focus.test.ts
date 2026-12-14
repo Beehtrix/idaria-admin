@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { ConsultationGrantDto } from "@/lib/core/consultation";
 
 import {
@@ -27,7 +27,7 @@ const node = (id: string, type: OrgNodeSpec["type"]) =>
     id,
     type,
     data: {
-      conversations: [],
+      chats: [],
       slug: id.replace(/^agent:/, ""),
       name: id,
       area: null,
@@ -183,7 +183,7 @@ function agent(slug: string) {
     memory_scope: [],
     plugins: [],
     bindings: [],
-  } as OperatorAgentDto;
+  } as AdminAgentDto;
 }
 
 describe("team lines", () => {
@@ -277,7 +277,7 @@ describe("team lines", () => {
 
 describe("teamsOfAgents", () => {
   const withTeam = (slug: string, team: unknown) =>
-    ({ ...agent(slug), team }) as OperatorAgentDto;
+    ({ ...agent(slug), team }) as AdminAgentDto;
 
   it("reads the relation from either end and keeps a pair once", () => {
     expect(

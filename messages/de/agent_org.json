@@ -28,8 +28,8 @@
     "access": "Darf {channel} nutzen",
     "access_hint": "Nimmt {channel} in seine Verfügbarkeit auf. Wer ihn nutzen darf, bleibt wie eingestellt.",
     "reach_declined": "Nicht bestätigt: Die Verfügbarkeit wurde nicht geändert.",
-    "conversation": "Antwortet in einem Chat",
-    "conversation_hint": "Ordnet ihm einen bestimmten Chat in {channel} zu. Im nächsten Schritt wählst du den Chat.",
+    "chat": "Antwortet in einem Chat",
+    "chat_hint": "Ordnet ihm einen bestimmten Chat in {channel} zu. Im nächsten Schritt wählst du den Chat.",
     "default": "Standard-Ansprechpartner in {channel}",
     "default_hint": "Beantwortet Nachrichten in {channel}, die niemanden ansprechen.",
     "allow_first": "Zuerst {channel} in seine Verfügbarkeit aufnehmen",
@@ -37,14 +37,14 @@
     "nobody_title": "Niemand darf diesen Agenten nutzen",
     "nobody_body": "Ein Kanal allein ändert daran nichts. Wer ihn nutzen darf, stellst du unter „Berechtigungen“ oder auf seiner Seite ein.",
     "submit": "Speichern",
-    "submit_conversation": "Weiter zum Chat",
+    "submit_chat": "Weiter zum Chat",
     "reason": {
       "access_all": "Er darf bereits alle Kanäle nutzen.",
       "access_listed": "Er darf diesen Kanal bereits nutzen.",
       "access_unknown": "Diese Instanz meldet keine Verfügbarkeit.",
-      "facilitator": "Ein Moderator wird nie über Zuordnungen erreicht."
+      "moderator": "Ein Moderator wird nie über Zuordnungen erreicht."
     },
-    "conversation_room_hint": "Die Linie gibt allen, die jetzt im Chat sind, den Agenten dort, nur dort und nur wenn du ihn selbst nutzen darfst. Wer später dazukommt, bekommt ihn nicht."
+    "chat_room_hint": "Die Linie gibt allen, die jetzt im Chat sind, den Agenten dort, nur dort und nur wenn du ihn selbst nutzen darfst. Wer später dazukommt, bekommt ihn nicht."
   },
   "permissions": {
     "title": "Berechtigungen von {agent}",
@@ -170,14 +170,14 @@
     "remove_body": "{lead} darf {member} danach nicht mehr über das Team fragen, und {member} kommt nicht mehr mit in Kanäle, in die {lead} eingeladen wird. Wer {lead} nutzt, bekommt über {lead} keine Antworten von {member} mehr. Eine eigene Konsultations-Freigabe zwischen beiden bleibt, wie sie ist.",
     "refusal": {
       "self": "Ein Agent kann nicht in seinem eigenen Team sein.",
-      "facilitator": "Ein Moderator leitet kein Team und gehört zu keinem.",
+      "moderator": "Ein Moderator leitet kein Team und gehört zu keinem.",
       "cycle": "Das ergäbe einen Kreis: Er steht selbst unter diesem Agenten.",
       "same": "Gehört schon zu diesem Team."
     },
     "error": {
       "self_member": "Ein Agent kann nicht in seinem eigenen Team sein.",
       "not_found": "Einen der beiden Agenten gibt es nicht mehr. Lade die Seite neu.",
-      "archetype_omits": "Nur Standard-Agenten können ein Team leiten oder zu einem gehören.",
+      "blueprint_omits": "Nur Standard-Agenten können ein Team leiten oder zu einem gehören.",
       "team_member_has_lead": "Diese Instanz erlaubt je Agent nur eine Leitung (älterer Kernel). Nimm „Leitung wechseln“ oder aktualisier die Instanz.",
       "team_cycle": "Das ergäbe einen Kreis: Die Leitung stünde unter ihrem eigenen Mitglied.",
       "preview_draft_agent": "Ein Agent im Entwurf kann noch keinem Team angehören.",
@@ -194,11 +194,11 @@
     "asking_grant": "über eine eigene Freigabe erlaubt",
     "asking_lead_not_active": "nicht möglich: die Leitung ist deaktiviert",
     "asking_member_not_active": "nicht möglich: das Mitglied ist deaktiviert",
-    "asking_archetype": "nicht möglich: ein Moderator fragt nicht und wird nicht gefragt",
+    "asking_blueprint": "nicht möglich: ein Moderator fragt nicht und wird nicht gefragt",
     "line_grant": "{lead} ist der Standardagent der Instanz und kann {members} nicht über das Team fragen. Fragen darf er trotzdem, weil es zwischen beiden eine eigene Konsultations-Freigabe gibt.",
     "line_lead_not_active": "{lead} ist deaktiviert und fragt niemanden. Sobald {lead} wieder aktiv ist, gilt das Team auch für Konsultationen.",
     "line_member_not_active": "{members} ist deaktiviert und wird nicht gefragt. Sobald {members} wieder aktiv ist, gilt das Team auch für Konsultationen.",
-    "line_archetype": "Ein Moderator fragt nicht und wird nicht gefragt, auch nicht über eine eigene Freigabe. Das Team wirkt hier nur im Organigramm und bei der Mit-Einladung in Kanäle.",
+    "line_blueprint": "Ein Moderator fragt nicht und wird nicht gefragt, auch nicht über eine eigene Freigabe. Das Team wirkt hier nur im Organigramm und bei der Mit-Einladung in Kanäle.",
     "asking_members": "Konsultation der Mitglieder",
     "access_title": "Wer dadurch {member} erreicht",
     "access_body": "Über {lead} erreichen {members} heute:",

@@ -52,9 +52,9 @@ export function TemplateSourceField({
       label={t("template.source")}
       hint={hint}
       error={
-        selected && !selected.archetype_available
-          ? t("template.archetype_unavailable", {
-              archetype: selected.archetype,
+        selected && !selected.blueprint_available
+          ? t("template.blueprint_unavailable", {
+              blueprint: selected.blueprint,
             })
           : prefillError !== undefined
             ? t("template.prefill_error")
@@ -83,7 +83,7 @@ export function TemplateSourceField({
   );
 }
 
-/** What the template suggests; only what the operator ticks is granted (INV-8). */
+/** What the template suggests; only what the administrator ticks is granted (INV-8). */
 export function TemplateCapabilities({
   prefill,
   chosen,

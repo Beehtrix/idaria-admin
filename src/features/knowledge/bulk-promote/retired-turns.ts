@@ -1,7 +1,7 @@
 import { ApiError } from "@/lib/core/api";
 
 /**
- * Reasons an operator may lift. `no_person_owner` and `hygiene` would only be
+ * Reasons an administrator may lift. `no_person_owner` and `hygiene` would only be
  * retired again by the next run, so they get no button.
  */
 export const ALLOWABLE_REASONS: ReadonlySet<string> = new Set([

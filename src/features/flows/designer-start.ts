@@ -35,7 +35,7 @@ export async function handoffStart(
 
 /**
  * A workflow instantiated from a template and never published again carries
- * the template's positions, not the operator's: it opens arranged by phase.
+ * the template's positions, not the administrator's: it opens arranged by phase.
  * `activeVersionNumber` is read defensively (older kernels omit it).
  */
 export function isUntouchedTemplateCopy(workflow: unknown): boolean {

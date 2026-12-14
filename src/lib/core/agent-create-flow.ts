@@ -6,11 +6,11 @@ import type { AgentIdentityInput } from "./agent-identity";
  * (spec 2042 §5.2, §5.10, INV-8). A client flow over the existing routes,
  * each step its own request:
  *
- *   1. `create`        POST /operator/agents as a `draft` (never addressable);
- *   2. `identity`      PUT  /operator/agents/:slug/identity (template only);
- *   3. `availability`  PUT  /operator/agents/:slug/availability — a new agent
+ *   1. `create`        POST /admin/agents as a `draft` (never addressable);
+ *   2. `identity`      PUT  /admin/agents/:slug/identity (template only);
+ *   3. `availability`  PUT  /admin/agents/:slug/availability — a new agent
  *                      reaches nobody until this says who;
- *   4. `grants`        the capability plugins the OPERATOR chose (none is a
+ *   4. `grants`        the capability plugins the ADMIN chose (none is a
  *                      valid choice), through the broad-reach confirmation;
  *   5. `enable`        PATCH status `enabled`, only when asked — otherwise
  *                      the agent stays a draft.
@@ -31,11 +31,11 @@ export type AgentCreateStep = (typeof AGENT_CREATE_STEPS)[number];
 
 export interface AgentCreatePlan {
   slug: string;
-  agent: { name: string; description?: string; archetype: string };
+  agent: { name: string; description?: string; blueprint: string };
   /** The template's identity as the full PUT body; `null` for a blank agent. */
   identity: AgentIdentityInput | null;
   availability: AgentAvailability;
-  /** Exactly the capability plugins the operator ticked. */
+  /** Exactly the capability plugins the administrator ticked. */
   pluginIds: readonly string[];
   /** Enable as the last step; `false` leaves a draft. */
   enable: boolean;
@@ -46,7 +46,7 @@ export interface AgentCreateDeps {
     slug: string;
     name: string;
     description?: string;
-    archetype: string;
+    blueprint: string;
     status: "draft";
   }) => Promise<{ slug: string }>;
   saveIdentity: (
@@ -57,7 +57,7 @@ export interface AgentCreateDeps {
     slug: string,
     availability: AgentAvailability,
   ) => Promise<unknown>;
-  /** Resolves `false` when the operator declined the broad-reach confirmation. */
+  /** Resolves `false` when the administrator declined the broad-reach confirmation. */
   grant: (slug: string, pluginIds: readonly string[]) => Promise<boolean>;
   enable: (slug: string) => Promise<unknown>;
 }
@@ -69,7 +69,7 @@ export type AgentCreateResult =
       /** `null` when not even the draft was created. */
       readonly slug: string | null;
       readonly failedStep: AgentCreateStep;
-      /** `declined`: the operator refused the broad-reach confirmation. */
+      /** `declined`: the administrator refused the broad-reach confirmation. */
       readonly error: string | "declined";
       readonly done: readonly AgentCreateStep[];
     };
@@ -92,7 +92,7 @@ export async function runAgentCreateFlow(
       ...(plan.agent.description
         ? { description: plan.agent.description }
         : {}),
-      archetype: plan.agent.archetype,
+      blueprint: plan.agent.blueprint,
       status: "draft",
     });
     slug = created.slug;

@@ -300,7 +300,7 @@ function AddForm({
   );
 }
 
-/** ADR-0395: CA certificates the operator trusts for one plugin and host. */
+/** ADR-0395: CA certificates the administrator trusts for one plugin and host. */
 export function TlsTrustSection({
   networkHosts,
   stored,

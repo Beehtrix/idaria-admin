@@ -17,21 +17,21 @@ import {
   Status,
 } from "@/components/ui";
 import {
-  addPersonaSkill,
+  addWorkingMode,
   getAgentGraph,
   listSkills,
-  removePersonaSkill,
+  removeWorkingMode,
   type SkillNode,
   type SkillRisk,
 } from "@/lib/core/agent-builder";
 import {
-  type FacilitatorContractIssue,
-  parseFacilitatorRefusal,
-} from "@/lib/core/facilitators";
+  type ModeratorContractIssue,
+  parseModeratorRefusal,
+} from "@/lib/core/moderators";
 import { useResource } from "@/lib/use-resource";
 
-import { uniqueIssues } from "./facilitator-logic";
-import { useFacilitatorIssueText } from "./facilitator-readiness";
+import { uniqueIssues } from "./moderator-logic";
+import { useModeratorIssueText } from "./moderator-readiness";
 import { useAgentErrorText } from "./use-agent-error-text";
 
 function isRisky(skill: SkillNode | undefined): boolean {
@@ -59,30 +59,30 @@ function useRiskLabels() {
 }
 
 /**
- * Working modes (the route keeps the persona-skill name, #2051): skills the
+ * Working modes (the route keeps the working-mode name, #2051): skills the
  * per-turn router may pick, composed beneath the agent's identity; they never
- * change who answers. A facilitator gets them only as moderation methods; the
+ * change who answers. A moderator gets them only as moderation methods; the
  * kernel refuses the rest with findings (ADR 0023 §1).
  */
 export function WorkingModesPane({
   slug,
-  facilitator = false,
+  moderator = false,
 }: {
   slug: string;
-  facilitator?: boolean;
+  moderator?: boolean;
 }) {
   const t = useTranslations("agent_detail");
   const errorText = useAgentErrorText();
-  const issueText = useFacilitatorIssueText();
+  const issueText = useModeratorIssueText();
   const riskLabels = useRiskLabels();
   const graph = useResource(() => getAgentGraph(slug), [slug]);
   const skills = useResource(() => listSkills(), []);
   const [choice, setChoice] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [issues, setIssues] = useState<FacilitatorContractIssue[]>([]);
+  const [issues, setIssues] = useState<ModeratorContractIssue[]>([]);
   const [lastRisks, setLastRisks] = useState<SkillRisk[]>([]);
-  const prefix = facilitator ? "working_mode.facilitator" : "working_mode";
+  const prefix = moderator ? "working_mode.moderator" : "working_mode";
 
   if (graph.error !== undefined && !graph.data) {
     return (
@@ -98,7 +98,7 @@ export function WorkingModesPane({
 
   // The attached list comes from the agent, so a catalogue failure never
   // hides (and makes unremovable) a mode that is in effect.
-  const attached = graph.data.agent.personaSkillIds ?? [];
+  const attached = graph.data.agent.workingModeIds ?? [];
   const byId = new Map((skills.data?.skills ?? []).map((s) => [s.id, s]));
   const available = (skills.data?.skills ?? []).filter(
     (skill) => !attached.includes(skill.id),
@@ -115,7 +115,7 @@ export function WorkingModesPane({
         await graph.reload();
       })
       .catch((cause: unknown) => {
-        const refusal = parseFacilitatorRefusal(cause);
+        const refusal = parseModeratorRefusal(cause);
         if (refusal?.kind === "contract")
           setIssues(uniqueIssues(refusal.issues));
         else setError(errorText(cause));
@@ -126,7 +126,7 @@ export function WorkingModesPane({
   const attach = () =>
     run(async () => {
       setLastRisks([]);
-      const link = await addPersonaSkill(slug, choice);
+      const link = await addWorkingMode(slug, choice);
       setLastRisks(link.risks);
     });
 
@@ -157,7 +157,7 @@ export function WorkingModesPane({
                   size={32}
                   variant="ghost"
                   disabled={busy}
-                  onClick={() => void run(() => removePersonaSkill(slug, id))}
+                  onClick={() => void run(() => removeWorkingMode(slug, id))}
                 >
                   {t("working_mode.remove")}
                 </Button>
@@ -193,7 +193,7 @@ export function WorkingModesPane({
               }))}
               onChange={setChoice}
             />
-            {!facilitator && isRisky(chosen) ? (
+            {!moderator && isRisky(chosen) ? (
               <ConfirmAction
                 level={2}
                 tone="warn"
@@ -232,10 +232,7 @@ export function WorkingModesPane({
           />
         )}
         {issues.length > 0 && (
-          <InlineNotice
-            tone="down"
-            title={t("working_mode.facilitator.refused")}
-          >
+          <InlineNotice tone="down" title={t("working_mode.moderator.refused")}>
             <ul className="m-0 flex list-disc flex-col gap-4 pl-18">
               {issues.map((issue, index) => (
                 <li key={`${issue.path}:${issue.rule}:${String(index)}`}>

@@ -7,11 +7,11 @@ import {
 } from "@/lib/core/public-scheme";
 
 /**
- * Friction-free pairing discovery on the OPERATOR origin (#293).
+ * Friction-free pairing discovery on the ADMIN origin (#293).
  *
  * Public path: `/.well-known/idaria-ui` (rewritten to this handler in
  * `next.config.ts`). A desktop client GETs the one URL the user already
- * knows — the operator/browser URL — and gets back a connect-ready descriptor.
+ * knows — the administrator/browser URL — and gets back a connect-ready descriptor.
  * This closes the split-deployment gap: the canvas WebSocket lives on the
  * separate middleware service, so without this endpoint the desktop app has
  * no in-product way to discover the transport URL. The image's entry point
@@ -21,11 +21,11 @@ import {
  *
  * The server owns the mapping "human URL → transport URL":
  *   - `wsUrl`        absolute canvas WS URL. Set `IDARIA_UI_PUBLIC_WS_URL` to
- *                    the publicly reachable transport (operator-proxied path or
+ *                    the publicly reachable transport (administrator-proxied path or
  *                    the middleware's public host). Falls back to deriving the
- *                    same operator origin when unset.
+ *                    same admin origin when unset.
  *   - `auth`         providers fetched server-side from the middleware, with an
- *                    absolute `loginStartUrl` on the operator's already-working
+ *                    absolute `loginStartUrl` on the administrator's already-working
  *                    `/bot-api/v1/auth` proxy — so the desktop app authenticates
  *                    without the middleware needing a public edge.
  *
@@ -76,7 +76,7 @@ type ProvidersRead =
   | { readonly ok: true; readonly providers: ProviderSummary[] }
   | { readonly ok: false; readonly reason: string };
 
-function operatorOrigin(req: Request): {
+function adminOrigin(req: Request): {
   httpProto: PublicScheme;
   host: string;
 } {
@@ -87,7 +87,7 @@ function operatorOrigin(req: Request): {
   // the `https://` login base it is then handed (#1310, §10o).
   //
   // The host is a different question and stays as it was: a split deployment
-  // cannot advertise a reachable host otherwise, and an operator who needs it
+  // cannot advertise a reachable host otherwise, and an administrator who needs it
   // pinned sets IDARIA_UI_PUBLIC_WS_URL, which wins outright below.
   const httpProto = publicScheme();
   const host =
@@ -97,7 +97,7 @@ function operatorOrigin(req: Request): {
   return { httpProto, host };
 }
 
-/** `fetch failed` alone tells an operator nothing; the cause code does. */
+/** `fetch failed` alone tells an administrator nothing; the cause code does. */
 function describeFailure(err: unknown): string {
   if (!(err instanceof Error)) return String(err);
   const code = (err as { cause?: { code?: unknown } }).cause?.code;
@@ -126,7 +126,7 @@ async function readProviders(): Promise<ProvidersRead> {
 export async function GET(req: Request): Promise<NextResponse> {
   const read = await readProviders();
   if (!read.ok) {
-    // eslint-disable-next-line no-console -- server log for the operator
+    // eslint-disable-next-line no-console -- server log for the administrator
     console.warn(
       `[pairing-discovery] provider list unavailable (${read.reason}); answering 503`,
     );
@@ -143,7 +143,7 @@ export async function GET(req: Request): Promise<NextResponse> {
     );
   }
 
-  const { httpProto, host } = operatorOrigin(req);
+  const { httpProto, host } = adminOrigin(req);
   const origin = `${httpProto}://${host}`;
 
   const override = process.env.IDARIA_UI_PUBLIC_WS_URL?.trim();
@@ -172,7 +172,7 @@ export async function GET(req: Request): Promise<NextResponse> {
           : {
               mode,
               providers,
-              // The operator proxies `/bot-api/*` → middleware `/api/*`; the
+              // The administrator proxies `/bot-api/*` → middleware `/api/*`; the
               // desktop app uses this absolute base directly, so the middleware
               // never needs a public edge.
               loginStartUrl: `${origin}/bot-api/v1/auth`,

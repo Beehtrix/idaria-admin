@@ -44,7 +44,7 @@ describe("agent automatic memory (ADR-0428)", () => {
     const { setAgentAutoMemory } = await import("./agents");
     await setAgentAutoMemory("support", false, 2);
     const [url, init] = spy.mock.calls[0] as [string, RequestInit];
-    expect(url).toContain("/v1/operator/agents/support/auto-memory");
+    expect(url).toContain("/v1/admin/agents/support/auto-memory");
     expect(init.method).toBe("PUT");
     expect(JSON.parse(String(init.body))).toEqual({
       enabled: false,

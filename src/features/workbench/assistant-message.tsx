@@ -28,7 +28,7 @@ import { RecalledContext } from "./recalled-context";
 import { SpeakerLine } from "./speaker-line";
 import { ToolTrace } from "./tool-trace";
 import { TurnMeta } from "./turn-meta";
-import { TurnFailed, TurnIncomplete, VerifierBlocked } from "./turn-notices";
+import { FactCheckBlocked, TurnFailed, TurnIncomplete } from "./turn-notices";
 
 type AssistantMessageProps = {
   message: ChatMessage;
@@ -87,9 +87,9 @@ function AssistantMessageRow({
   const answered =
     !message.streaming &&
     !failed &&
-    !message.verifierBlocked &&
+    !message.factCheckBlocked &&
     degraded === undefined &&
-    !message.pendingUserChoice &&
+    !message.pendingClarifyingQuestion &&
     !message.pendingMcpInput;
   const mcpAuth = collectMcpAuth(tools, raw);
   const consulted = message.agentsConsulted ?? [];
@@ -133,11 +133,11 @@ function AssistantMessageRow({
           hasAnswerText={hasText}
         />
       )}
-      {message.verifierBlocked && (
-        <VerifierBlocked
+      {message.factCheckBlocked && (
+        <FactCheckBlocked
           hasAnswerText={hasText}
-          cause={message.verifier?.withheldCause}
-          contradictionCount={message.verifier?.contradictionCount}
+          cause={message.factCheck?.withheldCause}
+          contradictionCount={message.factCheck?.contradictionCount}
         />
       )}
       {hasText && !(failed && !message.turnError) && (
@@ -159,9 +159,9 @@ function AssistantMessageRow({
       )}
       {consulted.length > 0 && <Consulted agents={consulted} tools={tools} />}
       {running && <LivenessRow message={message} onStop={onStop} />}
-      {message.pendingUserChoice && (
+      {message.pendingClarifyingQuestion && (
         <ChoiceCard
-          choice={message.pendingUserChoice}
+          choice={message.pendingClarifyingQuestion}
           disabled={disabled}
           onChoose={onChoose}
         />

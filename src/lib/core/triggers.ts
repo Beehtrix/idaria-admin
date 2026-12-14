@@ -1,8 +1,8 @@
 import { ApiError, rscTimeoutSignal } from "./api";
 
 /**
- * #2082 — typed client for the operator view of agent-owned triggers
- * (`/api/v1/operator/triggers`, spec 2042 §5.12 "Visible"). Same
+ * #2082 — typed client for the administrator view of agent-owned triggers
+ * (`/api/v1/admin/triggers`, spec 2042 §5.12 "Visible"). Same
  * dual-environment shape as `privacyReports.ts`: browser via `/bot-api`,
  * server via MIDDLEWARE_URL + forwarded cookies.
  */
@@ -98,7 +98,7 @@ export interface TriggerOverviewDto {
   batchJobs: BatchJobDto[];
 }
 
-const BASE = "/v1/operator/triggers";
+const BASE = "/v1/admin/triggers";
 
 export async function getTriggerOverview(): Promise<TriggerOverviewDto> {
   const res = await fetch(botApi(BASE), {

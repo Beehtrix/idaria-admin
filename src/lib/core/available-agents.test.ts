@@ -19,21 +19,21 @@ describe("fetchAvailableAgents (#2057, directory endpoint)", () => {
           display_name: "Mira",
           short_description: "Sales",
           avatar_url: "/api/v1/agents/mira/avatar",
-          archetype: "standard",
+          blueprint: "standard",
         },
         {
           slug: "tom",
           display_name: " ",
           short_description: null,
           avatar_url: null,
-          archetype: "facilitator",
+          blueprint: "moderator",
         },
         {
           slug: "zed",
           display_name: "Zed",
           short_description: null,
           avatar_url: null,
-          archetype: null,
+          blueprint: null,
         },
       ],
       default_agent: { slug: "mira" },
@@ -51,13 +51,13 @@ describe("fetchAvailableAgents (#2057, directory endpoint)", () => {
     });
     expect(result.agents[2]).toMatchObject({
       slug: "zed",
-      archetype: "standard",
+      blueprint: "standard",
     });
     expect(result.agents[1]).toMatchObject({
       name: "tom",
       avatarUrl: null,
       isDefault: false,
-      archetype: "facilitator",
+      blueprint: "moderator",
     });
   });
 

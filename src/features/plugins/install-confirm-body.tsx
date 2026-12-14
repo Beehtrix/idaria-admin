@@ -4,13 +4,13 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 
 import { Code, Hint, Prose, Row, Stack } from "@/components/ui";
 import {
-  archetypeText,
+  blueprintText,
   isKnownCode,
-  KNOWN_ARCHETYPE_ADDITIONS,
-  KNOWN_ARCHETYPE_OMISSIONS,
-  KNOWN_ARCHETYPE_REQUIREMENTS,
-  type PluginArchetype,
-} from "@/lib/core/archetypes";
+  KNOWN_BLUEPRINT_ADDITIONS,
+  KNOWN_BLUEPRINT_OMISSIONS,
+  KNOWN_BLUEPRINT_REQUIREMENTS,
+  type PluginBlueprint,
+} from "@/lib/core/blueprints";
 
 import { channelName } from "./channel-names";
 import { DescriptorList } from "./descriptor-list";
@@ -24,68 +24,68 @@ import {
 import { KeptDataConfirmBody } from "./kept-data-confirm-body";
 import { uploadTypesText } from "./turn-uploads";
 
-/** What an archetype plugin adds and what its agents never get (#2088). */
-export function ArchetypeConfirmBody({
+/** What an blueprint plugin adds and what its agents never get (#2088). */
+export function BlueprintConfirmBody({
   pluginName,
-  archetype,
+  blueprint,
 }: {
   pluginName: string;
-  archetype: PluginArchetype;
+  blueprint: PluginBlueprint;
 }) {
   const t = useTranslations("plugins");
   const locale = useLocale();
-  const name = archetypeText(archetype.label, locale) ?? archetype.id;
-  const description = archetypeText(archetype.description, locale);
+  const name = blueprintText(blueprint.label, locale) ?? blueprint.id;
+  const description = blueprintText(blueprint.description, locale);
   const line = (
     group: "omission" | "addition" | "requirement",
     known: readonly string[],
     code: string,
   ) =>
     isKnownCode(known, code)
-      ? t(`archetype_confirm.${group}.${code}`)
-      : t("archetype_confirm.unknown_entry", { code });
+      ? t(`blueprint_confirm.${group}.${code}`)
+      : t("blueprint_confirm.unknown_entry", { code });
 
   return (
     <Stack gap={16}>
-      <Prose>{t("archetype_confirm.lead", { plugin: pluginName, name })}</Prose>
+      <Prose>{t("blueprint_confirm.lead", { plugin: pluginName, name })}</Prose>
       {description && <Prose>{description}</Prose>}
       <DescriptorList
-        heading={t("archetype_confirm.adds_heading")}
-        empty={t("archetype_confirm.adds_empty")}
-        items={archetype.adds.map((code) =>
-          line("addition", KNOWN_ARCHETYPE_ADDITIONS, code),
+        heading={t("blueprint_confirm.adds_heading")}
+        empty={t("blueprint_confirm.adds_empty")}
+        items={blueprint.adds.map((code) =>
+          line("addition", KNOWN_BLUEPRINT_ADDITIONS, code),
         )}
       />
       <DescriptorList
-        heading={t("archetype_confirm.omits_heading")}
-        empty={t("archetype_confirm.omits_empty")}
-        items={archetype.omits.map((code) =>
-          line("omission", KNOWN_ARCHETYPE_OMISSIONS, code),
+        heading={t("blueprint_confirm.omits_heading")}
+        empty={t("blueprint_confirm.omits_empty")}
+        items={blueprint.omits.map((code) =>
+          line("omission", KNOWN_BLUEPRINT_OMISSIONS, code),
         )}
       />
-      {archetype.requires.length > 0 && (
+      {blueprint.requires.length > 0 && (
         <DescriptorList
-          heading={t("archetype_confirm.requires_heading")}
+          heading={t("blueprint_confirm.requires_heading")}
           empty=""
-          items={archetype.requires.map((code) =>
-            line("requirement", KNOWN_ARCHETYPE_REQUIREMENTS, code),
+          items={blueprint.requires.map((code) =>
+            line("requirement", KNOWN_BLUEPRINT_REQUIREMENTS, code),
           )}
         />
       )}
-      <Hint>{t("archetype_confirm.note")}</Hint>
+      <Hint>{t("blueprint_confirm.note")}</Hint>
     </Stack>
   );
 }
 
 /** Spec 2042 §5.10: infrastructure of idaria itself, installed on request. */
-export function SystemModuleConfirmBody({
+export function SystemFunctionConfirmBody({
   pluginName,
 }: {
   pluginName: string;
 }) {
   const t = useTranslations("plugins");
   return (
-    <Prose>{t("system_module_confirm.lead", { plugin: pluginName })}</Prose>
+    <Prose>{t("system_function_confirm.lead", { plugin: pluginName })}</Prose>
   );
 }
 
@@ -97,15 +97,15 @@ export function InstallRefusalBody({
   refusal: InstallRefusal;
   pluginName: string;
 }) {
-  return refusal.kind === "archetype" ? (
-    <ArchetypeConfirmBody
+  return refusal.kind === "blueprint" ? (
+    <BlueprintConfirmBody
       pluginName={pluginName}
-      archetype={refusal.archetype}
+      blueprint={refusal.blueprint}
     />
   ) : refusal.kind === "kept_data" ? (
     <KeptDataConfirmBody pluginName={pluginName} summary={refusal.summary} />
   ) : (
-    <SystemModuleConfirmBody pluginName={pluginName} />
+    <SystemFunctionConfirmBody pluginName={pluginName} />
   );
 }
 
@@ -116,30 +116,30 @@ export function useRefusalTitle(): (
   const t = useTranslations("plugins");
   const locale = useLocale();
   return (refusal, pluginName) =>
-    refusal.kind === "archetype"
-      ? t("archetype_confirm.title", {
+    refusal.kind === "blueprint"
+      ? t("blueprint_confirm.title", {
           name:
-            archetypeText(refusal.archetype.label, locale) ??
-            refusal.archetype.id,
+            blueprintText(refusal.blueprint.label, locale) ??
+            refusal.blueprint.id,
         })
       : refusal.kind === "kept_data"
         ? t("kept_data_confirm.title", { plugin: pluginName })
-        : t("system_module_confirm.title", { plugin: pluginName });
+        : t("system_function_confirm.title", { plugin: pluginName });
 }
 
 export function useRefusalConfirmLabel(): (refusal: InstallRefusal) => string {
   const t = useTranslations("plugins");
   const locale = useLocale();
   return (refusal) =>
-    refusal.kind === "archetype"
-      ? t("archetype_confirm.confirm", {
+    refusal.kind === "blueprint"
+      ? t("blueprint_confirm.confirm", {
           name:
-            archetypeText(refusal.archetype.label, locale) ??
-            refusal.archetype.id,
+            blueprintText(refusal.blueprint.label, locale) ??
+            refusal.blueprint.id,
         })
       : refusal.kind === "kept_data"
         ? t("kept_data_confirm.confirm")
-        : t("system_module_confirm.confirm");
+        : t("system_function_confirm.confirm");
 }
 
 /** ADR-0407: the capabilities an update newly requests, granted later. */

@@ -143,25 +143,33 @@
         "what": "Dieser Installationslauf ist bereits über den Konfigurationsschritt hinaus.",
         "next": "Lade die Seite neu, um zu sehen, wo die Installation wirklich steht."
       },
-      "privacy_guard_required": {
-        "what": "Dieses Plugin ist der einzige Privacy Shield, und die Org-Richtlinie IDARIA_PRIVACY_FORCE_GUARDED verlangt Maskierung, deshalb lässt es sich nicht deinstallieren.",
+      "privacy_shield_required": {
+        "what": "Dieses Plugin ist der einzige Privacy Shield, und die Org-Richtlinie IDARIA_PRIVACY_FORCE_SHIELDED verlangt Maskierung, deshalb lässt es sich nicht deinstallieren.",
         "next": "Installiere zuerst ein anderes Privacy-Shield-Plugin oder schalte die Org-Richtlinie in der Kernel-Umgebung ab."
       },
-      "archetype_confirmation_required": {
+      "blueprint_confirmation_required": {
         "what": "Dieses Plugin fügt dieser Instanz eine neue Art von Agent hinzu (Blueprint). Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die ließ sich hier nicht einholen oder wurde nicht angenommen.",
         "next": "Lade die Seite neu und starte die Installation erneut. Wenn es wieder passiert, melde es dem Support."
       },
-      "system_module_confirmation_required": {
+      "system_function_confirmation_required": {
         "what": "Dieses Plugin ist eine Systemfunktion, also Infrastruktur von idaria selbst. Der Server installiert es nur nach deiner ausdrücklichen Bestätigung, und die wurde nicht angenommen.",
         "next": "Lade die Seite neu und starte die Installation erneut. Wenn es wieder passiert, melde es dem Support."
       },
-      "persona_declared": {
+      "identity_declared": {
         "what": "Dieses Plugin legt eine eigene Persönlichkeit oder einen eigenen Absender fest. Das ist in einem Plugin nicht erlaubt, deshalb wurde die Installation abgelehnt.",
         "next": "Lade eine Version ohne eigene Persönlichkeit hoch. Identität und Persönlichkeit gehören zu einem Agenten oder in eine Agentenvorlage."
       },
       "retired_kind": {
-        "what": "Dieses Plugin hat eine ausgemusterte Art ('agent' oder 'extension') und lässt sich nicht mehr installieren.",
-        "next": "Ein Plugin liefert Fähigkeiten; einen Agenten legst du im Agent Builder an. Infrastruktur ist ein 'system-module', ein Modell-Provider ein 'model'."
+        "what": "Dieses Plugin hat eine ausgemusterte Art ('agent', 'extension', 'system-module' oder 'archetype') und lässt sich nicht mehr installieren.",
+        "next": "Ein Plugin liefert Fähigkeiten; einen Agenten legst du im Agent Builder an. Infrastruktur ist ein 'system-function', ein Modell-Provider ein 'model', eine neue Klasse von Agenten ein 'blueprint'."
+      },
+      "retired_manifest_name": {
+        "what": "Das Manifest dieses Pakets verwendet noch einen Namen, den idaria nicht mehr liest. Die Installation wurde deshalb abgelehnt.",
+        "next": "Installiere eine Version mit korrigiertem Manifest. Die Meldung des Kernels nennt das Wort und was stattdessen zu schreiben ist."
+      },
+      "retired_permission": {
+        "what": "Das Manifest dieses Pakets deklariert eine Berechtigung, die es nicht mehr gibt. Die Installation wurde deshalb abgelehnt.",
+        "next": "Installiere eine Version ohne diese Berechtigung. Ein Plugin fragt keinen Agenten mehr; es gibt Daten an den Agenten zurück, der es aufruft."
       }
     },
     "cli_install": {
@@ -501,7 +509,7 @@
       }
     },
     "store": {
-      "ack_failed": {
+      "acknowledgement_failed": {
         "what": "Die Bestätigung konnte nicht festgehalten werden.",
         "next": "Bestätige erneut. Bis dahin bleibt das Scan-Ergebnis offen."
       },
@@ -543,13 +551,13 @@
         "next": "Versuch es erneut. Passiert es wieder, steht der Grund im Server-Log."
       }
     },
-    "registry_config": {
+    "source_config": {
       "internal": {
         "what": "Die Einstellungen der Plugin-Quellen konnten nicht verarbeitet werden.",
         "next": "Lade die Seite neu, um den gespeicherten Stand zu sehen, und versuch es dann erneut. Passiert es wieder, steht der Grund im Server-Log."
       }
     },
-    "registry_install": {
+    "source_install": {
       "internal": {
         "what": "Das Paket konnte nicht aus der Plugin-Quelle übernommen werden.",
         "next": "Lade die Seite neu, um den aktuellen Stand zu sehen, und versuch es dann erneut. Passiert es wieder, steht der Grund im Server-Log."

@@ -24,21 +24,21 @@ export type ToolState = {
   /** Fail-closed: the tool cannot be released as it stands. */
   blocked: boolean;
   /** Blocked, and a receipt would lift it. */
-  needsAck: boolean;
+  needsAcknowledgement: boolean;
 };
 
 export function toolState(tool: McpDiscoveredTool): ToolState {
   const v = tool.verdict;
   const verdict = v?.notYetScanned ? "not_yet_scanned" : toVerdict(v?.severity);
-  const stale = Boolean(v?.ackStale);
-  const acknowledged = Boolean(v?.acked) && !stale;
+  const stale = Boolean(v?.acknowledgementStale);
+  const acknowledged = Boolean(v?.acknowledged) && !stale;
   const blocked = isReleaseBlocked(verdict, acknowledged);
   return {
     verdict,
     acknowledged,
     stale,
     blocked,
-    needsAck: blocked && canAcknowledge(verdict),
+    needsAcknowledgement: blocked && canAcknowledge(verdict),
   };
 }
 
@@ -116,12 +116,12 @@ function stringList(value: unknown): string[] {
     : [];
 }
 
-/** What a failed Discover asks of the operator. */
+/** What a failed Discover asks of the administrator. */
 export type DiscoverNotice =
   | { kind: "auth"; serverId: string; host: string }
   | { kind: "config"; serverId: string; missing: string[] }
   | { kind: "placeholder"; serverId: string; placeholders: string[] }
-  /** Core #2532 — the registry entry declares a variable the kernel refuses. */
+  /** Core #2532 — the source entry declares a variable the kernel refuses. */
   | { kind: "refused"; serverId: string; code: string; key: string };
 
 export function discoverNotice(
@@ -182,7 +182,9 @@ export function flowSteps(
     { label: labels.discover, done: tools.length > 0 },
     {
       label: labels.acknowledge,
-      done: tools.length > 0 && !tools.some((tool) => toolState(tool).needsAck),
+      done:
+        tools.length > 0 &&
+        !tools.some((tool) => toolState(tool).needsAcknowledgement),
     },
     {
       label: labels.release,

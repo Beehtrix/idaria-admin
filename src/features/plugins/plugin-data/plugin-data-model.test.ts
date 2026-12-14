@@ -87,7 +87,7 @@ describe("pluginDataErrorCode", () => {
 });
 
 describe("summarizeInventory", () => {
-  it("sums tables, marks estimates and names the archetype schema", () => {
+  it("sums tables, marks estimates and names the blueprint schema", () => {
     const summary = summarizeInventory(
       inventory({
         relations: [
@@ -115,7 +115,7 @@ describe("summarizeInventory", () => {
             also_prefix_of: [],
           },
         ],
-        archetype: { ...inventory().archetype, schema_exists: true },
+        blueprint: { ...inventory().blueprint, schema_exists: true },
         kernel_tables: [
           {
             name: "teams_attachments",
@@ -132,7 +132,7 @@ describe("summarizeInventory", () => {
       tables: 2,
       rows: 1010,
       estimated: true,
-      archetypeSchema: "plg_p",
+      blueprintSchema: "plg_p",
       kernelTables: 1,
       memoryTrees: 1,
       objectFiles: true,

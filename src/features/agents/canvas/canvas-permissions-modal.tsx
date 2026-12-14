@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button, Hint, Modal, Stack, Tabs, TextLink } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import { AvailabilityTab } from "../detail/availability-tab";
 import { ConsultationPane } from "../detail/consultation-pane";
@@ -37,7 +37,7 @@ export function CanvasPermissionsModal({
   onSaved,
   onClose,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   initialTab?: PermissionsTab;
   errorText: (cause: unknown) => string;
   /** After a write: the canvas reads everything again. */

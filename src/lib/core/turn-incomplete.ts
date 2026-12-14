@@ -8,7 +8,7 @@
  *   <turn-incomplete tools="memory,query_dataset" ref="<turnId>"></turn-incomplete>
  *
  * (produced by `turnIncompleteMarker` in
- * `middleware/packages/harness-orchestrator/src/orchestrator.ts` — the shape is
+ * `middleware/packages/harness-agent-runtime/src/orchestrator.ts` — the shape is
  * duplicated here because the web UI does not import middleware packages, the
  * same way the `<mcp-auth-required>` block is.)
  *

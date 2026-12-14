@@ -96,7 +96,7 @@ export type IncidentNoticeProps = {
 
 /**
  * What happened, what it means and what to do. The incident stays until a
- * clean run closes it; acknowledging only says the operator has seen it.
+ * clean run closes it; acknowledging only says the administrator has seen it.
  */
 export function IncidentNotice({
   incident,
@@ -110,7 +110,7 @@ export function IncidentNotice({
   const title = useIncidentTitle();
   const ackFailure = (error: unknown): string | undefined =>
     error instanceof ApiError && (error.status === 404 || error.status === 409)
-      ? t(`incident.ack_failed_${error.status}`)
+      ? t(`incident.acknowledge_failed_${error.status}`)
       : undefined;
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(undefined);

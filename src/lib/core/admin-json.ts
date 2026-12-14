@@ -5,7 +5,7 @@ import { ApiError, rscTimeoutSignal } from "./api";
  * publish clients (`adminCredentials.ts`, `adminSkills.ts`,
  * `adminSandboxes.ts`, `adminPublish.ts`). `_lib/api.ts` keeps its own
  * `getJson`/`postJson` file-private, so the browser path is inlined here once
- * instead of in each client (same shape as `agentChannelIdentities.ts`).
+ * instead of in each client (same shape as `agentBots.ts`).
  *
  * The admin pages are client components: in the browser every call goes
  * through the `/bot-api` proxy with the session cookie.

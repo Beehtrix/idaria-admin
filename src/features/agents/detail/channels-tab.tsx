@@ -1,10 +1,10 @@
 "use client";
 
 import { Stack } from "@/components/ui";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 
 import { ConnectTeamsCard } from "../../shared/connect-teams-card";
-import { ChannelIdentitiesPane } from "./channel-identities-pane";
+import { BotsPane } from "./bots-pane";
 import { TeamsTab } from "./teams-tab";
 
 /**
@@ -17,7 +17,7 @@ export function ChannelsTab({ slug }: { slug: string }) {
   return (
     <Stack gap={24}>
       {teams ? <TeamsTab slug={slug} /> : <ConnectTeamsCard />}
-      <ChannelIdentitiesPane slug={slug} />
+      <BotsPane slug={slug} />
     </Stack>
   );
 }

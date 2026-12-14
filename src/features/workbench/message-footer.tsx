@@ -5,14 +5,14 @@ import { useState } from "react";
 
 import { Status, type StatusTone, TextLink } from "@/components/ui";
 import { evidenceHref } from "@/features/privacy/paths";
-import { verifierBadgeView } from "@/lib/core/verifier-badge";
+import { factCheckBadgeView } from "@/lib/core/fact-check-badge";
 
 import type { ChatMessage } from "./chat-model";
 import { receiptSeverity } from "./chat-model";
 import { AutoPromoted, SaveMemory } from "./memory-actions";
 import { MissReport, ReceiptSummary } from "./privacy-receipt";
 
-const VERIFIER_TONE: Record<string, StatusTone> = {
+const FACT_CHECK_TONE: Record<string, StatusTone> = {
   success: "ok",
   warning: "warn",
   info: "neutral",
@@ -20,16 +20,16 @@ const VERIFIER_TONE: Record<string, StatusTone> = {
   neutral: "rest",
 };
 
-function VerifierStatus({ message }: { message: ChatMessage }) {
+function FactCheckStatus({ message }: { message: ChatMessage }) {
   const t = useTranslations("workbench");
-  const view = verifierBadgeView(message.verifier, {
+  const view = factCheckBadgeView(message.factCheck, {
     systemData: message.systemData === true,
   });
   if (!view) return null;
   return (
-    <span title={t(`verifier.hint.${view.hint}`, { count: view.count })}>
-      <Status tone={VERIFIER_TONE[view.tone] ?? "rest"}>
-        {t(`verifier.label.${view.state}`, { count: view.count })}
+    <span title={t(`fact_check.hint.${view.hint}`, { count: view.count })}>
+      <Status tone={FACT_CHECK_TONE[view.tone] ?? "rest"}>
+        {t(`fact_check.label.${view.state}`, { count: view.count })}
       </Status>
     </span>
   );
@@ -78,17 +78,17 @@ export function MessageFooter({
   const canKeep =
     !message.streaming &&
     !message.error &&
-    !message.verifierBlocked &&
+    !message.factCheckBlocked &&
     turnId !== undefined;
   const hasVerdicts =
-    Boolean(telemetry) || Boolean(receipt) || Boolean(message.verifier);
+    Boolean(telemetry) || Boolean(receipt) || Boolean(message.factCheck);
   if (!hasVerdicts && !canKeep) return null;
   const masked = receipt?.fieldsMasked ?? message.maskedValues?.length ?? 0;
   const severity = receipt ? receiptSeverity(receipt) : "ok";
   return (
     <>
       <div className="flex flex-wrap items-center gap-16 border-t border-t-line pt-10">
-        <VerifierStatus message={message} />
+        <FactCheckStatus message={message} />
         {masked > 0 && (
           <Status tone={severity === "down" ? "down" : "warn"}>
             {t("footer.masked", { count: masked })}

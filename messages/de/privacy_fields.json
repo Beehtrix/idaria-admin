@@ -118,7 +118,7 @@
     "unknown": "Anderer Grund ({code}).",
     "plugin_declared": "Das Plugin {plugin} erklärt diese Spalte als nicht personenbezogen. Das ist ein Vorschlag, die Spalte bleibt maskiert, bis Sie entscheiden.",
     "declaration_withdrawn": "Das Plugin {plugin} erklärt diese Spalte nicht mehr als nicht personenbezogen. Die Freigabe bleibt bestehen, bis Sie sie bestätigen oder zurücknehmen.",
-    "operator_override": "Von einem Administrator trotz Einstufung als personenbezogen freigegeben."
+    "admin_override": "Von einem Administrator trotz Einstufung als personenbezogen freigegeben."
   },
   "sample": {
     "real": "Stichprobe · echte Werte, nur für Administratoren, jede Ansicht wird auditiert",

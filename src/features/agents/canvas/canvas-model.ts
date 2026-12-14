@@ -1,21 +1,18 @@
 import {
-  isFacilitatorAgent,
-  type OperatorAgentDto,
+  type AdminAgentDto,
+  isModeratorAgent,
   type PluginCatalogEntryDto,
 } from "@/lib/core/agents";
 import { channelTypesOfCatalog } from "@/lib/core/channel-types";
-import type { ChannelsListDto, OperatorChannelDto } from "@/lib/core/channels";
+import type { AdminChannelDto, ChannelsListDto } from "@/lib/core/channels";
 import type { ConsultationGrantDto } from "@/lib/core/consultation";
 import type { PluginKind } from "@/lib/core/store-types";
 
-import {
-  isQuietConversation,
-  isStaleBinding,
-} from "../channels/conversation-state";
+import { isQuietChat, isStaleBinding } from "../channels/chat-state";
 import { holdsBaseModulesOnly } from "../shared/agent-reach-lines";
 
-/** Conversations a channel shows before „alle zeigen“. */
-export const CONVERSATION_LIMIT = 6;
+/** Chats a channel shows before „alle zeigen“. */
+export const CHAT_LIMIT = 6;
 
 /** Handles of an agent card. */
 export const AGENT_IN = "in";
@@ -40,7 +37,7 @@ export type McpServerInfo = {
 };
 
 export type CanvasSources = {
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   defaultAgentId: string | null;
   /** `undefined` = the source failed; the canvas shows what the rest knows. */
   channels: ChannelsListDto | undefined;
@@ -49,23 +46,23 @@ export type CanvasSources = {
   consultations: readonly ConsultationGrantDto[];
 };
 
-export type ConversationRow = {
+export type ChatRow = {
   key: string;
   label: string;
-  /** Slug of the agent the conversation is bound to, also a vanished one. */
+  /** Slug of the agent the chat is bound to, also a vanished one. */
   boundSlug: string | null;
   /** The binding names an agent that can no longer answer. */
   unavailable: boolean;
   /** Nothing serves the channel type any more. */
   stale: boolean;
-  /** The channel runs and has had no message in this conversation yet. */
+  /** The channel runs and has had no message in this chat yet. */
   quiet: boolean;
 };
 
 export type ChannelData = {
   channelType: string;
   pluginId: string | null;
-  conversations: ConversationRow[];
+  chats: ChatRow[];
 };
 
 /**
@@ -84,7 +81,7 @@ export type AgentData = {
   slug: string;
   name: string;
   enabled: boolean;
-  facilitator: boolean;
+  moderator: boolean;
   isDefault: boolean;
   model: string | null;
   systems: number | null;
@@ -133,12 +130,12 @@ export type CanvasEdgeData = {
   agentSlug: string;
   /** binding and routing: the channel type. */
   channelType?: string;
-  /** binding: the conversation. */
+  /** binding: the chat. */
   channelKey?: string;
   /** routing: the instance default answers here. */
   isDefault?: boolean;
   /** routing: the agent has its own identity on the channel. */
-  ownIdentity?: boolean;
+  ownBot?: boolean;
   /** grant and mcp: plugin id or MCP server id. */
   systemRef?: string;
   /** grant: `false` = the row exists, switched off. */
@@ -201,7 +198,7 @@ export const channelNodeId = (type: string) => `channel:${type}`;
 export const agentNodeId = (slug: string) => `agent:${slug}`;
 export const pluginNodeId = (id: string) => `plugin:${id}`;
 export const mcpNodeId = (id: string) => `mcp:${id}`;
-export const conversationHandle = (key: string) => `conversation:${key}`;
+export const chatHandle = (key: string) => `chat:${key}`;
 
 function compare(a: string, b: string): number {
   if (a < b) return -1;
@@ -225,10 +222,10 @@ function isCapability(entry: PluginCatalogEntryDto): boolean {
   return entry.capability ?? CAPABILITY_KINDS.includes(entry.kind);
 }
 
-function conversationRow(
-  channel: OperatorChannelDto,
+function chatRow(
+  channel: AdminChannelDto,
   list: ChannelsListDto | undefined,
-): ConversationRow {
+): ChatRow {
   return {
     key: channel.channel_key,
     label: channel.label || channel.channel_key,
@@ -237,7 +234,7 @@ function conversationRow(
       channel.bound_agent_status === "disabled" ||
       channel.bound_agent_status === "deleted",
     stale: isStaleBinding(channel, list),
-    quiet: isQuietConversation(channel, list),
+    quiet: isQuietChat(channel, list),
   };
 }
 
@@ -247,7 +244,7 @@ function channelNodes(sources: CanvasSources): CanvasNodeSpec[] {
     ...channelTypesOfCatalog(sources.catalog),
     ...(sources.channels?.directory_types ?? []),
     ...listed.map((channel) => channel.channel_type),
-    ...sources.agents.flatMap((agent) => agent.own_identity_channels ?? []),
+    ...sources.agents.flatMap((agent) => agent.own_bot_channels ?? []),
   ]);
   return [...types].sort(compare).map((channelType) => {
     const rows = listed.filter((c) => c.channel_type === channelType);
@@ -262,9 +259,9 @@ function channelNodes(sources: CanvasSources): CanvasNodeSpec[] {
       data: {
         channelType,
         pluginId: plugin?.id ?? rows[0]?.origin_plugin_id ?? null,
-        // Bound conversations first: they carry the edges.
-        conversations: rows
-          .map((channel) => conversationRow(channel, sources.channels))
+        // Bound chats first: they carry the edges.
+        chats: rows
+          .map((channel) => chatRow(channel, sources.channels))
           .sort(
             (a, b) =>
               Number(b.boundSlug !== null) - Number(a.boundSlug !== null) ||
@@ -279,12 +276,12 @@ function channelNodes(sources: CanvasSources): CanvasNodeSpec[] {
  * The area an agent is filed under. Read defensively: a middleware that
  * predates areas does not send the field.
  */
-export function areaOf(agent: OperatorAgentDto): string | null {
+export function areaOf(agent: AdminAgentDto): string | null {
   const raw = (agent as { area?: unknown }).area;
   return typeof raw === "string" && raw.trim() !== "" ? raw.trim() : null;
 }
 
-export function accessOf(agent: OperatorAgentDto): AgentAccess {
+export function accessOf(agent: AdminAgentDto): AgentAccess {
   const availability = agent.availability;
   if (!availability) return { who: null, named: 0, channels: null };
   const named = availability.principals.length;
@@ -311,7 +308,7 @@ function agentNodes(sources: CanvasSources): CanvasNodeSpec[] {
       slug: agent.slug,
       name: agent.name,
       enabled: agent.status === "enabled",
-      facilitator: isFacilitatorAgent(agent),
+      moderator: isModeratorAgent(agent),
       isDefault: agent.id === sources.defaultAgentId,
       model: agent.effective_model ?? null,
       description: agent.description?.trim() || null,
@@ -417,13 +414,13 @@ function channelEdges(
   );
   return channels.flatMap((node) => {
     if (node.type !== "channel") return [];
-    const { channelType, conversations } = node.data;
-    const bindings = conversations
+    const { channelType, chats } = node.data;
+    const bindings = chats
       .filter((row) => row.boundSlug !== null && slugs.has(row.boundSlug))
       .map((row) => ({
         id: `binding:${channelType}:${row.key}`,
         source: node.id,
-        sourceHandle: conversationHandle(row.key),
+        sourceHandle: chatHandle(row.key),
         target: agentNodeId(row.boundSlug as string),
         targetHandle: AGENT_IN,
         data: {
@@ -437,7 +434,7 @@ function channelEdges(
     const routed = sources.agents.filter(
       (agent) =>
         agent === defaultAgent ||
-        (agent.own_identity_channels ?? []).includes(channelType),
+        (agent.own_bot_channels ?? []).includes(channelType),
     );
     const routing = routed.map((agent) => ({
       id: `routing:${channelType}:${agent.slug}`,
@@ -450,7 +447,7 @@ function channelEdges(
         agentSlug: agent.slug,
         channelType,
         isDefault: agent === defaultAgent,
-        ownIdentity: (agent.own_identity_channels ?? []).includes(channelType),
+        ownBot: (agent.own_bot_channels ?? []).includes(channelType),
       },
     }));
     return [...bindings, ...routing];
@@ -565,7 +562,7 @@ function consultationEdges(sources: CanvasSources): CanvasEdgeSpec[] {
         kind: "consultation" as const,
         agentSlug: grant.from,
         toSlug: grant.to,
-        ownChannels: agents.get(grant.to)?.own_identity_channels,
+        ownChannels: agents.get(grant.to)?.own_bot_channels,
       },
     }));
 }
@@ -584,31 +581,28 @@ export function buildCanvasGraph(sources: CanvasSources): CanvasGraph {
   };
 }
 
-/** Conversations a channel card lists: all, or the first ones and every bound one. */
-export function visibleConversations(
-  rows: readonly ConversationRow[],
+/** Chats a channel card lists: all, or the first ones and every bound one. */
+export function visibleChats(
+  rows: readonly ChatRow[],
   expanded: boolean,
-): ConversationRow[] {
-  if (expanded || rows.length <= CONVERSATION_LIMIT) return [...rows];
+): ChatRow[] {
+  if (expanded || rows.length <= CHAT_LIMIT) return [...rows];
   const bound = rows.filter((row) => row.boundSlug !== null);
   const open = rows.filter((row) => row.boundSlug === null);
-  return [
-    ...bound,
-    ...open.slice(0, Math.max(CONVERSATION_LIMIT - bound.length, 0)),
-  ];
+  return [...bound, ...open.slice(0, Math.max(CHAT_LIMIT - bound.length, 0))];
 }
 
 export type ConnectionIntent =
   | { kind: "bind"; channelType: string; channelKey: string; agentSlug: string }
-  /** From a channel itself, not one conversation: the dialog asks what is meant. */
+  /** From a channel itself, not one chat: the dialog asks what is meant. */
   | { kind: "channel"; channelType: string; agentSlug: string }
   | { kind: "grant"; agentSlug: string; pluginId: string }
   | { kind: "consult"; from: string; to: string };
 
 export type ConnectionRefusal =
-  | "facilitator_binding"
-  | "facilitator_grant"
-  | "facilitator_consultation"
+  | "moderator_binding"
+  | "moderator_grant"
+  | "moderator_consultation"
   | "mcp_grant"
   | "plugin_missing"
   | "self"
@@ -664,12 +658,12 @@ export function classifyConnection(
   }
 
   if (source.type === "channel" && target.type === "agent") {
-    const key = ends.sourceHandle?.startsWith("conversation:")
-      ? ends.sourceHandle.slice("conversation:".length)
+    const key = ends.sourceHandle?.startsWith("chat:")
+      ? ends.sourceHandle.slice("chat:".length)
       : null;
     if (key === null || ends.targetHandle !== AGENT_IN) return refuse(null);
-    // #2066: a facilitator is never routed to.
-    if (target.data.facilitator) return refuse("facilitator_binding");
+    // #2066: a moderator is never routed to.
+    if (target.data.moderator) return refuse("moderator_binding");
     const { channelType } = source.data;
     const agentSlug = target.data.slug;
     if (
@@ -692,7 +686,7 @@ export function classifyConnection(
   if (source.type === "agent" && target.type === "system") {
     if (ends.sourceHandle !== AGENT_OUT) return refuse(null);
     if (target.data.type === "mcp_server") return refuse("mcp_grant");
-    if (source.data.facilitator) return refuse("facilitator_grant");
+    if (source.data.moderator) return refuse("moderator_grant");
     if (target.data.missing) return refuse("plugin_missing");
     const agentSlug = source.data.slug;
     const pluginId = target.data.ref;
@@ -715,8 +709,8 @@ export function classifyConnection(
       return refuse(null);
     }
     if (source.id === target.id) return refuse("self");
-    if (source.data.facilitator || target.data.facilitator) {
-      return refuse("facilitator_consultation");
+    if (source.data.moderator || target.data.moderator) {
+      return refuse("moderator_consultation");
     }
     // A grant names enabled agents only (`grantTargets`).
     if (!source.data.enabled || !target.data.enabled) {
@@ -737,7 +731,7 @@ export function classifyConnection(
 
 /**
  * The two agents a line runs between, ring to ring, when a team could be
- * meant as well as „may ask“: not the same agent, no facilitator.
+ * meant as well as „may ask“: not the same agent, no moderator.
  */
 export function peerEnds(
   graph: CanvasGraph,
@@ -750,7 +744,7 @@ export function peerEnds(
     return null;
   }
   if (source.id === target.id) return null;
-  if (source.data.facilitator || target.data.facilitator) return null;
+  if (source.data.moderator || target.data.moderator) return null;
   return { from: source.data.slug, to: target.data.slug };
 }
 
@@ -761,7 +755,7 @@ export const COLUMN_TOP = 0;
 export const NODE_GAP = 20;
 export const CARD_HEIGHT = 72;
 const CHANNEL_HEAD_HEIGHT = 54;
-const CONVERSATION_HEIGHT = 30;
+const CHAT_HEIGHT = 30;
 /** Agents stand apart: the consultation lines run between them. */
 export const AGENT_GAP = 52;
 
@@ -770,10 +764,10 @@ export function nodeHeight(
   expanded: ReadonlySet<string>,
 ): number {
   if (node.type !== "channel") return CARD_HEIGHT;
-  const rows = node.data.conversations;
-  const shown = visibleConversations(rows, expanded.has(node.id)).length;
-  const more = rows.length > CONVERSATION_LIMIT ? 1 : 0;
-  return CHANNEL_HEAD_HEIGHT + (shown + more) * CONVERSATION_HEIGHT;
+  const rows = node.data.chats;
+  const shown = visibleChats(rows, expanded.has(node.id)).length;
+  const more = rows.length > CHAT_LIMIT ? 1 : 0;
+  return CHANNEL_HEAD_HEIGHT + (shown + more) * CHAT_HEIGHT;
 }
 
 /** Where every node stands until somebody moves it: one column per kind. */

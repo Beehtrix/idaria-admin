@@ -20,6 +20,7 @@ import {
   Td,
   Th,
 } from "@/components/ui";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 import {
   getAgentPeerChannels,
   type PeerChatCandidateDto,
@@ -27,7 +28,6 @@ import {
   setAgentAgentToAgent,
   setAgentPeerChannel,
 } from "@/lib/core/agents";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
 import { useResource } from "@/lib/use-resource";
 
 import { useErrorText } from "../shared/use-error-text";

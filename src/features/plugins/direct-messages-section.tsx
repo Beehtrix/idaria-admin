@@ -20,7 +20,7 @@ import {
   Switch,
   TextInput,
 } from "@/components/ui";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import { zoneChoices } from "../flows/cron";
@@ -246,7 +246,7 @@ function Recipients({
 
 /**
  * ADR-0420 — the policy editor of `permissions.direct_messages`. Starts from
- * what is granted; a plugin that asks gets nothing until the operator
+ * what is granted; a plugin that asks gets nothing until the administrator
  * switches it on, and a grant without people, agents or channels reaches
  * nobody (the first stage of a rollout; a dry run already works there).
  */
@@ -264,7 +264,7 @@ export function DirectMessagesSection({
   const t = useTranslations("plugins");
   const format = useFormatter();
   const problemText = useProblemText();
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const agentList = useMemo(() => agents.data?.agents ?? [], [agents.data]);
   const agentName = (slug: string) =>
     agentList.find((agent) => agent.slug === slug)?.name ?? slug;
@@ -279,7 +279,7 @@ export function DirectMessagesSection({
     const found = problems.find((entry) => keys.includes(entry));
     return found ? problemText(found) : undefined;
   };
-  // Until the operator picks one, the window stays in the instance's zone,
+  // Until the administrator picks one, the window stays in the instance's zone,
   // which the grants view does not name.
   const instanceZone = draft.window.timezone === INSTANCE_ZONE;
   const zoneOptions = [

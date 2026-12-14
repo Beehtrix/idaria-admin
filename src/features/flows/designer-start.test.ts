@@ -76,7 +76,7 @@ describe("isUntouchedTemplateCopy (B4)", () => {
       true,
     );
   });
-  it("is the operator's once a later version was published", () => {
+  it("is the administrator's once a later version was published", () => {
     expect(isUntouchedTemplateCopy({ template, activeVersionNumber: 2 })).toBe(
       false,
     );

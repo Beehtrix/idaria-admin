@@ -1,7 +1,7 @@
 import type { PluginCatalogEntryDto } from "./agents";
 
 /**
- * The channel types an operator can pick (default-agent table, bindings,
+ * The channel types an administrator can pick (default-agent table, bindings,
  * routing tester): exactly the ones the server names for the installed
  * channel plugins (`discord`, `teams`). A type is never guessed from a plugin
  * id: `@idaria/channel-discord` is not a channel type, and a guess offered

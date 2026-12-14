@@ -168,9 +168,9 @@ function OpenStep({ item, seq }: { item: FlowAwait; seq: number }) {
         <code className="font-mono text-13 text-ink">{item.stepId}</code>
       </Td>
       <Td>
-        {item.principalKind === "role" ? (
+        {item.principalKind === "group" ? (
           <>
-            {t("run.actor_role")}{" "}
+            {t("run.actor_group")}{" "}
             <Code size={13} color="text">
               {item.principalRef}
             </Code>

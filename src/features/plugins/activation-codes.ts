@@ -16,8 +16,12 @@ import {
 
 export const FEATURE_ACTIVATION_CODES = [
   "person_data_invalid",
-  /** ADR-0423 — the version waits for the operator's confirmation. */
+  /** ADR-0423 — the version waits for the administrator's confirmation. */
   "update_confirmation_required",
+  /** ADR 0460–0469 in the core — the manifest still uses a retired name. */
+  "manifest_name_retired",
+  /** The same hard cut — the stored setup still carries a renamed key. */
+  "config_key_retired",
 ] as const;
 
 export type FeatureActivationCode = (typeof FEATURE_ACTIVATION_CODES)[number];

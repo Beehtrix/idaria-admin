@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { proxy } from "@/proxy";
 
 /**
- * The operator front's login gate (`src/proxy.ts`). `isPublicPath` is the only
+ * The administrator front's login gate (`src/proxy.ts`). `isPublicPath` is the only
  * way past it without a session, so these cases pin the allowlist from both
  * sides: what passes, and the near-misses that must not ride along.
  *
@@ -145,7 +145,7 @@ describe("proxy: /design-kit/ is public outside production only", () => {
   });
 });
 
-describe("proxy: operator routes need a fresh session", () => {
+describe("proxy: admin routes need a fresh session", () => {
   it.each([
     ["/", "http://admin.local/login?return=%2F"],
     [
@@ -200,7 +200,7 @@ describe("proxy: operator routes need a fresh session", () => {
 });
 
 describe("proxy: security headers", () => {
-  it("are applied to a passed operator page", () => {
+  it("are applied to a passed admin page", () => {
     const res = proxy(request("/admin", sessionToken(3600)));
     expect(res.headers.get("x-content-type-options")).toBe("nosniff");
     expect(res.headers.get("referrer-policy")).not.toBeNull();

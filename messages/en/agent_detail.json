@@ -45,9 +45,9 @@
     "everyone": "Everyone",
     "everyone_hint": "Every person can reach this agent.",
     "principals_label": "Specific people and groups",
-    "principals_hint": "In addition to or instead of \"Everyone\": user:'<id>' for a person, role:'<key>' for a group.",
-    "principal_placeholder": "user:… or role:…",
-    "principal_invalid": "Enter \"user:\" with a person id or \"role:\" with a group key.",
+    "principals_hint": "In addition to or instead of \"Everyone\": user:'<id>' for a person, group:'<key>' for a group.",
+    "principal_placeholder": "user:… or group:…",
+    "principal_invalid": "Enter \"user:\" with a person id or \"group:\" with a group key.",
     "add_principal": "Add",
     "remove_principal": "Remove {principal}",
     "restrict_channels": "Only in certain channels",
@@ -166,7 +166,7 @@
     "per_day": "Calls per day (at most {max, number})",
     "save": "Save grant",
     "error": {
-      "archetype_omits": "Moderators ask nobody and are not asked.",
+      "blueprint_omits": "Moderators ask nobody and are not asked.",
       "self_grant": "An agent cannot ask itself.",
       "invalid_disclosure": "The server refused the disclosure levels.",
       "invalid_body": "The server refused the request.",
@@ -174,7 +174,7 @@
       "unknown": "That did not work: {detail}"
     }
   },
-  "channel_identity": {
+  "bot": {
     "title": "Own bots",
     "intro": "Give this agent a bot of its own in a channel. Whoever writes to that bot talks to this agent, and the agent posts through it under its own name. Without its own bot it is reached through the channel's shared bot with /agent.",
     "no_channels": "No active channel plugin can run a bot per agent.",
@@ -200,18 +200,18 @@
     "remove_body": "The channel plugin stops the bot and forgets its secrets. The agent is then reached through the shared bot again.",
     "not_released": "The bot no longer belongs to this agent. The {channel} plugin was not active and may still hold the token: revoke it on the platform.",
     "error": {
-      "agent_identities_unavailable": "The agent registry is not running.",
+      "agent_bots_unavailable": "The agent registry is not running.",
       "not_found": "This agent no longer exists.",
       "invalid_channel_type": "This channel cannot have agent bots.",
       "channel_not_available": "The channel plugin is not active.",
       "invalid_input": "A required field is missing or invalid.",
-      "agent_has_identity": "The agent already has a bot in this channel. Remove it first.",
+      "agent_has_bot": "The agent already has a bot in this channel. Remove it first.",
       "invalid_credentials": "The platform refused these secrets.",
       "already_in_use": "That is the channel's shared bot. Give the agent a bot of its own.",
       "bot_taken": "This bot belongs to another agent.",
       "unreachable": "The channel plugin or the platform could not be reached. Try again.",
       "invalid_key": "The channel plugin returned an unusable bot.",
-      "identity_not_found": "The agent has no bot in this channel.",
+      "bot_not_found": "The agent has no bot in this channel.",
       "unknown": "That did not work: {detail}"
     }
   },
@@ -265,7 +265,7 @@
     "confirm_body": "The heuristic scan shows signals ({codes}). As a working mode the skill shapes how the agent works with its full tool access.",
     "confirm_acknowledge": "I have reviewed the skill",
     "confirm_attach": "Attach anyway",
-    "facilitator": {
+    "moderator": {
       "title": "Working modes",
       "hint": "Skills this moderator can use as moderation methods, for example a retrospective or a consent round. At most one is picked per message; it changes how the moderator moderates, never who speaks, and the neutrality contract takes precedence.",
       "empty": "No working mode yet.",
@@ -307,7 +307,7 @@
       "helper_name_collision": "This name is taken: another helper or a tool of this agent uses the same tool name.",
       "helper_grant_not_held_by_agent": "The agent does not have this tool itself. Grant it to the agent first.",
       "helper_model_not_allowed": "The agent's model policy does not allow this model for a helper. Pick the agent's model or a cheaper one.",
-      "subagent_not_found": "This helper no longer exists, reload the page.",
+      "helper_not_found": "This helper no longer exists, reload the page.",
       "unknown": "That did not work: {detail}"
     }
   },
@@ -373,7 +373,7 @@
       }
     }
   },
-  "facilitator": {
+  "moderator": {
     "kind": "Moderator",
     "omitted_note": "No plugins, tools, MCP servers, memory, internal helpers, schedules or chats with other agents, and never the default agent: access to company data or to one person's interests would make a moderator partial. Working modes are allowed only as moderation methods; none changes who speaks.",
     "plugin_not_running": "The plugin {plugin} that runs agents of this kind is installed but not started. Open it, look up the reason and fix it first.",
@@ -386,17 +386,17 @@
       "memory": "A moderator has no general memory. It only knows the record of the moderation at hand.",
       "default_agent": "A moderator cannot be the default agent. It never answers for or as somebody.",
       "channel_binding": "A moderator cannot be bound to a channel. It joins a chat under its own identity.",
-      "persona_skill": "A moderator only gets working modes that add a moderation method. None changes who speaks.",
-      "fast_path": "A moderator does not use the fast lane.",
+      "working_mode": "A moderator only gets working modes that add a moderation method. None changes who speaks.",
+      "fast_lane": "A moderator does not use the fast lane.",
       "agent_to_agent": "A moderator does not talk to other agents and is not addressed by them.",
       "consultation": "A moderator asks no other agents and is not asked by them.",
-      "sub_agent": "A moderator has no internal helpers and cannot be attached to another agent.",
+      "helper": "A moderator has no internal helpers and cannot be attached to another agent.",
       "assistance": "A moderator is no assistant. It only moderates.",
       "unknown": "That is not available for a moderator."
     },
     "issue": {
-      "persona_axis_above_bound": "{axis}: at most {bound} for a moderator.",
-      "persona_axis_below_bound": "{axis}: at least {bound} for a moderator.",
+      "personality_axis_above_bound": "{axis}: at most {bound} for a moderator.",
+      "personality_axis_below_bound": "{axis}: at least {bound} for a moderator.",
       "sycophancy_guard_off": "The sycophancy guard cannot be turned off for a moderator.",
       "partiality": "Asks the moderator to favour or disadvantage someone.",
       "takes_sides": "Asks the moderator to take sides.",
@@ -432,14 +432,14 @@
       "not_ready": "not ready",
       "teams_provisioning": "The Teams identity is still being set up.",
       "teams_failed": "Setting up the Teams identity failed.",
-      "no_identity": "No identity of its own on any channel yet (a Teams identity or an own bot on Slack, Discord or Telegram).",
+      "no_bot": "No identity of its own on any channel yet (a Teams identity or an own bot on Slack, Discord or Telegram).",
       "open_channels": "Open channels",
-      "identity_on": "Own identity on {channels}.",
+      "bot_on": "Own identity on {channels}.",
       "engine_not_ready": "This instance has no usable moderation engine. Addressed in a group, this moderator only says that moderations are not set up yet.",
       "engine_missing": "The moderation engine is not attached to this moderator, although that normally happens automatically.",
       "engine_disabled": "The moderation engine is switched off for this moderator.",
       "fix": "Fix",
-      "no_identity_without_teams": "No identity of its own on any channel yet (an own bot on Slack, Discord or Telegram)."
+      "no_bot_without_teams": "No identity of its own on any channel yet (an own bot on Slack, Discord or Telegram)."
     },
     "engine": {
       "title": "Moderation engine",

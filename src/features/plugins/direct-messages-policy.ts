@@ -1,9 +1,9 @@
 import type { PluginGrantsView } from "@/lib/core/api";
 
 /**
- * ADR-0420 — the operator's answer to `permissions.direct_messages`: which
+ * ADR-0420 — the administrator's answer to `permissions.direct_messages`: which
  * agents may write to whom, how often and when. The kernel validates the
- * same bounds (`channels/operatorDirectSend/policy.ts`); this module keeps
+ * same bounds (`channels/adminDirectSend/policy.ts`); this module keeps
  * the editor inside them so a save is not refused for a typo.
  */
 
@@ -128,7 +128,7 @@ export function showsDirectMessages(view: PluginGrantsView): boolean {
 
 /**
  * The editor's start: the policy on record, or a closed default whose
- * window stays the kernel's until the operator changes it.
+ * window stays the kernel's until the administrator changes it.
  */
 export function draftOf(dm: DirectMessagesGrantView): PolicyDraft {
   const granted = dm.granted;
@@ -193,7 +193,7 @@ function storedPayload(dm: DirectMessagesGrantView): PolicyPayload {
 
 /**
  * `true` when saving would change the grant. An unreadable grant counts as
- * changed once the operator touched the editor: saving writes a readable one.
+ * changed once the administrator touched the editor: saving writes a readable one.
  */
 export function policyChanged(
   dm: DirectMessagesGrantView,
@@ -281,7 +281,7 @@ export function policyProblems(
 export type LimitRaise = { from: number; to: number };
 
 /**
- * What the operator confirms before a save that lets the plugin reach more
+ * What the administrator confirms before a save that lets the plugin reach more
  * of the directory (ADR-0420 names it in the audit row as well):
  * - `directory`: the whole directory is newly granted;
  * - `widened`: a directory grant on record gets more agents, more channels
@@ -333,7 +333,7 @@ export function reachConfirmation(
 
 /**
  * The channel boxes: every declared channel, then any granted one the plugin
- * no longer declares, so the operator sees it and can take it away. The
+ * no longer declares, so the administrator sees it and can take it away. The
  * kernel narrows its view to declared channels today; this keeps the editor
  * honest should it stop doing so.
  */

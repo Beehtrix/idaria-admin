@@ -87,8 +87,8 @@
     "pseudonym_yes": "used",
     "prompt": "Masked in prompt",
     "context": "From earlier chats",
-    "verifier": "Fact check",
-    "verifier_value": "{requests, plural, one {# request} other {# requests}} · {spots, plural, one {# spot} other {# spots}} masked",
+    "fact_check": "Fact check",
+    "fact_check_value": "{requests, plural, one {# request} other {# requests}} · {spots, plural, one {# spot} other {# spots}} masked",
     "bypassed": "Not masked (bypass)",
     "unprotected_flag": "unprotected",
     "cleared": "Clear by administrator rule",
@@ -137,7 +137,7 @@
     "name_failed": "Name detection failed in this turn. Only pattern detection kept running.",
     "name_off": "No name detection is set up. Only fixed formats such as email and IBAN were masked.",
     "structured": "Structured data reached the browser, never the model. There was nothing to mask.",
-    "verifier": "The fact check sent its model requests under this turn's privacy rules.",
+    "fact_check": "The fact check sent its model requests under this turn's privacy rules.",
     "tool_errors": "A tool failed. The error text was withheld or checked before it reached the model."
   },
   "report": {

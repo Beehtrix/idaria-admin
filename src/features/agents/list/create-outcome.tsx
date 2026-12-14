@@ -11,13 +11,13 @@ import {
   Stack,
   VerticalSteps,
 } from "@/components/ui";
-import { deleteOperatorAgent } from "@/lib/core/agents";
+import { deleteAdminAgent } from "@/lib/core/agents";
 
 import { type CreateFailure, outcomeSteps } from "./create-flow";
 
 /**
  * #2049: a create flow that stopped. Which step failed and why, which went
- * through, what is left. A draft that exists stays until the operator opens
+ * through, what is left. A draft that exists stays until the administrator opens
  * it to fix it, or deletes it here.
  */
 export function CreateOutcome({
@@ -72,7 +72,7 @@ export function CreateOutcome({
             title={t("create.delete_draft_title", { slug: draft })}
             confirmLabel={t("create.delete_draft")}
             onConfirm={() =>
-              deleteOperatorAgent(draft).then(() => setDeleted(true))
+              deleteAdminAgent(draft).then(() => setDeleted(true))
             }
             trigger={({ start, busy }) => (
               <Button variant="danger" loading={busy} onClick={start}>

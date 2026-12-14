@@ -18,7 +18,7 @@ import { errorText } from "./shared";
 
 const PAGE_SIZE = 30;
 const KNOWN_ACTIONS = [
-  "persona_updated",
+  "personality_updated",
   "quality_updated",
   "spec_patched",
   "slot_filled",
@@ -31,7 +31,7 @@ function useAuditDetail() {
     const list = (key: string) =>
       Array.isArray(details[key]) ? (details[key] as unknown[]) : [];
     const parts: string[] = [];
-    if (event.action === "persona_updated") {
+    if (event.action === "personality_updated") {
       if (typeof details["template"] === "string" && details["template"]) {
         parts.push(t("audit.template", { template: details["template"] }));
       }

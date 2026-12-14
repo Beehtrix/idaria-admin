@@ -12,7 +12,7 @@ export type SetupFieldType =
   | "enum"
   | "boolean"
   | "integer"
-  /** #91 — operator-curated list of bare hostnames. */
+  /** #91 — administrator-curated list of bare hostnames. */
   | "host_list"
   /**
    * #603 (OM-17) — upload a JSON credential file instead of transcribing it.
@@ -23,7 +23,7 @@ export type SetupFieldType =
    */
   | "json_file";
 
-/** #91 — operator-selected egress mode for an audit/scanner plugin. */
+/** #91 — administrator-selected egress mode for an audit/scanner plugin. */
 export type AuditMode = "single-host" | "allowlist" | "public-web";
 
 export interface PluginSetupField {
@@ -87,7 +87,7 @@ export interface PluginSetupField {
    * #603 (OM-17) — `json_file` only. `accept` is the file picker's hint; the
    * server, not the picker, decides what an upload actually is. `extracts` names
    * the setup keys the upload explodes into — carried here so the renderer can
-   * tell the operator which fields the file will fill in.
+   * tell the administrator which fields the file will fill in.
    */
   accept?: string;
   extracts?: Record<string, string>;
@@ -113,7 +113,7 @@ export interface OAuthProviderDescriptor {
 }
 
 export interface PluginPermissionsSummary {
-  /** Epic #470 C7 — the plugin asks to own tables in the operator's database
+  /** Epic #470 C7 — the plugin asks to own tables in the administrator's database
    *  (`permissions.sql`). Present only when declared. Rendered on the detail
    *  page so a hub plugin's request is visible before install (#1457). */
   sql?: { ledger: string; migrations?: string; handoff?: string };
@@ -135,7 +135,7 @@ export interface PluginPermissionsSummary {
    *  the kernel. Absent: the default of 60. */
   network_rate_limit_per_minute?: number;
   /** #91 — true when the plugin is an audit/scanner whose `ctx.http` may
-   *  reach arbitrary public hosts (gated by the operator-selected
+   *  reach arbitrary public hosts (gated by the administrator-selected
    *  `audit_mode`). Optional: absent on pre-#91 store payloads. */
   network_web_scanner?: boolean;
   /** Spec 004 — plugin may write its own vault secrets + config at runtime.
@@ -144,9 +144,9 @@ export interface PluginPermissionsSummary {
   /** Spec 004 — plugin runs credential-acquisition flows on its own routes. */
   flows?: boolean;
   /** Epic #470 C4 / H1 — URL prefixes the plugin ASKS to serve without an
-   *  operator session (`permissions.public_paths`). A declaration is a
+   *  admin session (`permissions.public_paths`). A declaration is a
    *  request, never a grant: the prefix stays behind the session gate until
-   *  the operator consents and the middleware records the grant. Optional:
+   *  the administrator consents and the middleware records the grant. Optional:
    *  absent on store payloads from a pre-#470-C4 core. */
   public_paths?: string[];
   /** Spec 005 — plugin acquires standard authorization-code credentials via
@@ -160,7 +160,7 @@ export interface PluginPermissionsSummary {
    *  `directoryPeople@1` (today only `email`). Absent on an older core. */
   directory_resolve?: string[];
   /** ADR-0420 — the channel types on which the plugin asks to write to
-   *  directory people as an agent, and why. A request; the operator grants
+   *  directory people as an agent, and why. A request; the administrator grants
    *  it with a policy on the consent surface. Absent on an older core. */
   direct_messages?: { channels: string[]; reason: string } | null;
   /** ADR-0415 — files people send an agent that the plugin may read. No
@@ -177,36 +177,36 @@ export interface PluginPermissionsSummary {
 
 /**
  * #1089 — who put the plugin into the runtime registry: `bundled` is the
- * kernel's boot auto-install, `operator` a deliberate install (hub, ZIP
+ * kernel's boot auto-install, `admin` a deliberate install (hub, ZIP
  * upload, or profile apply). Mirrors `PluginInstallOrigin` in
  * `middleware/src/api/admin-v1.ts`.
  */
-export type PluginInstallOrigin = "bundled" | "operator";
+export type PluginInstallOrigin = "bundled" | "admin";
 
 export type PluginInstallState =
   "available" | "installed" | "update-available" | "incompatible";
 
-/** What a plugin delivers (spec 2042 §5.10). `agent` and `extension` are
- *  retired kinds a package installed before the release train may still
- *  carry. */
+/** What a plugin delivers (spec 2042 §5.10). `agent` is a retired kind a
+ *  package installed before the release train may still carry. A kind that
+ *  is gone altogether (`extension`, `system-module`, `archetype`) is never
+ *  sent as `kind`; such a record carries `Plugin.retired_kind`. */
 export type PluginKind =
   | "integration"
   | "tool"
   | "skill"
   | "channel"
   | "model"
-  /** #2088 — delivers an agent archetype; see `Plugin.archetype`. */
-  | "archetype"
-  | "system-module"
+  /** #2088 — delivers an agent blueprint; see `Plugin.blueprint`. */
+  | "blueprint"
+  | "system-function"
   | "agent-template"
-  | "agent"
-  | "extension";
+  | "agent";
 
 /** A retired kind (spec 2042 §5.10, the contract step): an installed plugin
  *  of it runs on as legacy, but no new version of it is accepted. Mirrors the
  *  kernel's `isLegacyKind`. */
 export function isLegacyKind(kind: PluginKind): boolean {
-  return kind === "agent" || kind === "extension";
+  return kind === "agent";
 }
 
 /** The Hub categories (spec 2042 §5.10): one per kind of delivery. */
@@ -214,21 +214,21 @@ export type StoreCategory =
   | "capabilities"
   | "channels"
   | "models"
-  | "archetypes"
-  | "systemModules"
+  | "blueprints"
+  | "systemFunctions"
   | "templates";
 
 export const STORE_CATEGORIES: readonly StoreCategory[] = [
   "capabilities",
   "channels",
   "models",
-  "archetypes",
-  "systemModules",
+  "blueprints",
+  "systemFunctions",
   "templates",
 ];
 
 /** The category a plugin is listed under. A retired `agent` package is about
- *  to become a capability, an `extension` a system module. */
+ *  to become a capability. */
 export function storeCategoryOf(kind: PluginKind): StoreCategory {
   switch (kind) {
     case "integration":
@@ -240,16 +240,15 @@ export function storeCategoryOf(kind: PluginKind): StoreCategory {
       return "channels";
     case "model":
       return "models";
-    case "archetype":
-      return "archetypes";
-    case "system-module":
-    case "extension":
-      return "systemModules";
+    case "blueprint":
+      return "blueprints";
+    case "system-function":
+      return "systemFunctions";
     case "agent-template":
       return "templates";
   }
   // A kind a newer Hub lists that this UI does not know yet.
-  return "systemModules";
+  return "systemFunctions";
 }
 
 export type ChannelTransportKind = "webhook" | "websocket" | "long-poll";
@@ -293,7 +292,7 @@ export interface PluginJobSpec {
   overlap?: "skip" | "queue";
 }
 
-/** Spec 004 — operator-facing plugin health (mirror of middleware admin-v1). */
+/** Spec 004 — administrator-facing plugin health (mirror of middleware admin-v1). */
 export type PluginActionState = "ok" | "needs_action" | "error";
 
 export interface PluginActionStatus {
@@ -365,7 +364,7 @@ export interface Plugin {
   install_state: PluginInstallState;
   /** #1089 — who installed it. Present only for an installed plugin on a
    *  middleware that records the field; absent means "this server cannot tell
-   *  me", which `isOperatorInstalled` reads as the pre-#1089 behaviour. */
+   *  me", which `isAdminInstalled` reads as the pre-#1089 behaviour. */
   install_origin?: PluginInstallOrigin;
   /** #1481 — present only for a package that ships in the middleware image:
    *  whether an uninstall sticks across restarts (`persistent`) or the boot
@@ -376,6 +375,11 @@ export interface Plugin {
   depends_on: string[];
   /** Manifest-declared background jobs. Always present (defaults to []). */
   jobs?: PluginJobSpec[];
+  /** ADR 0458 in the core — set on a package whose manifest declares a kind
+   *  that is gone; the value is that kind. The package is not loaded:
+   *  installed it reads `errored` / `kind_retired`, otherwise `incompatible`.
+   *  `kind` is then only where the record is listed. Absent otherwise. */
+  retired_kind?: string;
   /** ADR-0423 — capability ids the manifest declares `conductor_only`: they
    *  run only as a workflow action step, never as a tool of an agent.
    *  Absent = none. */
@@ -390,13 +394,13 @@ export interface Plugin {
   requires?: string[];
   channel?: ChannelManifestBlock;
   /**
-   * Optional plugin-bundled operator-admin UI path (S+7.7). When set, this
+   * Optional plugin-bundled admin-admin UI path (S+7.7). When set, this
    * page embeds an iframe with `src=/bot-api<path>` once the plugin is
    * 'active'. The plugin owns the UI assets and serves them via the
    * channel-SDK's `core.registerRouter`.
    */
   admin_ui_path?: string;
-  /** Spec 004 — operator-facing action status the active plugin pushed via
+  /** Spec 004 — administrator-facing action status the active plugin pushed via
    *  `ctx.status`. Present only while `needs_action` / `error`; absent for
    *  `ok` or inactive. Drives the card badge + detail-page banner. */
   action_status?: PluginActionStatus;
@@ -406,18 +410,18 @@ export interface Plugin {
    *  from a pre-OM-16 middleware, in which case the UI falls back to the old
    *  install-state-only rendering. */
   readiness?: PluginReadiness;
-  /** Present when the bytes are (or would be) a remote registry's artifact:
+  /** Present when the bytes are (or would be) a remote source's artifact:
    *  hub-only entries, which the detail page installs fetch-then-ingest, and
-   *  packages downloaded from that registry. Absent on uploads and built-ins,
+   *  packages downloaded from that source. Absent on uploads and built-ins,
    *  even when the hub lists the same id (#1459). Decides the store tab
    *  together with `install_state` (`storeTab`, #1469). Mirrors middleware
    *  admin-v1. */
   source?: {
-    registry: string;
+    name: string;
     download_url: string;
     sha256: string;
   };
-  /** C6 — newer version a registry advertises when `install_state ===
+  /** C6 — newer version a source advertises when `install_state ===
    *  'update-available'`. `version` still reflects what is installed. */
   available_version?: string;
   /** #1490 — the package was uploaded or fetched and the plugin is NOT
@@ -442,7 +446,7 @@ export type LocalizedMarkdown = Record<string, string>;
 
 /** OM-15 (#602) — who performs the plugin's setup. The card resolves this to a
  *  localized label via next-intl. Mirrors middleware admin-v1 `SetupAudience`. */
-export type SetupAudience = "it_admin" | "operator" | "end_user";
+export type SetupAudience = "it_admin" | "admin" | "end_user";
 
 /** OM-15 (#602) — structured install-effort metadata for the store card. The
  *  card COMPOSES a localized line from these parts (next-intl), so no wording is
@@ -453,9 +457,9 @@ export interface SetupProfile {
   requirement?: LocalizedMarkdown;
 }
 
-/** #1482 — the last index fetch of one configured registry. Mirrors
- *  `RegistrySourceStatus` in middleware admin-v1. */
-export interface RegistrySourceStatus {
+/** #1482 — the last index fetch of one configured source. Mirrors
+ *  `PluginSourceStatus` in middleware admin-v1. */
+export interface PluginSourceStatus {
   name: string;
   ok: boolean;
   checked_at: string;
@@ -467,9 +471,9 @@ export interface StoreListResponse {
   items: Plugin[];
   next_cursor: string | null;
   total?: number;
-  /** #1458/#1482 — one entry per configured registry; absent when none is
+  /** #1458/#1482 — one entry per configured source; absent when none is
    *  configured (or on an older middleware). */
-  registries?: RegistrySourceStatus[];
+  sources?: PluginSourceStatus[];
 }
 
 /** Advisory code-scan verdict for an ingested plugin package (issue #453).
@@ -492,7 +496,7 @@ export interface PluginVerdict {
   scanner_version: string;
   rationale: string | null;
   computed_at: string;
-  ack: { by: string; at: string } | null;
+  acknowledgement: { by: string; at: string } | null;
 }
 
 export interface StoreGetResponse {
@@ -507,7 +511,7 @@ export interface StoreGetResponse {
   /** OM-06 / #671 — an ACTIVE plugin already provides one of this plugin's
    *  capabilities, so the install would be refused with 409. Structured, not
    *  folded into `blocking_reasons` (server-authored English the client can
-   *  only print), because the operator's next step is to CONFIGURE the
+   *  only print), because the administrator's next step is to CONFIGURE the
    *  provider that already exists — and that link cannot be built by parsing
    *  prose. Absent on pre-#671 middleware payloads. */
   blocked_by_active_provider?: {
@@ -592,7 +596,7 @@ export interface InstallSetupField {
    * #603 (OM-17) — `json_file` only. `accept` is the file picker's hint; the
    * server, not the picker, decides what an upload actually is. `extracts` names
    * the setup keys the upload explodes into — carried here so the renderer can
-   * tell the operator which fields the file will fill in.
+   * tell the administrator which fields the file will fill in.
    */
   accept?: string;
   extracts?: Record<string, string>;
@@ -667,10 +671,10 @@ export interface CapabilityProviderRef {
   already_installed: boolean;
   /** True iff status === 'active' (registered + activated). */
   active: boolean;
-  /** #1463 — `registry`: the latest Hub version, offered because the local
+  /** #1463 — `plugin_source`: the latest Hub version, offered because the local
    *  catalog has no provider. Absent/`catalog`: a local catalog entry. */
-  source?: "catalog" | "registry";
-  /** #1463 — with `source: 'registry'`: the installed, older version the Hub
+  origin?: "catalog" | "plugin_source";
+  /** #1463 — with `origin: 'plugin_source'`: the installed, older version the Hub
    *  one replaces. */
   update_from?: string;
 }
@@ -680,7 +684,7 @@ export interface UnresolvedCapabilityEntry {
   capability: string;
   /** Catalog plugins matching the cap. Empty array means the catalog
    *  has no candidate at all — the wizard surfaces this as a hard
-   *  block (operator must upload a provider package first). */
+   *  block (admin must upload a provider package first). */
   providers: CapabilityProviderRef[];
 }
 
@@ -713,7 +717,7 @@ export interface UploadedPackage {
 export interface UploadPackageResponse {
   package: UploadedPackage;
   /** #1452 — the ZIP was ingested and the re-activation of the running plugin
-   *  threw; the middleware has flipped the registry entry to `errored` with
+   *  threw; the middleware has flipped the source entry to `errored` with
    *  this message. Absent on success, on an upload that attempted no
    *  activation (plugin not installed-and-running), and on an older
    *  middleware. */

@@ -1,9 +1,9 @@
 import { fetchMiddlewareHealth } from "./platform-health";
 
 /**
- * AI-Act marking posture, read for the operator channels dashboard (#648).
+ * AI-Act marking posture, read for the administrator channels dashboard (#648).
  *
- * ## Why this reads `/health` rather than a new operator endpoint
+ * ## Why this reads `/health` rather than a new admin endpoint
  *
  * The middleware already projects the resolved posture there
  * (`src/health/disclosureHealth.ts`), deliberately stripped of anything that
@@ -25,7 +25,7 @@ export type DisclosureLevel = "standard" | "concise" | "off";
 /** The `disclosure` block of `GET /health`. */
 export interface DisclosureHealthDto {
   known: boolean;
-  source: "default" | "operator" | "unknown";
+  source: "default" | "admin" | "unknown";
   deviates: boolean;
   channels: Record<string, DisclosureLevel>;
   inertOverrides: string[];
@@ -35,8 +35,7 @@ export interface DisclosureHealthDto {
 }
 
 /** How often the visible AI markers appear (#2087). `channel_default` = delivered. */
-export type DisclosureFrequency =
-  "channel_default" | "per_answer" | "per_conversation";
+export type DisclosureFrequency = "channel_default" | "per_answer" | "per_chat";
 
 /** True when the visible-marker frequency differs from the delivered state. */
 export function frequencyDeviates(
@@ -50,11 +49,11 @@ export function frequencyDeviates(
 }
 
 /**
- * Should the operator see the deviation hint?
+ * Should the administrator see the deviation hint?
  *
  * Deviation is the ONLY trigger, and that is deliberate. #648 requires the
  * surface to stay completely quiet in the delivered state — a hint that fires
- * on a default install is one operators learn to scroll past, which would cost
+ * on a default install is one administrators learn to scroll past, which would cost
  * exactly the signal this feature exists to create. So: not when the posture
  * could not be read (nothing to claim), not when the middleware is older than
  * this feature, and not for an override that merely pins a channel to the
@@ -77,7 +76,7 @@ export function shouldShowDisclosureNotice(
  * `[channel, level]` pairs in the order `/health` reported them.
  *
  * Compares against the shipping level rather than against the instance's own
- * global default: an operator who set `ai_disclosure_level=off` globally has
+ * global default: an administrator who set `ai_disclosure_level=off` globally has
  * deviated on every channel, and a list that quietly treated their global
  * setting as the baseline would report nothing at all.
  */

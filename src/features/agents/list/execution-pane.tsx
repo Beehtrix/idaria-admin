@@ -191,10 +191,10 @@ function KillSwitches({
 }
 
 /**
- * #2090: what archetype plugins may do right now, and the operator's stop.
+ * #2090: what blueprint plugins may do right now, and the administrator's stop.
  * A kill switch refuses every further action in its reach until it is
  * cleared; it ends and deletes nothing. Agent discussions and held
- * conversations follow with their own controls.
+ * chats follow with their own controls.
  */
 export function ExecutionPane({ refreshKey }: { refreshKey: number }) {
   const t = useTranslations("agents_index");

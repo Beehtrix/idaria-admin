@@ -32,7 +32,7 @@ type TraceShape = {
   durationMs?: number;
   status?: string;
   error?: string;
-  orchestratorToolCalls?: ToolCall[];
+  agentToolCalls?: ToolCall[];
   agentInvocations?: Invocation[];
 };
 
@@ -136,9 +136,7 @@ function CallRow({ call, depth }: { call: ToolCall; depth: 1 | 2 }) {
 export function TraceTree({ trace }: { trace: unknown }) {
   const t = useTranslations("routines");
   const shape = trace as TraceShape;
-  const calls = Array.isArray(shape.orchestratorToolCalls)
-    ? shape.orchestratorToolCalls
-    : [];
+  const calls = Array.isArray(shape.agentToolCalls) ? shape.agentToolCalls : [];
   const invocations = Array.isArray(shape.agentInvocations)
     ? shape.agentInvocations
     : [];

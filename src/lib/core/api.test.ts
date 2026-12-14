@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
  * used to call `recordApiErrorDiagnostic` from its constructor, making it a
  * silent, global source for the Create Issue diagnostics buffer — any failed
  * API call anywhere in the admin UI (including a secrets/vault-config PATCH
- * on /admin/settings) would land there, and an operator could later attach
+ * on /admin/settings) would land there, and an administrator could later attach
  * that unrelated captured content to a PUBLIC GitHub issue on a completely
  * different bug report. This asserts constructing an `ApiError` does NOT, by
  * itself, add anything to the diagnostics buffer. See api.ts's `ApiError`

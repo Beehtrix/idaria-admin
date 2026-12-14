@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { ConsultationGrantDto } from "@/lib/core/consultation";
 
 import {
@@ -13,14 +13,14 @@ import {
 function agent(
   slug: string,
   plugins: [string, boolean][],
-  extra: Partial<OperatorAgentDto> = {},
-): OperatorAgentDto {
+  extra: Partial<AdminAgentDto> = {},
+): AdminAgentDto {
   return {
     slug,
     status: "enabled",
     plugins: plugins.map(([id, enabled]) => ({ id, enabled, config: {} })),
     ...extra,
-  } as OperatorAgentDto;
+  } as AdminAgentDto;
 }
 
 describe("consultation logic", () => {
@@ -56,12 +56,12 @@ describe("consultation logic", () => {
     });
   });
 
-  it("never offers self, disabled, facilitators or granted agents", () => {
+  it("never offers self, disabled, moderators or granted agents", () => {
     const list = [
       agent("a", []),
       agent("b", []),
       agent("c", [], { status: "disabled" }),
-      agent("d", [], { archetype: "facilitator" }),
+      agent("d", [], { blueprint: "moderator" }),
       agent("e", []),
     ];
     const consults = [{ to: "e" }] as ConsultationGrantDto[];

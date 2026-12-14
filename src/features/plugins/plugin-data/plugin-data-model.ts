@@ -73,14 +73,14 @@ export function outcomeUnknown(code: PluginDataErrorCode | null): boolean {
   return code === "outcome_unknown";
 }
 
-/** Relations the operator may include one by one (`includableOf`). */
+/** Relations the administrator may include one by one (`includableOf`). */
 export function selectableOf(inv: PluginDataInventory): IncludableRelation[] {
   return [...inv.unattributed, ...inv.named_outside_prefix];
 }
 
 /** Warning codes of the inventory with a text under `warning.<code>`. */
 export const INVENTORY_WARNING_CODES: ReadonlySet<string> = new Set([
-  "archetype_name_shared",
+  "blueprint_name_shared",
   "declarations_pending",
   "kernel_relation_named",
   "known_ids_incomplete",
@@ -130,7 +130,7 @@ export interface DataSummary {
   rows: number;
   /** At least one count is the planner's estimate or unknown. */
   estimated: boolean;
-  archetypeSchema: string | null;
+  blueprintSchema: string | null;
   /** Plugin-owned kernel tables that hold rows. */
   kernelTables: number;
   memoryTrees: number;
@@ -157,7 +157,7 @@ function holdsRows(table: Pick<KernelTableInventory, "rows">): boolean {
 export function isEmptySummary(summary: DataSummary): boolean {
   return (
     summary.tables === 0 &&
-    summary.archetypeSchema === null &&
+    summary.blueprintSchema === null &&
     summary.kernelTables === 0 &&
     summary.memoryTrees === 0
   );
@@ -172,19 +172,19 @@ export function summarizeInventory(inv: PluginDataInventory): DataSummary {
   return {
     tables: tables.length,
     ...sumRows(tables),
-    archetypeSchema: inv.archetype.schema_exists ? inv.archetype.schema : null,
+    blueprintSchema: inv.blueprint.schema_exists ? inv.blueprint.schema : null,
     kernelTables: kernel.length,
     memoryTrees: inv.memory.length,
     objectFiles: kernel.some((t) => t.holds_object_files === true),
   };
 }
 
-/** Whether the archetype schema and roles are this plugin's to drop
- *  (`dropsArchetype` in `pluginDataInventory.ts`). */
-export function dropsArchetype(inv: PluginDataInventory): boolean {
+/** Whether the blueprint schema and roles are this plugin's to drop
+ *  (`dropsBlueprint` in `pluginDataInventory.ts`). */
+export function dropsBlueprint(inv: PluginDataInventory): boolean {
   return (
-    inv.archetype.shared_with.length === 0 &&
-    (inv.archetype.schema_exists || inv.archetype.roles.length > 0)
+    inv.blueprint.shared_with.length === 0 &&
+    (inv.blueprint.schema_exists || inv.blueprint.roles.length > 0)
   );
 }
 
@@ -205,7 +205,7 @@ export function hasDeletable(inv: PluginDataInventory): boolean {
   return (
     inv.relations.length > 0 ||
     inv.include.length > 0 ||
-    dropsArchetype(inv) ||
+    dropsBlueprint(inv) ||
     inv.kernel_tables.some(holdsRows) ||
     inv.memory.length > 0 ||
     declarationRows(inv) > 0
@@ -220,8 +220,8 @@ export function hasAnyData(inv: PluginDataInventory): boolean {
     inv.ledger_present ||
     selectableOf(inv).length > 0 ||
     inv.contested.length > 0 ||
-    inv.archetype.schema_exists ||
-    inv.archetype.roles.length > 0 ||
+    inv.blueprint.schema_exists ||
+    inv.blueprint.roles.length > 0 ||
     inv.kernel_tables.some(holdsRows) ||
     inv.memory.length > 0 ||
     declarationRows(inv) > 0

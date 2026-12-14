@@ -25,13 +25,13 @@ import { listProfiles, listStorePlugins } from "@/lib/core/api";
 import { UNKNOWN_VERSION } from "@/lib/core/app-version";
 import {
   countReadiness,
-  isOperatorInstalled,
+  isAdminInstalled,
   type StoreTab,
   storeTab,
 } from "@/lib/core/plugin-counts";
 import { deriveInitialsForSet } from "@/lib/core/plugin-initials";
-import { registryErrorKey } from "@/lib/core/registry-errors";
-import type { PluginKind, RegistrySourceStatus } from "@/lib/core/store-types";
+import { pluginSourceErrorKey } from "@/lib/core/plugin-source-errors";
+import type { PluginKind, PluginSourceStatus } from "@/lib/core/store-types";
 import { useResource } from "@/lib/use-resource";
 
 import {
@@ -75,47 +75,47 @@ function catalogHref(
   query: string,
 ): string {
   const params = new URLSearchParams();
-  if (source !== "hub") params.set("source", source);
+  if (source !== "sources") params.set("source", source);
   if (kind !== "all") params.set("kind", kind);
   if (query) params.set("q", query);
   const suffix = params.toString();
   return suffix ? `${pathname}?${suffix}` : pathname;
 }
 
-function RegistryNotices({
+function SourceNotices({
   failed,
   healthy,
 }: {
-  failed: readonly RegistrySourceStatus[];
-  healthy: readonly RegistrySourceStatus[];
+  failed: readonly PluginSourceStatus[];
+  healthy: readonly PluginSourceStatus[];
 }) {
   const t = useTranslations("plugins");
   return (
     <>
-      {failed.map((registry) => (
+      {failed.map((source) => (
         <InlineNotice
-          key={registry.name}
+          key={source.name}
           tone="warn"
-          title={t("catalog.registry_failed", { name: registry.name })}
+          title={t("catalog.source_failed", { name: source.name })}
           actions={
-            <TextLink href="/system/registries" icon="arrow-right">
-              {t("catalog.registries_manage")}
+            <TextLink href="/system/plugin-sources" icon="arrow-right">
+              {t("catalog.sources_manage")}
             </TextLink>
           }
         >
           <Stack gap={4}>
             <span>
               {t(
-                `catalog.registry_error_${registryErrorKey(registry.error?.code)}`,
+                `catalog.source_error_${pluginSourceErrorKey(source.error?.code)}`,
               )}
               {healthy.length > 0
-                ? ` ${t("catalog.registry_rest_complete", {
+                ? ` ${t("catalog.source_rest_complete", {
                     names: healthy.map((entry) => entry.name).join(", "),
                   })}`
                 : ""}
             </span>
-            {registry.error?.message && (
-              <TechnicalDetail>{registry.error.message}</TechnicalDetail>
+            {source.error?.message && (
+              <TechnicalDetail>{source.error.message}</TechnicalDetail>
             )}
           </Stack>
         </InlineNotice>
@@ -182,11 +182,11 @@ export function CatalogScreen({
   const scrolled = useRef(false);
 
   const plugins = useMemo(() => catalog.data?.items ?? [], [catalog.data]);
-  const registries = catalog.data?.registries ?? [];
+  const sources = catalog.data?.sources ?? [];
   const target = highlight
     ? plugins.find((plugin) => plugin.id === highlight)
     : undefined;
-  const source = requested ?? (target ? storeTab(target) : "hub");
+  const source = requested ?? (target ? storeTab(target) : "sources");
 
   useEffect(() => {
     if (text.trim() === query) return;
@@ -206,7 +206,7 @@ export function CatalogScreen({
 
   const tabs = useMemo(() => {
     const result: Record<StoreTab, typeof plugins> = {
-      hub: [],
+      sources: [],
       local: [],
       installed: [],
     };
@@ -229,8 +229,8 @@ export function CatalogScreen({
     [plugins],
   );
   const readiness = countReadiness(tabs.installed);
-  const failed = registries.filter((registry) => !registry.ok);
-  const healthy = registries.filter((registry) => registry.ok);
+  const failed = sources.filter((source) => !source.ok);
+  const healthy = sources.filter((source) => source.ok);
 
   const goSource = (next: StoreTab) =>
     router.replace(catalogHref(pathname, next, "all", query));
@@ -250,18 +250,18 @@ export function CatalogScreen({
     Boolean(catalog.data) &&
     catalog.error === undefined &&
     (profiles.data ?? []).length > 0 &&
-    (profileRun || !plugins.some(isOperatorInstalled));
+    (profileRun || !plugins.some(isAdminInstalled));
 
-  const hubEmpty = (): ReactNode => {
-    if (registries.length === 0) {
+  const sourcesEmpty = (): ReactNode => {
+    if (sources.length === 0) {
       return (
         <EmptyState
-          title={t("empty.hub_title")}
-          message={t("empty.hub_none")}
+          title={t("empty.sources_title")}
+          message={t("empty.sources_none")}
           action={
             <Row gap={14}>
-              <TextLink href="/system/registries" icon="arrow-right">
-                {t("catalog.registries_manage")}
+              <TextLink href="/system/plugin-sources" icon="arrow-right">
+                {t("catalog.sources_manage")}
               </TextLink>
               <TextLink onClick={() => goSource("local")} icon="arrow-right">
                 {t("empty.to_local")}
@@ -271,14 +271,14 @@ export function CatalogScreen({
         />
       );
     }
-    if (failed.length === registries.length) {
+    if (failed.length === sources.length) {
       return (
         <EmptyState
-          title={t("empty.hub_failed_title")}
-          message={t("empty.hub_failed")}
+          title={t("empty.sources_failed_title")}
+          message={t("empty.sources_failed")}
           action={
-            <TextLink href="/system/registries" icon="arrow-right">
-              {t("catalog.registries_manage")}
+            <TextLink href="/system/plugin-sources" icon="arrow-right">
+              {t("catalog.sources_manage")}
             </TextLink>
           }
         />
@@ -286,8 +286,8 @@ export function CatalogScreen({
     }
     return (
       <EmptyState
-        title={t("empty.hub_title")}
-        message={t("empty.hub_nothing")}
+        title={t("empty.sources_title")}
+        message={t("empty.sources_nothing")}
         action={
           <TextLink onClick={() => goSource("local")} icon="arrow-right">
             {t("empty.to_local")}
@@ -325,8 +325,8 @@ export function CatalogScreen({
           message={t("empty.installed")}
           action={
             <Row gap={14}>
-              <TextLink onClick={() => goSource("hub")} icon="arrow-right">
-                {t("empty.to_hub")}
+              <TextLink onClick={() => goSource("sources")} icon="arrow-right">
+                {t("empty.to_sources")}
               </TextLink>
               <TextLink onClick={() => goSource("local")} icon="arrow-right">
                 {t("empty.to_local")}
@@ -349,7 +349,7 @@ export function CatalogScreen({
         />
       );
     }
-    return hubEmpty();
+    return sourcesEmpty();
   };
 
   return (
@@ -367,8 +367,8 @@ export function CatalogScreen({
             <Button variant="ghost" href={PLUGIN_DATA_PATH}>
               {t("catalog.plugin_data")}
             </Button>
-            <Button variant="ghost" icon="box" href="/system/registries">
-              {t("catalog.registries")}
+            <Button variant="ghost" icon="box" href="/system/plugin-sources">
+              {t("catalog.sources")}
             </Button>
             <Button
               icon="upload"
@@ -435,8 +435,8 @@ export function CatalogScreen({
         />
       </Row>
       {source === "installed" && <PackagelessEntries />}
-      {source === "hub" && !catalog.error && failed.length > 0 && (
-        <RegistryNotices failed={failed} healthy={healthy} />
+      {source === "sources" && !catalog.error && failed.length > 0 && (
+        <SourceNotices failed={failed} healthy={healthy} />
       )}
       {catalog.error !== undefined && !catalog.data ? (
         <ErrorBlock

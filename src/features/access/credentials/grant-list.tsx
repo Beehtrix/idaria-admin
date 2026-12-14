@@ -17,7 +17,7 @@ import {
   listCredentialGrants,
   revokeCredentialGrant,
 } from "@/lib/core/admin-credentials";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import { CodedError } from "../../shared/coded-error";
@@ -63,7 +63,7 @@ export function GrantList({ credentialId }: { credentialId: string }) {
   const data = resource.data;
   // Agent names only make the list readable; ids stand in without them.
   const agents = useResource(() =>
-    listOperatorAgents().then(
+    listAdminAgents().then(
       (list) => new Map(list.agents.map((agent) => [agent.id, agent.name])),
       () => new Map<string, string>(),
     ),

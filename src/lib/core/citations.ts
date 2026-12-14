@@ -1,6 +1,6 @@
 /**
  * #131 — strip `[ref:<nodeId>]` citation markers from an answer string
- * before it lands in the markdown renderer. The orchestrator's verifier
+ * before it lands in the markdown renderer. The orchestrator's fact check
  * uses the markers to prove KG-evidence-grounded claims; the user just
  * sees the prose.
  *
@@ -12,7 +12,7 @@
  * (`n_invoice_42`, `confluence-page-89`, `odoo:res.partner:42`) and real
  * graph ids carry `:` and `.` (`turn:<scope>:<ISO time>`), so the id is
  * anything up to the closing bracket that is not whitespace. The
- * verifier's detection regex (`harness-verifier/src/verifierPipeline.ts`)
+ * factCheck's detection regex (`harness-fact-check/src/factCheckPipeline.ts`)
  * and the channel-SDK stripper (`harness-channel-sdk/src/citationMarkers.ts`)
  * use the same pattern, so the three stay in lock-step.
  */

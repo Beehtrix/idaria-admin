@@ -31,7 +31,7 @@
     "no_holder": "niemand zuständig",
     "quorum_all": "alle müssen antworten",
     "quorum_any": "erste Antwort genügt",
-    "to_role": "an Gruppe {role}",
+    "to_group": "an Gruppe {group}",
     "to_user": "an {user}",
     "unreachable": "Zuständige nicht erreichbar: keine Kanalbindung"
   },

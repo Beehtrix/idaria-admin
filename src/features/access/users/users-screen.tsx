@@ -20,8 +20,8 @@ import {
   Th,
   Tr,
 } from "@/components/ui";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 import type { AdminUser } from "@/lib/core/api";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
 import { useResource } from "@/lib/use-resource";
 
 import { rowProps } from "../../privacy/row-props";

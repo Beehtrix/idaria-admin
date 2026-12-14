@@ -325,17 +325,17 @@ describe("applyStreamEvent — degraded turns (#1094)", () => {
 });
 
 /**
- * The answer verifier emits one `verifier` event AFTER `done` (only when it is
+ * The answer factCheck emits one `factCheck` event AFTER `done` (only when it is
  * enabled). The fold used to drop it (`default: return m`), so the web chat had
- * no way to show what the verifier concluded — or that it checked nothing. It
- * now lands on the message for `<VerifierBadge>`.
+ * no way to show what the fact check concluded — or that it checked nothing. It
+ * now lands on the message for `<FactCheckBadge>`.
  */
-describe("applyStreamEvent — verifier summary", () => {
-  it("folds the trailing verifier event into the pending message", () => {
+describe("applyStreamEvent — factCheck summary", () => {
+  it("folds the trailing factCheck event into the pending message", () => {
     const { sessions, mutateById } = stubSessions();
 
     applyStreamEvent(sessions, "bg", "pending-1", {
-      type: "verifier",
+      type: "fact-check",
       summary: {
         badge: "unavailable",
         status: "unavailable",
@@ -350,23 +350,23 @@ describe("applyStreamEvent — verifier summary", () => {
     });
 
     const next = applied(mutateById, session("bg"));
-    expect(next.messages[1]?.verifier?.status).toBe("unavailable");
-    expect(next.messages[1]?.verifier?.reason).toBe("pipeline_error");
+    expect(next.messages[1]?.factCheck?.status).toBe("unavailable");
+    expect(next.messages[1]?.factCheck?.reason).toBe("pipeline_error");
     // Metadata, not content: the answer text is left alone.
     expect(next.messages[1]?.content).toBe("so far");
-    expect(next.messages[0]?.verifier).toBeUndefined();
+    expect(next.messages[0]?.factCheck).toBeUndefined();
   });
 });
 
 /**
- * In `enforce` mode the verifier releases `done` only after its verdict and
+ * In `enforce` mode the fact check releases `done` only after its verdict and
  * puts that verdict on `done` itself. When it withheld the answer, `done`
  * carries a localized notice as `answer` plus `answerSource:
- * 'verifier-blocked'` and `answerIsError` — the message must keep the notice
+ * 'fact-check-blocked'` and `answerIsError` — the message must keep the notice
  * as its content and record that it is a withheld answer, so the bubble can
  * say so instead of rendering the notice as an ordinary reply.
  */
-describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
+describe("applyStreamEvent — enforce-mode factCheck verdicts", () => {
   const blockedSummary = {
     badge: "failed" as const,
     status: "blocked" as const,
@@ -386,23 +386,23 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
       answer: "Diese Antwort wurde zurückgehalten.",
       toolCalls: 1,
       iterations: 1,
-      answerSource: "verifier-blocked",
+      answerSource: "fact-check-blocked",
       answerIsError: true,
-      verifier: blockedSummary,
+      factCheck: blockedSummary,
     });
 
     const message = applied(mutateById, session("bg")).messages[1];
     expect(message?.content).toBe("Diese Antwort wurde zurückgehalten.");
-    expect(message?.verifierBlocked).toBe(true);
-    expect(message?.verifier?.status).toBe("blocked");
-    expect(message?.verifier?.badge).toBe("failed");
+    expect(message?.factCheckBlocked).toBe(true);
+    expect(message?.factCheck?.status).toBe("blocked");
+    expect(message?.factCheck?.badge).toBe("failed");
     // A policy decision, not a failed turn: no error styling.
     expect(message?.error).toBeUndefined();
     expect(message?.streaming).toBe(false);
   });
 
   it("a withheld turn that also failed keeps the turn-incomplete row", () => {
-    // A rendered answer the verifier may not see is withheld; when its turn
+    // A rendered answer the fact check may not see is withheld; when its turn
     // threw after a tool committed, `done` keeps the degraded markers.
     const { sessions, mutateById } = stubSessions();
 
@@ -414,9 +414,9 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
       degraded: true,
       committedTools: ["create_invoice", "v4_render_answer"],
       correlationId: "turn-token-2",
-      answerSource: "verifier-blocked",
+      answerSource: "fact-check-blocked",
       answerIsError: true,
-      verifier: {
+      factCheck: {
         ...blockedSummary,
         badge: "unavailable",
         status: "unavailable",
@@ -428,8 +428,8 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
 
     const message = applied(mutateById, session("bg")).messages[1];
     expect(message?.content).toBe("Diese Antwort wurde zurückgehalten.");
-    expect(message?.verifierBlocked).toBe(true);
-    expect(message?.verifier?.reason).toBe("privacy_shield");
+    expect(message?.factCheckBlocked).toBe(true);
+    expect(message?.factCheck?.reason).toBe("privacy_shield");
     expect(message?.degradedTurn?.committedTools).toEqual([
       "create_invoice",
       "v4_render_answer",
@@ -453,7 +453,7 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
 
       const message = applied(mutateById, session("bg")).messages[1];
       expect(message?.systemData).toBe(answerIsError ? undefined : true);
-      expect(message?.verifierBlocked).toBeUndefined();
+      expect(message?.factCheckBlocked).toBeUndefined();
     }
   });
 
@@ -465,7 +465,7 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
       answer: "the answer",
       toolCalls: 0,
       iterations: 1,
-      verifier: {
+      factCheck: {
         ...blockedSummary,
         badge: "verified",
         status: "approved",
@@ -475,8 +475,8 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
 
     const message = applied(mutateById, session("bg")).messages[1];
     expect(message?.content).toBe("the answer");
-    expect(message?.verifier?.badge).toBe("verified");
-    expect(message?.verifierBlocked).toBeUndefined();
+    expect(message?.factCheck?.badge).toBe("verified");
+    expect(message?.factCheckBlocked).toBeUndefined();
   });
 
   it("an ordinary done sets neither field", () => {
@@ -490,7 +490,7 @@ describe("applyStreamEvent — enforce-mode verifier verdicts", () => {
     });
 
     const message = applied(mutateById, session("bg")).messages[1];
-    expect(message?.verifier).toBeUndefined();
-    expect(message?.verifierBlocked).toBeUndefined();
+    expect(message?.factCheck).toBeUndefined();
+    expect(message?.factCheckBlocked).toBeUndefined();
   });
 });

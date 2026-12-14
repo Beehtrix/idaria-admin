@@ -15,6 +15,7 @@ import {
   Stack,
   Status,
 } from "@/components/ui";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 import {
   type AgentIdentityDto,
   type AgentIdentityInput,
@@ -28,30 +29,31 @@ import {
 } from "@/lib/core/agent-identity";
 import type { QualityConfig } from "@/lib/core/builder-types";
 import {
-  type FacilitatorContractIssue,
   issueAxis,
-  parseFacilitatorRefusal,
-} from "@/lib/core/facilitators";
-import type { PersonaAxisKey, PersonaConfig } from "@/lib/core/persona-types";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
+  type ModeratorContractIssue,
+  parseModeratorRefusal,
+} from "@/lib/core/moderators";
+import type {
+  PersonalityAxisKey,
+  PersonalityConfig,
+} from "@/lib/core/personality-types";
 import { useResource } from "@/lib/use-resource";
 
 import { snakeKey, useErrorText } from "../shared/use-error-text";
 import { isRevisionConflict } from "./agent-errors";
-import { useFacilitatorIssueText } from "./facilitator-readiness";
 import {
   CharacterEditor,
   type CharacterIssues,
-  PersonaOverview,
-  usePersonaConflicts,
+  PersonalityOverview,
+  usePersonalityConflicts,
 } from "./identity-character";
 import {
   ContractIssuesNotice,
-  FacilitatorLanguagePane,
   ISSUE_INSTRUCTIONS,
   ISSUE_NOTES,
   ISSUE_SYCOPHANCY,
-} from "./identity-facilitator";
+  ModeratorLanguagePane,
+} from "./identity-moderator";
 import {
   BoundariesEditor,
   COLOR,
@@ -59,6 +61,7 @@ import {
   type ProfileForm,
   PromptPreview,
 } from "./identity-sections";
+import { useModeratorIssueText } from "./moderator-readiness";
 import { useReportUnsaved } from "./unsaved-guard";
 import {
   RevisionConflictNotice,
@@ -70,10 +73,10 @@ type Section = (typeof SECTIONS)[number];
 
 type Draft = {
   form: ProfileForm;
-  /** BCP 47 tag, `""` = the installation language (facilitators only). */
+  /** BCP 47 tag, `""` = the installation language (moderators only). */
   language: string;
   instructions: string;
-  persona: PersonaConfig;
+  personality: PersonalityConfig;
   quality: QualityConfig;
   customText: string;
 };
@@ -90,7 +93,7 @@ function toDraft(dto: AgentIdentityDto): Draft {
     },
     language: identity.language ?? "",
     instructions: identity.instructions ?? "",
-    persona: identity.persona ?? {},
+    personality: identity.personality ?? {},
     quality: identity.quality ?? {},
     customText: (identity.quality?.boundaries?.custom ?? []).join("\n"),
   };
@@ -127,7 +130,7 @@ function toInput(draft: Draft, saved?: Draft): AgentIdentityInput {
   const verbosity = draft.form.verbosity;
   return {
     // The kernel keeps the stored language when the field is absent; it is
-    // sent only when the operator changed it (`null` = installation language).
+    // sent only when the administrator changed it (`null` = installation language).
     ...(saved && draft.language !== saved.language
       ? { language: orNull(draft.language) }
       : {}),
@@ -139,7 +142,7 @@ function toInput(draft: Draft, saved?: Draft): AgentIdentityInput {
     verbosity: isAnswerVerbosity(verbosity)
       ? (verbosity as AnswerVerbosity)
       : null,
-    persona: compact(draft.persona),
+    personality: compact(draft.personality),
     quality: compact(normalizeQuality(draft)),
   };
 }
@@ -156,12 +159,12 @@ function countChanges(a: AgentIdentityInput, b: AgentIdentityInput): number {
 function Editor({
   slug,
   dto: loaded,
-  facilitator,
+  moderator,
   onReload,
 }: {
   slug: string;
   dto: AgentIdentityDto;
-  facilitator: boolean;
+  moderator: boolean;
   onReload: () => Promise<void>;
 }) {
   const t = useTranslations("agents");
@@ -169,11 +172,11 @@ function Editor({
   const teamsIdentity = useHasCapability("teamsProvisioner");
   const errorText = useAgentErrorText();
   const avatarErrorText = useErrorText();
-  const issueText = useFacilitatorIssueText();
+  const issueText = useModeratorIssueText();
   /** ADR 0216 — the revision the form was read at; sent with the save. */
   const [baseRevision, setBaseRevision] = useState(loaded.identity.revision);
   const [conflict, setConflict] = useState(false);
-  const [issues, setIssues] = useState<readonly FacilitatorContractIssue[]>([]);
+  const [issues, setIssues] = useState<readonly ModeratorContractIssue[]>([]);
   const [dto, setDto] = useState(loaded);
   const [saved, setSaved] = useState(() => toDraft(loaded));
   const [draft, setDraft] = useState(saved);
@@ -185,7 +188,10 @@ function Editor({
   const [dismissed, setDismissed] = useState<ReadonlySet<string>>(new Set());
 
   const quality = useMemo(() => normalizeQuality(draft), [draft]);
-  const { warnings, byAxis } = usePersonaConflicts(quality, draft.persona);
+  const { warnings, byAxis } = usePersonalityConflicts(
+    quality,
+    draft.personality,
+  );
   const changes = useMemo(
     () => countChanges(toInput(saved, saved), toInput(draft, saved)),
     [saved, draft],
@@ -197,7 +203,7 @@ function Editor({
   useReportUnsaved("identity", dirty);
 
   const characterIssues = useMemo<CharacterIssues>(() => {
-    const axes: Partial<Record<PersonaAxisKey, string>> = {};
+    const axes: Partial<Record<PersonalityAxisKey, string>> = {};
     for (const issue of issues) {
       const axis = issueAxis(issue.path);
       if (axis && axes[axis] === undefined) axes[axis] = issueText(issue);
@@ -240,7 +246,7 @@ function Editor({
       })
       .catch((cause: unknown) => {
         // The edits stay in the form: re-reading would erase them.
-        const refusal = parseFacilitatorRefusal(cause);
+        const refusal = parseModeratorRefusal(cause);
         setIssues(refusal?.kind === "contract" ? refusal.issues : []);
         setConflict(isRevisionConflict(cause));
         setError(errorText(cause));
@@ -307,7 +313,7 @@ function Editor({
               key={warning.id}
               tone="warn"
               title={t(`conflict.${snakeKey(warning.messageKey)}.title`, {
-                directness: draft.persona.axes?.directness ?? 50,
+                directness: draft.personality.axes?.directness ?? 50,
               })}
               onDismiss={
                 warning.severity === "hard"
@@ -341,8 +347,8 @@ function Editor({
               onRemoveAvatar={() => void avatar(() => deleteAgentAvatar(slug))}
             />
           )}
-          {section === "profile" && facilitator && (
-            <FacilitatorLanguagePane
+          {section === "profile" && moderator && (
+            <ModeratorLanguagePane
               value={draft.language}
               disabled={disabled}
               onChange={(language) =>
@@ -352,18 +358,18 @@ function Editor({
           )}
           {section === "character" && (
             <CharacterEditor
-              persona={draft.persona}
-              baseline={dto.persona_baseline}
+              personality={draft.personality}
+              baseline={dto.personality_baseline}
               instructions={draft.instructions}
               disabled={disabled}
               byAxis={byAxis}
-              facilitator={facilitator}
+              moderator={moderator}
               issues={characterIssues}
-              onPersona={(persona) => {
+              onPersonality={(personality) => {
                 setIssues((current) =>
-                  current.filter((i) => !i.path.startsWith("persona.")),
+                  current.filter((i) => !i.path.startsWith("personality.")),
                 );
-                setDraft((current) => ({ ...current, persona }));
+                setDraft((current) => ({ ...current, personality }));
               }}
               onInstructions={(instructions) => {
                 setIssues((current) =>
@@ -378,7 +384,7 @@ function Editor({
               quality={draft.quality}
               customText={draft.customText}
               disabled={disabled}
-              facilitator={facilitator}
+              moderator={moderator}
               sycophancyError={sycophancyIssue || undefined}
               onQuality={(next) => {
                 setIssues((current) =>
@@ -392,16 +398,16 @@ function Editor({
             />
           )}
           {section === "prompt" && (
-            <PromptPreview dto={dto} dirty={dirty} facilitator={facilitator} />
+            <PromptPreview dto={dto} dirty={dirty} moderator={moderator} />
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-16">
           {section === "character" && (
-            <PersonaOverview
-              persona={draft.persona}
-              baseline={dto.persona_baseline}
+            <PersonalityOverview
+              personality={draft.personality}
+              baseline={dto.personality_baseline}
               byAxis={byAxis}
-              facilitator={facilitator}
+              moderator={moderator}
             />
           )}
           {teamsIdentity ? (
@@ -467,11 +473,11 @@ function Editor({
 
 export function IdentityTab({
   slug,
-  facilitator = false,
+  moderator = false,
 }: {
   slug: string;
   /** #2066 — constrain the editor to the neutrality contract. */
-  facilitator?: boolean;
+  moderator?: boolean;
 }) {
   const t = useTranslations("agents");
   const errorText = useErrorText();
@@ -493,7 +499,7 @@ export function IdentityTab({
       key={`${slug}:${String(identity.data.identity.revision)}`}
       slug={slug}
       dto={identity.data}
-      facilitator={facilitator}
+      moderator={moderator}
       onReload={identity.reload}
     />
   );

@@ -61,11 +61,11 @@ import { useProactiveRefresh } from "./chat-proactive-refresh";
  */
 
 /**
- * One observable step inside a sub-agent's inner tool loop, surfaced by the
+ * One observable step inside a helper's inner tool loop, surfaced by the
  * orchestrator so the UI can render a nested trace under the parent tool
  * call. Kind discriminates which of the three shapes is valid.
  */
-export interface SubAgentEvent {
+export interface HelperEvent {
   kind: "iteration" | "tool_use" | "tool_result";
   at: number;
   id?: string;
@@ -88,8 +88,8 @@ export interface ToolEvent {
   startedAt?: number;
   /** Last heartbeat's elapsed — only used while the tool is in flight. */
   liveElapsedMs?: number;
-  /** Ordered stream of inner sub-agent events for nested rendering. */
-  subEvents?: SubAgentEvent[];
+  /** Ordered stream of inner helper events for nested rendering. */
+  subEvents?: HelperEvent[];
   /** Server-resolved agent metadata for pill rendering. Set when `name`
    *  resolves to a built-in or Builder-uploaded agent; absent for helper
    *  tools (memory, ask_user_choice, render_diagram, …). */
@@ -138,9 +138,9 @@ export interface OutgoingFileAttachment {
  * Smart-Card clarification request emitted by the orchestrator when the
  * `ask_user_choice` tool fires. The UI renders this as buttons under the
  * message; a click submits a fresh user turn with the chosen `value`.
- * Mirrors the backend's `PendingUserChoice` type.
+ * Mirrors the backend's `PendingClarifyingQuestion` type.
  */
-export interface PendingUserChoice {
+export interface PendingClarifyingQuestion {
   question: string;
   rationale?: string;
   options: Array<{ label: string; value: string }>;
@@ -163,10 +163,14 @@ export function stripStaleInteractives(
   messages: readonly Message[],
 ): Message[] {
   return messages.map((m) => {
-    if (!m.pendingUserChoice && !m.followUpOptions && !m.pendingMcpInput)
+    if (
+      !m.pendingClarifyingQuestion &&
+      !m.followUpOptions &&
+      !m.pendingMcpInput
+    )
       return m;
     const {
-      pendingUserChoice: _dropChoice,
+      pendingClarifyingQuestion: _dropChoice,
       pendingMcpInput: _dropMcpInput,
       followUpOptions: _dropFollowUps,
       ...rest
@@ -195,7 +199,7 @@ export interface McpInputCardField {
  * orchestrator replays the parked tool call.
  *
  * Mirrors the backend's `PendingMcpInputCard`. A SIBLING of
- * {@link PendingUserChoice}, not a variant of it: free-text fields, not buttons.
+ * {@link PendingClarifyingQuestion}, not a variant of it: free-text fields, not buttons.
  *
  * `serverName` MUST be rendered — see `McpInputCard.tsx`.
  */
@@ -251,7 +255,7 @@ export interface CaptureDisclosure {
  * Rendered as a collapsible row under the assistant answer by
  * `<PrivacyReceiptCard>`. PII-free by construction — counts and verb names
  * only, never a value. Optional — turns from a build without the
- * privacy-guard plugin, or turns that interned no tool result, omit it.
+ * privacy-shield plugin, or turns that interned no tool result, omit it.
  */
 export interface PrivacyReceipt {
   /** Tool results interned behind the data-plane boundary this turn. */
@@ -272,16 +276,16 @@ export interface PrivacyReceipt {
   identityValuesOnWire?: number;
   /**
    * Slice 2.5 — tools whose raw results bypassed the data-plane boundary
-   * this turn (operator set the originating plugin's `_privacy_mode` to
+   * this turn (admin set the originating plugin's `_privacy_mode` to
    * `bypass`). Surfaced as a dedicated "not masked" section in the card.
    * Absent / empty when no bypass fired. PII-free.
    */
   bypassedTools?: readonly BypassedToolEntry[];
   /**
-   * #1556 — fields the model received in clear because the operator listed
+   * #1556 — fields the model received in clear because the administrator listed
    * them as non-personal (`non_personal_fields`). PII-free: tool + field.
    */
-  operatorClearedFields?: readonly OperatorClearedFieldEntry[];
+  operatorClearedFields?: readonly AdminClearedFieldEntry[];
   /**
    * #361 — PII spans detected in the user's own text of this turn and
    * substituted with pseudonyms before it crossed the LLM wire, one per
@@ -291,7 +295,7 @@ export interface PrivacyReceipt {
    */
   maskedPromptSpans?: readonly PromptMaskedSpanInfo[];
   /**
-   * #1541 — spans masked in text from earlier conversations (recalled
+   * #1541 — spans masked in text from earlier chats (recalled
    * context, replayed answers and user messages). Never part of "your
    * message". PII-free.
    */
@@ -312,17 +316,17 @@ export interface PrivacyReceipt {
    * turn. NOT a masking record: the payload is emitted out-of-band and never
    * crossed the model boundary (the browser is the trusted side), so nothing
    * was masked. This is the accounting entry — surfaced as a neutral "received
-   * structured output" section so an operator audit sees it. Absent / empty
+   * structured output" section so an administrator audit sees it. Absent / empty
    * when no connected tool emitted structured output. PII-free.
    */
   structuredPayloads?: readonly StructuredPayloadEntry[];
   /**
-   * The answer verifier's model requests for this turn, sent under the turn's
+   * The answer fact check's model requests for this turn, sent under the turn's
    * privacy rules and booked apart from `maskedPromptSpans`. Absent when the
-   * verifier sent nothing. PII-free: a request count plus span TYPE +
+   * fact check sent nothing. PII-free: a request count plus span TYPE +
    * detector id.
    */
-  verifierEgress?: VerifierEgressSummary;
+  verifierEgress?: FactCheckEgressSummary;
   /**
    * Tool errors a dispatch seam handled this turn: an exception's text
    * withheld, a returned error text redacted (or withheld), or an MCP connect
@@ -332,11 +336,11 @@ export interface PrivacyReceipt {
   toolErrors?: readonly ToolErrorEntry[];
 }
 
-/** Mirrors `VerifierEgressSummary` from `@idaria/plugin-api`. PII-free. */
-export interface VerifierEgressSummary {
-  /** Model requests the verifier sent under this turn's privacy view. */
+/** Mirrors `FactCheckEgressSummary` from `@idaria/plugin-api`. PII-free. */
+export interface FactCheckEgressSummary {
+  /** Model requests the fact check sent under this turn's privacy view. */
   requests: number;
-  /** Spans replaced with placeholders in verifier-bound text. */
+  /** Spans replaced with placeholders in fact-check-bound text. */
   maskedSpans: readonly PromptMaskedSpanInfo[];
 }
 
@@ -359,18 +363,18 @@ export interface ToolErrorEntry {
 }
 
 /**
- * Answer-verifier summary for a turn — the `summary` of the stream's trailing
- * `verifier` event. Mirrors `VerifierResultSummary` from `@idaria/channel-sdk`.
+ * Fact check summary for a turn — the `summary` of the stream's trailing
+ * `factCheck` event. Mirrors `FactCheckResultSummary` from `@idaria/channel-sdk`.
  *
  * A summary is evidence only when a check settled a claim: a contradicted
  * claim for `blocked`, a confirmed one for `approved` /
  * `approved_with_disclaimer` (confirmed = `claimCount - contradictionCount -
  * unverifiedCount`). `skipped` (badge `unverified`: nothing checkable),
- * `unavailable` (the verifier could not run) and checks that confirmed nothing
- * carry none. `<VerifierBadge>` renders green only for a `verified` summary
+ * `unavailable` (the fact check could not run) and checks that confirmed nothing
+ * carry none. `<FactCheckBadge>` renders green only for a `verified` summary
  * whose every claim was confirmed.
  */
-export interface VerifierSummary {
+export interface FactCheckSummary {
   badge:
     | "verified"
     | "partial"
@@ -388,7 +392,7 @@ export interface VerifierSummary {
    *  `system_data`: an answer Privacy Shield rendered from the source
    *  system's data with no model prose to check (`<SystemDataBadge>` marks
    *  it); `privacy_shield`: an answer withheld in `enforce` mode because
-   *  the verifier had no privacy view of it. */
+   *  the fact check had no privacy view of it. */
   reason?:
     | "no_trigger"
     | "no_claims"
@@ -404,13 +408,13 @@ export interface VerifierSummary {
   /** Of `unverifiedCount`, the claims no check ran on (no checker for them,
    *  or over the per-answer cap). */
   uncheckedCount?: number;
-  /** Of `uncheckedCount`, entries for a part of the answer the verifier's
+  /** Of `uncheckedCount`, entries for a part of the answer the fact check's
    *  claim extraction did not cover (text beyond its window, claims left out
    *  at its list limit, or claims it returned that are not in the answer or
    *  too long to check whole) — the answer was not checked in full. */
   uncoveredCount?: number;
   /** Why the answer is not confirmed — on a withheld answer, what the notice
-   *  states; an answer released with the verifier's disclaimer carries it too.
+   *  states; an answer released with the fact check's disclaimer carries it too.
    *  Only `contradicted` is a refutation by a source; `contradictionCount`
    *  counts nothing else. Absent on summaries from before the field. */
   withheldCause?:
@@ -445,7 +449,7 @@ export interface PromptMaskedSpanInfo {
 
 /**
  * #332 Layer 1 (gap-closure) — one curated, tamper-evident entry per
- * sub-agent invocation this turn. Harness-built from the deterministic
+ * helper invocation this turn. Harness-built from the deterministic
  * run-trace, never from the orchestrator's own prose — a fabricated "I
  * consulted X" with no real invocation yields an empty array, not a fake
  * entry here. Mirrors `AgentConsultation` in
@@ -458,12 +462,12 @@ export interface AgentConsultation {
   label: string;
   status: "success" | "error";
   durationMs?: number;
-  /** Count of tool calls the sub-agent made — never the orchestrator's prose. */
+  /** Count of tool calls the helper made — never the orchestrator's prose. */
   toolCalls?: number;
 }
 
 /** #1556 — one entry in `PrivacyReceipt.operatorClearedFields`. */
-export interface OperatorClearedFieldEntry {
+export interface AdminClearedFieldEntry {
   toolName: string;
   field: string;
 }
@@ -479,7 +483,7 @@ export interface BypassedToolEntry {
 /**
  * OB-77 (Palaia Phase 8) — Per-turn nudge collected from `'nudge'`
  * stream events. Rendered as a consolidated list under the tool trace
- * (NOT inside individual tool rows) so the operator sees coaching
+ * (NOT inside individual tool rows) so the administrator sees coaching
  * regardless of which tool collapses by default.
  */
 export interface NudgeEvent {
@@ -690,14 +694,14 @@ export interface Message {
   /**
    * Set when the turn ended with an `ask_user_choice` Smart-Card request.
    * Cleared once the user clicks an option (or types a fresh message) so
-   * the buttons disappear on re-renders of the conversation history.
+   * the buttons disappear on re-renders of the chat history.
    */
-  pendingUserChoice?: PendingUserChoice;
+  pendingClarifyingQuestion?: PendingClarifyingQuestion;
   /**
    * #544 W2-1 — set when the turn ended because an MCP tool needs mid-call user
    * input. Cleared once the user submits (or types a fresh message) so the form
-   * disappears on re-renders of the conversation history, exactly like
-   * `pendingUserChoice`.
+   * disappears on re-renders of the chat history, exactly like
+   * `pendingClarifyingQuestion`.
    */
   pendingMcpInput?: PendingMcpInput;
   /**
@@ -717,33 +721,33 @@ export interface Message {
    * Privacy-Proxy receipt for this turn — what the `privacy.redact@1`
    * provider did to the outbound payload (detected, masked, routed).
    * Rendered as an expandable row by `<PrivacyReceiptCard>`. Undefined
-   * when no privacy-guard plugin is installed.
+   * when no privacy-shield plugin is installed.
    */
   privacyReceipt?: PrivacyReceipt;
   /**
    * #1573 — the key the receipt is stored under (`GET
-   * /operator/receipts/:id`), from `done.receiptId`. Differs from `turnId`,
+   * /admin/receipts/:id`), from `done.receiptId`. Differs from `turnId`,
    * the session-log turn id. Absent when no receipt row was written.
    */
   receiptId?: string;
   /**
-   * Answer-verifier summary, folded in from `done.verifier` (enforce mode)
-   * or the `verifier` event that follows `done` when the verifier is
-   * enabled. Rendered by `<VerifierBadge>`. Undefined when the verifier is
+   * Fact check summary, folded in from `done.factCheck` (enforce mode)
+   * or the `factCheck` event that follows `done` when the fact check is
+   * enabled. Rendered by `<FactCheckBadge>`. Undefined when the fact check is
    * off or skipped the turn outright (a clarification card or a degraded
    * turn). Restored on a local reload — `coerceMessage` spreads unknown
    * fields through — and by the server-side mirror, whose `MessageSchema`
    * keeps a summary that fits its shape and drops one that does not.
    */
-  verifier?: VerifierSummary;
+  factCheck?: FactCheckSummary;
   /**
-   * `true` when the answer verifier withheld this turn's answer in `enforce`
-   * mode (`done.answerSource === 'verifier-blocked'`): `content` is the
+   * `true` when the answer factCheck withheld this turn's answer in `enforce`
+   * mode (`done.answerSource === 'fact-check-blocked'`): `content` is the
    * server's notice saying so, never the model's answer. The bubble renders
-   * it under `<VerifierBlockedNotice>`'s UI-localized heading. Kept by the
+   * it under `<FactCheckBlockedNotice>`'s UI-localized heading. Kept by the
    * server-side mirror too.
    */
-  verifierBlocked?: true;
+  factCheckBlocked?: true;
   /**
    * `true` when Privacy Shield v4 rendered this answer server-side from the
    * turn's tool results (`done.answerSource === 'privacy-render'`, not a
@@ -761,9 +765,9 @@ export interface Message {
    */
   maskedValues?: readonly string[];
   /**
-   * #332 Layer 1 (gap-closure) — which sub-agent(s) were actually consulted
+   * #332 Layer 1 (gap-closure) — which helper(s) were actually consulted
    * this turn, harness-sourced from the run-trace. Rendered as a compact
-   * footer. Absent when no sub-agent ran this turn.
+   * footer. Absent when no helper ran this turn.
    */
   agentsConsulted?: AgentConsultation[];
   /**
@@ -863,7 +867,7 @@ export interface Message {
    * is needed or one data source answers it. Untrusted shape — rendered
    * through `decisionBadgeView`. Rendered at the top of the assistant card.
    */
-  fastPathDecision?: unknown;
+  fastLaneDecision?: unknown;
   /**
    * Per-turn Haiku-triage verdict, from the `turn_routing` event emitted at
    * turn start. Present only when model-routing is enabled. Rendered inline at
@@ -958,7 +962,7 @@ const SERVER_MESSAGE_ID_PREFIX = "srv-";
 
 /**
  * A session the SERVER created by mirroring a non-web turn (a canvas, routine
- * or other channel conversation whose scope passed the id regex) — never a
+ * or other channel chat whose scope passed the id regex) — never a
  * chat made in this UI. Mirrors the backend's `isServerMirroredSession`
  * (`@idaria/orchestrator`) rule for rule: the id is not one of ours (a UUID
  * or the `id-…` fallback) AND every message carries the mirror's `srv-` id —
@@ -1261,7 +1265,7 @@ async function putRemoteSession(
 /**
  * Resets a chat on the server: drops its messages — turns AND routine
  * deliveries; since #1071 the only explicit clear — and rotates the
- * conversation pointer so the agent's next turn starts a fresh turn-chain.
+ * chat pointer so the agent's next turn starts a fresh turn-chain.
  * Memory and Knowledge-Graph entries are NOT touched. A chat the server
  * never stored has nothing to clear (`null`). Otherwise resolves to the
  * server's `resetAt` stamp, or `null` when the answer carries none.
@@ -1305,7 +1309,7 @@ async function resetRemoteSessionWithRetry(
 /**
  * #1071 — how far a clear reached.
  * - `'partial'`: the chat is cleared in this browser, but the server reset
- *   failed. The server may still hold the whole conversation (when the PUT
+ *   failed. The server may still hold the whole chat (when the PUT
  *   that follows failed too) or at least its routine deliveries, which come
  *   back on the next re-read.
  * - `'not_loaded'`: this tab holds no such chat — nothing was cleared and
@@ -1829,7 +1833,7 @@ export function useChatSessions(): UseChatSessionsResult {
   // The reset is retried once. When it still fails, the chat is cleared here
   // but the server keeps its routine deliveries (the PUT that follows replaces
   // only the turns — and when the server is unreachable, that PUT fails too
-  // and the server keeps the whole conversation). Deliveries come back on the
+  // and the server keeps the whole chat). Deliveries come back on the
   // next re-read — the result says so (`'partial'`) and the chat page tells
   // the user.
   const clearMessages = useCallback(

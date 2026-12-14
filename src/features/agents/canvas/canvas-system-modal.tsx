@@ -13,7 +13,7 @@ import {
   Stack,
   TextLink,
 } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import { holdsPlugin } from "./canvas-dialogs";
 import type { SystemData } from "./canvas-model";
@@ -34,7 +34,7 @@ export function CanvasSystemModal({
   onClose,
 }: {
   /** Agents that can hold a plugin. */
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   plugins: readonly SystemData[];
   prefill: SystemPrefill;
   errorText: (cause: unknown) => string;

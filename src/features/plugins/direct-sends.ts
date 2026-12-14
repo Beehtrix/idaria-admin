@@ -2,7 +2,7 @@ import type { StatusTone } from "@/components/ui";
 import { ApiError } from "@/lib/core/api";
 
 /**
- * ADR-0420 — one decided request of the operator direct-send log, as
+ * ADR-0420 — one decided request of the administrator direct-send log, as
  * `GET …/installed/:id/direct-sends` lists it. Carries no message text.
  */
 export type DirectSendRecord = {

@@ -36,7 +36,7 @@ function resetLocalChat() {
     }
     for (const key of [...LOCAL_CHAT_KEYS, ...keyed]) storage.removeItem(key);
   } catch {
-    // Storage can be blocked; the reload is still what the operator asked for.
+    // Storage can be blocked; the reload is still what the administrator asked for.
   }
   window.location.reload();
 }

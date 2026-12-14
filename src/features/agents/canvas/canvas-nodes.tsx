@@ -34,11 +34,11 @@ import {
   type AgentData,
   CHANNEL_HEAD,
   type ChannelData,
+  chatHandle,
   CONSULT_IN,
   CONSULT_OUT,
-  conversationHandle,
   type SystemData,
-  visibleConversations,
+  visibleChats,
 } from "./canvas-model";
 import type { EntryData } from "./canvas-org-model";
 
@@ -76,7 +76,7 @@ export type HeadingColumn = "channels" | "agents" | "systems" | "externals";
 
 export type CanvasView = {
   layout: CanvasLayout;
-  /** Channel nodes that list every conversation. */
+  /** Channel nodes that list every chat. */
   expanded: ReadonlySet<string>;
   toggleExpanded: (nodeId: string) => void;
   /** Writes are running: nothing can be drawn. */
@@ -249,8 +249,8 @@ function ChannelNodeView({ id, data, selected }: NodeProps<ChannelNode>) {
   const { layout, expanded, toggleExpanded, locked, openSettings } =
     useContext(CanvasViewContext);
   const open = expanded.has(id);
-  const rows = visibleConversations(data.conversations, open);
-  const hidden = data.conversations.length - rows.length;
+  const rows = visibleChats(data.chats, open);
+  const hidden = data.chats.length - rows.length;
   // The rings belong to rows: when the rows change, React Flow has to measure
   // them again, or a line to a new row finds no end. Not on mount: the first
   // measurement is React Flow's own, and the initial fit waits for all of it.
@@ -279,7 +279,7 @@ function ChannelNodeView({ id, data, selected }: NodeProps<ChannelNode>) {
           aside={
             <>
               <span className="text-11 text-meta tabular-nums">
-                {t("node.conversations", { count: data.conversations.length })}
+                {t("node.chats", { count: data.chats.length })}
               </span>
               <CardAction
                 icon="dots"
@@ -292,7 +292,7 @@ function ChannelNodeView({ id, data, selected }: NodeProps<ChannelNode>) {
         <CardTitle>{channelTypeLabel(data.channelType)}</CardTitle>
         {/* In the org chart the channel itself is drawn to an agent from
             its head: a dialog asks whether that means „may use“, a
-            conversation or the default. In the columns only conversations
+            chat or the default. In the columns only chats
             are drawn, and the head's ring is hidden. */}
         <Handle
           id={CHANNEL_HEAD}
@@ -329,7 +329,7 @@ function ChannelNodeView({ id, data, selected }: NodeProps<ChannelNode>) {
             </Status>
           )}
           <Handle
-            id={conversationHandle(row.key)}
+            id={chatHandle(row.key)}
             type="source"
             position={Position.Right}
             isConnectable={!locked && !row.stale}
@@ -337,7 +337,7 @@ function ChannelNodeView({ id, data, selected }: NodeProps<ChannelNode>) {
           />
         </div>
       ))}
-      {data.conversations.length > rows.length || open ? (
+      {data.chats.length > rows.length || open ? (
         <button
           type="button"
           className="nodrag nopan flex h-30 cursor-pointer items-center border-t border-line px-12 text-left text-12 text-meta hover:text-ink"
@@ -355,7 +355,7 @@ export function AgentNodeView({ id, data, selected }: NodeProps<AgentNode>) {
   const { locked, openSettings, testChat, busyAgents } =
     useContext(CanvasViewContext);
   const busy = busyAgents.has(data.slug);
-  // A facilitator keeps its rings: a line to it is refused with the reason.
+  // A moderator keeps its rings: a line to it is refused with the reason.
   const drawable = !locked;
   return (
     <>
@@ -385,7 +385,7 @@ export function AgentNodeView({ id, data, selected }: NodeProps<AgentNode>) {
         <CardHead
           icon="target"
           category="agent"
-          kind={t(data.facilitator ? "node.facilitator" : "node.agent")}
+          kind={t(data.moderator ? "node.moderator" : "node.agent")}
           aside={
             <>
               {busy ? (
@@ -399,7 +399,7 @@ export function AgentNodeView({ id, data, selected }: NodeProps<AgentNode>) {
               ) : data.isDefault ? (
                 <span className="text-11 text-meta">{t("node.default")}</span>
               ) : null}
-              {data.enabled && !data.facilitator && (
+              {data.enabled && !data.moderator && (
                 <CardAction
                   icon="play"
                   label={t("node.test_chat")}

@@ -12,7 +12,6 @@ import {
   useStreamStore,
 } from "@/lib/core/stream-store";
 
-import { ChatConversation } from "./chat-conversation";
 import {
   CHAT_PATH,
   RequireChatSessions,
@@ -20,11 +19,12 @@ import {
   useChatSessionsIfLive,
   useLiveChatSessions,
 } from "./chat-runtime";
+import { ChatThread } from "./chat-thread";
 /** Keep in step with `.chat-popover` in globals.css. */
 const EXIT_MS = 180;
 
 /**
- * The debug chat on every page. It shows the conversation only; maximizing
+ * The debug chat on every page. It shows the chat only; maximizing
  * opens the same session on the full page with sessions and insights.
  */
 export function ChatBubble() {
@@ -78,7 +78,7 @@ export function ChatBubble() {
           </div>
           <section className="flex min-h-0 flex-1 flex-col gap-12 px-16 pt-12 pb-14">
             <RequireChatSessions>
-              <ChatConversation compact />
+              <ChatThread compact />
             </RequireChatSessions>
           </section>
         </div>

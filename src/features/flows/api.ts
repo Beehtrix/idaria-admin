@@ -21,7 +21,7 @@ export async function setWorkflowStatus(
   slug: string,
   status: "enabled" | "disabled",
 ): Promise<void> {
-  const path = `/v1/operator/conductors/${encodeURIComponent(slug)}/status`;
+  const path = `/v1/admin/conductors/${encodeURIComponent(slug)}/status`;
   const res = await fetch(`/bot-api${path}`, {
     method: "POST",
     headers: { accept: "application/json", "content-type": "application/json" },
@@ -68,7 +68,7 @@ export function codedErrors(error: unknown): CodedMessage[] {
   });
 }
 
-/** GET or POST against the operator API for routes the core helpers lack. */
+/** GET or POST against the administrator API for routes the core helpers lack. */
 export async function conductorRequest<T>(
   path: string,
   method: "GET" | "POST",
@@ -121,7 +121,7 @@ export async function getRunItems(
   const query = new URLSearchParams({ limit: String(RUN_ITEMS_PAGE) });
   if (at.cursor) query.set("cursor", at.cursor);
   return conductorRequest<unknown>(
-    `/v1/operator/conductors/${encodeURIComponent(slug)}/runs/${encodeURIComponent(runId)}/items?${query.toString()}`,
+    `/v1/admin/conductors/${encodeURIComponent(slug)}/runs/${encodeURIComponent(runId)}/items?${query.toString()}`,
     "GET",
   ).catch((error: unknown) => {
     // Only a kernel without the route reads as „no typed results“; a 404 with

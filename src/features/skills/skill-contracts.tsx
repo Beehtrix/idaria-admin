@@ -41,8 +41,8 @@ import { toVerdict } from "./verdict";
 function toolGate(tool: McpDiscoveredTool) {
   const v = tool.verdict;
   const verdict = v?.notYetScanned ? "not_yet_scanned" : toVerdict(v?.severity);
-  const stale = Boolean(v?.ackStale);
-  const acknowledged = Boolean(v?.acked) && !stale;
+  const stale = Boolean(v?.acknowledgementStale);
+  const acknowledged = Boolean(v?.acknowledged) && !stale;
   return {
     verdict,
     stale,

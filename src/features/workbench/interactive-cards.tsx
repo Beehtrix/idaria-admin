@@ -21,8 +21,8 @@ import {
 import {
   type AgentConsultation,
   type FollowUpOption,
+  type PendingClarifyingQuestion,
   type PendingMcpInput,
-  type PendingUserChoice,
   type ToolEvent,
 } from "@/lib/core/chat-sessions";
 
@@ -36,7 +36,7 @@ export function ChoiceCard({
   disabled,
   onChoose,
 }: {
-  choice: PendingUserChoice;
+  choice: PendingClarifyingQuestion;
   disabled: boolean;
   onChoose: (value: string) => void;
 }) {

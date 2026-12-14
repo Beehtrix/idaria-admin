@@ -19,7 +19,7 @@ import {
   TextInput,
   TextLink,
 } from "@/components/ui";
-import { type OperatorAgentDto, patchOperatorAgent } from "@/lib/core/agents";
+import { type AdminAgentDto, patchAdminAgent } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import { getConfigRevisions } from "../detail/availability-logic";
@@ -31,7 +31,7 @@ import { channelTypeLabel } from "./canvas-nodes";
 
 const NAME_MAX = 120;
 const DESCRIPTION_MAX = 2000;
-/** Select value of „no binding“: the conversation falls to the default. */
+/** Select value of „no binding“: the chat falls to the default. */
 const NO_AGENT = "\u0000none";
 
 const agentHref = (slug: string, tab?: string) =>
@@ -52,7 +52,7 @@ function Rows({ children }: { children: ReactNode }) {
 
 /** The pages of the agent that hold what the dialog does not. */
 const AGENT_PAGES = ["identity", "model", "availability", "plugins", "tools"];
-const FACILITATOR_PAGES = ["identity", "model", "engine", "moderation"];
+const MODERATOR_PAGES = ["identity", "model", "engine", "moderation"];
 
 /**
  * The few settings of an agent that fit a dialog: its name, what it is for
@@ -69,7 +69,7 @@ export function AgentSettingsModal({
   onClose,
 }: {
   data: AgentData;
-  agent: OperatorAgentDto | undefined;
+  agent: AdminAgentDto | undefined;
   /** Areas the instance already uses, offered while typing. */
   areas?: readonly string[];
   errorText: (cause: unknown) => string;
@@ -104,7 +104,7 @@ export function AgentSettingsModal({
 
   async function write() {
     if (textChanged) {
-      await patchOperatorAgent(data.slug, {
+      await patchAdminAgent(data.slug, {
         name: name.trim(),
         description: description.trim() || null,
       });
@@ -128,7 +128,7 @@ export function AgentSettingsModal({
     setBusy(false);
   }
 
-  const pages = data.facilitator ? FACILITATOR_PAGES : AGENT_PAGES;
+  const pages = data.moderator ? MODERATOR_PAGES : AGENT_PAGES;
 
   return (
     <Modal
@@ -136,10 +136,10 @@ export function AgentSettingsModal({
       width={620}
       onClose={busy ? undefined : onClose}
       title={data.name}
-      description={t(data.facilitator ? "node.facilitator" : "node.agent")}
+      description={t(data.moderator ? "node.moderator" : "node.agent")}
       footer={
         <>
-          {data.enabled && !data.facilitator && (
+          {data.enabled && !data.moderator && (
             <Button icon="play" disabled={busy} onClick={onTestChat}>
               {t("node.test_chat")}
             </Button>
@@ -207,7 +207,7 @@ export function AgentSettingsModal({
           <KeyValueRow label={t("inspector.model")}>
             {data.model ? <Mono size={13}>{data.model}</Mono> : "–"}
           </KeyValueRow>
-          {!data.facilitator && (
+          {!data.moderator && (
             <>
               <KeyValueRow label={t("inspector.bindings")}>
                 <span className="tabular-nums">
@@ -251,7 +251,7 @@ export function SystemSettingsModal({
 }: {
   data: SystemData;
   /** Agents that can hold a plugin. */
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   busy: boolean;
   onGrant: (agentSlug: string, pluginId: string, enabled: boolean) => void;
   onClose: () => void;
@@ -357,7 +357,7 @@ export function SystemSettingsModal({
   );
 }
 
-/** A channel and where each of its conversations goes, changed in place. */
+/** A channel and where each of its chats goes, changed in place. */
 export function ChannelSettingsModal({
   data,
   agents,
@@ -368,7 +368,7 @@ export function ChannelSettingsModal({
 }: {
   data: ChannelData;
   /** Agents a binding can name. */
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   busy: boolean;
   onBind: (channelKey: string, agentSlug: string | null) => void;
   onAdd: () => void;
@@ -411,12 +411,12 @@ export function ChannelSettingsModal({
             {data.pluginId ? <Mono size={13}>{data.pluginId}</Mono> : "–"}
           </KeyValueRow>
         </Rows>
-        <Section title={t("settings.conversations_title")}>
-          {data.conversations.length === 0 ? (
+        <Section title={t("settings.chats_title")}>
+          {data.chats.length === 0 ? (
             <Hint>{t("inspector.channel_empty")}</Hint>
           ) : (
             <Stack gap={8}>
-              {data.conversations.map((row) => (
+              {data.chats.map((row) => (
                 <div
                   key={row.key}
                   className="grid grid-cols-[minmax(0,1fr)_240px] items-center gap-12"
@@ -448,7 +448,7 @@ export function ChannelSettingsModal({
                   />
                 </div>
               ))}
-              <Hint>{t("settings.conversations_hint")}</Hint>
+              <Hint>{t("settings.chats_hint")}</Hint>
             </Stack>
           )}
           <div>

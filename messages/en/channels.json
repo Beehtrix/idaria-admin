@@ -37,7 +37,7 @@
       "frequency_value": {
         "channel_default": "as delivered",
         "per_answer": "on every answer",
-        "per_conversation": "once per chat"
+        "per_chat": "once per chat"
       }
     },
     "bound_unavailable": "Bound to {name} ({status, select, deleted {deleted} other {disabled}})"
@@ -72,7 +72,7 @@
     "channel_owned_by_provisioned_bot": "This key belongs to another agent’s own bot. Its identity decides, a binding would never apply.",
     "config_validation": "The server rejected the binding.",
     "invalid_body": "The server rejected the request.",
-    "multi_orchestrator_unavailable": "The agent runtime is unavailable.",
+    "management_layer_unavailable": "The agent runtime is unavailable.",
     "unknown": "The change failed: {detail}"
   },
   "situation": {

@@ -16,9 +16,9 @@ const SUMMARY = {
     { name: "plg_p_a", kind: "table", rows: 4, estimated: false },
     { name: "plg_p_b", kind: "table", rows: 90, estimated: true },
   ],
-  archetype_schema: null,
-  archetype_relations: 0,
-  archetype_roles: [],
+  blueprint_schema: null,
+  blueprint_relations: 0,
+  blueprint_roles: [],
   kernel_tables: [{ name: "teams_cards", rows: 2, estimated: false }],
 };
 
@@ -61,7 +61,7 @@ describe("existingDataOf", () => {
     const summary = existingDataOf(
       refusal(409, "runtime.sql_existing_data", { existing_data: "nope" }),
     );
-    expect(summary).toMatchObject({ relations: [], archetype_schema: null });
+    expect(summary).toMatchObject({ relations: [], blueprint_schema: null });
   });
 });
 

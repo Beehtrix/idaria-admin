@@ -24,7 +24,7 @@ import {
 } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
-  type OperatorAgentPluginDto,
+  type AdminAgentPluginDto,
   type PluginCatalogEntryDto,
   replaceAgentPlugins,
 } from "@/lib/core/agents";
@@ -301,7 +301,7 @@ export function PluginAssignment({
   slug: string;
   /** Names the agent in the broad-reach confirmation; the slug otherwise. */
   agentName?: string;
-  plugins: readonly OperatorAgentPluginDto[];
+  plugins: readonly AdminAgentPluginDto[];
   catalog: readonly PluginCatalogEntryDto[];
   locked: boolean;
   onSaved: () => Promise<void>;
@@ -387,7 +387,7 @@ export function PluginAssignment({
   }, [selected, byId, kept]);
 
   const dirty = useMemo(() => {
-    const key = (rows: readonly OperatorAgentPluginDto[]) =>
+    const key = (rows: readonly AdminAgentPluginDto[]) =>
       JSON.stringify(
         [...rows]
           .sort((x, y) => x.id.localeCompare(y.id))

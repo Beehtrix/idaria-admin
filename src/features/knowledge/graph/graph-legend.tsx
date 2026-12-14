@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import type { NodeFamily } from "./graph-style";
 
 const SWATCH: Record<NodeFamily, string> = {
-  conversation: "border-meta bg-surface",
+  chat: "border-meta bg-surface",
   knowledge: "border-meta bg-lit",
   entity: "border-dashed border-meta bg-transparent",
   plan: "border-ink bg-surface",

@@ -11,7 +11,7 @@ const HEADINGS: readonly (readonly [HeadingColumn, number])[] = [
 ];
 
 /**
- * The model's nodes as React Flow holds them. A node the operator moved keeps
+ * The model's nodes as React Flow holds them. A node the administrator moved keeps
  * its place, every other one follows the columns; what React Flow measured
  * stays on the node so a reload does not blank the canvas.
  */

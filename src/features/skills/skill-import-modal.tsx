@@ -91,7 +91,7 @@ export function SkillImportModal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>();
   const [fileProblem, setFileProblem] = useState<string>();
-  // An answer for text the operator has since changed must not count.
+  // An answer for text the administrator has since changed must not count.
   const current = useRef(raw);
 
   const change = (next: string, path?: string) => {

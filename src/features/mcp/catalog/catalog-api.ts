@@ -19,14 +19,14 @@ export type CatalogEntry = {
   vendor: string | null;
   vendorVerified: boolean;
   auth: CatalogAuth;
-  recommendedDelegation: "service" | "per_user";
+  recommendedSignInMode: "service" | "per_user";
   recommendedAccess: "plugin_only" | "open";
   tools: { read: string[]; write: string[] };
   testTools: string[];
   plugin: string | null;
-  /** `manual`: no catalog entry; the operator entered the address (B2). */
-  source: "catalog" | "registry" | "manual";
-  registry: string;
+  /** `manual`: no catalog entry; the administrator entered the address (B2). */
+  origin: "catalog" | "plugin_source" | "manual";
+  sourceName: string;
 };
 
 export type CatalogCheck = { check: string; ok: boolean; detail?: string };
@@ -51,12 +51,12 @@ export type CatalogServer = McpServerNode & {
   pluginOnly?: boolean;
 };
 
-const OPERATOR = "/v1/operator";
+const ADMIN = "/v1/admin";
 
 export function searchMcpCatalog(query: string): Promise<CatalogListing> {
   const q = query.trim();
   return callJson<CatalogListing>(
-    `${OPERATOR}/mcp-catalog${q ? `?q=${encodeURIComponent(q)}` : ""}`,
+    `${ADMIN}/mcp-catalog${q ? `?q=${encodeURIComponent(q)}` : ""}`,
   );
 }
 
@@ -67,7 +67,7 @@ export type VerifiedEntry = CatalogVerification & {
 
 export function verifyCatalogEntry(catalogId: string): Promise<VerifiedEntry> {
   return callJson(
-    `${OPERATOR}/mcp-catalog/${encodeURIComponent(catalogId)}/verify`,
+    `${ADMIN}/mcp-catalog/${encodeURIComponent(catalogId)}/verify`,
   );
 }
 
@@ -76,7 +76,7 @@ export function connectFromCatalog(
 ): Promise<
   CatalogVerification & { server: CatalogServer; entry: CatalogEntry }
 > {
-  return callJson(`${OPERATOR}/mcp-servers/from-catalog`, {
+  return callJson(`${ADMIN}/mcp-servers/from-catalog`, {
     method: "POST",
     body: JSON.stringify({ catalogId }),
   });
@@ -87,7 +87,7 @@ export function setMcpServerPluginOnly(
   pluginOnly: boolean,
 ): Promise<CatalogServer> {
   return callJson(
-    `${OPERATOR}/mcp-servers/${encodeURIComponent(serverId)}/plugin-only`,
+    `${ADMIN}/mcp-servers/${encodeURIComponent(serverId)}/plugin-only`,
     { method: "PUT", body: JSON.stringify({ pluginOnly }) },
   );
 }
@@ -107,7 +107,7 @@ export function testCatalogTool(
   toolName: string,
 ): Promise<CatalogTestResult> {
   return callJson(
-    `${OPERATOR}/mcp-servers/${encodeURIComponent(serverId)}/catalog-test`,
+    `${ADMIN}/mcp-servers/${encodeURIComponent(serverId)}/catalog-test`,
     { method: "POST", body: JSON.stringify({ toolName }) },
   );
 }
@@ -173,10 +173,10 @@ export function setPluginMcpTools(
 
 /** True when the catalog vouches for the entry and its metadata checked out. */
 export function isCatalogVerified(
-  entry: Pick<CatalogEntry, "source">,
+  entry: Pick<CatalogEntry, "origin">,
   verdict: CatalogVerification["verdict"] | undefined,
 ): boolean {
-  return entry.source === "catalog" && verdict === "verified";
+  return entry.origin === "catalog" && verdict === "verified";
 }
 
 /** Tools the plugin asks for on this catalog entry. */
@@ -241,7 +241,7 @@ export async function manualHint(catalogId: string): Promise<ManualHint> {
   };
 }
 
-/** Verify refusals after which the operator may enter the address by hand. */
+/** Verify refusals after which the administrator may enter the address by hand. */
 const MANUAL_FALLBACK_CODES = new Set([
   "catalog_entry_not_found",
   "catalog_unavailable",
@@ -324,7 +324,7 @@ const count = (value: unknown): number =>
   typeof value === "number" && Number.isFinite(value) ? value : 0;
 
 /**
- * A stand-in entry for a server the operator connects by hand. It vouches for
+ * A stand-in entry for a server the administrator connects by hand. It vouches for
  * nothing: no reviewed tools (every tool counts as writing), no test tools
  * beyond the tool list, never reserved for plugins, never "checked".
  */
@@ -344,12 +344,12 @@ export function manualEntry(
     vendor: null,
     vendorVerified: false,
     auth: known?.auth ?? { kind: "none" },
-    recommendedDelegation: known?.recommendedDelegation ?? "per_user",
+    recommendedSignInMode: known?.recommendedSignInMode ?? "per_user",
     recommendedAccess: "open",
     tools: { read: [], write: [] },
     testTools: [],
     plugin: known?.plugin ?? hint.plugin,
-    source: "manual",
-    registry: "",
+    origin: "manual",
+    sourceName: "",
   };
 }

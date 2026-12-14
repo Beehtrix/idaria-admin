@@ -48,7 +48,7 @@
     "breaker_ineffective": "Läufe ohne Wirkung",
     "budget": "Budget erreicht",
     "owner": "vom Besitzer",
-    "operator": "von einem Administrator",
+    "admin": "von einem Administrator",
     "other": "anderer Grund"
   },
   "step": {

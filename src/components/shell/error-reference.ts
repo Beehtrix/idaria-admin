@@ -28,7 +28,7 @@ function hash(text: string) {
 }
 
 /**
- * What the operator quotes to support. Next.js sets `digest` only on errors
+ * What the administrator quotes to support. Next.js sets `digest` only on errors
  * from the server, and the screens here fail in the browser, so those get a
  * hash of the error. It stays pure: re-renders show the same reference, and a
  * crash that happens again carries the same one.

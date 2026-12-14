@@ -70,7 +70,7 @@ export function PurgeResult({ result }: { result: PluginDataPurgeResult }) {
       t("result.dropped", { count: result.dropped.length }),
     result.emptied_kernel_tables.length > 0 &&
       t("result.emptied", { count: result.emptied_kernel_tables.length }),
-    result.archetype_dropped && t("result.archetype"),
+    result.blueprint_dropped && t("result.blueprint"),
     result.memory.deleted.length > 0 &&
       t("result.memory", { count: result.memory.deleted.length }),
     result.objects.deleted > 0 &&

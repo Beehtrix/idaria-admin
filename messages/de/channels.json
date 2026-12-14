@@ -37,7 +37,7 @@
       "frequency_value": {
         "channel_default": "wie ausgeliefert",
         "per_answer": "bei jeder Antwort",
-        "per_conversation": "einmal pro Chat"
+        "per_chat": "einmal pro Chat"
       }
     },
     "bound_unavailable": "{name} zugeordnet ({status, select, deleted {gelöscht} other {deaktiviert}})"
@@ -72,7 +72,7 @@
     "channel_owned_by_provisioned_bot": "Dieser Schlüssel gehört dem eigenen Bot eines anderen Agenten. Dessen Identität entscheidet, eine Zuordnung würde nie greifen.",
     "config_validation": "Der Server hat die Zuordnung abgelehnt.",
     "invalid_body": "Der Server hat die Anfrage abgelehnt.",
-    "multi_orchestrator_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
+    "management_layer_unavailable": "Die Agentenlaufzeit ist nicht verfügbar.",
     "unknown": "Die Änderung ist fehlgeschlagen: {detail}"
   },
   "situation": {

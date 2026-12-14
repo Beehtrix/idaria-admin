@@ -4,8 +4,8 @@ import {
   confirmationFields,
 } from "@/lib/core/agents";
 
-/** The persona block of the identity route: sliders 0–100 and free notes. */
-export type WorkforcePersona = {
+/** The personality block of the identity route: sliders 0–100 and free notes. */
+export type WorkforcePersonality = {
   template?: string;
   axes?: Record<string, number>;
   custom_notes?: string;
@@ -19,17 +19,17 @@ export type WorkforcePlanAgent = {
   instructions?: string;
   language?: string;
   area?: string;
-  persona?: WorkforcePersona;
+  personality?: WorkforcePersonality;
   capabilities: string[];
   /** The agent template of a capability plugin this entry started from. */
   template?: { capability: string; id: string };
   /**
-   * For an agent that exists: the identity fields the operator confirmed to
+   * For an agent that exists: the identity fields the administrator confirmed to
    * overwrite. Absent means none.
    */
   confirmed_changes?: string[];
-  /** The request asks to replace the persona's free note; its own proposal (`persona_notes`). */
-  replace_persona_notes?: boolean;
+  /** The request asks to replace the personality's free note; its own proposal (`personality_notes`). */
+  replace_personality_notes?: boolean;
   available_to_everyone: boolean;
 };
 
@@ -52,7 +52,7 @@ export type WorkforcePlan = {
   consultations: {
     from: string;
     to: string;
-    /** What the consulted agent may pass on; only the operator raises it. */
+    /** What the consulted agent may pass on; only the administrator raises it. */
     disclosure: WorkforceDisclosure;
   }[];
   open_points: WorkforceOpenPoint[];
@@ -100,7 +100,7 @@ export type WorkforceStep = {
   /** An identity step of an existing agent: the fields it changes. */
   changes?: string[];
   /**
-   * A preview: the kernel is expected to ask the operator to confirm this
+   * A preview: the kernel is expected to ask the administrator to confirm this
    * step, because it opens what a team member holds to everyone through a
    * lead everyone may use. The step never carries the confirmation itself;
    * the kernel's refusal names what is confirmed when the step runs.
@@ -176,7 +176,7 @@ export function generateWorkforcePlan(
   plan?: WorkforcePlan,
   signal?: AbortSignal,
 ): Promise<WorkforcePlanResult> {
-  return callJson<WorkforcePlanResult>("/v1/operator/workforce/plan", {
+  return callJson<WorkforcePlanResult>("/v1/admin/workforce/plan", {
     method: "POST",
     body: JSON.stringify({ prompt, ...(plan ? { plan } : {}) }),
     ...(signal ? { signal } : {}),
@@ -187,7 +187,7 @@ export function generateWorkforcePlan(
 export function compileWorkforcePlan(
   plan: WorkforcePlan,
 ): Promise<WorkforcePlanResult> {
-  return callJson<WorkforcePlanResult>("/v1/operator/workforce/plan/compile", {
+  return callJson<WorkforcePlanResult>("/v1/admin/workforce/plan/compile", {
     method: "POST",
     body: JSON.stringify({ plan }),
   });
@@ -200,7 +200,7 @@ export function stepPath(path: string): string {
 
 /**
  * Make the call of one step. `confirmBroadReach` repeats a step the kernel
- * refused until the operator confirmed it (`useBroadReachConfirm`): a grant,
+ * refused until the administrator confirmed it (`useBroadReachConfirm`): a grant,
  * a team membership or an availability.
  */
 export function runWorkforceStep(

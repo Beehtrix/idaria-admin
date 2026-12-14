@@ -12,7 +12,7 @@ export type PublishedWorkflow = {
 };
 
 /**
- * After a publish: a new workflow stays off until the operator turns it on
+ * After a publish: a new workflow stays off until the administrator turns it on
  * here, so a schedule or event cannot fire before anyone looked at it.
  */
 export function PublishState({

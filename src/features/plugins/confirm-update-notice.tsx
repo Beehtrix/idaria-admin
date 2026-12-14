@@ -35,7 +35,7 @@ function ToolList({ tools }: { tools: readonly string[] }) {
 
 /**
  * ADR-0423 — the plugin did not start because this version runs tools as
- * agent tools that were workflow-only before. The operator confirms the
+ * agent tools that were workflow-only before. The administrator confirms the
  * version they see; another one waiting is shown and asked again.
  */
 export function ConfirmUpdateNotice({

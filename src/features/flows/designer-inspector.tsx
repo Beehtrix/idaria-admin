@@ -32,7 +32,7 @@ import { KeyValueEditor } from "./key-value-editor";
 import { PersonPicker } from "./person-picker";
 import type { Catalogs } from "./use-catalogs";
 
-const CUSTOM_ROLE = "__custom_role";
+const CUSTOM_GROUP = "__custom_group";
 const USER_PRINCIPAL = "__user";
 
 const CHANNEL_LABEL: Record<string, string> = {
@@ -97,45 +97,45 @@ function HumanFields({
 }) {
   const t = useTranslations("workflows");
   const { human } = step.data;
-  const roleList = "designer-role-list";
-  const [customRole, setCustomRole] = useState(false);
+  const groupList = "designer-group-list";
+  const [customGroup, setCustomGroup] = useState(false);
   const isUser = human.principalKind === "user";
   const ref = human.principalRef;
-  const known = catalogs.roles.some((role) => role.key === ref);
-  const typing = !isUser && (customRole || catalogs.roles.length === 0);
-  const roleKeys = [
-    ...catalogs.roles.map((role) => role.key),
+  const known = catalogs.groups.some((group) => group.key === ref);
+  const typing = !isUser && (customGroup || catalogs.groups.length === 0);
+  const groupKeys = [
+    ...catalogs.groups.map((group) => group.key),
     ...(!isUser && !typing && ref && !known ? [ref] : []),
   ];
-  const principal = isUser ? USER_PRINCIPAL : typing ? CUSTOM_ROLE : ref;
-  const holders = isUser
+  const principal = isUser ? USER_PRINCIPAL : typing ? CUSTOM_GROUP : ref;
+  const members = isUser
     ? ""
-    : (catalogs.roles.find((role) => role.key === ref)?.holders ?? []).join(
+    : (catalogs.groups.find((group) => group.key === ref)?.members ?? []).join(
         ", ",
       );
   return (
     <>
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start gap-12">
-        <Field label={t("designer.principal")} hint={holders || undefined}>
+        <Field label={t("designer.principal")} hint={members || undefined}>
           <Select
             value={principal}
             placeholder={t("designer.principal_pick")}
             onChange={(next: string) => {
-              setCustomRole(next === CUSTOM_ROLE);
+              setCustomGroup(next === CUSTOM_GROUP);
               if (next === USER_PRINCIPAL) {
                 patch({ principalKind: "user", principalRef: "" });
-              } else if (next === CUSTOM_ROLE) {
-                patch({ principalKind: "role", principalRef: "" });
+              } else if (next === CUSTOM_GROUP) {
+                patch({ principalKind: "group", principalRef: "" });
               } else {
-                patch({ principalKind: "role", principalRef: next });
+                patch({ principalKind: "group", principalRef: next });
               }
             }}
             options={[
-              ...roleKeys.map((key) => ({
+              ...groupKeys.map((key) => ({
                 value: key,
-                label: t("designer.principal_role_value", { key }),
+                label: t("designer.principal_group_value", { key }),
               })),
-              { value: CUSTOM_ROLE, label: t("designer.principal_custom") },
+              { value: CUSTOM_GROUP, label: t("designer.principal_custom") },
               { value: USER_PRINCIPAL, label: t("designer.principal_user") },
             ]}
           />
@@ -157,10 +157,10 @@ function HumanFields({
         </Field>
       </div>
       {typing && (
-        <Field label={t("designer.principal_role")}>
+        <Field label={t("designer.principal_group")}>
           <TextInput
             mono
-            list={roleList}
+            list={groupList}
             placeholder="approver.release"
             value={human.principalRef}
             onChange={(event) => patch({ principalRef: event.target.value })}
@@ -181,10 +181,10 @@ function HumanFields({
           />
         </Field>
       )}
-      <datalist id={roleList}>
-        {catalogs.roles.map((role) => (
-          <option key={role.key} value={role.key}>
-            {role.label}
+      <datalist id={groupList}>
+        {catalogs.groups.map((group) => (
+          <option key={group.key} value={group.key}>
+            {group.label}
           </option>
         ))}
       </datalist>

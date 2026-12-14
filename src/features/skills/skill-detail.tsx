@@ -42,12 +42,15 @@ export type SkillDetailProps = {
   onChanged: () => Promise<void>;
   onDeleted: () => Promise<void>;
   onVerdict: (verdict: SkillVerdict) => void;
-  ack?: SkillAck;
-  onAcknowledged: (ack: SkillAck) => void;
+  acknowledgement?: SkillAcknowledgement;
+  onAcknowledged: (acknowledgement: SkillAcknowledgement) => void;
 };
 
-/** `GET /skills/:id` omits the ack, only the ack write returns it. */
-export type SkillAck = Pick<SkillVerdict, "ackedBy" | "ackedAt"> & {
+/** `GET /skills/:id` omits the acknowledgement, only the acknowledgement write returns it. */
+export type SkillAcknowledgement = Pick<
+  SkillVerdict,
+  "acknowledgedBy" | "acknowledgedAt"
+> & {
   contentHash: string | null;
 };
 
@@ -59,7 +62,7 @@ export function SkillDetail({
   onChanged,
   onDeleted,
   onVerdict,
-  ack,
+  acknowledgement,
   onAcknowledged,
 }: SkillDetailProps) {
   const t = useTranslations("skills");
@@ -77,16 +80,20 @@ export function SkillDetail({
   const loaded = detail.data;
   const contentHash = loaded?.contentHash ?? skill.contentHash ?? null;
   const read = loaded?.verdict ?? skill.verdict;
-  // An edit changes the hash, and with it voids the ack.
+  // An edit changes the hash, and with it voids the acknowledgement.
   const verdict =
-    read && ack?.contentHash === contentHash
-      ? { ...read, ackedBy: ack.ackedBy, ackedAt: ack.ackedAt }
+    read && acknowledgement?.contentHash === contentHash
+      ? {
+          ...read,
+          acknowledgedBy: acknowledgement.acknowledgedBy,
+          acknowledgedAt: acknowledgement.acknowledgedAt,
+        }
       : read;
   useEffect(() => {
     if (loaded?.verdict && verdict) onVerdict(verdict);
     // The parent's callback changes on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded, ack]);
+  }, [loaded, acknowledgement]);
 
   const willFork = skill.source === "file";
   const dirty =
@@ -137,8 +144,8 @@ export function SkillDetail({
   };
 
   const direct = loaded?.usedByCount ?? 0;
-  const persona = loaded?.usedByAgentsCount ?? 0;
-  const used = direct + persona;
+  const personality = loaded?.usedByAgentsCount ?? 0;
+  const used = direct + personality;
   // Without the usage figures nobody can promise that the skill is unused.
   const confirmDelete = loaded === undefined || used > 0;
   const names = (resources.data ?? []).map((resource) => resource.name);
@@ -164,8 +171,10 @@ export function SkillDetail({
               </Hint>
             )}
             {loaded && <Hint>{t("meta.used_by", { count: direct })}</Hint>}
-            {persona > 0 && (
-              <Hint>{t("meta.used_as_persona", { count: persona })}</Hint>
+            {personality > 0 && (
+              <Hint>
+                {t("meta.used_as_personality", { count: personality })}
+              </Hint>
             )}
           </span>
           {names.length > 0 && (
@@ -226,8 +235,8 @@ export function SkillDetail({
         onReload={detail.reload}
         onAcknowledged={(answer) =>
           onAcknowledged({
-            ackedBy: answer.ackedBy,
-            ackedAt: answer.ackedAt,
+            acknowledgedBy: answer.acknowledgedBy,
+            acknowledgedAt: answer.acknowledgedAt,
             contentHash,
           })
         }
@@ -239,7 +248,7 @@ export function SkillDetail({
           fork={fork}
           form={form}
           dirty={dirty}
-          acknowledged={Boolean(verdict?.ackedAt)}
+          acknowledged={Boolean(verdict?.acknowledgedAt)}
           saving={saving}
           onChange={setForm}
           onSave={() => void save()}

@@ -1,10 +1,10 @@
 import { agentForToolName, type AgentMeta } from "@/lib/core/agent-mapping";
 import type {
   ChatSession,
+  HelperEvent,
   Message,
   PrivacyReceipt,
   PromptMaskedSpanInfo,
-  SubAgentEvent,
   ToolEvent,
 } from "@/lib/core/chat-sessions";
 
@@ -222,7 +222,7 @@ export type SubRow =
     };
 
 /** Pairs each sub call with its result, iterations stay interleaved. */
-export function subRows(events: readonly SubAgentEvent[]): SubRow[] {
+export function subRows(events: readonly HelperEvent[]): SubRow[] {
   const rows: SubRow[] = [];
   const open = new Map<string, Extract<SubRow, { kind: "call" }>>();
   for (const event of events) {
@@ -269,7 +269,7 @@ export function resizableQuestionFor(
     const previous = messages[i - 1];
     const clickedCard =
       previous?.role === "assistant" &&
-      (previous.pendingUserChoice !== undefined ||
+      (previous.pendingClarifyingQuestion !== undefined ||
         previous.pendingMcpInput !== undefined ||
         (previous.followUpOptions?.some(
           (option) => option.prompt === message.content,
@@ -403,7 +403,7 @@ export function receiptExplainerKeys(receipt: PrivacyReceipt): string[] {
     keys.push("name_detector_off");
   }
   if ((receipt.structuredPayloads ?? []).length > 0) keys.push("structured");
-  if ((receipt.verifierEgress?.requests ?? 0) > 0) keys.push("verifier");
+  if ((receipt.verifierEgress?.requests ?? 0) > 0) keys.push("fact_check");
   if ((receipt.toolErrors ?? []).length > 0) keys.push("tool_errors");
   return keys;
 }

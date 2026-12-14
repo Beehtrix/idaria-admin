@@ -1,8 +1,8 @@
 import { ApiError } from "@/lib/core/api";
 import {
-  parsePluginArchetype,
-  type PluginArchetype,
-} from "@/lib/core/archetypes";
+  parsePluginBlueprint,
+  type PluginBlueprint,
+} from "@/lib/core/blueprints";
 
 import {
   KEPT_DATA_CODE,
@@ -12,23 +12,23 @@ import {
 } from "./install-kept-data";
 import { parseErrorBody } from "./plugins-api";
 
-/** What the kernel asks the operator to confirm before it creates an install job. */
+/** What the kernel asks the administrator to confirm before it creates an install job. */
 export type InstallRefusal =
-  | { kind: "archetype"; archetype: PluginArchetype }
-  | { kind: "system_module" }
+  | { kind: "blueprint"; blueprint: PluginBlueprint }
+  | { kind: "system_function" }
   /** ADR 0441: an earlier installation left data the new one would see;
    *  `summary` is `null` when the kernel's summary was unreadable. */
   | { kind: "kept_data"; summary: KeptDataSummary | null };
 
 /** The confirmations an install job is retried with. */
 export type InstallConfirmations = {
-  confirmArchetype?: boolean;
+  confirmBlueprint?: boolean;
   adoptKeptData?: boolean;
 };
 
 /**
- * The confirmations after the operator confirmed `refusal`, keeping the ones
- * already given: the kernel asks one at a time, so an archetype confirmed
+ * The confirmations after the administrator confirmed `refusal`, keeping the ones
+ * already given: the kernel asks one at a time, so an blueprint confirmed
  * before a `kept_data` refusal must ride along on the next retry.
  */
 export function confirmInstallRefusal(
@@ -37,16 +37,16 @@ export function confirmInstallRefusal(
 ): InstallConfirmations {
   return refusal.kind === "kept_data"
     ? { ...given, adoptKeptData: true }
-    : { ...given, confirmArchetype: true };
+    : { ...given, confirmBlueprint: true };
 }
 
 /** Why an update of an installed plugin needs a confirmation (#2088). */
 export const UPDATE_REASONS = [
-  "becomes_archetype",
+  "becomes_blueprint",
   "descriptor_changed",
   "moves_database",
   "adds_kernel_capabilities",
-  "becomes_system_module",
+  "becomes_system_function",
   /** ADR-0416: newly resolves directory people by mail. */
   "adds_directory",
   /** ADR-0420: newly asks to write to people directly, or on a new channel. */
@@ -61,7 +61,7 @@ export const UPDATE_REASONS = [
 export type UpdateReason = (typeof UPDATE_REASONS)[number];
 
 /**
- * Has the operator already given what `refusal` asks for? A refusal repeated
+ * Has the administrator already given what `refusal` asks for? A refusal repeated
  * after its own confirmation is an error, not a second question.
  */
 export function isRefusalConfirmed(
@@ -70,12 +70,12 @@ export function isRefusalConfirmed(
 ): boolean {
   return refusal.kind === "kept_data"
     ? given.adoptKeptData === true
-    : given.confirmArchetype === true;
+    : given.confirmBlueprint === true;
 }
 
 /**
  * The refusal to ask about after `error`, `null` when the error is final:
- * not a confirmation, or one the operator already gave.
+ * not a confirmation, or one the administrator already gave.
  */
 export function pendingRefusal(
   error: unknown,
@@ -105,8 +105,8 @@ export function isKeptDataUnreadable(error: unknown): boolean {
 
 /**
  * The confirmation a refused install job asks for, `null` for every other
- * error. An archetype refusal without a readable descriptor is not
- * confirmable: the operator could not see what is being confirmed. A
+ * error. An blueprint refusal without a readable descriptor is not
+ * confirmable: the administrator could not see what is being confirmed. A
  * `kept_data` refusal stays confirmable without a readable summary, which is
  * only informational.
  */
@@ -120,14 +120,14 @@ export function installRefusal(error: unknown): InstallRefusal | null {
       summary: parseKeptDataSummary(details?.kept_data),
     };
   }
-  if (body?.code === "install.system_module_confirmation_required") {
-    return { kind: "system_module" };
+  if (body?.code === "install.system_function_confirmation_required") {
+    return { kind: "system_function" };
   }
-  if (body?.code !== "install.archetype_confirmation_required") return null;
-  const archetype = parsePluginArchetype(
-    (body.details as { archetype?: unknown } | undefined)?.archetype,
+  if (body?.code !== "install.blueprint_confirmation_required") return null;
+  const blueprint = parsePluginBlueprint(
+    (body.details as { blueprint?: unknown } | undefined)?.blueprint,
   );
-  return archetype ? { kind: "archetype", archetype } : null;
+  return blueprint ? { kind: "blueprint", blueprint } : null;
 }
 
 /**
@@ -243,6 +243,6 @@ function updateRefusal(
 ): { details: UpdateRefusalDetails } | null {
   if (!(error instanceof ApiError) || error.status !== 409) return null;
   const body = parseErrorBody(error);
-  if (body?.code !== "package.archetype_confirmation_required") return null;
+  if (body?.code !== "package.blueprint_confirmation_required") return null;
   return { details: body.details as UpdateRefusalDetails };
 }

@@ -13,8 +13,7 @@ import type { NodeType } from "./graph-types";
 export type Light =
   "ink" | "text" | "meta" | "dim" | "danger" | "warning" | "success";
 
-export type NodeFamily =
-  "conversation" | "knowledge" | "entity" | "plan" | "issue";
+export type NodeFamily = "chat" | "knowledge" | "entity" | "plan" | "issue";
 
 export type NodeLook = { family: NodeFamily; light: Light };
 
@@ -24,11 +23,11 @@ const LOOK: Record<NodeType, NodeLook> = {
   OdooEntity: { family: "entity", light: "meta" },
   ConfluencePage: { family: "entity", light: "meta" },
   PluginEntity: { family: "entity", light: "meta" },
-  Session: { family: "conversation", light: "ink" },
-  Turn: { family: "conversation", light: "meta" },
-  Run: { family: "conversation", light: "dim" },
-  AgentInvocation: { family: "conversation", light: "dim" },
-  ToolCall: { family: "conversation", light: "dim" },
+  Session: { family: "chat", light: "ink" },
+  Turn: { family: "chat", light: "meta" },
+  Run: { family: "chat", light: "dim" },
+  AgentInvocation: { family: "chat", light: "dim" },
+  ToolCall: { family: "chat", light: "dim" },
   Topic: { family: "knowledge", light: "ink" },
   MemorableKnowledge: { family: "knowledge", light: "text" },
   PalaiaExcerpt: { family: "knowledge", light: "meta" },

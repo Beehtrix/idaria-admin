@@ -81,7 +81,7 @@ export function manifestRows(review: BuilderInstallManifest): ManifestRow[] {
   });
 }
 
-/** What the publish request says the operator reviewed. */
+/** What the publish request says the administrator reviewed. */
 export function reviewOptions(
   review: BuilderInstallManifest,
   downgrade?: BuilderInstallOptions["downgradeConfirmation"],

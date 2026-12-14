@@ -7,8 +7,8 @@ describe("parseKind", () => {
     for (const kind of [
       "skill",
       "model",
-      "archetype",
-      "system-module",
+      "blueprint",
+      "system-function",
       "agent-template",
     ]) {
       expect(parseKind(kind)).toBe(kind);

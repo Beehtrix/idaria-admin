@@ -1,5 +1,5 @@
 /**
- * Pairing-discovery paths on the operator origin (#293), shared by the
+ * Pairing-discovery paths on the administrator origin (#293), shared by the
  * `next.config.ts` rewrite and the login gate in `proxy.ts`.
  *
  * One definition, so the rewrite and the gate's exemption cannot drift apart.

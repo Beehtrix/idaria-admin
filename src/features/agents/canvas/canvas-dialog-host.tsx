@@ -1,7 +1,7 @@
 "use client";
 
 import { AddServerModal } from "@/features/mcp/add-server-modal";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import { type ChannelsListDto, clearChannelBinding } from "@/lib/core/channels";
 
 import { ConnectSystemModal } from "../connect-system/connect-system-modal";
@@ -30,7 +30,7 @@ import { CanvasSystemModal, type SystemPrefill } from "./canvas-system-modal";
 import { supportsManyLeads, teamsOfAgents } from "./canvas-team-api";
 import { CanvasTeamModal } from "./canvas-team-modal";
 
-/** What the operator adds or links through a dialog instead of a line. */
+/** What the administrator adds or links through a dialog instead of a line. */
 export type CanvasDialog =
   | { kind: "agent" }
   | { kind: "bind"; prefill: BindPrefill }
@@ -74,7 +74,7 @@ export type CanvasDialogActions = {
   run: (op: () => Promise<unknown>) => Promise<void>;
   /** A dialog's write: its failure stays in the dialog. */
   runDialog: (op: () => Promise<unknown>) => Promise<void>;
-  /** Binds a conversation; the canvas says what the line gave its people. */
+  /** Binds a chat; the canvas says what the line gave its people. */
   bindRoom: (
     channelType: string,
     channelKey: string,
@@ -104,7 +104,7 @@ export function CanvasDialogHost({
 }: {
   dialog: CanvasDialog;
   graph: CanvasGraph;
-  agents: readonly OperatorAgentDto[] | undefined;
+  agents: readonly AdminAgentDto[] | undefined;
   channels: ChannelsListDto | undefined;
   busy: boolean;
   errorText: (cause: unknown) => string;
@@ -243,7 +243,7 @@ export function CanvasDialogHost({
           agent={dialogAgent}
           errorText={errorText}
           onSaved={actions.reloadAll}
-          onConversation={() =>
+          onChat={() =>
             actions.open({
               kind: "bind",
               prefill: {

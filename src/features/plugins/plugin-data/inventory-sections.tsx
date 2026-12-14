@@ -20,8 +20,8 @@ import {
 } from "@/components/ui";
 
 import type {
-  ArchetypeInventory,
   AttributedRelation,
+  BlueprintInventory,
   ContestedRelation,
   CountedRelation,
   IncludableRelation,
@@ -127,7 +127,7 @@ export function RelationsSection({
 }
 
 /**
- * Relations kept unless the operator includes them one by one: unattributed
+ * Relations kept unless the administrator includes them one by one: unattributed
  * names under the prefix, and tables the migrations created outside it.
  * Unchecked by default; each check asks the kernel for a new preview.
  */
@@ -282,48 +282,48 @@ export function DeclarationsSection({ rows }: { rows: number }) {
   );
 }
 
-export function ArchetypeSection({
-  archetype,
+export function BlueprintSection({
+  blueprint,
 }: {
-  archetype: ArchetypeInventory;
+  blueprint: BlueprintInventory;
 }) {
   const t = useTranslations("plugin_data");
-  if (!archetype.schema_exists && archetype.roles.length === 0) return null;
-  const shared = archetype.shared_with.length > 0;
+  if (!blueprint.schema_exists && blueprint.roles.length === 0) return null;
+  const shared = blueprint.shared_with.length > 0;
   return (
-    <Pane title={t("archetype.title")} pad={16}>
+    <Pane title={t("blueprint.title")} pad={16}>
       <Stack>
         <FactGrid columns={3}>
-          <Fact label={t("archetype.schema")}>
-            {archetype.schema_exists ? (
-              <Code color="ink">{archetype.schema}</Code>
+          <Fact label={t("blueprint.schema")}>
+            {blueprint.schema_exists ? (
+              <Code color="ink">{blueprint.schema}</Code>
             ) : (
-              t("archetype.none")
+              t("blueprint.none")
             )}
           </Fact>
-          <Fact label={t("archetype.relations")}>
-            <span className="tabular-nums">{archetype.relations.length}</span>
+          <Fact label={t("blueprint.relations")}>
+            <span className="tabular-nums">{blueprint.relations.length}</span>
           </Fact>
-          <Fact label={t("archetype.roles")}>
-            {archetype.roles.length > 0 ? (
-              <Code color="ink">{archetype.roles.join(", ")}</Code>
+          <Fact label={t("blueprint.roles")}>
+            {blueprint.roles.length > 0 ? (
+              <Code color="ink">{blueprint.roles.join(", ")}</Code>
             ) : (
-              t("archetype.none")
+              t("blueprint.none")
             )}
           </Fact>
         </FactGrid>
         {shared ? (
           <Status tone="rest">
-            {t("archetype.shared", {
-              plugins: archetype.shared_with.join(", "),
+            {t("blueprint.shared", {
+              plugins: blueprint.shared_with.join(", "),
             })}
           </Status>
         ) : (
-          <Hint>{t("archetype.dropped")}</Hint>
+          <Hint>{t("blueprint.dropped")}</Hint>
         )}
-        {archetype.agents_stay_disabled && (
-          <InlineNotice tone="warn" title={t("archetype.agents_title")}>
-            {t("archetype.agents_body")}
+        {blueprint.agents_stay_disabled && (
+          <InlineNotice tone="warn" title={t("blueprint.agents_title")}>
+            {t("blueprint.agents_body")}
           </InlineNotice>
         )}
       </Stack>

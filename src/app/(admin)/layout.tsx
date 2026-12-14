@@ -5,10 +5,10 @@ import type { ReactNode } from "react";
 import { Shell } from "@/components/shell/shell";
 import { ChatBubble } from "@/features/workbench/chat-bubble";
 import { ChatRuntime } from "@/features/workbench/chat-runtime";
+import { fetchAdminCapabilities } from "@/lib/admin-capabilities";
 import { AppVersionProvider } from "@/lib/app-version-context";
 import { APP_VERSION } from "@/lib/core/app-version";
 import { fetchNavEntries } from "@/lib/core/navigation";
-import { fetchOperatorCapabilities } from "@/lib/operator-capabilities";
 
 export default async function AdminLayout({
   children,
@@ -19,7 +19,7 @@ export default async function AdminLayout({
   const [entries, capabilities] = await Promise.all([
     getLocale().then((locale) => fetchNavEntries(locale)),
     // ADR 0398 — bounded and never throws: unknown shows every feature.
-    fetchOperatorCapabilities(),
+    fetchAdminCapabilities(),
   ]);
   return (
     <NextIntlClientProvider>

@@ -25,7 +25,7 @@ import { ApiError } from "./api";
  * default, and the two not-up states are kept apart because they need
  * different copy:
  *
- *   - `up`          — the operator route answered.
+ *   - `up`          — the administrator route answered.
  *   - `down`        — the middleware answered its own structured 503: the
  *                     runtime is there, the orchestrator is not usable.
  *   - `unreachable` — no usable answer at all. Transport error, abort, proxy
@@ -51,7 +51,7 @@ import { ApiError } from "./api";
  * failing, and it reads the `users` table, so in practice it means Postgres
  * is gone. Every authenticated route answers it during a database outage. It
  * used to land in `unreachable`, so the dashboard blamed the middleware and
- * sent the operator to the update page; the database was never mentioned.
+ * sent the administrator to the update page; the database was never mentioned.
  */
 export type RuntimeReadiness =
   "up" | "down" | "unreachable" | "database_unavailable";
@@ -70,7 +70,7 @@ export type ReadinessCardCause =
   RuntimeReadinessCause | "unreachable" | "database_unavailable";
 
 /** The middleware's structured "no orchestrator" marker on a 503. */
-const UNAVAILABLE = "multi_orchestrator_unavailable";
+const UNAVAILABLE = "management_layer_unavailable";
 
 /**
  * `requireAuth`'s code when the session check could not run (#1384). Mirrors
@@ -79,8 +79,8 @@ const UNAVAILABLE = "multi_orchestrator_unavailable";
 export const SESSION_CHECK_UNAVAILABLE_CODE = "auth.unavailable";
 
 /**
- * The 503 body shapes: `{ error, message, cause? }` from the operator routes
- * (see operatorAgents.ts), `{ code, message }` from `requireAuth`.
+ * The 503 body shapes: `{ error, message, cause? }` from the administrator routes
+ * (see adminAgents.ts), `{ code, message }` from `requireAuth`.
  */
 export interface ReadinessProbeBody {
   readonly error?: unknown;
@@ -91,7 +91,7 @@ export interface ReadinessProbeBody {
 /**
  * Did the middleware answer a call with 503 `auth.unavailable` — i.e. is the
  * API up while its database is not (#1384)? Works on any rejected API call,
- * not only the operator route, so the dashboard can ask it of every card.
+ * not only the administrator route, so the dashboard can ask it of every card.
  */
 export function isDatabaseUnavailable(reason: unknown): boolean {
   return (
@@ -130,7 +130,7 @@ function parseBody(raw: string): ReadinessProbeBody | null {
 }
 
 /**
- * Classify a REJECTED operator-route call (server side, `page.tsx`).
+ * Classify a REJECTED administrator-route call (server side, `page.tsx`).
  *
  * Anything that is not the middleware's own structured 503 is `unreachable` —
  * including a non-`ApiError` rejection, which is exactly what a stopped
@@ -157,7 +157,7 @@ export function classifyRuntimeRejection(
 }
 
 /**
- * The middleware's cause for a REJECTED operator-route call, or `null` when
+ * The middleware's cause for a REJECTED administrator-route call, or `null` when
  * the rejection is not its structured 503 (a real failure the caller must
  * show as an error). A structured 503 without a `cause` (older middleware, or
  * the channels route, which sends none) reads as `no_llm_access`, as in
@@ -170,7 +170,7 @@ export function runtimeUnavailableCause(
   return parseCause(parseBody((reason as ApiError).body)?.cause);
 }
 
-/** The tri-state for one settled operator-route call. */
+/** The tri-state for one settled administrator-route call. */
 export function runtimeStateOf(
   result: PromiseSettledResult<unknown>,
 ): RuntimeReadiness {
@@ -180,7 +180,7 @@ export function runtimeStateOf(
 }
 
 /**
- * Classify the banner's client-side probe of `/bot-api/v1/operator/agents`.
+ * Classify the banner's client-side probe of `/bot-api/v1/admin/agents`.
  *
  * `null` means "nothing for this card to say": the runtime answered, or the
  * failure is not about the runtime (401/403 are the session's business — the

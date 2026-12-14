@@ -13,7 +13,7 @@ import {
 /**
  * The kernel reads the MCP form answer out of the next user message:
  * `parseMcpInputReply` in `@idaria/orchestrator`
- * (`middleware/packages/harness-orchestrator/src/mcp/pendingMcpInput.ts`)
+ * (`middleware/packages/harness-agent-runtime/src/mcp/pendingMcpInput.ts`)
  * takes `<prefix> <JSON {correlationId, inputResponses}>`. The core pins the
  * same literal in `middleware/test/mcpInputReplyContract.test.ts`. A change on
  * either side silently turns the answer into an ordinary chat message.
@@ -51,13 +51,13 @@ describe("parseTaskStart", () => {
       status: "task_started",
       taskId: "t-1",
       tool: "ask_research_start",
-      kind: "subagent.Research",
+      kind: "helper.Research",
       phase: "queued",
     });
     expect(parseTaskStart(startTool(output))).toEqual({
       taskId: "t-1",
       tool: "ask_research_start",
-      kind: "subagent.Research",
+      kind: "helper.Research",
       phase: "queued",
     });
   });

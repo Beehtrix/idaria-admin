@@ -11,7 +11,7 @@ import {
 const empty: PurgePreview = {
   scratchCount: 0,
   kgCount: 0,
-  conversationCount: 0,
+  chatHistoryCount: 0,
   reseedEntries: [],
   warnings: [],
   previewToken: "token",
@@ -51,7 +51,7 @@ describe("reportLayers", () => {
       reportLayers({
         scratchDeleted: 0,
         kgDeleted: 0,
-        conversationDeleted: 0,
+        chatHistoryDeleted: 0,
         warnings: [],
         sessionsRevoked: 1,
         workflowPositionsCleared: 5,

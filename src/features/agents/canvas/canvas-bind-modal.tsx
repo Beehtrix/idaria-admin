@@ -14,18 +14,18 @@ import {
   Stack,
   TextInput,
 } from "@/components/ui";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { ChannelsListDto } from "@/lib/core/channels";
 
 import {
   bindingInput,
   CHANNEL_KEY_MAX,
   CHANNEL_TYPE_MAX,
-  conversationChoices,
+  chatChoices,
   OTHER_KEY,
-  type PickedConversation,
+  type PickedChat,
   TEAMS_CHANNEL_TYPE,
-  withPickedConversations,
+  withPickedChats,
 } from "./canvas-dialogs";
 import { channelTypeLabel } from "./canvas-nodes";
 import { CanvasTeamsSearch } from "./canvas-teams-search";
@@ -37,7 +37,7 @@ export type BindPrefill = {
 };
 
 /**
- * Binds a conversation to an orchestrator without drawing: also one the
+ * Binds a chat to an orchestrator without drawing: also one the
  * channel has not reported yet, by its key.
  */
 export function CanvasBindModal({
@@ -52,7 +52,7 @@ export function CanvasBindModal({
   channels: ChannelsListDto | undefined;
   channelTypes: readonly string[];
   /** Agents a binding can name. */
-  agents: readonly OperatorAgentDto[];
+  agents: readonly AdminAgentDto[];
   prefill: BindPrefill;
   errorText: (cause: unknown) => string;
   /** Rejects with the cause when the write fails. */
@@ -68,38 +68,33 @@ export function CanvasBindModal({
   const [channelType, setChannelType] = useState(
     prefill.channelType ?? channelTypes[0] ?? "",
   );
-  const [conversation, setConversation] = useState(prefill.channelKey ?? "");
+  const [chat, setChat] = useState(prefill.channelKey ?? "");
   const [otherKey, setOtherKey] = useState("");
-  const [picked, setPicked] = useState<readonly PickedConversation[]>([]);
+  const [picked, setPicked] = useState<readonly PickedChat[]>([]);
   const [agentSlug, setAgentSlug] = useState(prefill.agentSlug ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const reported = conversationChoices(channels, channelType);
-  const choices = withPickedConversations(
-    reported,
-    picked,
-    channels,
-    channelType,
-  );
+  const reported = chatChoices(channels, channelType);
+  const choices = withPickedChats(reported, picked, channels, channelType);
   // The directory is the tenant's; the route only needs an agent that exists.
   const searchSlug =
     channelType === TEAMS_CHANNEL_TYPE ? agents[0]?.slug : undefined;
-  const typed = choices.length === 0 || conversation === OTHER_KEY;
+  const typed = choices.length === 0 || chat === OTHER_KEY;
   const input = bindingInput({
     channelType,
-    conversation: choices.length === 0 ? OTHER_KEY : conversation,
+    chat: choices.length === 0 ? OTHER_KEY : chat,
     otherKey,
     agentSlug,
   });
   // Known before an orchestrator is chosen: the hint under the field needs it.
-  const current = choices.find((choice) => choice.key === conversation);
+  const current = choices.find((choice) => choice.key === chat);
   const rebinds =
     current?.boundSlug != null && current.boundSlug !== input?.agentSlug;
 
-  function pick(chat: PickedConversation) {
+  function pick(chat: PickedChat) {
     setPicked((before) => [...before, chat]);
-    setConversation(chat.key);
+    setChat(chat.key);
   }
 
   async function submit() {
@@ -148,7 +143,7 @@ export function CanvasBindModal({
               }))}
               onChange={(next) => {
                 setChannelType(next);
-                setConversation("");
+                setChat("");
                 setOtherKey("");
                 setPicked([]);
               }}
@@ -164,12 +159,12 @@ export function CanvasBindModal({
           )}
         </Field>
         {choices.length > 0 && (
-          <Field label={t("bind.conversation")} required>
+          <Field label={t("bind.chat")} required>
             <Select
               searchable
-              value={conversation}
+              value={chat}
               disabled={busy}
-              placeholder={t("bind.conversation_placeholder")}
+              placeholder={t("bind.chat_placeholder")}
               options={[
                 ...choices.map((choice) => ({
                   value: choice.key,
@@ -188,7 +183,7 @@ export function CanvasBindModal({
                   description: t("bind.other_hint"),
                 },
               ]}
-              onChange={setConversation}
+              onChange={setChat}
             />
             {current?.source === "found" && (
               <Hint>{t("teams_search.takes_effect")}</Hint>

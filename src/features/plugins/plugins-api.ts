@@ -34,9 +34,9 @@ export function stringParams(raw: unknown): Record<string, string> | undefined {
   return entries.length > 0 ? Object.fromEntries(entries) : undefined;
 }
 
-export async function ackPluginVerdict(id: string): Promise<void> {
+export async function acknowledgePluginVerdict(id: string): Promise<void> {
   const response = await fetch(
-    `${BASE}/store/plugins/${encodeURIComponent(id)}/verdict/ack`,
+    `${BASE}/store/plugins/${encodeURIComponent(id)}/verdict/acknowledgement`,
     {
       method: "POST",
       headers: { accept: "application/json" },
@@ -47,7 +47,7 @@ export async function ackPluginVerdict(id: string): Promise<void> {
     const body = await response.text().catch(() => "");
     throw new ApiError(
       response.status,
-      `POST verdict/ack failed: ${String(response.status)}`,
+      `POST verdict/acknowledgement failed: ${String(response.status)}`,
       body,
     );
   }

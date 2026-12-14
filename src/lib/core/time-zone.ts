@@ -7,7 +7,7 @@
 // server. `Intl.DateTimeFormat().resolvedOptions().timeZone` evaluated there
 // resolves to the CONTAINER's zone — UTC in the shipped image — and
 // NextIntlClientProvider inherits it, so every `format.dateTime` call in the
-// app rendered UTC while the operator read it as local time. The browser is
+// app rendered UTC while the administrator read it as local time. The browser is
 // the only party that knows the real zone; this is how it says so.
 
 /** Non-secret cookie the client mirrors its IANA zone into for the RSC to read
@@ -79,9 +79,9 @@ export function parseTimeZoneCookie(
  * a client that cannot persist cookies, an e2e run, a curl.
  *
  * `TZ` is honoured when it is set and valid. That is not a relapse into #1091:
- * that bug was about PREFERRING the runtime's zone over the operator's, and
+ * that bug was about PREFERRING the runtime's zone over the administrator's, and
  * the cookie still wins here whenever it exists. Nothing in this repo sets
- * `TZ`, so a value in it is deliberate operator configuration — and for a
+ * `TZ`, so a value in it is deliberate admin configuration — and for a
  * self-hoster who runs the image with `TZ=Europe/Berlin`, it is a strictly
  * better guess than UTC. Pure in its argument so it can be tested without
  * mutating the process environment.

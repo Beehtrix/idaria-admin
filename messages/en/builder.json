@@ -791,7 +791,7 @@
       "title": "Audit history",
       "count": "{count} of {total}",
       "empty": "No entries yet.",
-      "action_persona_updated": "Personality changed",
+      "action_personality_updated": "Personality changed",
       "action_quality_updated": "Quality changed",
       "action_spec_patched": "Spec changed",
       "action_slot_filled": "Slot filled",

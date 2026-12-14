@@ -24,7 +24,7 @@ import {
 import { useResource } from "@/lib/use-resource";
 
 import { type DiscoverNotice, flowSteps, safeHttpUrl } from "./mcp-lib";
-import { ServerAuth, ServerDelegation } from "./server-auth";
+import { ServerAuth, ServerSignInMode } from "./server-auth";
 import { ServerConfig } from "./server-config";
 import { commandPlaceholders, refusedEnvKeys } from "./server-config-lib";
 import { ServerHeaders } from "./server-headers";
@@ -80,7 +80,7 @@ export function ServerDetail({
   const auth = useResource(() => getMcpAuthStatus(server.id), [server.id]);
   const status = auth.data;
   const unauthorized = Boolean(status?.protected && !status.connected);
-  const delegation = status?.delegation ?? server.delegation;
+  const signInMode = status?.signInMode ?? server.signInMode;
   const tools = server.discoveredTools.length;
   // Core #2529 — a refused key that is a command-line placeholder cannot be
   // removed in the form: the command line itself would have to change.
@@ -230,10 +230,10 @@ export function ServerDetail({
                 void onChanged();
               }}
             />
-            {delegation && (
-              <ServerDelegation
+            {signInMode && (
+              <ServerSignInMode
                 server={server}
-                delegation={delegation}
+                signInMode={signInMode}
                 identityResolved={status?.identityResolved}
                 onChanged={async () => {
                   await Promise.all([auth.reload(), onChanged()]);

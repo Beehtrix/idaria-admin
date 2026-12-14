@@ -10,7 +10,7 @@ import {
 
 /**
  * #2049 — the Agent Builder's create flow: draft → identity → availability →
- * the operator's grants → enable. Each step is its own request; a failure is
+ * the administrator's grants → enable. Each step is its own request; a failure is
  * reported by step and the draft stays.
  */
 
@@ -22,7 +22,7 @@ const IDENTITY = {
   accent_color: null,
   verbosity: null,
   language: "de",
-  persona: { axes: { warmth: 80 } },
+  personality: { axes: { warmth: 80 } },
   quality: null,
 };
 
@@ -32,10 +32,10 @@ function plan(overrides: Partial<AgentCreatePlan> = {}): AgentCreatePlan {
     agent: {
       name: "Hanna",
       description: "HR colleague",
-      archetype: "standard",
+      blueprint: "standard",
     },
     identity: IDENTITY,
-    availability: { everyone: false, channels: null, principals: ["role:hr"] },
+    availability: { everyone: false, channels: null, principals: ["group:hr"] },
     pluginIds: ["@acme/odoo"],
     enable: true,
     ...overrides,
@@ -86,7 +86,7 @@ describe("runAgentCreateFlow", () => {
       slug: "hanna",
       name: "Hanna",
       description: "HR colleague",
-      archetype: "standard",
+      blueprint: "standard",
       status: "draft",
     });
     expect(d.saveIdentity).toHaveBeenCalledWith("hanna", IDENTITY);
@@ -108,7 +108,7 @@ describe("runAgentCreateFlow", () => {
   it("names the failed step and keeps the draft", async () => {
     const d = deps({
       saveIdentity: vi.fn(async () =>
-        Promise.reject(new Error("persona refused")),
+        Promise.reject(new Error("personality refused")),
       ),
     });
     const result = await runAgentCreateFlow(plan(), d);
@@ -116,7 +116,7 @@ describe("runAgentCreateFlow", () => {
       ok: false,
       slug: "hanna",
       failedStep: "identity",
-      error: "persona refused",
+      error: "personality refused",
       done: ["create"],
     });
     expect(d.setAvailability).not.toHaveBeenCalled();

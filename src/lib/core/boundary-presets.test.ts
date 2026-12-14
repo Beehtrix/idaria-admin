@@ -10,7 +10,7 @@ import { BOUNDARY_PRESETS } from "./boundary-presets";
  * builder and the Quality Guard plugin read. This repo must not read files of
  * the core repo, so the shared library is pinned here as a literal snapshot
  * (ids, categories, label keys, in order). A change in the kernel file means
- * updating this snapshot and the copy together, so an operator is never
+ * updating this snapshot and the copy together, so an administrator is never
  * offered a preset the server does not know.
  */
 const SHARED_PRESETS = [

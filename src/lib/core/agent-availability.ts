@@ -2,14 +2,14 @@ import { callJson } from "./agents";
 
 /**
  * Spec 2042 — who may reach an agent. `PUT
- * /api/v1/operator/agents/:slug/availability`; `GET /api/v1/operator/agents`
+ * /api/v1/admin/agents/:slug/availability`; `GET /api/v1/admin/agents`
  * returns it per agent.
  *
  *  - `everyone`: every person may reach the agent. A new agent starts with
  *    `false`, so an agent nobody was given reaches nobody;
  *  - `channels`: the channels it answers in; `null` = every channel;
  *  - `principals`: who may reach it besides `everyone` — `user:<id>` or
- *    `role:<name>` entries.
+ *    `group:<name>` entries.
  */
 export interface AgentAvailability {
   everyone: boolean;
@@ -24,9 +24,9 @@ export const NEW_AGENT_AVAILABILITY: AgentAvailability = {
   principals: [],
 };
 
-const PRINCIPAL_PATTERN = /^(user|role):\S.*$/;
+const PRINCIPAL_PATTERN = /^(user|group):\S.*$/;
 
-/** A `user:…` or `role:…` reference. */
+/** A `user:…` or `group:…` reference. */
 export function isPrincipal(raw: string): boolean {
   return PRINCIPAL_PATTERN.test(raw.trim());
 }
@@ -44,7 +44,7 @@ export async function setAgentAvailability(
   availability: AgentAvailability,
 ): Promise<void> {
   await callJson<unknown>(
-    `/v1/operator/agents/${encodeURIComponent(slug)}/availability`,
+    `/v1/admin/agents/${encodeURIComponent(slug)}/availability`,
     {
       method: "PUT",
       body: JSON.stringify(availability),

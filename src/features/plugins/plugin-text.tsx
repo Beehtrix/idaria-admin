@@ -61,7 +61,7 @@ export function TechnicalDetail({
   );
 }
 
-/** Why a plugin did not start, in operator language. */
+/** Why a plugin did not start, in admin language. */
 export function ActivationNotice({
   code,
   detail,
@@ -107,7 +107,7 @@ export function useActivationLabel(): (code: unknown) => string {
   return (code) => t(`activation.${activationCopyCode(code)}.what`);
 }
 
-/** Manifest guide or similar operator-facing Markdown. */
+/** Manifest guide or similar administrator-facing Markdown. */
 export function PluginMarkdown({ source }: { source: string }) {
   return (
     <div className="flex flex-col gap-8 text-13 leading-[1.55] wrap-anywhere text-text">
@@ -245,7 +245,7 @@ export function usePluginStatus(): (plugin: Plugin) => StatusView {
 }
 
 /**
- * Package and registry failures carry their own catalog text. Everything else
+ * Package and source failures carry their own catalog text. Everything else
  * returns `undefined`, and `ErrorBlock` resolves the code itself.
  */
 export function useStoreErrorText(): (error: unknown) => string | undefined {
@@ -254,10 +254,10 @@ export function useStoreErrorText(): (error: unknown) => string | undefined {
     const body = parseErrorBody(error);
     const code = body?.code;
     if (!code) return undefined;
-    if (code === "registry_install.registry_unavailable") {
-      const registries = body.params?.["registries"];
-      return t("install.registry_unavailable", {
-        registries: typeof registries === "string" ? registries : "",
+    if (code === "source_install.source_unavailable") {
+      const sources = body.params?.["sources"];
+      return t("install.source_unavailable", {
+        sources: typeof sources === "string" ? sources : "",
       });
     }
     if (!UPLOAD_ERRORS[code]) return undefined;

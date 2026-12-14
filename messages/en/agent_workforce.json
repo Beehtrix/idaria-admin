@@ -97,7 +97,7 @@
     "capability_unavailable": "A granted capability is installed but not active right now.",
     "slug_reserved": "A slug in the plan is reserved.",
     "slug_twice": "A slug is in the plan twice.",
-    "archetype": "The plan names an agent that is not a standard agent.",
+    "blueprint": "The plan names an agent that is not a standard agent.",
     "no_instructions": "A new agent has no instructions and would answer without a job.",
     "default_agent_base_only": "The default agent holds only the base set and cannot be granted capabilities.",
     "unknown_agent": "A relation names an agent that is neither in the plan nor on the instance.",
@@ -154,8 +154,8 @@
     "long_description": "Description",
     "instructions": "Instructions",
     "language": "Language",
-    "persona": "Personality",
-    "persona_notes": "Personality note (replaces the current one)"
+    "personality": "Personality",
+    "personality_notes": "Personality note (replaces the current one)"
   },
   "systems": {
     "title": "Connect systems",

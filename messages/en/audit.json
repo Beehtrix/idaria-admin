@@ -14,7 +14,7 @@
     "memory": "Memory purges",
     "conductor": "Conductor changes",
     "profile_snapshot": "Profile snapshots",
-    "registry": "Plugin sources",
+    "plugin_source": "Plugin sources",
     "channel": "Channels",
     "mcp_server": "MCP servers",
     "routine": "Routines",

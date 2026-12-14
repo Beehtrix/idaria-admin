@@ -791,7 +791,7 @@
       "title": "Audit-Verlauf",
       "count": "{count} von {total}",
       "empty": "Noch keine Einträge.",
-      "action_persona_updated": "Persönlichkeit geändert",
+      "action_personality_updated": "Persönlichkeit geändert",
       "action_quality_updated": "Qualität geändert",
       "action_spec_patched": "Bauplan geändert",
       "action_slot_filled": "Slot gefüllt",

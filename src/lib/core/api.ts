@@ -39,7 +39,7 @@ import type {
   InstallCreateResponse,
   InstallJob,
   ListUploadedPackagesResponse,
-  RegistrySourceStatus,
+  PluginSourceStatus,
   StoreGetResponse,
   StoreListResponse,
   UploadPackageResponse,
@@ -237,7 +237,7 @@ function parseErrorCode(body: string): string | null {
  * #433 review). An earlier version called `recordApiErrorDiagnostic` from
  * this constructor, which made `ApiError` — used by every failed call
  * anywhere in the admin UI, including secrets/vault-config PATCHes on
- * /admin/settings — a silent, global source for a buffer an operator can
+ * /admin/settings — a silent, global source for a buffer an administrator can
  * later opt to attach to a PUBLIC GitHub issue on an unrelated bug report.
  * The diagnostics feature only captures `window` `error` /
  * `unhandledrejection` events (see diagnosticsBuffer.ts) — page-level
@@ -527,7 +527,7 @@ export async function getProviders(): Promise<ProvidersResponse> {
  * has run since the process started — an honest unknown, not a green light.
  */
 export type LastTurnErrorCode =
-  "cli_incompatible" | "cli_timeout" | "orchestrator_failure";
+  "cli_incompatible" | "cli_timeout" | "agent_runtime_failure";
 
 export interface LastTurnOutcome {
   status: "ok" | "failed";
@@ -600,7 +600,7 @@ export async function refreshProviderModels(
 
 // -----------------------------------------------------------------------------
 // #294 — "Sign in with ChatGPT" OAuth device flow. `start` returns a user code
-// the operator types at the verification URL; `poll` is called on `interval`
+// the administrator types at the verification URL; `poll` is called on `interval`
 // until it reports complete/expired.
 // -----------------------------------------------------------------------------
 
@@ -649,7 +649,7 @@ export async function pollProviderOAuth(
 
 // -----------------------------------------------------------------------------
 // Subscription-CLI backends (#309) — detect installed/logged-in vendor CLIs
-// (Claude/Codex/Gemini) so an operator can run agents on a subscription instead
+// (Claude/Codex/Gemini) so an administrator can run agents on a subscription instead
 // of a metered API key. Read-only host-capability probe.
 // -----------------------------------------------------------------------------
 
@@ -676,7 +676,7 @@ export interface CliBackendsResponse {
   generatedAt: number;
 }
 
-/** Fetch CLI-backend detection. Pass `force` for the operator's "re-check". */
+/** Fetch CLI-backend detection. Pass `force` for the administrator's "re-check". */
 export async function getCliBackends(
   force = false,
 ): Promise<CliBackendsResponse> {
@@ -686,7 +686,7 @@ export async function getCliBackends(
 }
 
 /**
- * The operator's "re-check": a fresh probe, and a CLI already signed in on the
+ * The administrator's "re-check": a fresh probe, and a CLI already signed in on the
  * host gets the orchestrator when no provider is configured.
  */
 export async function recheckCliBackends(): Promise<CliBackendsResponse> {
@@ -728,7 +728,7 @@ export async function getCliLoginStatus(id: string): Promise<CliCodeResult> {
   );
 }
 
-/** Submit the login code the operator's browser returned. */
+/** Submit the login code the administrator's browser returned. */
 export async function submitCliLoginCode(
   id: string,
   sessionId: string,
@@ -882,16 +882,16 @@ export async function getStorePlugin(id: string): Promise<StoreGetResponse> {
 
 export async function createInstallJob(
   pluginId: string,
-  /** #2088 — `confirmArchetype`: the operator's explicit confirmation that a
-   *  plugin of kind `archetype` adds a new kind of agent. Without it the
-   *  middleware answers 409 `install.archetype_confirmation_required`.
-   *  #2650 (ADR 0441) — `adoptKeptData`: the operator lets the new
+  /** #2088 — `confirmBlueprint`: the administrator's explicit confirmation that a
+   *  plugin of kind `blueprint` adds a new kind of agent. Without it the
+   *  middleware answers 409 `install.blueprint_confirmation_required`.
+   *  #2650 (ADR 0441) — `adoptKeptData`: the administrator lets the new
    *  installation see the data an earlier one left. Without it the middleware
    *  answers 409 `install.kept_data` when such data exists. */
-  opts: { confirmArchetype?: boolean; adoptKeptData?: boolean } = {},
+  opts: { confirmBlueprint?: boolean; adoptKeptData?: boolean } = {},
 ): Promise<InstallCreateResponse> {
   const body = {
-    ...(opts.confirmArchetype === true ? { confirm_archetype: true } : {}),
+    ...(opts.confirmBlueprint === true ? { confirm_blueprint: true } : {}),
     ...(opts.adoptKeptData === true ? { adopt_kept_data: true } : {}),
   };
   return postJson<InstallCreateResponse>(
@@ -930,7 +930,7 @@ export async function cancelInstallJob(jobId: string): Promise<void> {
  */
 /**
  * Slice 2.5 — GET full installed-plugin entry including its non-secret
- * config. Used by the Operator-UI's Privacy-Mode quick-picker on the
+ * config. Used by the idaria Admin's Privacy-Mode quick-picker on the
  * plugin detail page to read the current `_privacy_mode` so the dropdown
  * can initialise with the stored value.
  */
@@ -965,14 +965,14 @@ export async function getInstalledPlugin(
 /**
  * #1507/#1508 — the instance's Privacy Shield posture. `shield_active` is
  * false while no `privacy.redact@1` provider runs (every turn goes to the LLM
- * unmasked); `force_guarded` is the org-wide `IDARIA_PRIVACY_FORCE_GUARDED`
+ * unmasked); `force_shielded` is the org-wide `IDARIA_PRIVACY_FORCE_SHIELDED`
  * clamp that makes every per-plugin bypass ineffective; `provider_ids` are the
  * installed plugins providing the shield (non-empty while the shield is off
  * means installed but not running).
  */
 export interface PrivacyPosture {
   shield_active: boolean;
-  force_guarded: boolean;
+  force_shielded: boolean;
   provider_ids: string[];
   /**
    * #1562 — state of the C1 name detector. null when no shield runs or the
@@ -1002,7 +1002,7 @@ export interface PrivacyPosture {
   fields_auto_revoked?: number;
 }
 
-/** #1562 — the Privacy Guard's C1 (GLiNER sidecar) name detector. */
+/** #1562 — the Privacy Shield's C1 (GLiNER sidecar) name detector. */
 export interface PrivacyNameDetector {
   state: "unconfigured" | "active" | "unreachable";
   /** where the sidecar URL comes from: the guard's `c1_detector_url` setup
@@ -1523,17 +1523,17 @@ export async function uploadPackage(
     /** #1455 — confirm replacing the installed version with an older one.
      *  Without it the route answers 409 `package.downgrade_blocked`. */
     allowDowngrade?: boolean;
-    /** #2088 — confirm an update that makes the installed plugin an archetype
+    /** #2088 — confirm an update that makes the installed plugin an blueprint
      *  plugin, changes its descriptor or moves its tables. Without it the
-     *  route answers 409 `package.archetype_confirmation_required`. */
-    confirmArchetype?: boolean;
+     *  route answers 409 `package.blueprint_confirmation_required`. */
+    confirmBlueprint?: boolean;
   } = {},
 ): Promise<UploadPackageResponse> {
   const forwarded = await forwardCookieHeader();
   const form = new FormData();
   form.append("file", file, file.name);
   if (opts.allowDowngrade === true) form.append("allow_downgrade", "1");
-  if (opts.confirmArchetype === true) form.append("confirm_archetype", "1");
+  if (opts.confirmBlueprint === true) form.append("confirm_blueprint", "1");
 
   // fetch() has no upload-progress in the browser; XHR is the only path that
   // exposes xhr.upload.onprogress. We fall back to fetch() in non-DOM
@@ -1663,7 +1663,7 @@ export function snapshotDownloadUrl(
 
 // -----------------------------------------------------------------------------
 // Profile-Bundle import (OB-66, Phase 2.4). Mirror of the OB-83 export path:
-// the operator picks a Profile-Bundle ZIP, we POST it to the import-bundle
+// the administrator picks a Profile-Bundle ZIP, we POST it to the import-bundle
 // endpoint, the middleware reconstructs a Builder-Draft (default) or
 // overwrites a Bootstrap-Profile (target=profile + overwrite=true).
 // -----------------------------------------------------------------------------
@@ -1732,43 +1732,43 @@ export async function deleteUploadedPackage(id: string): Promise<void> {
 }
 
 // -----------------------------------------------------------------------------
-// Plugin registries (admin) + remote install
+// Plugin sources (admin) + remote install
 // -----------------------------------------------------------------------------
 
-/** Non-secret view of a configured registry (the bearer token is write-only
+/** Non-secret view of a configured source (the bearer token is write-only
  *  and never returned — only `has_token` flags its presence). */
-export interface StoredRegistry {
+export interface StoredPluginSource {
   name: string;
   url: string;
   has_token: boolean;
   /** #1482 — outcome of the last index fetch; absent when not fetched yet
    *  (or on an older middleware). */
-  status?: RegistrySourceStatus;
+  status?: PluginSourceStatus;
 }
 
-export interface RegistryListResponse {
-  registries: StoredRegistry[];
+export interface PluginSourceListResponse {
+  sources: StoredPluginSource[];
 }
 
-export async function listRegistries(): Promise<RegistryListResponse> {
-  return getJson<RegistryListResponse>("/v1/admin/registries");
+export async function listPluginSources(): Promise<PluginSourceListResponse> {
+  return getJson<PluginSourceListResponse>("/v1/admin/plugin-sources");
 }
 
-export async function addRegistry(body: {
+export async function addPluginSource(body: {
   name: string;
   url: string;
   token?: string;
 }): Promise<void> {
-  await postJson<void>("/v1/admin/registries", body);
+  await postJson<void>("/v1/admin/plugin-sources", body);
 }
 
-export async function updateRegistry(
+export async function updatePluginSource(
   name: string,
   patch: { url?: string; token?: string | null },
 ): Promise<void> {
   const forwarded = await forwardCookieHeader();
   const res = await fetch(
-    botApi(`/v1/admin/registries/${encodeURIComponent(name)}`),
+    botApi(`/v1/admin/plugin-sources/${encodeURIComponent(name)}`),
     {
       method: "PATCH",
       headers: {
@@ -1784,13 +1784,13 @@ export async function updateRegistry(
   if (res.ok || res.status === 204) return;
   const text = await res.text().catch(() => "");
   maybeNavigateToLogin(res.status);
-  throw new ApiError(res.status, `PATCH registry failed: ${res.status}`, text);
+  throw new ApiError(res.status, `PATCH source failed: ${res.status}`, text);
 }
 
-export async function deleteRegistry(name: string): Promise<void> {
+export async function deletePluginSource(name: string): Promise<void> {
   const forwarded = await forwardCookieHeader();
   const res = await fetch(
-    botApi(`/v1/admin/registries/${encodeURIComponent(name)}`),
+    botApi(`/v1/admin/plugin-sources/${encodeURIComponent(name)}`),
     {
       method: "DELETE",
       headers: { accept: "application/json", ...forwarded },
@@ -1801,14 +1801,14 @@ export async function deleteRegistry(name: string): Promise<void> {
   if (res.ok || res.status === 204) return;
   const text = await res.text().catch(() => "");
   maybeNavigateToLogin(res.status);
-  throw new ApiError(res.status, `DELETE registry failed: ${res.status}`, text);
+  throw new ApiError(res.status, `DELETE source failed: ${res.status}`, text);
 }
 
-export interface RegistryInstallResponse {
+export interface SourceInstallResponse {
   ok: true;
   plugin_id: string;
   version: string;
-  registry: string;
+  source: string;
   /** #1495 — the same version with the same sha256 was already fetched; the
    *  route skipped the download and the ingest. */
   already_present?: boolean;
@@ -1817,7 +1817,7 @@ export interface RegistryInstallResponse {
   /** #1455 — set when this fetch replaced another version. */
   direction?: "upgrade" | "downgrade";
   /** C5 — missing `depends_on` parents (already fetched + ingested) the
-   *  operator must install before the target. Empty/absent → install the
+   *  admin must install before the target. Empty/absent → install the
    *  target directly. Same shape the RequiresWizard consumes. */
   chain?: InstallChainResolution;
   /** #1452 — the package was ingested and the running plugin did NOT come
@@ -1834,25 +1834,25 @@ export interface RegistryInstallResponse {
 }
 
 /**
- * Fetch a plugin ZIP from a configured registry and ingest it locally (C2).
+ * Fetch a plugin ZIP from a configured source and ingest it locally (C2).
  * Returns the ingested plugin id; the caller then drives the normal install
  * job (`createInstallJob` → `configureInstallJob`) for setup + activation.
  */
-export async function installFromRegistry(
+export async function installFromSource(
   id: string,
   version?: string,
-  /** #2088 — `confirmArchetype`: the operator confirmed an update that makes
-   *  the installed plugin an archetype plugin, changes its descriptor or
+  /** #2088 — `confirmBlueprint`: the administrator confirmed an update that makes
+   *  the installed plugin an blueprint plugin, changes its descriptor or
    *  moves its tables. Without it the middleware answers 409
-   *  `package.archetype_confirmation_required`. */
-  opts: { confirmArchetype?: boolean } = {},
-): Promise<RegistryInstallResponse> {
+   *  `package.blueprint_confirmation_required`. */
+  opts: { confirmBlueprint?: boolean } = {},
+): Promise<SourceInstallResponse> {
   const query = new URLSearchParams();
   if (version) query.set("version", version);
-  if (opts.confirmArchetype === true) query.set("confirm_archetype", "1");
+  if (opts.confirmBlueprint === true) query.set("confirm_blueprint", "1");
   const suffix = query.size > 0 ? `?${query.toString()}` : "";
-  return postJson<RegistryInstallResponse>(
-    `/v1/install/registry/${encodeURIComponent(id)}${suffix}`,
+  return postJson<SourceInstallResponse>(
+    `/v1/install/source/${encodeURIComponent(id)}${suffix}`,
     undefined,
   );
 }
@@ -1989,7 +1989,7 @@ export interface AuthProvidersResponse {
    *  predicate `POST /setup` enforces. The login UI flips into
    *  "first-time-setup" mode when this is true. */
   setup_required: boolean;
-  /** True when `POST /setup` demands the operator setup token (every server
+  /** True when `POST /setup` demands the administrator setup token (every server
    *  install; the desktop app's loopback kernel is the one exception). The
    *  middleware prints it to its log at boot unless ADMIN_SETUP_TOKEN is set. */
   setup_token_required: boolean;
@@ -2160,11 +2160,11 @@ export async function postAuthSetup(body: {
   email: string;
   password: string;
   display_name?: string;
-  /** Operator setup token; required when `/providers` reports
+  /** Admin setup token; required when `/providers` reports
    *  `setup_token_required`. Refused with 403 `auth.setup_token_invalid`. */
   setup_token?: string;
-  /** OB-61 — operator-supplied Anthropic key, seeded into the
-   *  orchestrator/verifier/extras vault on first-user setup. Back-compat
+  /** OB-61 — administrator-supplied Anthropic key, seeded into the
+   *  agent runtime/fact check/extras vault on first-user setup. Back-compat
    *  only: the wizard's key field was removed in S4 and this client never
    *  sends the field, so the endpoint just skips the seed and the key
    *  arrives on the LLM access page (/admin/providers) instead. Do not
@@ -3036,7 +3036,7 @@ export async function installBuilderDraft(
  * into a fresh draft and returns the new draft id so the UI can redirect
  * to `/store/builder/<draftId>`. The previously-published plugin stays
  * live; the new draft starts in `status='draft'` with no
- * `published_agent_id` link until the operator runs install again.
+ * `published_agent_id` link until the administrator runs install again.
  *
  * Same response semantics as `installBuilderDraft`: returns the parsed
  * body for documented HTTP outcomes (201 / 404 / 409); throws ApiError
@@ -3481,7 +3481,7 @@ export interface DeclaredSqlPermission {
   handoff?: string;
 }
 
-/** One thing the manifest asked for that the operator has not granted. */
+/** One thing the manifest asked for that the administrator has not granted. */
 export type MissingGrant =
   /** #2574 (ADR 0425, D4) — `existing_data`: an earlier installation left SQL
    *  data, so the grant needs `adopt_existing_data: true` (install job only). */
@@ -3507,7 +3507,7 @@ export interface PluginTlsTrustCertificate {
   self_signed: boolean;
 }
 
-/** ADR-0395: operator-set TLS trust of `ctx.http` for one exact host. */
+/** ADR-0395: admin-set TLS trust of `ctx.http` for one exact host. */
 export interface PluginTlsTrustView {
   host: string;
   /** Certificates only, public material. Sent back unchanged to keep it. */
@@ -3522,7 +3522,7 @@ export interface PluginTlsTrustView {
 
 /**
  * The whole consent question for one plugin: what the manifest asks for, what
- * the operator answered, the install state that answer produced, and what is
+ * the administrator answered, the install state that answer produced, and what is
  * still outstanding.
  *
  * Mirrors `GrantsView` in `middleware/src/routes/runtimeGrants.ts`.
@@ -3656,12 +3656,12 @@ export async function setPluginGrants(
 }
 
 // -----------------------------------------------------------------------------
-// Routines (operator dashboard)
+// Routines (admin dashboard)
 // -----------------------------------------------------------------------------
 
 /**
  * Phase C — server-side output template (mirrors `RoutineOutputTemplate`
- * in the middleware). Operator UI surfaces and edits this blob; rendering
+ * in the middleware). idaria Admin surfaces and edits this blob; rendering
  * happens server-side at routine-trigger time.
  *
  * Kept as the structural shape rather than `unknown` so the editor /
@@ -3852,10 +3852,10 @@ export type PreviewRoutineTemplateResponse =
   | { ok: false; reason: string };
 
 /**
- * Phase C.7 — Preview-render a template against operator-supplied
+ * Phase C.7 — Preview-render a template against administrator-supplied
  * synthetic raw tool results + slot values. Stateless: the backend
  * never reads or writes the routine row, so this works for templates
- * the operator hasn't saved yet. Returns the renderer's discriminated
+ * the administrator hasn't saved yet. Returns the renderer's discriminated
  * union verbatim so the UI can render either markdown text or the
  * Adaptive Card item JSON.
  */
@@ -3913,7 +3913,7 @@ export type RoutineRunStatus =
 /**
  * Lightweight summary used for the per-routine run-history list. The full
  * agentic trace is fetched lazily via `getRoutineRun(id, runId)` when the
- * operator opens the call-stack viewer.
+ * admin opens the call-stack viewer.
  */
 export interface RoutineRunSummaryDto {
   id: string;
@@ -4082,7 +4082,7 @@ export async function stopBuilderTurn(
   );
 }
 
-export async function resolveBuilderUserChoice(
+export async function resolveBuilderClarifyingQuestion(
   input: {
     draftId: string;
     choiceId: string;
@@ -4091,17 +4091,17 @@ export async function resolveBuilderUserChoice(
   const selection =
     "value" in input ? { value: input.value } : { answer: input.answer };
   return postJson<{ ok: boolean }>(
-    `/v1/builder/drafts/${encodeURIComponent(input.draftId)}/user-choice/${encodeURIComponent(input.choiceId)}`,
+    `/v1/builder/drafts/${encodeURIComponent(input.draftId)}/clarifying-question/${encodeURIComponent(input.choiceId)}`,
     selection,
   );
 }
 
-export async function cancelBuilderUserChoice(input: {
+export async function cancelBuilderClarifyingQuestion(input: {
   draftId: string;
   choiceId: string;
 }): Promise<{ ok: boolean }> {
   return postJson<{ ok: boolean }>(
-    `/v1/builder/drafts/${encodeURIComponent(input.draftId)}/user-choice/${encodeURIComponent(input.choiceId)}`,
+    `/v1/builder/drafts/${encodeURIComponent(input.draftId)}/clarifying-question/${encodeURIComponent(input.choiceId)}`,
     { cancel: true },
   );
 }
@@ -4447,7 +4447,7 @@ export async function listRetiredTurns(limit = 100): Promise<RetiredTurn[]> {
   return res.turns;
 }
 
-/** #2295 — let a retired turn be promoted again (audited operator act). */
+/** #2295 — let a retired turn be promoted again (audited admin act). */
 export async function unretireTurn(turnId: string): Promise<void> {
   await postJson<{ ok: boolean }>("/v1/admin/bulk-promote/unretire", {
     turnId,
@@ -5004,7 +5004,7 @@ export async function uploadDataset(
 //   - the derived context key copied out of the memory browser
 //     (`teams~19-abc-thread-tacv2-a1b2c3d4e5f60718`), or
 //   - the channel type plus the platform's RAW native id
-//     (`teams~19:abc@thread.tacv2`), which is the form an operator can copy out
+//     (`teams~19:abc@thread.tacv2`), which is the form an administrator can copy out
 //     of a chat client.
 //
 // A selector with NO `~` is rejected with `invalid_selector` (400) rather than
@@ -5030,9 +5030,9 @@ export interface MemoryPurgePreviewResult {
   scratchCount: number;
   /** Knowledge-Graph `MemorableKnowledge` nodes (remembered facts). */
   kgCount: number;
-  /** Knowledge-Graph conversation history: turns, sessions, runs, tool
+  /** Knowledge-Graph chat history: turns, sessions, runs, tool
    *  calls, plans and derived facts (#1334). */
-  conversationCount: number;
+  chatHistoryCount: number;
   /** #1842 — remembered facts shared with others: they only lose the user. */
   kgDeownedCount?: number;
   /** #1842 — excerpts deleted with the remembered facts. */
@@ -5060,7 +5060,7 @@ export interface MemoryPurgeResult {
   kgDeleted: number;
   kgDeowned?: number;
   kgExcerptsDeleted?: number;
-  conversationDeleted: number;
+  chatHistoryDeleted: number;
   datasetsDeleted?: number;
   processesDeleted?: number;
   identityDeleted?: number;
@@ -5087,7 +5087,7 @@ export async function previewMemoryPurge(body: {
 }
 
 /**
- * Irreversible purge. `confirm` must match the phrase the operator typed
+ * Irreversible purge. `confirm` must match the phrase the administrator typed
  * (`DELETE ALL MEMORY` for axis 'all', otherwise the selector value) and
  * `previewToken` must come from a preview of the same selection; the backend
  * checks both. `reseed` (axis 'all' only) resets the entries the bundled seed
@@ -5129,7 +5129,7 @@ export async function purgeMemory(body: {
 // -----------------------------------------------------------------------------
 // Owner-less memories (ADR-0185, #1829/#1831) — memorable knowledge with an
 // empty owner list (scratch reaper, seeded rules). No owner can delete it, so
-// the operator lists and deletes single entries at
+// the administrator lists and deletes single entries at
 // /api/v1/admin/memory/ownerless (cookie session, audited server-side).
 // Owned entries are refused by the server (409 has_owners).
 // -----------------------------------------------------------------------------
@@ -5177,14 +5177,14 @@ export async function deleteOwnerlessMemory(id: string): Promise<void> {
 }
 
 // -----------------------------------------------------------------------------
-// Memory promote — the explicit, audited operator act that moves knowledge
+// Memory promote — the explicit, audited admin act that moves knowledge
 // across context tiers of ONE agent (design #870 §6). Never agent-crossing.
 //
 //   POST <base>/memory/promotions   copy|move a file/subtree upwards
 //   GET  <base>/memory/promotions   read the audit log
 //
-// `<base>` is the operator agent route this repo already exposes
-// (/api/v1/operator/agents/:slug) — the design sketch wrote
+// `<base>` is the administrator agent route this repo already exposes
+// (/api/v1/admin/agents/:slug) — the design sketch wrote
 // `/api/agents/:slug`, which is not a mount point that exists here. Kept in
 // ONE helper so the path is a single edit if the backend lands elsewhere.
 // -----------------------------------------------------------------------------
@@ -5232,7 +5232,7 @@ export interface MemoryContextLabel {
  * The promotion endpoint, on the SAME prefix and gate as the Danger-Zone purge
  * (`/api/v1/admin/memory/purge`, cookie session JWT). Promotion is the one way
  * knowledge crosses a chat-context boundary, so it is a Danger-Zone-class
- * operator action and shares that surface rather than introducing a third one.
+ * admin action and shares that surface rather than introducing a third one.
  */
 function memoryPromotionsPath(agentSlug: string): string {
   return `/v1/admin/memory/promotions/${encodeURIComponent(agentSlug)}`;
@@ -5285,7 +5285,7 @@ export async function listMemoryPromotions(
  * Display-Namen aus dem KG, wo vorhanden", design §6). A context key is a
  * digest by construction, so it is unreadable on purpose — but the KG only
  * knows a name for contexts it has actually seen. Callers MUST tolerate a
- * rejection (404 while the resolver is not deployed, 403 for a non-operator)
+ * rejection (404 while the resolver is not deployed, 403 for a non-admin)
  * and fall back to the decoded key.
  */
 /** One owner of a `members` notes tier; names are best effort. */
@@ -5307,7 +5307,7 @@ export async function listMemoryMemberGroups(
   agentSlug: string,
 ): Promise<{ groups: MemoryMemberGroup[] }> {
   const res = await getJson<{ groups?: unknown }>(
-    `/v1/operator/memory/contexts/members?agent=${encodeURIComponent(agentSlug)}`,
+    `/v1/admin/memory/contexts/members?agent=${encodeURIComponent(agentSlug)}`,
   );
   return {
     groups: Array.isArray(res?.groups)
@@ -5320,14 +5320,14 @@ export async function listMemoryContextLabels(
   agentSlug: string,
 ): Promise<{ contexts: MemoryContextLabel[] }> {
   return getJson<{ contexts: MemoryContextLabel[] }>(
-    `/v1/operator/agents/${encodeURIComponent(agentSlug)}/memory/contexts`,
+    `/v1/admin/agents/${encodeURIComponent(agentSlug)}/memory/contexts`,
   );
 }
 
 // -----------------------------------------------------------------------------
-// Operator memory-contexts browser (READ-ONLY). Backed by the operator router
-// at /api/v1/operator/memory/contexts, surfaced to the browser as
-// /bot-api/v1/operator/memory/contexts:
+// Admin memory-contexts browser (READ-ONLY). Backed by the administrator router
+// at /api/v1/admin/memory/contexts, surfaced to the browser as
+// /bot-api/v1/admin/memory/contexts:
 //
 //   GET /list?path=/memories/contexts[/...]  → { path, entries: [...] }
 //   GET /file?path=/memories/contexts/...    → text/plain
@@ -5335,52 +5335,49 @@ export async function listMemoryContextLabels(
 // This REPLACES `/bot-api/dev/memory/{list,file}` for the memory browser. That
 // dev router is dev scaffolding, only mounted when the memory plugin's
 // `dev_memory_endpoints_enabled` flag is truthy, which stays off on deployed
-// environments — so the browser it backed was dead exactly where an operator
-// needs it. The operator router is requireAuth-gated (cookie session JWT, the
+// environments — so the browser it backed was dead exactly where an administrator
+// needs it. The administrator router is requireAuth-gated (cookie session JWT, the
 // same gate as the Danger-Zone purge) and is structurally unable to leave
 // `/memories/contexts`.
 //
 // The wire shape is byte-compatible with the dev router's, which is why the
 // page's `Entry`/`ListResponse` handling carries over unchanged and only the
-// URL moves. See middleware/src/routes/operatorMemoryContexts.ts.
+// URL moves. See middleware/src/routes/adminMemoryContexts.ts.
 //
 // Deliberately NOT routed through `getJson`: that helper bounces the browser to
 // /login on 401, and this page must RENDER an unauthenticated state instead —
-// a memory browser that silently navigates away cannot tell an operator whether
+// a memory browser that silently navigates away cannot tell an administrator whether
 // the tree is empty or their session expired. The page therefore fetches these
 // URLs itself and maps the status codes into catalog strings.
 // -----------------------------------------------------------------------------
 
-/** One entry of an operator memory listing (identical to the dev router's). */
+/** One entry of an administrator memory listing (identical to the dev router's). */
 export interface MemoryDirEntry {
   virtualPath: string;
   isDirectory: boolean;
   sizeBytes: number;
 }
 
-/** Body of `GET /v1/operator/memory/contexts/list`. */
+/** Body of `GET /v1/admin/memory/contexts/list`. */
 export interface MemoryListResponse {
   path: string;
   entries: MemoryDirEntry[];
 }
 
-function operatorMemoryContextsUrl(
-  verb: "list" | "file",
-  path: string,
-): string {
+function adminMemoryContextsUrl(verb: "list" | "file", path: string): string {
   return botApi(
-    `/v1/operator/memory/contexts/${verb}?path=${encodeURIComponent(path)}`,
+    `/v1/admin/memory/contexts/${verb}?path=${encodeURIComponent(path)}`,
   );
 }
 
 /** Absolute URL of the directory listing for `path`. */
-export function operatorMemoryContextsListUrl(path: string): string {
-  return operatorMemoryContextsUrl("list", path);
+export function adminMemoryContextsListUrl(path: string): string {
+  return adminMemoryContextsUrl("list", path);
 }
 
 /** Absolute URL of the file content for `path`. */
-export function operatorMemoryContextsFileUrl(path: string): string {
-  return operatorMemoryContextsUrl("file", path);
+export function adminMemoryContextsFileUrl(path: string): string {
+  return adminMemoryContextsUrl("file", path);
 }
 
 // -----------------------------------------------------------------------------
@@ -5418,7 +5415,7 @@ export async function getMemoryBackend(): Promise<MemoryBackendState> {
 }
 
 /**
- * Persist the operator's backend choice. Throws `ApiError` (status 400,
+ * Persist the administrator's backend choice. Throws `ApiError` (status 400,
  * `body` = `{"error":"database_url_required",...}`) when `postgres` is
  * requested without `DATABASE_URL`; callers surface that inline.
  */
@@ -5542,7 +5539,7 @@ export interface InstallableEmbeddingProvider {
 
 /** #1818 — where the knowledge graph's dedup threshold came from. */
 export interface EmbeddingDedupThresholdProvenance {
-  source: "default" | "recommended" | "operator";
+  source: "default" | "recommended" | "admin";
   value: string | null;
   recommendedBy: string | null;
 }
@@ -5596,7 +5593,7 @@ export interface EmbeddingProviderState {
   graphAvailable: boolean;
   /**
    * The tenant every corpus number above was priced against — the
-   * knowledge-graph plugin's own `graph_tenant_id` when the operator set one,
+   * knowledge-graph plugin's own `graph_tenant_id` when the administrator set one,
    * otherwise the deployment default. Optional so older middleware builds
    * still satisfy this type; it exists so a `storedVectorTotal: 0` can be told
    * apart from "the wrong tenant was counted".
@@ -5723,7 +5720,7 @@ export interface EmbeddingDedupThresholdResult {
     | "applied"
     | "cleared"
     | "unchanged"
-    | "operator-set"
+    | "admin-set"
     | "no-recommendation"
     | "no-knowledge-graph";
 }
@@ -5896,7 +5893,7 @@ export type SteerOutcome =
 
 /**
  * Inject a user message into the turn currently streaming for `sessionId`. The
- * orchestrator folds it into the running conversation at the next iteration
+ * orchestrator folds it into the running chat at the next iteration
  * boundary. Returns `'no_active_turn'` (HTTP 409) when the turn already ended
  * between the keystroke and this request — the composer then falls back to a
  * normal turn so the message is never silently lost.
@@ -5918,7 +5915,7 @@ export async function steerActiveTurn(
 }
 
 // -----------------------------------------------------------------------------
-// Plugin self-extension (operator-gated, non-escalating)
+// Plugin self-extension (administrator-gated, non-escalating)
 //
 // Backend lives under /api/v1/builder/self-extension/* — see
 // middleware/src/routes/selfExtension.ts and
@@ -5938,7 +5935,7 @@ export type SelfExtensionStatus =
 export type SelfExtensionDecision =
   "needs_approval" | "denied_escalation" | "invalid_spec";
 
-/** Operator-facing view of a proposal (mirrors `serializeRecord` server-side).
+/** Administrator-facing view of a proposal (mirrors `serializeRecord` server-side).
  *  Deliberately omits the full specs — only the verdict + metadata. */
 export interface SelfExtensionProposalView {
   id: string;
@@ -6072,8 +6069,8 @@ export async function installSelfExtensionProposal(
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Conductor (Spec 005) — deterministic workflow engine operator API.
-// Backed by the middleware /api/v1/operator/conductors router (cookie auth).
+// Conductor (Spec 005) — deterministic workflow engine admin API.
+// Backed by the middleware /api/v1/admin/conductors router (cookie auth).
 // ─────────────────────────────────────────────────────────────────────────
 
 /** Template-provenance hint on workflows instantiated from a template (#478,
@@ -6107,7 +6104,7 @@ export interface ConductorRun {
   triggerSource?: { timezone?: string; slotAt?: string } | null;
   startedAt: string;
   endedAt: string | null;
-  /** #759 — set while an operator cancel is pending on a 'running' run. */
+  /** #759 — set while an administrator cancel is pending on a 'running' run. */
   cancelRequestedAt?: string | null;
   /** #1699 — why a `failed` run failed, copied from the step that failed. Null
    *  on a run that failed before migration 0013: "cause not recorded". */
@@ -6150,7 +6147,7 @@ export interface ConductorRunResult {
   steps: ConductorRunStep[];
 }
 
-const CONDUCTOR_BASE = "/v1/operator/conductors";
+const CONDUCTOR_BASE = "/v1/admin/conductors";
 
 export async function listConductorWorkflows(): Promise<{
   workflows: ConductorWorkflow[];
@@ -6169,7 +6166,7 @@ export async function getConductorWorkflowGraph(slug: string): Promise<{
 /**
  * Declared emittable domain events (US4), for the Designer's event-trigger picker and the
  * template form's event slots. `endpointEvents` (#1713) are the ids configured on inbound
- * webhook endpoints — emittable here too, but declared by an operator instead of a plugin
+ * webhook endpoints — emittable here too, but declared by an administrator instead of a plugin
  * manifest, so they are suggested separately. Both lists are suggestions: an event id is
  * free text everywhere it is entered.
  */
@@ -6181,11 +6178,11 @@ export async function getConductorEventCatalog(): Promise<{
   return getJson(`${CONDUCTOR_BASE}/events/catalog`);
 }
 
-/** Conductor roles (US6), for the Designer's human-step principal picker. */
-export async function getConductorRoles(): Promise<{
-  roles: Array<{ key: string; label?: string }>;
+/** Conductor groups (US6), for the Designer's human-step principal picker. */
+export async function getConductorGroups(): Promise<{
+  groups: Array<{ key: string; label?: string }>;
 }> {
-  return getJson(`${CONDUCTOR_BASE}/roles`);
+  return getJson(`${CONDUCTOR_BASE}/groups`);
 }
 
 /** Live orchestrator agents, for the Designer's agent-step dropdown. */
@@ -6207,7 +6204,7 @@ export interface ConductorAwait {
   id: string;
   runId: string;
   stepId: string;
-  principalKind: "user" | "role";
+  principalKind: "user" | "group";
   principalRef: string;
   channelType: string;
   message: string;
@@ -6223,40 +6220,40 @@ export async function listPendingAwaits(): Promise<{
   return getJson(`${CONDUCTOR_BASE}/awaits/pending`);
 }
 
-export interface ConductorRole {
+export interface ConductorGroup {
   key: string;
   label: string;
   description: string | null;
   scope: string | null;
-  holders: string[];
+  members: string[];
 }
 
-export async function listConductorRoles(): Promise<{
-  roles: ConductorRole[];
+export async function listConductorGroups(): Promise<{
+  groups: ConductorGroup[];
 }> {
-  return getJson(`${CONDUCTOR_BASE}/roles`);
+  return getJson(`${CONDUCTOR_BASE}/groups`);
 }
 
-export async function createConductorRole(
+export async function createConductorGroup(
   key: string,
   label: string,
 ): Promise<void> {
-  return postJson(`${CONDUCTOR_BASE}/roles`, { key, label });
+  return postJson(`${CONDUCTOR_BASE}/groups`, { key, label });
 }
 
-export async function updateConductorRoleLabel(
+export async function updateConductorGroupLabel(
   key: string,
   label: string,
 ): Promise<void> {
-  await getJson(`${CONDUCTOR_BASE}/roles/${encodeURIComponent(key)}`, {
+  await getJson(`${CONDUCTOR_BASE}/groups/${encodeURIComponent(key)}`, {
     method: "PATCH",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ label }),
   });
 }
 
-export async function deleteConductorRole(key: string): Promise<void> {
-  const path = `${CONDUCTOR_BASE}/roles/${encodeURIComponent(key)}`;
+export async function deleteConductorGroup(key: string): Promise<void> {
+  const path = `${CONDUCTOR_BASE}/groups/${encodeURIComponent(key)}`;
   const response = await fetch(botApi(path), {
     method: "DELETE",
     credentials: "include",
@@ -6272,14 +6269,14 @@ export async function deleteConductorRole(key: string): Promise<void> {
   }
 }
 
-export async function assignRoleHolder(
+export async function assignGroupMember(
   key: string,
-  holderId: string,
+  memberId: string,
   action: "add" | "remove",
-): Promise<{ holders: string[] }> {
+): Promise<{ members: string[] }> {
   return postJson(
-    `${CONDUCTOR_BASE}/roles/${encodeURIComponent(key)}/holders`,
-    { holderId, action },
+    `${CONDUCTOR_BASE}/groups/${encodeURIComponent(key)}/members`,
+    { memberId, action },
   );
 }
 
@@ -6414,7 +6411,7 @@ export async function deleteConductorWorkflow(
 /** Enable or disable a workflow (#1711). The middleware answers 204; postJson
  *  maps that to `undefined`, so there is no body to read. A template
  *  instantiated without `enable: true` lands in `disabled`, where every run
- *  start answers 409 `conductor.disabled` — this is the operator UI's way back
+ *  start answers 409 `conductor.disabled` — this is the idaria Admin's way back
  *  out of that state. Reserved ephemeral slugs are refused with 400 by the
  *  route (their status belongs to the reaper, #330). */
 export async function setConductorWorkflowStatus(
@@ -6476,14 +6473,14 @@ export interface ConductorTemplateTextSlot {
   key: string;
   label: ConductorLocalizedText;
   description?: ConductorLocalizedText;
-  /** substituted when the instantiating operator supplies no value. */
+  /** substituted when the instantiating admin supplies no value. */
   default?: string;
 }
 
 export interface ConductorTemplateSlots {
   agents?: ConductorTemplateSlot[];
   actions?: ConductorTemplateSlot[];
-  roles?: ConductorTemplateSlot[];
+  groups?: ConductorTemplateSlot[];
   people?: ConductorTemplateSlot[];
   events?: ConductorTemplateSlot[];
   channels?: ConductorTemplateSlot[];
@@ -6495,7 +6492,7 @@ export interface ConductorTemplateSlots {
  *  additive — absent for pure-ref v1 mappings). */
 export type ConductorTemplateSlotMapping = Partial<
   Record<
-    "agents" | "actions" | "roles" | "people" | "events" | "channels",
+    "agents" | "actions" | "groups" | "people" | "events" | "channels",
     Record<string, string>
   >
 > & {
@@ -6642,7 +6639,7 @@ export async function submitConductorTemplate(
   );
 }
 
-/** Approve a pending template (pending → shared). Open to ANY operator — the
+/** Approve a pending template (pending → shared). Open to ANY admin — the
  *  revised visibility rule makes pending templates install-wide, so a
  *  non-author reviewer can act; `reviewed_by` is recorded server-side. */
 export async function approveConductorTemplate(
@@ -6655,7 +6652,7 @@ export async function approveConductorTemplate(
   );
 }
 
-/** Reject a pending template (pending → private). Open to any operator; the
+/** Reject a pending template (pending → private). Open to any admin; the
  *  template may drop out of a non-author reviewer's visibility afterwards, so
  *  the returned `template` can be null. */
 export async function rejectConductorTemplate(
@@ -6712,7 +6709,7 @@ export async function instantiateConductorTemplate(
   workflow: ConductorWorkflow;
   version: { id: string; version: number };
   /** #759/#1713 — non-blocking findings on the resolved graph (e.g. an event id nothing
-   *  installed declares yet). The instantiation stands; the operator must still see them. */
+   *  installed declares yet). The instantiation stands; the administrator must still see them. */
   warnings?: ConductorValidationWarning[];
 }> {
   return postJson(
@@ -6748,7 +6745,7 @@ export interface ConductorBuilderMessage {
   text: string;
 }
 
-/** A catalog template the builder agent suggests for the current conversation
+/** A catalog template the builder agent suggests for the current chat
  *  (#478 B4/F4). Chat only PROPOSES — instantiation stays on the deliberate
  *  form flow. The server has already vetted the block: viewer-visible ids only,
  *  version taken from the catalog (not the LLM), prefill entries validated
@@ -6771,7 +6768,7 @@ export interface ConductorMissingCapability {
   kind: "action" | "agent";
   /** the unresolved id as the agent wrote it, e.g. `pleo.list_missing_receipts`. */
   ref: string;
-  /** registry search seed derived from the ref, e.g. `pleo`. */
+  /** source search seed derived from the ref, e.g. `pleo`. */
   suggestedQuery: string;
 }
 
@@ -6844,9 +6841,9 @@ export async function conductorBuilderTurn(body: {
 // -----------------------------------------------------------------------------
 // In-app issue reporting — "Create Issue" button (/api/v1/issues)
 //
-// The operator writes a free-form note, the primary connected LLM phrases
+// The administrator writes a free-form note, the primary connected LLM phrases
 // it into a clean English GitHub issue, and it is filed to byte5ai/idaria
-// as the operator's OWN GitHub account (operator OAuth). The access token
+// as the administrator's OWN GitHub account (admin OAuth). The access token
 // never reaches the browser — the UI only ever sees { connected, login }.
 // -----------------------------------------------------------------------------
 
@@ -6864,7 +6861,7 @@ export interface IssuePreview {
   category: IssueCategory;
   /** Sanitized/truncated `<details>` block, present only when a
    *  `diagnostics` excerpt was submitted (issue #433) — the exact text
-   *  /create will append, for operator review before filing. */
+   *  /create will append, for administrator review before filing. */
   diagnostics?: string;
 }
 
@@ -6931,8 +6928,8 @@ export function createGithubIssue(input: {
 // ─────────────────────────────────────────────────────────────────────────
 // Conductor webhooks (issue #437) — inbound endpoints that start subscribed
 // workflow runs, and outbound subscriptions that receive run-lifecycle events.
-// Backed by /api/v1/operator/conductors/webhooks/* (cookie auth, same router
-// as the rest of Conductor's operator surface). A create/rotate-secret call
+// Backed by /api/v1/admin/conductors/webhooks/* (cookie auth, same router
+// as the rest of Conductor's admin surface). A create/rotate-secret call
 // returns the plaintext secret exactly ONCE — never again, and never in a
 // list/get response.
 // ─────────────────────────────────────────────────────────────────────────
@@ -6978,7 +6975,7 @@ export interface ConductorWebhookSubscription {
 }
 
 /**
- * #1707 — the operator-visible state of the webhook surface. `inboundEnabled` is the
+ * #1707 — the administrator-visible state of the webhook surface. `inboundEnabled` is the
  * `CONDUCTOR_WEBHOOKS_ENABLED` kill switch, which used to be invisible everywhere:
  * with it off, every inbound request was answered `200 {"outcome":"disabled"}`, so
  * senders saw success, the log printed its usual mount line and the admin page showed
@@ -7152,10 +7149,10 @@ export async function listWebhookSubscriptionDeliveries(
 // Public API keys (issues #438/#439; admin UI follow-through #567) —
 // /api/public/v1/admin/keys.
 //
-// This router lives in @idaria/channel-api, not under /v1/operator/* like the
+// This router lives in @idaria/channel-api, not under /v1/admin/* like the
 // rest of this file's admin surfaces — it is mounted at API_PREFIX
-// `/api/public/v1`, gated by the same operator-session cookie via its own
-// `operatorAuth` middleware (see adminKeysRouter.ts). getJson/postJson still
+// `/api/public/v1`, gated by the same administrator-session cookie via its own
+// `adminAuth` middleware (see adminKeysRouter.ts). getJson/postJson still
 // apply here unchanged: same cookie, same 401-bounces-to-/login behavior.
 // -----------------------------------------------------------------------------
 
@@ -7172,7 +7169,7 @@ export interface ApiKeyPublicView {
   revokedAt?: number;
   /** #1328 — epoch ms after which the key stops authenticating. Absent = no expiry. */
   expiresAt?: number;
-  /** #1328 — the operator who minted the key. Absent on keys minted before #1328. */
+  /** #1328 — the administrator who minted the key. Absent on keys minted before #1328. */
   createdBy?: { userId?: string; email: string };
   /** #1329 — epoch ms of the key's latest authenticated request. Absent = not used yet. */
   lastUsedAt?: number;
@@ -7314,7 +7311,7 @@ export interface UpdateStatus {
     failure?: UpdaterFailure | null;
     /** Which executor drives the update (#696). */
     engine?: "docker" | "fly";
-    /** False on Fly: the chosen version does NOT survive the operator's next
+    /** False on Fly: the chosen version does NOT survive the administrator's next
      *  plain `fly deploy`, because that reads their local fly.toml. */
     pinPersisted?: boolean;
   };
@@ -7354,7 +7351,7 @@ export async function getUpdateHistory(): Promise<{
 
 /**
  * Trigger the update. `confirm` must be the target tag retyped by the
- * operator; the backend re-checks it server-side and refuses on mismatch.
+ * admin; the backend re-checks it server-side and refuses on mismatch.
  */
 export async function triggerUpdate(body: {
   targetVersion: string;

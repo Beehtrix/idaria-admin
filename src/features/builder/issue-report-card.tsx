@@ -29,7 +29,7 @@ export type PendingIssueReport = Extract<
   { type: "issue_report_pending" }
 >;
 
-/** The AI may propose a public issue. Nothing leaves without the operator. */
+/** The AI may propose a public issue. Nothing leaves without the administrator. */
 export function IssueReportCard({
   draftId,
   report,

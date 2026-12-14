@@ -40,11 +40,11 @@ export function isSlugTaken(error: unknown): boolean {
   );
 }
 
-/** The plugin id of a 409 `archetype_plugin_not_running`, or `null`. */
-export function archetypePluginNotRunning(error: unknown): string | null {
+/** The plugin id of a 409 `blueprint_plugin_not_running`, or `null`. */
+export function blueprintPluginNotRunning(error: unknown): string | null {
   if (
     !(error instanceof ApiError) ||
-    error.code !== "archetype_plugin_not_running"
+    error.code !== "blueprint_plugin_not_running"
   ) {
     return null;
   }

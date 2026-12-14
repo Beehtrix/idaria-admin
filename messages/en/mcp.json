@@ -41,8 +41,8 @@
     "close": "Close",
     "clear": "Clear",
     "refresh": "Refresh",
-    "add_registry": "Add source",
-    "remove_registry": "Remove source",
+    "add_source": "Add source",
+    "remove_source": "Remove source",
     "grant": "Grant",
     "grant_all": "Grant all tools",
     "revoke": "Revoke",
@@ -117,8 +117,8 @@
     "no_servers": "No MCP servers registered yet.",
     "no_servers_hint": "Add a server or connect one from the store.",
     "no_tools": "No tools found yet. Run Discover first.",
-    "no_registries": "No source set up yet.",
-    "no_registries_hint": "Add one under “Manage sources”.",
+    "no_sources": "No source set up yet.",
+    "no_sources_hint": "Add one under “Manage sources”.",
     "no_grants": "No grants yet. Grant a tool above.",
     "no_plugins": "No installed plugin declares MCP access.",
     "no_bindings": "No bindings yet. Without a binding an API key reaches nothing.",
@@ -176,7 +176,7 @@
     "not_detected": "no sign-in detected",
     "not_detected_hint": "If the server does require sign-in, it did not answer in time. idaria asks again after about 5 minutes."
   },
-  "delegation": {
+  "sign_in_mode": {
     "title": "Acting identity",
     "per_user": "Per user",
     "service": "Service",
@@ -235,7 +235,7 @@
   },
   "marketplace": {
     "search": "Search store",
-    "registry": "Source",
+    "source": "Source",
     "manage": "Manage sources",
     "count": "{count, plural, one {# server} other {# servers}} in {name}",
     "count_for": "{count, plural, one {# match} other {# matches}} for “{query}” in {name}",
@@ -267,7 +267,7 @@
     "pick_hint": "Pick a server to grant its tools.",
     "no_tools": "This server has no tools yet. Run Discover first.",
     "granted": "granted",
-    "blocked_ack": "acknowledge first",
+    "blocked_acknowledgement": "acknowledge first",
     "blocked_scan": "scan first",
     "gate_hint": "Locked tools stay out. The server checks the verdict itself and fails closed.",
     "receipt_applied": "{count, plural, one {# tool granted} other {# tools granted}}",
@@ -275,7 +275,7 @@
     "receipt_failed": "{count, plural, one {# tool failed} other {# tools failed}}",
     "matrix_title": "Grant matrix",
     "kind_agent": "Agent",
-    "kind_subagent": "Helper",
+    "kind_helper": "Helper",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "state_active": "active",
@@ -325,7 +325,7 @@
     "unresolved": "not resolved",
     "duration_value": "{ms} ms",
     "kind_agent": "Agent",
-    "kind_subagent": "Helper",
+    "kind_helper": "Helper",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "kind_unattributed": "unattributed",
@@ -337,8 +337,8 @@
     "delete_title": "Delete {name}?",
     "delete_text": "Delete the server and all its grants? Agents lose the tools at once.",
     "delete_acknowledge": "I understand this cannot be undone.",
-    "remove_registry_title": "Remove source {name}?",
-    "remove_registry_text": "Servers already imported stay in place.",
+    "remove_source_title": "Remove source {name}?",
+    "remove_source_text": "Servers already imported stay in place.",
     "revoke_grant_title": "Revoke grant of {tool}?",
     "revoke_grant_text": "{holder} loses this tool at once.",
     "binding_revoke_title": "Revoke binding?",
@@ -355,7 +355,7 @@
     "rescan_failed": "The scan could not run.",
     "auth_status_failed": "The authorization status is not available.",
     "config_failed": "The configuration is not available.",
-    "registries_failed": "The sources are not available.",
+    "sources_failed": "The sources are not available.",
     "agents_failed": "The agent list is not available.",
     "grants_failed": "The grants are not available.",
     "plugins_failed": "Plugin access is not available.",
@@ -363,7 +363,7 @@
     "audit_failed": "The audit log is not available."
   },
   "error_code": {
-    "multi_orchestrator_unavailable": {
+    "management_layer_unavailable": {
       "what": "MCP servers are unavailable because the agent runtime is not running.",
       "next": "Set up model access. This area comes back after that.",
       "action": "Set up model access"
@@ -392,17 +392,13 @@
       "what": "This tool has no current scan verdict.",
       "next": "Run Discover on the server first."
     },
-    "mcp_tool_unacked_risk": {
+    "mcp_tool_unacknowledged_risk": {
       "what": "This tool's verdict is not acknowledged.",
       "next": "Acknowledge the risk in the server's tool list first."
     },
     "mcp_tool_verdict_not_found": {
       "what": "This tool no longer has a verdict.",
       "next": "Run Discover again."
-    },
-    "orchestrator_not_found": {
-      "what": "This agent no longer exists.",
-      "next": "Reload the page."
     },
     "grant_not_found": {
       "what": "This grant no longer exists.",
@@ -416,7 +412,7 @@
       "what": "The server configuration could not be read, so the server was not started.",
       "next": "Check that the vault and the database are reachable, then try again."
     },
-    "delegation_confirmation_required": {
+    "sign_in_mode_confirmation_required": {
       "what": "idaria needs a confirmation for the switch to service.",
       "next": "Confirm the switch in the dialog. If this comes back, reload the page."
     },
@@ -513,7 +509,7 @@
   },
   "situation": {
     "count": "{servers, plural, one {# server} other {# servers}}, {tools, plural, one {# tool} other {# tools}}.",
-    "needs_ack": "{count, plural, one {One tool is waiting for acknowledgement.} other {# tools are waiting for acknowledgement.}}",
+    "needs_acknowledgement": "{count, plural, one {One tool is waiting for acknowledgement.} other {# tools are waiting for acknowledgement.}}",
     "needs_auth": "{count, plural, one {{name} needs authorization.} other {# servers need authorization.}}"
   },
   "headers": {
@@ -626,7 +622,7 @@
     "open_confirm_title": "Leave {name} open without a plugin?",
     "open_confirm_text": "Without a plugin the server stays open to all agents and workflows, including these writing tools:",
     "open_confirm_text_unknown": "Without a plugin the server stays open to all agents and workflows, including tools that change data. Which ones is not known yet.",
-    "open_confirm_ack": "I understand that agents and workflows can also change data with this server.",
+    "open_confirm_acknowledgement": "I understand that agents and workflows can also change data with this server.",
     "open_confirm": "Leave open and continue",
     "back": "Back",
     "continue": "Continue",
@@ -636,7 +632,7 @@
     "to_workflow": "On to the workflow",
     "finish": "Done",
     "card_title": "{name} · official MCP server",
-    "card_title_registry": "{name} · MCP server",
+    "card_title_source": "{name} · MCP server",
     "card_meta": "Sign-in {auth} · {tools} tools, {writing} of them writing",
     "card_found": "Found through the word “{query}” in your message. Nothing was connected.",
     "card_connect": "Connect {name}",
@@ -654,8 +650,8 @@
     "recommend_title": "Recommended: one sign-in for all",
     "recommend_body": "Workflows run without a signed-in person. With a shared sign-in they read {name} through the one account you sign in with next.",
     "recommend_action": "Set up one sign-in for all",
-    "delegation_service_explained": "One sign-in for all: every workflow and every call uses the account you sign in with here.",
-    "delegation_per_user_explained": "Per user: every person signs in themselves. Workflows without a signed-in person then cannot use {name}.",
+    "sign_in_mode_service_explained": "One sign-in for all: every workflow and every call uses the account you sign in with here.",
+    "sign_in_mode_per_user_explained": "Per user: every person signs in themselves. Workflows without a signed-in person then cannot use {name}.",
     "auth_pending": "Not signed in yet. If the sign-in was cancelled, start it again here.",
     "meta_auth": "signed in",
     "meta_auth_as": "signed in as {who}",

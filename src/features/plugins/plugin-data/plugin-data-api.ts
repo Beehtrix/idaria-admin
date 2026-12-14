@@ -30,7 +30,7 @@ export interface AttributedRelation extends CountedRelation {
   evidence: OwnEvidence;
 }
 
-/** A relation the operator may include: unattributed under the prefix, or
+/** A relation the administrator may include: unattributed under the prefix, or
  *  created by the plugin's own migrations outside it (channel-teams
  *  `teams_question_cards`). Kept unless included. */
 export interface IncludableRelation extends CountedRelation {
@@ -55,7 +55,7 @@ export interface ContestedRelation {
   claimed_by: string[];
 }
 
-export interface ArchetypeInventory {
+export interface BlueprintInventory {
   schema: string;
   schema_exists: boolean;
   relations: CountedRelation[];
@@ -105,7 +105,7 @@ export interface PluginDataInventory {
   named_outside_prefix: IncludableRelation[];
   unattributed: IncludableRelation[];
   contested: ContestedRelation[];
-  archetype: ArchetypeInventory;
+  blueprint: BlueprintInventory;
   kernel_tables: KernelTableInventory[];
   memory: PluginMemoryTree[];
   /** The memory store could not be read: memory is neither listed nor
@@ -136,14 +136,14 @@ export interface LeftoverPlugin {
   relations: number;
   /** Unattributed relations under the prefix (kept unless included). */
   unattributed: number;
-  /** Rows of the attributed, unattributed and archetype-schema relations. */
+  /** Rows of the attributed, unattributed and blueprint-schema relations. */
   estimated_rows: number;
   /** Always true: the listing never counts exactly. */
   rows_estimated: true;
-  /** An archetype schema or role of the plugin exists. */
-  has_archetype: boolean;
-  archetype_schema: boolean;
-  archetype_roles: number;
+  /** An blueprint schema or role of the plugin exists. */
+  has_blueprint: boolean;
+  blueprint_schema: boolean;
+  blueprint_roles: number;
   /** Rows in the plugin-owned kernel tables (estimate). */
   owned_rows: number;
   kernel_tables_with_rows: number;
@@ -181,7 +181,7 @@ export interface PluginDataPurgeResult {
   plugin_id: string;
   dropped: string[];
   emptied_kernel_tables: string[];
-  archetype_dropped: boolean;
+  blueprint_dropped: boolean;
   memory: MemoryDeleteOutcome;
   objects: ObjectDeleteOutcome;
   /** No memory store was reachable: the memory trees were not deleted. */
@@ -192,7 +192,7 @@ export interface PluginDataPurgeResult {
 }
 
 export interface PluginDataPurgeRequest {
-  /** The plugin id, typed by the operator. */
+  /** The plugin id, typed by the administrator. */
   confirm: string;
   previewToken: string;
   include: string[];

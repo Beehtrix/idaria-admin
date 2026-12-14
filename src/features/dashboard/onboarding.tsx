@@ -21,7 +21,7 @@ import {
 import type { SkillImportResult } from "@/lib/core/agent-builder";
 import type { AdminProvider } from "@/lib/core/api";
 import { BUSINESS_CASES, type BusinessCase } from "@/lib/core/business-cases";
-import { isOperatorInstalled } from "@/lib/core/plugin-counts";
+import { isAdminInstalled } from "@/lib/core/plugin-counts";
 
 import { useBusinessCase } from "./onboarding-store";
 import { isRecommendationInstalled, Recommendations } from "./recommendations";
@@ -189,8 +189,8 @@ export function Onboarding({
   );
   const llm = useLlmStep(data);
   const catalog = data.plugins.data?.items;
-  const operatorCount = (catalog ?? []).filter(isOperatorInstalled).length;
-  const installStepDone = operatorCount > 0;
+  const adminCount = (catalog ?? []).filter(isAdminInstalled).length;
+  const installStepDone = adminCount > 0;
 
   const recommended = selected
     ? selected.plugins.filter((item) =>
@@ -236,7 +236,7 @@ export function Onboarding({
           total: selected.plugins.length,
         })
       ) : installStepDone ? (
-        t("setup.installed_count", { count: operatorCount })
+        t("setup.installed_count", { count: adminCount })
       ) : (
         t("setup.pick_case_first")
       ),

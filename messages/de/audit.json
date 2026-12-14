@@ -14,7 +14,7 @@
     "memory": "Gedächtnis-Löschungen",
     "conductor": "Conductor-Änderungen",
     "profile_snapshot": "Startpaket-Snapshots",
-    "registry": "Plugin-Quellen",
+    "plugin_source": "Plugin-Quellen",
     "channel": "Kanäle",
     "mcp_server": "MCP-Server",
     "routine": "Routinen",

@@ -49,7 +49,7 @@ afterEach(() => {
 const olderKernel: PurgePreview = {
   scratchCount: 1,
   kgCount: 0,
-  conversationCount: 0,
+  chatHistoryCount: 0,
   reseedEntries: [],
   warnings: [],
   previewToken: "t",

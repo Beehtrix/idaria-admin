@@ -30,31 +30,31 @@ function view(paths: string[], principals: string[], revision: string) {
 }
 
 describe("refreshDecision", () => {
-  const before = view(["/a"], ["role:x"], "r1");
+  const before = view(["/a"], ["group:x"], "r1");
 
   it("resets without edits", () => {
-    const next = view(["/b"], ["role:y"], "r2");
+    const next = view(["/b"], ["group:y"], "r2");
     expect(refreshDecision(before, next, false, grantsHalf)).toBe("reset");
     expect(refreshDecision(null, next, true, grantsHalf)).toBe("reset");
   });
 
   it("keeps edits when only the other half and the revision moved", () => {
-    const next = view(["/a"], ["role:y"], "r2");
+    const next = view(["/a"], ["group:y"], "r2");
     expect(refreshDecision(before, next, true, grantsHalf)).toBe("keep");
-    const other = view(["/b"], ["role:x"], "r2");
+    const other = view(["/b"], ["group:x"], "r2");
     expect(refreshDecision(before, other, true, accessHalf)).toBe("keep");
   });
 
   it("is a conflict when the pane's own half changed", () => {
-    const next = view(["/b"], ["role:x"], "r2");
+    const next = view(["/b"], ["group:x"], "r2");
     expect(refreshDecision(before, next, true, grantsHalf)).toBe("conflict");
-    const other = view(["/a"], ["role:y"], "r2");
+    const other = view(["/a"], ["group:y"], "r2");
     expect(refreshDecision(before, other, true, accessHalf)).toBe("conflict");
   });
 
   it("ignores the plugin's state, not its consent", () => {
     const restarted = {
-      ...view(["/a"], ["role:x"], "r2"),
+      ...view(["/a"], ["group:x"], "r2"),
       state: "errored",
       last_activation_error: "boom",
     } as PluginGrantsView;

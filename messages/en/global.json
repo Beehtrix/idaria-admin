@@ -143,25 +143,33 @@
         "what": "This install run has already moved past the configuration step.",
         "next": "Reload the page to see where the installation actually stands."
       },
-      "privacy_guard_required": {
-        "what": "This plugin is the only Privacy Shield, and the org policy IDARIA_PRIVACY_FORCE_GUARDED requires masking, so it cannot be uninstalled.",
+      "privacy_shield_required": {
+        "what": "This plugin is the only Privacy Shield, and the org policy IDARIA_PRIVACY_FORCE_SHIELDED requires masking, so it cannot be uninstalled.",
         "next": "Install another Privacy Shield plugin first, or turn the org policy off in the kernel environment."
       },
-      "archetype_confirmation_required": {
+      "blueprint_confirmation_required": {
         "what": "This plugin adds a new kind of agent (a blueprint) to this instance. The server installs it only after your explicit confirmation, and that could not be asked for here or was not accepted.",
         "next": "Reload the page and start the install again. If it happens again, tell support."
       },
-      "system_module_confirmation_required": {
+      "system_function_confirmation_required": {
         "what": "This plugin is a system function, infrastructure of idaria itself. The server installs it only after your explicit confirmation, and that was not accepted.",
         "next": "Reload the page and start the install again. If it happens again, tell support."
       },
-      "persona_declared": {
+      "identity_declared": {
         "what": "This plugin sets a personality or sender of its own. A plugin may not do that, so the install was refused.",
         "next": "Upload a version without its own personality. Identity and personality belong to an agent or to an agent template."
       },
       "retired_kind": {
-        "what": "This plugin has a retired kind ('agent' or 'extension') and can no longer be installed.",
-        "next": "A plugin provides capabilities; you create an agent in the Agent Builder. Infrastructure is a 'system-module', a model provider a 'model'."
+        "what": "This plugin has a retired kind ('agent', 'extension', 'system-module' or 'archetype') and can no longer be installed.",
+        "next": "A plugin provides capabilities; you create an agent in the Agent Builder. Infrastructure is a 'system-function', a model provider a 'model', a new class of agent a 'blueprint'."
+      },
+      "retired_manifest_name": {
+        "what": "The manifest of this package still uses a name idaria no longer reads, so the install was refused.",
+        "next": "Install a version with the corrected manifest. The message of the kernel names the word and what to write instead."
+      },
+      "retired_permission": {
+        "what": "The manifest of this package declares a permission that no longer exists, so the install was refused.",
+        "next": "Install a version without that permission. A plugin no longer asks an agent; it returns data to the agent that calls it."
       }
     },
     "cli_install": {
@@ -501,7 +509,7 @@
       }
     },
     "store": {
-      "ack_failed": {
+      "acknowledgement_failed": {
         "what": "The acknowledgement could not be recorded.",
         "next": "Acknowledge again. The verdict stays open until it goes through."
       },
@@ -543,13 +551,13 @@
         "next": "Try again. If it happens again, the server log has the cause."
       }
     },
-    "registry_config": {
+    "source_config": {
       "internal": {
         "what": "The plugin source settings could not be processed.",
         "next": "Reload the page to see what is stored, then try again. If it happens again, the server log has the cause."
       }
     },
-    "registry_install": {
+    "source_install": {
       "internal": {
         "what": "The package from the plugin source could not be applied.",
         "next": "Reload the page to see the current state, then try again. If it happens again, the server log has the cause."

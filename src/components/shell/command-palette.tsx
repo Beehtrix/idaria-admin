@@ -14,7 +14,7 @@ import {
 
 import { Icon, type IconName, Keycap, Skeleton } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import {
   listConductorWorkflows,
   listRoutines,
@@ -60,7 +60,7 @@ function sourceState<T>(resource: Resource<T>) {
 function useSections(groups: readonly NavGroup[]): Section[] {
   const t = useTranslations("command");
   const tShell = useTranslations("shell");
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const plugins = useResource(() => listStorePlugins(), []);
   const workflows = useResource(() => listConductorWorkflows(), []);
   const routines = useResource(() => listRoutines(), []);

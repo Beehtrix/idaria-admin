@@ -22,14 +22,14 @@ import {
   type ConductorWorkflow,
   fetchConductorTemplates,
   getAuthMe,
-  listConductorRoles,
+  listConductorGroups,
   resolveConductorText,
 } from "@/lib/core/api";
 import { useResource } from "@/lib/use-resource";
 
 import { takeProposal } from "./graph";
+import { GroupsSection } from "./groups-section";
 import { listFlowWorkflows } from "./incidents";
-import { RolesSection } from "./roles-section";
 import { LiveRun, RunHistory } from "./run-panel";
 import { SaveAsTemplate } from "./save-as-template";
 import { TemplateGallery } from "./template-gallery";
@@ -73,7 +73,7 @@ export function WorkflowsScreen() {
 
   const workflows = useResource(() => listFlowWorkflows(), []);
   const templates = useResource(() => fetchConductorTemplates(), []);
-  const roles = useResource(() => listConductorRoles(), []);
+  const groups = useResource(() => listConductorGroups(), []);
   const viewerMe = useResource(() => getAuthMe(), []);
   const catalogs = useCatalogs();
 
@@ -97,7 +97,7 @@ export function WorkflowsScreen() {
   const reload = useCallback(() => {
     void workflows.reload();
     void templates.reload();
-    void roles.reload();
+    void groups.reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -162,7 +162,7 @@ export function WorkflowsScreen() {
       label: t("tab.templates"),
       count: templates.data ? catalog.length : undefined,
     },
-    { value: "roles" as const, label: t("tab.roles") },
+    { value: "groups" as const, label: t("tab.groups") },
     { value: "testbank" as const, label: t("tab.testbank") },
   ];
 
@@ -359,7 +359,7 @@ export function WorkflowsScreen() {
           onUse={(template) => openTemplate({ template })}
         />
       )}
-      {tab === "roles" && <RolesSection roles={roles} />}
+      {tab === "groups" && <GroupsSection groups={groups} />}
       {tab === "testbank" && <Testbank onEmitted={reload} />}
       {selected && (
         <TemplateInstantiate
@@ -374,9 +374,9 @@ export function WorkflowsScreen() {
             setTab("workflows");
           }}
           onCancel={() => setSelected(null)}
-          onOpenRoles={() => {
+          onOpenGroups={() => {
             setSelected(null);
-            setTab("roles");
+            setTab("groups");
           }}
         />
       )}

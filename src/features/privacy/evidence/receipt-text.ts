@@ -75,7 +75,7 @@ export function explainerKeys(receipt: PrivacyReceipt): string[] {
     keys.push("name_off");
   }
   if ((receipt.structuredPayloads ?? []).length > 0) keys.push("structured");
-  if ((receipt.verifierEgress?.requests ?? 0) > 0) keys.push("verifier");
+  if ((receipt.verifierEgress?.requests ?? 0) > 0) keys.push("fact_check");
   if ((receipt.toolErrors ?? []).length > 0) keys.push("tool_errors");
   return keys;
 }

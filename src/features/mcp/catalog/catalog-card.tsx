@@ -35,7 +35,7 @@ type Props = {
 
 /**
  * ADR 0418 — recognition card in the builder chat. The catalog names the hit;
- * nothing is connected until the operator starts the wizard. Without a hit
+ * nothing is connected until the administrator starts the wizard. Without a hit
  * (or without a catalog) the chat keeps its plain „connect MCP“ path.
  */
 export function CatalogMatchCard({
@@ -119,7 +119,7 @@ function MatchBody({
     () => verifyCatalogEntry(entry.catalogId),
     [entry.catalogId],
   );
-  const official = entry.source === "catalog" && entry.vendorVerified;
+  const official = entry.origin === "catalog" && entry.vendorVerified;
   const writing = entry.tools.write.length;
   return (
     <Stack
@@ -128,7 +128,7 @@ function MatchBody({
     >
       <Row gap={12} justify="between">
         <span className="text-14 font-medium text-ink">
-          {t(official ? "catalog.card_title" : "catalog.card_title_registry", {
+          {t(official ? "catalog.card_title" : "catalog.card_title_source", {
             name: entry.name,
           })}
         </span>

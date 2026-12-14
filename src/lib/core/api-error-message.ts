@@ -7,7 +7,7 @@ import { ApiError } from "./api";
  * failed: 400`), and `ApiError.body` is the unparsed response text. Pages kept
  * picking the wrong one of the two: some showed only the transport line and
  * dropped the server's reason (#1330), others printed the raw JSON body at the
- * operator (#1338). These helpers parse the middleware's error envelope once:
+ * admin (#1338). These helpers parse the middleware's error envelope once:
  *
  *   { code, message }                      — the common shape
  *   { code, errors: [{ key, message, code? }] } — per-field validation (settings)

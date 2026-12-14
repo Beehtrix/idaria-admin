@@ -1,6 +1,6 @@
 /**
  * Business-case onboarding presets. Each case maps to a curated set of Hub
- * plugins, grouped into four operator-facing categories. Names/descriptions are
+ * plugins, grouped into four administrator-facing categories. Names/descriptions are
  * NOT here — they live in i18n (`dashboard.onboarding.cases.*`) so the config
  * stays pure data and translatable.
  *
@@ -9,7 +9,7 @@
  * resolves each id against the live catalog (`listStorePlugins`): present +
  * installed, present + installable, or missing → route to Builder / request.
  * Most byte5 business connectors live in a private repo today, so the
- * missing→Builder/request path is the common case until a registry advertises
+ * missing→Builder/request path is the common case until a plugin source advertises
  * them, at which point the same ids resolve to "available" with no code change.
  */
 

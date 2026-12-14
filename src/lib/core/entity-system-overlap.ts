@@ -27,7 +27,7 @@ function isInstalled(plugin: OverlapCandidate): boolean {
  * `subject` that another installed plugin already declares.
  *
  * ADR-0167 does not tie a system to one plugin: any plugin may declare `odoo`
- * and then write Odoo master-data nodes. The operator is the bound, so the
+ * and then write Odoo master-data nodes. The administrator is the bound, so the
  * store shows the overlap before install. The kernel decides nothing here;
  * this only reads the catalog the store already lists.
  *

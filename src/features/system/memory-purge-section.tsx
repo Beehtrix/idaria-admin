@@ -318,7 +318,7 @@ export function MemoryPurgeSection() {
               </Fact>
               <Fact label={t("preview.history")}>
                 {t("preview.history_value", {
-                  count: preview.conversationCount,
+                  count: preview.chatHistoryCount,
                 })}
               </Fact>
               <Fact label={t("preview.reseed")}>
@@ -394,7 +394,7 @@ export function MemoryPurgeSection() {
                 {format.number(result.kgDeleted)}
               </Fact>
               <Fact label={t("preview.history")}>
-                {format.number(result.conversationDeleted)}
+                {format.number(result.chatHistoryDeleted)}
               </Fact>
               {result.reseededFiles !== undefined && (
                 <Fact label={t("result.reseeded")}>{result.reseededFiles}</Fact>

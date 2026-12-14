@@ -75,7 +75,7 @@ export function Divider() {
   return <div className="h-1 bg-line" />;
 }
 
-/** Operator-side note: 13 px in `meta`. */
+/** Administrator-side note: 13 px in `meta`. */
 export function Hint({
   className,
   children,

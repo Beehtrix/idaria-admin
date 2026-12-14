@@ -30,7 +30,7 @@ export function McpError({
       todo={known ? t(`error_code.${code}.next`) : undefined}
       onRetry={fixed ? undefined : onRetry}
       action={
-        code === "multi_orchestrator_unavailable"
+        code === "management_layer_unavailable"
           ? { label: t(`error_code.${code}.action`), href: "/system/llm" }
           : undefined
       }

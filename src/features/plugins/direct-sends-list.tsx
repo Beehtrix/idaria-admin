@@ -16,7 +16,7 @@ import {
   Td,
   Th,
 } from "@/components/ui";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
 import { useResource } from "@/lib/use-resource";
 
@@ -57,7 +57,7 @@ export function DirectSendsList({ pluginId }: { pluginId: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(undefined);
   const { names } = useDirectoryNames(rows.map((row) => row.personId));
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const agentName = (slug: string) =>
     agents.data?.agents.find((agent) => agent.slug === slug)?.name ?? slug;
 

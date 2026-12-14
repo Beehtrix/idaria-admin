@@ -5,7 +5,7 @@ import { parseErrorBody } from "./plugins-api";
 
 /**
  * ADR-0423 — a plugin version that stops declaring tools `conductor_only`
- * does not start (`update_confirmation_required`) until an operator confirms
+ * does not start (`update_confirmation_required`) until an administrator confirms
  * that agents holding the plugin may now call them.
  */
 export type ConfirmUpdateResult = {

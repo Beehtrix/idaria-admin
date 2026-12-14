@@ -20,7 +20,7 @@ import {
 } from "@/components/ui";
 import { RiskCode } from "@/features/skills/risk-codes";
 import {
-  ackMcpToolVerdict,
+  acknowledgeMcpToolVerdict,
   type McpDiscoveredTool,
   type McpServerNode,
 } from "@/lib/core/agent-builder";
@@ -48,7 +48,7 @@ function ToolRow({
   const acknowledge = async () => {
     setBusy(true);
     setError(undefined);
-    await ackMcpToolVerdict(server.id, tool.name)
+    await acknowledgeMcpToolVerdict(server.id, tool.name)
       .then(onChanged)
       .catch((cause: unknown) => setError(cause));
     setBusy(false);
@@ -90,7 +90,7 @@ function ToolRow({
       </Td>
       <Td>
         <Row gap={8}>
-          {state.needsAck && (
+          {state.needsAcknowledgement && (
             <ScanAcknowledge
               verdict={state.verdict}
               busy={busy}

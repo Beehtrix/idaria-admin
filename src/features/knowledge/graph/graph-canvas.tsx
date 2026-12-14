@@ -41,7 +41,7 @@ import type { GraphNode } from "./graph-types";
 type Arrangement = "tree" | "network";
 
 const FAMILIES: readonly NodeFamily[] = [
-  "conversation",
+  "chat",
   "knowledge",
   "entity",
   "plan",

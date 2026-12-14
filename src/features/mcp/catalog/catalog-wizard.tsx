@@ -113,7 +113,7 @@ export function CatalogWizard({
   const list = servers.data?.servers as CatalogServer[] | undefined;
   const [created, setCreated] = useState<CatalogServer | null>(null);
   const [reused, setReused] = useState(false);
-  // B2 — the catalog cannot help: the operator enters the address and the
+  // B2 — the catalog cannot help: the administrator enters the address and the
   // wizard goes on with a stand-in entry that vouches for nothing.
   const [manual, setManual] = useState<{
     hint: ManualHint;
@@ -457,7 +457,7 @@ function OpenServerDialog({
       title={t("catalog.open_confirm_title", { name })}
       confirmLabel={t("catalog.open_confirm")}
       confirmVariant="primary"
-      acknowledgeLabel={t("catalog.open_confirm_ack")}
+      acknowledgeLabel={t("catalog.open_confirm_acknowledgement")}
       busy={tools === null}
       onConfirm={onConfirm}
       onCancel={onCancel}

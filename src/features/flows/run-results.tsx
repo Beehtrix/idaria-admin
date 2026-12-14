@@ -58,7 +58,7 @@ const EMPTY_INFO: RunGraphInfo = { phases: [], steps: [] };
 type Tab = "positions" | "messages" | "steps";
 
 /**
- * ADR 0417 — what a run did, in the operator's words: the phase chain, every
+ * ADR 0417 — what a run did, in the administrator's words: the phase chain, every
  * item with its status, every message. Without typed results it shows the
  * step table alone, as before.
  */

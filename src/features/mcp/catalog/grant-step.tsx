@@ -74,7 +74,7 @@ export function needsPluginOnly(
   server: CatalogServer,
 ): boolean {
   return (
-    entry.source === "catalog" &&
+    entry.origin === "catalog" &&
     entry.recommendedAccess === "plugin_only" &&
     Boolean(entry.plugin) &&
     server.pluginOnly !== true
@@ -116,7 +116,7 @@ export function reservationFailed(writes: readonly GrantWrite[]): boolean {
 
 /**
  * Only the reservation failed; everything else went through and the plugin
- * runs. The operator may go on with the server left open for agents.
+ * runs. The administrator may go on with the server left open for agents.
  */
 export function onlyReservationFailed(writes: readonly GrantWrite[]): boolean {
   return (
@@ -224,7 +224,7 @@ export function doneHintKey(
     return "catalog.done_hint_reserved_no_plugin";
   }
   if (!entry.plugin) return "catalog.done_hint_no_plugin";
-  if (entry.source === "manual") return "catalog.done_hint_manual";
+  if (entry.origin === "manual") return "catalog.done_hint_manual";
   if (reservationFailed(writes)) return "catalog.done_hint_open";
   const kept = writes.some(
     (write) => write.ok && write.kind === "setting" && write.kept.length > 0,

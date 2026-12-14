@@ -22,8 +22,8 @@ import {
   TextLink,
 } from "@/components/ui";
 import {
-  importMcpServerFromRegistry,
-  listMcpRegistries,
+  importMcpServerFromSource,
+  listMcpSources,
   type McpCatalogEntry,
   type McpCatalogScope,
   searchMcpCatalog,
@@ -128,15 +128,15 @@ export function MarketplacePane({
   onOpenServer: (id: string) => void;
 }) {
   const t = useTranslations("mcp");
-  const registries = useResource(
-    () => listMcpRegistries().then((r) => r.registries),
+  const sources = useResource(
+    () => listMcpSources().then((r) => r.sources),
     [],
   );
   const [picked, setPicked] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<McpCatalogEntry[] | null>(null);
   const [appliedQuery, setAppliedQuery] = useState("");
-  const [scope, setScope] = useState<McpCatalogScope>("registry");
+  const [scope, setScope] = useState<McpCatalogScope>("source");
   const [loading, setLoading] = useState(false);
   const [failure, setFailure] = useState<unknown>();
   const [connecting, setConnecting] = useState<string | null>(null);
@@ -145,7 +145,7 @@ export function MarketplacePane({
   // Only the newest request may paint. Older answers can land later.
   const sequence = useRef(0);
 
-  const list = registries.data ?? [];
+  const list = sources.data ?? [];
   const selected = list.some((entry) => entry.id === picked)
     ? picked
     : (list[0]?.id ?? null);
@@ -153,23 +153,23 @@ export function MarketplacePane({
 
   const search = useCallback(
     async (
-      registryId: string,
+      mcpSourceId: string,
       term: string,
       options?: { refresh?: boolean; signal?: AbortSignal },
     ) => {
       const mine = ++sequence.current;
       setLoading(true);
       setFailure(undefined);
-      await searchMcpCatalog(registryId, term, options)
+      await searchMcpCatalog(mcpSourceId, term, options)
         .then((found) => {
           if (sequence.current !== mine) return found;
           setEntries(found.entries);
-          setScope(found.scope ?? "registry");
+          setScope(found.scope ?? "source");
           setAppliedQuery(term);
           return found;
         })
         .catch((cause: unknown) => {
-          // Our own abort is not a registry problem.
+          // Our own abort is not a source problem.
           if (options?.signal?.aborted || sequence.current !== mine) return;
           setEntries(null);
           setFailure(cause);
@@ -197,7 +197,7 @@ export function MarketplacePane({
     if (!selected) return;
     setConnecting(entry.id);
     setConnectError(undefined);
-    await importMcpServerFromRegistry(selected, entry.id)
+    await importMcpServerFromSource(selected, entry.id)
       .then(async (server) => {
         setImported({ id: server.id, name: server.name });
         await onImported();
@@ -211,18 +211,18 @@ export function MarketplacePane({
     if (selected) void search(selected, query.trim(), { refresh: true });
   };
 
-  if (registries.error && !registries.data) {
+  if (sources.error && !sources.data) {
     return (
       <DegradedSection
         title={t("tab.marketplace")}
-        reason={t("error.registries_failed")}
-        onRetry={() => void registries.reload()}
+        reason={t("error.sources_failed")}
+        onRetry={() => void sources.reload()}
       />
     );
   }
 
   const kind = failure === undefined ? null : failureKind(failure);
-  const registryName = active?.name ?? "";
+  const sourceName = active?.name ?? "";
 
   return (
     <Stack gap={16}>
@@ -239,7 +239,7 @@ export function MarketplacePane({
           </Button>
         )}
         <Spacer />
-        <Button variant="ghost" size={32} href="/system/registries?tab=mcp">
+        <Button variant="ghost" size={32} href="/system/plugin-sources?tab=mcp">
           {t("marketplace.manage")}
         </Button>
       </Row>
@@ -247,13 +247,13 @@ export function MarketplacePane({
       {list.length > 0 && selected && (
         <div>
           <Segmented
-            aria-label={t("marketplace.registry")}
+            aria-label={t("marketplace.source")}
             value={selected}
             onChange={(value) => {
               setPicked(value);
               setEntries(null);
               setImported(undefined);
-              // The old registry's error must not carry the new one's name.
+              // The old source's error must not carry the new one's name.
               setFailure(undefined);
             }}
             options={list.map((entry) => ({
@@ -288,17 +288,17 @@ export function MarketplacePane({
         />
       )}
 
-      {registries.data && list.length === 0 && (
+      {sources.data && list.length === 0 && (
         <EmptyState
-          message={t("empty.no_registries")}
-          hint={t("empty.no_registries_hint")}
+          message={t("empty.no_sources")}
+          hint={t("empty.no_sources_hint")}
         />
       )}
 
       {kind && (
         <McpError
           error={failure}
-          what={t(`marketplace.failure_${kind}`, { name: registryName })}
+          what={t(`marketplace.failure_${kind}`, { name: sourceName })}
           todo={
             kind === "generic"
               ? undefined
@@ -338,11 +338,11 @@ export function MarketplacePane({
                 ? t("marketplace.count_for", {
                     count: entries.length,
                     query: appliedQuery,
-                    name: registryName,
+                    name: sourceName,
                   })
                 : t("marketplace.count", {
                     count: entries.length,
-                    name: registryName,
+                    name: sourceName,
                   })}
             </Hint>
             <Button

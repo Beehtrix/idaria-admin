@@ -26,13 +26,13 @@ import {
 } from "@/components/ui";
 import { useChatActivation } from "@/features/workbench/chat-runtime";
 import {
+  listAdminAgents,
   listAgentPluginCatalog,
-  listOperatorAgents,
   toggleAgentPlugin,
 } from "@/lib/core/agents";
 import { listRoutines } from "@/lib/core/api";
 import { serverErrorMessage } from "@/lib/core/api-error-message";
-import { clearChannelBinding, listOperatorChannels } from "@/lib/core/channels";
+import { clearChannelBinding, listAdminChannels } from "@/lib/core/channels";
 import {
   type ConsultationGrantDto,
   type ConsultationGrantInput,
@@ -47,11 +47,11 @@ import { useResource } from "@/lib/use-resource";
 import { ConsultationGrantForm } from "../detail/consultation-grant-form";
 import { grantTargets } from "../detail/consultation-logic";
 import { useBroadReachConfirm } from "../shared/broad-reach";
-import { bindConversation } from "../shared/room-access";
+import { bindChat } from "../shared/room-access";
 import {
   type RoomAccessFeedback,
   roomAccessFeedback,
-  shortConversationId,
+  shortChatId,
 } from "../shared/room-access-lines";
 import { RoomAccessFeedbackNotice } from "../shared/room-access-section";
 import { useErrorText } from "../shared/use-error-text";
@@ -155,8 +155,8 @@ function CanvasBoard() {
   const [chatting, setChatting] = useState<readonly RunningChat[]>([]);
   const broadReach = useBroadReachConfirm();
 
-  const agents = useResource(() => listOperatorAgents());
-  const channels = useResource(() => listOperatorChannels());
+  const agents = useResource(() => listAdminAgents());
+  const channels = useResource(() => listAdminChannels());
   const catalog = useResource(() => listAgentPluginCatalog());
   const servers = useResource(() => listCanvasMcpServers());
   // Only the org chart draws what starts an agent besides a person.
@@ -187,7 +187,7 @@ function CanvasBoard() {
   const [formError, setFormError] = useState<string | null>(null);
   const [dialog, setDialog] = useState<CanvasDialog>(null);
   const [created, setCreated] = useState<CanvasCreated | null>(null);
-  // ADR 0389: what the last line to a conversation gave its people.
+  // ADR 0389: what the last line to a chat gave its people.
   const [roomNotice, setRoomNotice] = useState<{
     feedback: RoomAccessFeedback;
     agentName: string;
@@ -202,7 +202,7 @@ function CanvasBoard() {
     readableFit.current = layout === "org" && focus === null;
   }, [layout, focus]);
   // The first fit, once the cards are measured. Only the first: cards that
-  // appear later must not move a view the operator has scrolled or zoomed.
+  // appear later must not move a view the administrator has scrolled or zoomed.
   const measured = useNodesInitialized();
   const firstFit = useRef(false);
   useEffect(() => {
@@ -600,19 +600,19 @@ function CanvasBoard() {
   const agentName = (slug: string) =>
     agentList?.find((agent) => agent.slug === slug)?.name ?? slug;
 
-  /** Binds a conversation and says what the line gave its people. */
+  /** Binds a chat and says what the line gave its people. */
   async function bindRoom(
     channelType: string,
     channelKey: string,
     agentSlug: string,
   ): Promise<void> {
     setRoomNotice(null);
-    const result = await bindConversation(channelType, channelKey, agentSlug);
+    const result = await bindChat(channelType, channelKey, agentSlug);
     const feedback = roomAccessFeedback(result);
     if (!feedback) return;
     const label =
       roomLabelsOfGraph(graph)(channelType, channelKey) ??
-      shortConversationId(channelKey);
+      shortChatId(channelKey);
     setRoomNotice({
       feedback,
       agentName: agentName(agentSlug),

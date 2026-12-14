@@ -7,7 +7,7 @@ import {
   initialRuns,
   membersWithSeveralLeads,
   newAgentSlugs,
-  personaAxes,
+  personalityAxes,
   plannedLeadAvailability,
   planSystems,
   proposalText,
@@ -31,7 +31,7 @@ const PLAN: WorkforcePlan = {
       slug: "books",
       name: "Books",
       capabilities: ["odoo", "routines"],
-      persona: { axes: { warmth: 55, formality: 90, humor: 10 } },
+      personality: { axes: { warmth: 55, formality: 90, humor: 10 } },
       available_to_everyone: false,
     },
   ],
@@ -68,9 +68,9 @@ describe("workforce plan edits", () => {
     expect(PLAN.agents[1]?.capabilities).toEqual(["odoo", "routines"]);
   });
 
-  it("orders persona axes by their distance from neutral", () => {
+  it("orders personality axes by their distance from neutral", () => {
     const books = PLAN.agents[1];
-    expect(books && personaAxes(books).map((entry) => entry.axis)).toEqual([
+    expect(books && personalityAxes(books).map((entry) => entry.axis)).toEqual([
       "formality",
       "humor",
       "warmth",
@@ -109,8 +109,8 @@ describe("workforce step runs", () => {
   });
 
   it("maps a kernel path to the path the api layer takes", () => {
-    expect(stepPath("/api/v1/operator/agents")).toBe("/v1/operator/agents");
-    expect(stepPath("/v1/operator/agents")).toBe("/v1/operator/agents");
+    expect(stepPath("/api/v1/admin/agents")).toBe("/v1/admin/agents");
+    expect(stepPath("/v1/admin/agents")).toBe("/v1/admin/agents");
   });
 });
 
@@ -132,14 +132,14 @@ describe("overwriting an existing identity", () => {
   } as WorkforcePlan;
 
   it("confirms and withdraws one field at a time", () => {
-    const one = withConfirmedChange(plan, "hr", { field: "persona" }, true);
+    const one = withConfirmedChange(plan, "hr", { field: "personality" }, true);
     const two = withConfirmedChange(one, "hr", { field: "instructions" }, true);
     expect(two.agents[0]?.confirmed_changes).toEqual([
-      "persona",
+      "personality",
       "instructions",
     ]);
     expect(
-      withConfirmedChange(two, "hr", { field: "persona" }, false).agents[0]
+      withConfirmedChange(two, "hr", { field: "personality" }, false).agents[0]
         ?.confirmed_changes,
     ).toEqual(["instructions"]);
     expect(plan.agents[0]?.confirmed_changes).toBeUndefined();
@@ -159,7 +159,7 @@ describe("overwriting an existing identity", () => {
     ).toEqual([]);
   });
 
-  it("writes a persona as readable text", () => {
+  it("writes a personality as readable text", () => {
     expect(
       proposalText({ axes: { warmth: 80 }, custom_notes: "freundlich" }),
     ).toBe("warmth 80 · freundlich");
@@ -206,7 +206,7 @@ describe("plannedLeadAvailability", () => {
   const named = {
     everyone: false,
     channels: ["teams"],
-    principals: ["role:x"],
+    principals: ["group:x"],
   };
 
   it("is what the instance stores for a lead the plan leaves alone", () => {

@@ -37,7 +37,7 @@ export type FieldProps = {
   /** Right of the label: source of the value, `InheritedValue`, a link. */
   aside?: ReactNode;
   hint?: ReactNode;
-  /** Error in operator language, directly at the field. */
+  /** Error in admin language, directly at the field. */
   error?: ReactNode;
   /** Overrides the generated id passed to the control. */
   id?: string;

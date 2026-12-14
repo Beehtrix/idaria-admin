@@ -21,14 +21,14 @@ import {
   Th,
 } from "@/components/ui";
 import {
-  type OperatorAgentBindingDto,
+  type AdminAgentBindingDto,
   replaceAgentBindings,
 } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
 
-type Row = OperatorAgentBindingDto & { id: number; added?: boolean };
+type Row = AdminAgentBindingDto & { id: number; added?: boolean };
 
-function clean(rows: readonly OperatorAgentBindingDto[]) {
+function clean(rows: readonly AdminAgentBindingDto[]) {
   return rows
     .map((row) => ({
       channel_type: row.channel_type.trim(),
@@ -37,7 +37,7 @@ function clean(rows: readonly OperatorAgentBindingDto[]) {
     .filter((row) => row.channel_type !== "" && row.channel_key !== "");
 }
 
-function signature(rows: readonly OperatorAgentBindingDto[]) {
+function signature(rows: readonly AdminAgentBindingDto[]) {
   return JSON.stringify(clean(rows));
 }
 
@@ -50,7 +50,7 @@ export function ChannelBindings({
   onSaved,
 }: {
   slug: string;
-  bindings: readonly OperatorAgentBindingDto[];
+  bindings: readonly AdminAgentBindingDto[];
   channelTypes: readonly string[];
   locked: boolean;
   onSaved: () => Promise<void>;
@@ -75,7 +75,7 @@ export function ChannelBindings({
     return added + removed;
   })();
 
-  function patch(id: number, change: Partial<OperatorAgentBindingDto>) {
+  function patch(id: number, change: Partial<AdminAgentBindingDto>) {
     setRows((current) =>
       current.map((row) => (row.id === id ? { ...row, ...change } : row)),
     );

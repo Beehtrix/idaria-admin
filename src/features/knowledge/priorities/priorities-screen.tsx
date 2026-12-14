@@ -25,7 +25,7 @@ import {
   TextInput,
   Th,
 } from "@/components/ui";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import {
@@ -56,7 +56,7 @@ function parseWeight(text: string): number | null {
 export function PrioritiesScreen() {
   const t = useTranslations("priorities");
   const crumbs = useKnowledgeCrumbs();
-  const agents = useResource(() => listOperatorAgents(), []);
+  const agents = useResource(() => listAdminAgents(), []);
   const [choice, setChoice] = useState(DEFAULT_AGENT);
   const [customId, setCustomId] = useState("");
 

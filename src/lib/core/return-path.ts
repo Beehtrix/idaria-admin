@@ -1,9 +1,9 @@
 /**
  * Post-login return paths: the `?return=` value that /login and /setup
- * navigate to once the operator is signed in (or the first admin exists).
+ * navigate to once the administrator is signed in (or the first admin exists).
  *
- * The value comes from the URL, so anyone who can send an operator a link
- * chooses it, and the navigation fires right after the operator typed a
+ * The value comes from the URL, so anyone who can send an administrator a link
+ * chooses it, and the navigation fires right after the administrator typed a
  * password. It may only ever lead to a path on this origin. Checking
  * `startsWith('/') && !startsWith('//')` is not enough, because the browser
  * normalises the value before it navigates:

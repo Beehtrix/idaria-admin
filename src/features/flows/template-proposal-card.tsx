@@ -24,7 +24,7 @@ import { AppliedPerson, CandidateList } from "./builder-person-cards";
 const REF_KINDS = [
   "agents",
   "actions",
-  "roles",
+  "groups",
   "people",
   "events",
   "channels",
@@ -51,7 +51,7 @@ export function slotCoverage(
 
 /**
  * A template the builder suggests, with a row per people slot it found a
- * name for. The slot stays empty until the operator picks a person (ADR
+ * name for. The slot stays empty until the administrator picks a person (ADR
  * 0252); "Vorlage verwenden" carries the picks into the form.
  */
 export function TemplateProposalCard({

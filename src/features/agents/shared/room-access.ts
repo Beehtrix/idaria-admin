@@ -2,7 +2,7 @@ import { callJson } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
 
 /**
- * ADR 0389 (core): inviting an agent into a room, or binding a conversation
+ * ADR 0389 (core): inviting an agent into a room, or binding a chat
  * to it, gives the people on that room's roster the agent there. This file
  * reads what the kernel reports about that and words nothing itself.
  */
@@ -17,7 +17,7 @@ export const ROOM_ACCESS_OUTCOMES = [
 export type RoomAccessOutcome = (typeof ROOM_ACCESS_OUTCOMES)[number];
 
 export type RoomAccessSource = "invitation" | "binding";
-export type RoomAccessHow = "invited" | "joined" | "operator" | "bound";
+export type RoomAccessHow = "invited" | "joined" | "admin" | "bound";
 
 /** Why a person on the roster was not covered. */
 export type UncoveredReason = "no_email" | "joined_later" | "other";
@@ -32,9 +32,9 @@ export type UncoveredPerson = {
 
 export type CoveredPerson = {
   principal: string;
-  /** The person who gave it; `null` when an operator did (`operator`). */
+  /** The person who gave it; `null` when an administrator did (`admin`). */
   givenBy: string | null;
-  operator: string | null;
+  admin: string | null;
   how: RoomAccessHow;
   source: RoomAccessSource;
   /** `false`: the giver may no longer use the agent, the access rests. */
@@ -52,7 +52,7 @@ export type LastInvitation = {
 
 export type RoomAccessRoom = {
   channelType: string;
-  conversationId: string;
+  chatId: string;
   scopeId: string | null;
   /** The agent's own bot is in the room. */
   botPresent: boolean;
@@ -87,12 +87,7 @@ function parseUncovered(raw: Raw): UncoveredPerson {
   };
 }
 
-const HOWS: readonly RoomAccessHow[] = [
-  "invited",
-  "joined",
-  "operator",
-  "bound",
-];
+const HOWS: readonly RoomAccessHow[] = ["invited", "joined", "admin", "bound"];
 
 function parseCovered(raw: Raw): CoveredPerson | null {
   const principal = str(raw["principal"]);
@@ -101,7 +96,7 @@ function parseCovered(raw: Raw): CoveredPerson | null {
   return {
     principal,
     givenBy: str(raw["given_by"]),
-    operator: str(raw["operator"]),
+    admin: str(raw["admin"]),
     how,
     source: how === "bound" ? "binding" : "invitation",
     // Not stated is not resting: the kernel reports `true` when it cannot tell.
@@ -125,8 +120,8 @@ function parseInvitation(raw: unknown): LastInvitation | null {
 
 function parseRoom(raw: Raw): RoomAccessRoom | null {
   const channelType = str(raw["channel_type"]);
-  const conversationId = str(raw["conversation_id"]);
-  if (!channelType || !conversationId) return null;
+  const chatId = str(raw["chat_id"]);
+  if (!channelType || !chatId) return null;
   const covered = list(raw["covered"]).flatMap(
     (row) => parseCovered(row) ?? [],
   );
@@ -138,7 +133,7 @@ function parseRoom(raw: Raw): RoomAccessRoom | null {
     : [...new Set(covered.map((person) => person.source))];
   return {
     channelType,
-    conversationId,
+    chatId,
     scopeId: str(raw["scope_id"]),
     botPresent: raw["bot_present"] === true,
     sources,
@@ -155,10 +150,10 @@ export function parseRoomAccess(body: unknown): RoomAccessRoom[] {
 }
 
 const roomPath = (slug: string) =>
-  `/v1/operator/agents/${encodeURIComponent(slug)}/room-access`;
+  `/v1/admin/agents/${encodeURIComponent(slug)}/room-access`;
 
-const placePath = (slug: string, channelType: string, conversationId: string) =>
-  `${roomPath(slug)}/${encodeURIComponent(channelType)}/${encodeURIComponent(conversationId)}`;
+const placePath = (slug: string, channelType: string, chatId: string) =>
+  `${roomPath(slug)}/${encodeURIComponent(channelType)}/${encodeURIComponent(chatId)}`;
 
 /**
  * Every room the agent was given to. `null` on a kernel without the route
@@ -179,12 +174,11 @@ export async function getAgentRoomAccess(
 export async function revokeRoomAccess(
   slug: string,
   channelType: string,
-  conversationId: string,
+  chatId: string,
 ): Promise<number> {
-  const body = await callJson<unknown>(
-    placePath(slug, channelType, conversationId),
-    { method: "DELETE" },
-  );
+  const body = await callJson<unknown>(placePath(slug, channelType, chatId), {
+    method: "DELETE",
+  });
   return isRecord(body) ? num(body["ended"]) : 0;
 }
 
@@ -205,17 +199,17 @@ function parseJson(text: string): unknown {
 }
 
 /**
- * Reads the roster now and covers everyone on it, the operator as giver.
+ * Reads the roster now and covers everyone on it, the administrator as giver.
  * The kernel answers 409 with the reason when nobody could be covered; that
  * is a result, not a failure.
  */
 export async function refreshRoomAccess(
   slug: string,
   channelType: string,
-  conversationId: string,
+  chatId: string,
 ): Promise<RoomAccessResult> {
   const body = await callJson<unknown>(
-    `${placePath(slug, channelType, conversationId)}/refresh`,
+    `${placePath(slug, channelType, chatId)}/refresh`,
     { method: "POST" },
   ).catch((cause: unknown) => {
     if (cause instanceof ApiError && cause.status === 409) {
@@ -247,15 +241,15 @@ export function parseBindingRoomAccess(body: unknown): RoomAccessResult | null {
 }
 
 /**
- * Binds a conversation to an agent and says what the binding gave the people
+ * Binds a chat to an agent and says what the binding gave the people
  * in it. Same write as `setChannelBinding`, which drops the answer.
  */
-export async function bindConversation(
+export async function bindChat(
   channelType: string,
   channelKey: string,
   agentSlug: string,
 ): Promise<RoomAccessResult | null> {
-  const body = await callJson<unknown>("/v1/operator/channels/binding", {
+  const body = await callJson<unknown>("/v1/admin/channels/binding", {
     method: "PUT",
     body: JSON.stringify({
       channel_type: channelType,

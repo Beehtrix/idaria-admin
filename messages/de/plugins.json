@@ -93,8 +93,8 @@
       "next": "Das technische Detail unten nennt den Grund. Steht dort, dass eine Rolle außerhalb ihres Schemas Objekte anlegen darf, führe die genannte Anweisung (meist REVOKE CREATE ON SCHEMA public FROM PUBLIC) als Eigentümer der Datenbank aus und starte idaria danach neu."
     },
     "kind_retired": {
-      "what": "Dieses Plugin hat die ausgemusterte Art 'agent'. idaria führt Plugins mit eigenem Agenten nicht mehr aus.",
-      "next": "In der Einrichtung lässt sich das nicht beheben. Aktualisiere das Plugin auf eine Version, die Fähigkeiten (oder Agent-Vorlagen) liefert, oder deinstalliere es. Seine Einrichtungswerte bleiben für die neue Version erhalten."
+      "what": "Dieses Plugin hat eine ausgemusterte Art ('agent', 'extension', 'system-module' oder 'archetype'). idaria führt es unter dieser Art nicht mehr aus.",
+      "next": "In der Einrichtung lässt sich das nicht beheben. Aktualisiere das Plugin auf eine Version mit einer aktuellen Art oder deinstalliere es. Seine Einrichtungswerte bleiben für die neue Version erhalten."
     },
     "person_data_invalid": {
       "what": "Die Deklaration personenbezogener Daten im Plugin ist ungültig.",
@@ -110,6 +110,14 @@
     "update_confirmation_required": {
       "what": "Diese Version wartet auf deine Bestätigung.",
       "next": "Fähigkeiten, die bisher nur als Workflow-Schritt liefen, wären in dieser Version Tools der Agenten mit diesem Plugin. Bis du das Update bestätigst, startet das Plugin nicht."
+    },
+    "manifest_name_retired": {
+      "what": "Das Manifest dieses Plugins verwendet noch einen Namen, den idaria nicht mehr liest. Das Plugin wurde deshalb nicht gestartet.",
+      "next": "Das technische Detail unten nennt das Wort und was stattdessen zu schreiben ist. Installiere eine Version mit korrigiertem Manifest oder deinstalliere das Plugin."
+    },
+    "config_key_retired": {
+      "what": "Die gespeicherte Einrichtung dieses Plugins enthält noch einen Setup-Schlüssel, der umbenannt wurde. Das Plugin startet deshalb nicht.",
+      "next": "Das technische Detail unten nennt den Schlüssel, der stattdessen zu setzen ist. Trage den Wert unter „Setup-Felder“ beim neuen Schlüssel ein und speichere."
     }
   },
   "admin_ui": {
@@ -117,10 +125,10 @@
     "open": "Verwaltungsseite öffnen",
     "title": "Verwaltungsseite von {plugin}"
   },
-  "archetype_confirm": {
+  "blueprint_confirm": {
     "addition": {
       "agent_turn": "Sein Plugin lässt einen solchen Agenten von sich aus antworten; jede Antwort läuft über idaria, mit der Modellrichtlinie des Agenten und dem Privacy Shield.",
-      "conversation_messages": "Sein Plugin erhält jede Nachricht, die Menschen in einem von einem solchen Agenten moderierten Chat schreiben, nicht nur Nachrichten mit Erwähnung.",
+      "chat_messages": "Sein Plugin erhält jede Nachricht, die Menschen in einem von einem solchen Agenten moderierten Chat schreiben, nicht nur Nachrichten mit Erwähnung.",
       "own_identity_send": "Sein Plugin postet und schreibt Direktnachrichten über den eigenen Bot des Agenten, in den von ihm moderierten Chats und an deren Teilnehmer.",
       "session_capabilities": "Sein Plugin erfährt, was der Kanal einer Live-Sitzung kann (Umfragen, Karten, Transkript)."
     },
@@ -137,11 +145,11 @@
       "channel_binding": "Eine Zuordnung zu einem Kanal über einen fremden Bot.",
       "consultation": "Konsultationen anderer Agenten und Konsultationen durch sie.",
       "default_agent": "Die Aufgabe als Standard-Ansprechpartner.",
-      "fast_path": "Die Schnellspur.",
+      "fast_lane": "Die Schnellspur.",
       "memory": "Allgemeines Gedächtnis über Chats hinweg.",
-      "persona_skill": "Arbeitsmodi.",
+      "working_mode": "Arbeitsmodi.",
       "plugin_grant": "Fähigkeits-Plugins (Zugriff auf Unternehmenssysteme).",
-      "sub_agent": "Helfer und das Anhängen an einen anderen Agenten.",
+      "helper": "Helfer und das Anhängen an einen anderen Agenten.",
       "tool_grant": "Tools außer denen seines eigenen Blueprint-Plugins."
     },
     "omits_empty": "Nichts: Seine Agenten können alles erhalten, was ein Standard-Agent erhalten kann.",
@@ -184,9 +192,9 @@
   "card": {
     "audience_end_user": "Endnutzer",
     "audience_it_admin": "IT-Administrator",
-    "audience_operator": "Administrator",
+    "audience_admin": "Administrator",
     "checked": "{title} · {time}",
-    "hub": "Quelle · {registry}",
+    "source": "Quelle · {source}",
     "minutes": "~{minutes} min",
     "signed_by": "signiert · {name}",
     "update": "Update {from} → {to}"
@@ -200,16 +208,16 @@
     "load_failed": "Store nicht geladen",
     "load_failed_todo": "Prüfe, ob der Kernel erreichbar ist und /api/v1/store/plugins antwortet.",
     "plugin_data": "Daten deinstallierter Plugins",
-    "registries": "Plugin-Quellen",
-    "registries_manage": "Plugin-Quellen verwalten",
-    "registry_error_badIndex": "Der Index der Quelle ist ungültig.",
-    "registry_error_http": "Die Quelle hat mit einem HTTP-Fehler geantwortet.",
-    "registry_error_network": "Netzwerkfehler.",
-    "registry_error_timeout": "Zeitüberschreitung.",
-    "registry_error_tooLarge": "Der Index der Quelle ist zu groß.",
-    "registry_error_unknown": "Unbekannter Fehler.",
-    "registry_failed": "Quelle „{name}“ nicht erreichbar",
-    "registry_rest_complete": "Plugins aus {names} sind vollständig.",
+    "sources": "Plugin-Quellen",
+    "sources_manage": "Plugin-Quellen verwalten",
+    "source_error_badIndex": "Der Index der Quelle ist ungültig.",
+    "source_error_http": "Die Quelle hat mit einem HTTP-Fehler geantwortet.",
+    "source_error_network": "Netzwerkfehler.",
+    "source_error_timeout": "Zeitüberschreitung.",
+    "source_error_tooLarge": "Der Index der Quelle ist zu groß.",
+    "source_error_unknown": "Unbekannter Fehler.",
+    "source_failed": "Quelle „{name}“ nicht erreichbar",
+    "source_rest_complete": "Plugins aus {names} sind vollständig.",
     "search": "Name, ID oder Beschreibung",
     "search_clear": "Suche leeren",
     "source_label": "Herkunft",
@@ -221,7 +229,7 @@
     "all_installed": "Alle installiert und aktiv",
     "confirm_step": "Schritt bestätigen",
     "error_todo": "Die Kette ist beendet. Bereits installierte Plugins bleiben installiert.",
-    "from_hub": "aus Quelle",
+    "from_source": "aus Quelle",
     "install_all": "Alle installieren",
     "installed_inactive": "installiert, inaktiv",
     "intro": "Die tiefste Voraussetzung kommt zuerst, das Plugin selbst zuletzt.",
@@ -279,11 +287,11 @@
     "in_builder": "Im Builder bearbeiten"
   },
   "empty": {
-    "hub_failed": "Keine Quelle konnte gelesen werden. Die Gründe stehen oben.",
-    "hub_failed_title": "Quellen nicht geladen",
-    "hub_none": "Keine Quelle verbunden.",
-    "hub_nothing": "Die verbundenen Quellen bieten gerade keine Plugins an.",
-    "hub_title": "Quellen",
+    "sources_failed": "Keine Quelle konnte gelesen werden. Die Gründe stehen oben.",
+    "sources_failed_title": "Quellen nicht geladen",
+    "sources_none": "Keine Quelle verbunden.",
+    "sources_nothing": "Die verbundenen Quellen bieten gerade keine Plugins an.",
+    "sources_title": "Quellen",
     "installed": "Noch keine Plugins installiert.",
     "kind": "Keine Plugins der Art {kind} in dieser Herkunft.",
     "kind_hint": "Wechsle die Art oder die Herkunft oben.",
@@ -291,7 +299,7 @@
     "local_hint": "Lade ein Plugin-Paket hoch. Der Server prüft das Manifest und nimmt es in den Store auf.",
     "search": "Nichts passt zu „{query}“.",
     "search_hint": "Versuch ein anderes Wort oder leere die Suche.",
-    "to_hub": "Zu den Quellen",
+    "to_sources": "Zu den Quellen",
     "to_local": "Zu den lokalen Paketen"
   },
   "entity_overlap": {
@@ -377,7 +385,7 @@
     "configure_transcription": "Transkriptions-Provider öffnen",
     "creating_job": "Hintergrundaufgabe für die Installation wird angelegt",
     "fetching": "Paket wird geholt und geprüft",
-    "from_registry": "{version} aus {registry} · sha256 geprüft",
+    "from_source": "{version} aus {source} · sha256 geprüft",
     "guide": "Anleitung",
     "installing": "Wird installiert",
     "job_line": "Hintergrundaufgabe <code>{id}</code> · {step} · Korrekturen gehen an dieselbe Hintergrundaufgabe",
@@ -391,7 +399,7 @@
     "job_step_validating": "Validiere Eingaben",
     "no_config": "Keine Konfiguration nötig.",
     "now": "Jetzt installieren",
-    "registry_unavailable": "Das Plugin konnte nicht nachgeschlagen werden: Die Quelle {registries} war nicht lesbar. Prüfe sie unter System · Plugin-Quellen und versuche es erneut.",
+    "source_unavailable": "Das Plugin konnte nicht nachgeschlagen werden: Die Quelle {sources} war nicht lesbar. Prüfe sie unter System · Plugin-Quellen und versuche es erneut.",
     "secrets_note": "Secrets landen im Vault pro Agent, alles andere in der Instanz-Konfiguration.",
     "step_activate": "Aktivieren",
     "step_configure": "Konfigurieren",
@@ -439,21 +447,20 @@
     "agent": "Agent",
     "agent-template": "Agenten-Vorlage",
     "all": "Alle",
-    "archetype": "Blueprint",
+    "blueprint": "Blueprint",
     "channel": "Kanal",
-    "extension": "Erweiterung",
     "integration": "Integration",
     "model": "Modell",
     "skill": "Skill",
-    "system-module": "System",
+    "system-function": "System",
     "tool": "Tool"
   },
   "legacy_kind": {
     "agent_next": "Bau es im Plugin Builder als Fähigkeit (Tool oder Integration) neu, leg dann im Agent Builder den Agenten an und gib ihm diese Fähigkeit.",
     "agent_what": "Dieses Plugin hat die ausgemusterte Art 'agent': ein Plugin mit eigenem Agenten. idaria führt solche Plugins nicht mehr aus und nimmt keine neue Version davon an.",
-    "extension_next": "Installiere eine Version mit 'system-module' (Infrastruktur von idaria) oder 'model' (ein Modell-Provider), sobald der Herausgeber sie anbietet.",
-    "extension_what": "Dieses Plugin hat die ausgemusterte Art 'extension'. Es läuft als Systemfunktion weiter, aber idaria nimmt keine neue Version mit dieser Art an.",
-    "title": "Altbestand"
+    "title": "Altbestand",
+    "retired_what": "Das Manifest dieses Plugins deklariert die Art '{kind}', die idaria nicht mehr liest. Das Plugin wird nicht geladen.",
+    "retired_next": "Installiere eine Version mit einer aktuellen Art ('system-function', 'model' oder 'blueprint') oder deinstalliere das Plugin."
   },
   "meta": {
     "app_version": "App-Version",
@@ -543,14 +550,14 @@
     "confirm_yes": "Rohdaten senden",
     "description": "Wirkt sofort",
     "help_bypass": "Rohergebnisse gehen unmaskiert an das Modell.",
-    "help_guarded": "Ergebnisse werden vom Privacy Shield maskiert.",
+    "help_shielded": "Ergebnisse werden vom Privacy Shield maskiert.",
     "help_per_tool": "Ergebnisse werden vom Privacy Shield maskiert. Nur die gelisteten Tools geben Rohdaten ans Modell.",
     "load_failed": "Datenschutzmodus nicht geladen.",
     "locked": "Durch Richtlinie gesperrt",
-    "locked_help": "IDARIA_PRIVACY_FORCE_GUARDED ist für diese Instanz gesetzt: Jedes Plugin läuft geschützt und das Modell sieht nur identitätsfreie Digests, egal was hier ausgewählt ist.",
+    "locked_help": "IDARIA_PRIVACY_FORCE_SHIELDED ist für diese Instanz gesetzt: Jedes Plugin läuft geschützt und das Modell sieht nur identitätsfreie Digests, egal was hier ausgewählt ist.",
     "locked_stored": "Die gespeicherte Einstellung „{mode}“ wirkt nicht, solange die Org-Richtlinie aktiv ist.",
     "mode_bypass": "Umgehen",
-    "mode_guarded": "Geschützt",
+    "mode_shielded": "Geschützt",
     "mode_per_tool": "Pro Tool",
     "save_failed": "Datenschutzmodus nicht gespeichert. Der vorherige Wert gilt weiter.",
     "saving": "speichert …",
@@ -599,7 +606,7 @@
     "title": "Paket von {name} entfernen?"
   },
   "scan": {
-    "acked": "Bestätigt von {by} am {at}",
+    "acknowledged": "Bestätigt von {by} am {at}",
     "advisory": "Nur beratend. Blockiert nie die Installation.",
     "title": "Code-Scan"
   },
@@ -720,7 +727,7 @@
     "update": "Version {version} ist verfügbar."
   },
   "source": {
-    "hub": "Quellen",
+    "sources": "Quellen",
     "installed": "Installiert",
     "local": "Lokal"
   },
@@ -737,7 +744,7 @@
     "missing": "fehlt: {fields}",
     "update_available": "Update verfügbar"
   },
-  "system_module_confirm": {
+  "system_function_confirm": {
     "cancel": "Abbrechen",
     "confirm": "Systemfunktion installieren",
     "confirming": "Wird installiert…",
@@ -790,7 +797,7 @@
   "uninstall": {
     "acknowledge_shield": "Ich verstehe, dass die Maskierung für alle Chats ausfällt.",
     "action": "Deinstallieren",
-    "blocked_by_policy": "Deinstallation durch Richtlinie blockiert: Das ist der einzige Privacy Shield, und IDARIA_PRIVACY_FORCE_GUARDED verlangt Maskierung.",
+    "blocked_by_policy": "Deinstallation durch Richtlinie blockiert: Das ist der einzige Privacy Shield, und IDARIA_PRIVACY_FORCE_SHIELDED verlangt Maskierung.",
     "body": "Der Uninstall-Hook läuft, das Plugin wird sofort abgekoppelt, seine Secrets werden gelöscht.",
     "built_in_persistent": "{name} ist in idaria enthalten. Es bleibt auch nach einem Neustart deinstalliert.",
     "built_in_reinstalled": "{name} ist in idaria enthalten. Braucht die Instanz es, wird es beim nächsten Start neu installiert.",
@@ -812,8 +819,8 @@
     "intro": "Dieses Update ändert mehr als die Version. Bestätige, dass du das willst:",
     "kernel_capabilities_not_granted": "Das Update zu bestätigen gewährt sie nicht. Gewähren kannst du jede danach auf der Seite des Plugins unter „Freigaben“.",
     "reason_adds_kernel_capabilities": "Das Plugin fordert neue eingebaute Fähigkeiten an, die es ohne Agent nutzen will:",
-    "reason_becomes_archetype": "Das Plugin wird zum Blueprint-Plugin: Es fügt dieser Instanz eine Art von Agenten hinzu, und was diese Agenten dürfen und nie bekommen, legt das Plugin fest, nicht einzelne Freigaben pro Agent.",
-    "reason_becomes_system_module": "Das Plugin wird zur Systemfunktion: Infrastruktur von idaria selbst, die allen Agenten und Administratoren dient. Es wird keinem Agenten zugeordnet.",
+    "reason_becomes_blueprint": "Das Plugin wird zum Blueprint-Plugin: Es fügt dieser Instanz eine Art von Agenten hinzu, und was diese Agenten dürfen und nie bekommen, legt das Plugin fest, nicht einzelne Freigaben pro Agent.",
+    "reason_becomes_system_function": "Das Plugin wird zur Systemfunktion: Infrastruktur von idaria selbst, die allen Agenten und Administratoren dient. Es wird keinem Agenten zugeordnet.",
     "reason_descriptor_changed": "Das Plugin ändert, was Agenten seines Blueprints dürfen und was sie nie bekommen.",
     "reason_moves_database": "Das Plugin verschiebt seine Tabellen in ein eigenes Datenbankschema. Das passiert einmal und lässt sich nicht rückgängig machen: Die jetzt installierte Version kann sie danach nicht mehr lesen.",
     "title": "{name} auf {version} aktualisieren?",
@@ -834,7 +841,7 @@
   "upload": {
     "activation_failed": "Hochgeladen, aber das laufende Plugin ist nicht neu gestartet.",
     "another": "Weiteres Paket hochladen",
-    "confirm_archetype": "Trotzdem aktualisieren",
+    "confirm_blueprint": "Trotzdem aktualisieren",
     "confirm_downgrade": "Ältere Version trotzdem hochladen",
     "drop": "ZIP ablegen",
     "drop_hint": "oder Datei wählen · nur .zip",
@@ -850,7 +857,7 @@
     "title": "Plugin-ZIP hochladen"
   },
   "upload_error": {
-    "archetype_confirmation_required": "Version {toVersion} von {pluginId} ändert mehr als die Version der installierten {fromVersion}. Bestätige das Update ausdrücklich.",
+    "blueprint_confirmation_required": "Version {toVersion} von {pluginId} ändert mehr als die Version der installierten {fromVersion}. Bestätige das Update ausdrücklich.",
     "downgrade_blocked": "Version {toVersion} von {pluginId} ist älter als die installierte Version {fromVersion}. Ein Downgrade tauscht das laufende Plugin aus – es muss ausdrücklich bestätigt werden.",
     "duplicate_version": "Version {version} von {pluginId} ist bereits hochgeladen. Hebe die Version an oder entferne zuerst das hochgeladene Paket auf seiner Plugin-Seite.",
     "entry_missing": "Der lifecycle-Entry {entry} ist im Zip nicht vorhanden.",
@@ -861,8 +868,8 @@
     "manifest_missing": "Kein manifest.yaml im Zip-Root gefunden.",
     "multipart": "Der Upload konnte nicht gelesen werden. Versuche es erneut.",
     "no_file": "Die Anfrage enthält keine Datei.",
-    "persona_declared": "{pluginId} legt eine eigene Persönlichkeit oder einen eigenen Absender fest ({field}). Identität und Persönlichkeit gehören zu einem Agenten oder als inaktive Voreinstellung in eine Agentenvorlage.",
-    "retired_kind": "{pluginId} hat eine ausgemusterte Art ('agent' oder 'extension'). Ein Plugin liefert Fähigkeiten und darf Agent-Vorlagen mitbringen, nie einen eigenen Agenten; Infrastruktur ist ein 'system-module', ein Modell-Provider ein 'model'.",
+    "identity_declared": "{pluginId} legt eine eigene Persönlichkeit oder einen eigenen Absender fest ({field}). Identität und Persönlichkeit gehören zu einem Agenten oder als inaktive Voreinstellung in eine Agentenvorlage.",
+    "retired_kind": "{pluginId} hat eine ausgemusterte Art ('agent', 'extension', 'system-module' oder 'archetype'). Ein Plugin liefert Fähigkeiten und darf Agent-Vorlagen mitbringen, nie einen eigenen Agenten; Infrastruktur ist ein 'system-function', ein Modell-Provider ein 'model', eine neue Klasse von Agenten ein 'blueprint'.",
     "too_large": "Der Upload überschreitet das Limit von {maxBytes} Bytes.",
     "version_mismatch": "package.json version ({packageVersion}) stimmt nicht mit manifest identity.version ({pluginVersion}) überein.",
     "zip_file_too_large": "Eine Datei im Archiv ist entpackt zu groß.",
@@ -871,7 +878,9 @@
     "zip_path_escape": "Das Archiv enthält einen Eintrag, der aus dem Paket hinauszeigt: {entry}. Baue das Paket ohne ihn neu.",
     "zip_symlink": "Das Archiv enthält einen symbolischen Link, das ist nicht erlaubt: {entry}.",
     "zip_too_many_entries": "Das Archiv enthält zu viele Dateien.",
-    "zip_total_too_large": "Das entpackte Archiv überschreitet die Größengrenze."
+    "zip_total_too_large": "Das entpackte Archiv überschreitet die Größengrenze.",
+    "retired_manifest_name": "Das Manifest verwendet noch den ausgemusterten Namen '{name}' ({field}). Schreib stattdessen '{renamed_to}' und lade das Paket erneut hoch.",
+    "retired_permission": "Das Manifest deklariert die Berechtigung '{field}', die es nicht mehr gibt. Entferne den Schlüssel und lade das Paket erneut hoch; ein Plugin gibt Daten an den Agenten zurück, der es aufruft."
   },
   "direct_messages": {
     "title": "Direktnachrichten an Personen",

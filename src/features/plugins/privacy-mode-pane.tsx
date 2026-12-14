@@ -24,14 +24,14 @@ import {
   updateInstalledPluginConfig,
 } from "@/lib/core/api";
 
-type Mode = "guarded" | "bypass" | "per_tool";
+type Mode = "shielded" | "bypass" | "per_tool";
 
 type Pending =
   | { kind: "mode"; next: Mode; tools: string[] }
   | { kind: "tools"; tools: string[] };
 
 function isMode(value: unknown): value is Mode {
-  return value === "guarded" || value === "bypass" || value === "per_tool";
+  return value === "shielded" || value === "bypass" || value === "per_tool";
 }
 
 function scopesToText(stored: unknown): string {
@@ -71,12 +71,12 @@ export function PrivacyModePane({ pluginId }: { pluginId: string }) {
       ]);
       if (!current) return;
       if (posture.status === "fulfilled") {
-        setForced(posture.value.force_guarded);
+        setForced(posture.value.force_shielded);
       }
       if (entry.status === "fulfilled") {
         const config = entry.value.config;
         const stored = config["_privacy_mode"];
-        setMode(isMode(stored) ? stored : "guarded");
+        setMode(isMode(stored) ? stored : "shielded");
         const text = scopesToText(config["_privacy_bypass_scopes"]);
         setTools(text);
         setSavedTools(text);
@@ -171,13 +171,13 @@ export function PrivacyModePane({ pluginId }: { pluginId: string }) {
               aria-label={t("privacy.title")}
               value={
                 forced
-                  ? "guarded"
+                  ? "shielded"
                   : pending?.kind === "mode"
                     ? pending.next
                     : mode
               }
               onChange={request}
-              options={(["guarded", "bypass", "per_tool"] as const).map(
+              options={(["shielded", "bypass", "per_tool"] as const).map(
                 (value) => ({
                   value,
                   label: t(`privacy.mode_${value}`),
@@ -190,7 +190,7 @@ export function PrivacyModePane({ pluginId }: { pluginId: string }) {
           <Prose>
             {forced ? t("privacy.locked_help") : t(`privacy.help_${mode}`)}
           </Prose>
-          {forced && mode !== "guarded" && (
+          {forced && mode !== "shielded" && (
             <Hint>
               {t("privacy.locked_stored", { mode: t(`privacy.mode_${mode}`) })}
             </Hint>

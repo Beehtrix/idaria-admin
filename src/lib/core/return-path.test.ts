@@ -8,7 +8,7 @@ import {
 
 /**
  * `?return=` on /login and /setup comes from the URL, so anyone who can send
- * an operator a link chooses it. Whatever it holds, the pages may only ever
+ * an administrator a link chooses it. Whatever it holds, the pages may only ever
  * navigate to a path on their own origin.
  *
  * A `startsWith('/')` check is not enough, because the browser normalises

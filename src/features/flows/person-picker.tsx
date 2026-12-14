@@ -25,7 +25,7 @@ export type PersonPickerProps = {
 /**
  * The value the first search skips. A value the picker starts with (a
  * prefill, a saved step) is not a query: the list opens only once the
- * operator types.
+ * admin types.
  */
 export function initialSkip(value: string): string | null {
   return value.trim() ? value : null;

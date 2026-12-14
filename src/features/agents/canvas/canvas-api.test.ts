@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 
 import { knownAreas, listedIdentity, reportsArea } from "./canvas-api";
 
 const agent = (patch: Record<string, unknown> = {}) =>
-  ({ slug: "a", name: "A", ...patch }) as unknown as OperatorAgentDto;
+  ({ slug: "a", name: "A", ...patch }) as unknown as AdminAgentDto;
 
 describe("areas of the instance", () => {
   it("lists every area once, sorted, without blanks", () => {

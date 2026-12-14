@@ -28,12 +28,12 @@ export const STANDARD_TABS: readonly DetailTab[] = [
 ];
 
 /**
- * ADR 0023 / spec 2043 §2.3: a facilitator has no plugins, tools, memory,
- * conversations with other agents, helpers or schedules. Those tabs would only
+ * ADR 0023 / spec 2043 §2.3: a moderator has no plugins, tools, memory,
+ * chats with other agents, helpers or schedules. Those tabs would only
  * offer a refusal, so they are not offered; the engine and its moderation
  * methods take their place.
  */
-export const FACILITATOR_TABS: readonly DetailTab[] = [
+export const MODERATOR_TABS: readonly DetailTab[] = [
   "identity",
   "model",
   "teams",
@@ -47,8 +47,8 @@ export function parseDetailTab(value: string | undefined): DetailTab {
     : "identity";
 }
 
-export function tabsFor(isFacilitator: boolean): readonly DetailTab[] {
-  return isFacilitator ? FACILITATOR_TABS : STANDARD_TABS;
+export function tabsFor(isModerator: boolean): readonly DetailTab[] {
+  return isModerator ? MODERATOR_TABS : STANDARD_TABS;
 }
 
 /** A deep link to a tab this agent does not have lands on the first one. */

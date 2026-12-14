@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 /**
  * OM-96 — the dashboard's own reads must carry the deadline too.
  *
- * `app/(dashboard)/page.tsx` awaits `listOperatorAgents()` and `getMcpServerSummary()`
+ * `app/(dashboard)/page.tsx` awaits `listAdminAgents()` and `getMcpServerSummary()`
  * alongside the `api.ts` calls, but those two go through `agents.ts`'s OWN
  * `callJson`, which was a separate copy of the helper and passed no `signal`.
  * The root `loading.tsx` and the `api.ts` timeout together were therefore not
@@ -58,11 +58,11 @@ afterEach(() => {
 });
 
 describe("agents.ts server-side reads (OM-96)", () => {
-  it("gives listOperatorAgents a deadline", async () => {
+  it("gives listAdminAgents a deadline", async () => {
     const spy = stubFetch({ agents: [], default_agent_id: null });
-    const { listOperatorAgents } = await import("./agents");
+    const { listAdminAgents } = await import("./agents");
 
-    await listOperatorAgents();
+    await listAdminAgents();
 
     const signal = initOf(spy).signal;
     expect(signal).toBeInstanceOf(AbortSignal);
@@ -84,9 +84,9 @@ describe("agents.ts server-side reads (OM-96)", () => {
     // ever flips to a signal, it needs to be a decision, not a side effect of
     // touching the shared helper.
     const spy = stubFetch({});
-    const { deleteOperatorAgent } = await import("./agents");
+    const { deleteAdminAgent } = await import("./agents");
 
-    await deleteOperatorAgent("some-slug");
+    await deleteAdminAgent("some-slug");
 
     expect(initOf(spy).signal).toBeUndefined();
   });
@@ -98,9 +98,9 @@ describe("agents.ts server-side reads (OM-96)", () => {
       Object.defineProperty(globalThis, "window", ORIGINAL_WINDOW);
     }
     const spy = stubFetch({ agents: [], default_agent_id: null });
-    const { listOperatorAgents } = await import("./agents");
+    const { listAdminAgents } = await import("./agents");
 
-    await listOperatorAgents();
+    await listAdminAgents();
 
     expect(initOf(spy).signal).toBeUndefined();
   });

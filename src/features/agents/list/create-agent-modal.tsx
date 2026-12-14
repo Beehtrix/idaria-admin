@@ -36,10 +36,10 @@ import {
   listAgentTemplates,
 } from "@/lib/core/agent-templates";
 import {
-  createOperatorAgent,
-  patchOperatorAgent,
+  createAdminAgent,
+  patchAdminAgent,
   replaceAgentPlugins,
-  STANDARD_ARCHETYPE,
+  STANDARD_BLUEPRINT,
 } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
@@ -47,7 +47,7 @@ import { AvailabilityEditor } from "../shared/availability-editor";
 import { useBroadReachConfirm } from "../shared/broad-reach";
 import { useErrorText } from "../shared/use-error-text";
 import {
-  archetypePluginNotRunning,
+  blueprintPluginNotRunning,
   type CreateFailure,
   isSlugTaken,
 } from "./create-flow";
@@ -68,16 +68,16 @@ function detailHref(slug: string) {
 
 /**
  * Creates an agent (blank or from an agent template, through
- * `runAgentCreateFlow`) or, with `archetype`, an agent of that archetype.
- * The archetype is fixed for life; its agent page opens next.
+ * `runAgentCreateFlow`) or, with `blueprint`, an agent of that blueprint.
+ * The blueprint is fixed for life; its agent page opens next.
  */
 export function CreateAgentModal({
-  archetype,
+  blueprint,
   onCreated,
   onClose,
 }: {
   /** Absent: a standard agent. */
-  archetype?: { id: string; name: string };
+  blueprint?: { id: string; name: string };
   /** Absent: the new agent's page opens. */
   onCreated?: (slug: string) => void;
   onClose: () => void;
@@ -87,7 +87,7 @@ export function CreateAgentModal({
   const router = useRouter();
   const errorText = useErrorText();
   const broadReach = useBroadReachConfirm();
-  const isStandard = !archetype || archetype.id === STANDARD_ARCHETYPE;
+  const isStandard = !blueprint || blueprint.id === STANDARD_BLUEPRINT;
   const templates = useResource(
     () => (isStandard ? listAgentTemplates() : Promise.resolve([])),
     [isStandard],
@@ -123,7 +123,7 @@ export function CreateAgentModal({
     (template) => templateKey(template) === source,
   );
   const blocked =
-    (selected !== undefined && !selected.archetype_available) ||
+    (selected !== undefined && !selected.blueprint_available) ||
     (source !== BLANK && prefill === null);
   const ready =
     trimmedSlug.length > 0 &&
@@ -131,7 +131,7 @@ export function CreateAgentModal({
     !slugInvalid &&
     !blocked;
   const slugTaken = isSlugTaken(error);
-  const notRunning = archetypePluginNotRunning(error);
+  const notRunning = blueprintPluginNotRunning(error);
 
   function applyName(next: string) {
     setName(next);
@@ -177,7 +177,7 @@ export function CreateAgentModal({
   async function submitStandard() {
     const agentName = name.trim();
     const deps: AgentCreateDeps = {
-      createDraft: remember((input) => createOperatorAgent(input)),
+      createDraft: remember((input) => createAdminAgent(input)),
       saveIdentity: remember((target, identity) =>
         saveAgentIdentity(target, identity),
       ),
@@ -196,7 +196,7 @@ export function CreateAgentModal({
           })) === true,
       ),
       enable: remember((target) =>
-        patchOperatorAgent(target, { status: "enabled" }),
+        patchAdminAgent(target, { status: "enabled" }),
       ),
     };
     lastError.current = undefined;
@@ -206,7 +206,7 @@ export function CreateAgentModal({
         agent: {
           name: agentName,
           ...(description.trim() ? { description: description.trim() } : {}),
-          archetype: prefill?.agent.archetype ?? STANDARD_ARCHETYPE,
+          blueprint: prefill?.agent.blueprint ?? STANDARD_BLUEPRINT,
         },
         identity: prefill ? { ...prefill.identity, accent_color: null } : null,
         availability,
@@ -227,12 +227,12 @@ export function CreateAgentModal({
     setFailure({ result: outcome, cause: lastError.current });
   }
 
-  async function submitArchetype(id: string) {
-    await createOperatorAgent({
+  async function submitBlueprint(id: string) {
+    await createAdminAgent({
       slug: trimmedSlug,
       name: name.trim(),
       ...(description.trim() ? { description: description.trim() } : {}),
-      archetype: id,
+      blueprint: id,
     })
       .then((created) => finish(created.slug))
       .catch((cause: unknown) => setError(cause));
@@ -242,20 +242,20 @@ export function CreateAgentModal({
     setBusy(true);
     setError(undefined);
     if (isStandard) await submitStandard();
-    else if (archetype) await submitArchetype(archetype.id);
+    else if (blueprint) await submitBlueprint(blueprint.id);
     setBusy(false);
   }
 
   const title = isStandard
     ? t("create.title")
-    : ti("create.archetype_title", { name: archetype?.name ?? "" });
+    : ti("create.blueprint_title", { name: blueprint?.name ?? "" });
 
   return (
     <Modal
       open
       onClose={busy ? undefined : onClose}
       title={title}
-      description={isStandard ? undefined : ti("create.archetype_hint")}
+      description={isStandard ? undefined : ti("create.blueprint_hint")}
       width={isStandard ? 620 : 520}
       footer={
         failure ? undefined : (
@@ -370,7 +370,7 @@ export function CreateAgentModal({
               error={error}
               what={
                 notRunning
-                  ? ti("create.archetype_plugin_not_running", {
+                  ? ti("create.blueprint_plugin_not_running", {
                       plugin: notRunning,
                     })
                   : errorText(error)

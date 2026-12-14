@@ -11,7 +11,7 @@ import type { PurgePluginData } from "./purge-plugin-data";
  *
  * - `workflowPositionCount`, `workflowMessageCount`: ADR 0417, positions of
  *   typed workflow results that name the person and the messages to them.
- * - `directSendCount`: ADR 0420, rows of the operator direct-send log.
+ * - `directSendCount`: ADR 0420, rows of the administrator direct-send log.
  * - `pluginData`: ADR 0426, the plugin layer of a `user` purge.
  */
 export type PurgePreview = MemoryPurgePreviewResult & {
@@ -93,7 +93,7 @@ export function isEmptyPreview(preview: PurgePreview): boolean {
   return (
     preview.scratchCount +
       preview.kgCount +
-      preview.conversationCount +
+      preview.chatHistoryCount +
       (preview.kgDeownedCount ?? 0) +
       layered ===
       0 && preview.reseedEntries.length === 0

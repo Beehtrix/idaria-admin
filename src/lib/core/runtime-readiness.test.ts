@@ -16,19 +16,19 @@ import {
  * The old signal was a boolean derived by EXCLUSION of one error shape
  * (`ApiError(503)`), so every other failure — a transport error, a proxy 5xx,
  * an abort — read as "runtime up". These tests pin the replacement: a state is
- * `'up'` only when the operator route actually ANSWERED.
+ * `'up'` only when the administrator route actually ANSWERED.
  */
 
 const UNAVAILABLE_BODY = JSON.stringify({
-  error: "multi_orchestrator_unavailable",
-  message: "orchestratorRegistry@1 is not published",
+  error: "management_layer_unavailable",
+  message: "agentRuntimeSource@1 is not published",
 });
 
 describe("classifyRuntimeRejection", () => {
   it("reads the structured 503 as `down` — the runtime is there, the orchestrator is not", () => {
     const err = new ApiError(
       503,
-      "GET /v1/operator/agents failed: 503",
+      "GET /v1/admin/agents failed: 503",
       UNAVAILABLE_BODY,
     );
     expect(classifyRuntimeRejection(err)).toBe("down");
@@ -36,7 +36,7 @@ describe("classifyRuntimeRejection", () => {
 
   it("keeps `down` for a structured 503 that also carries a cause", () => {
     const body = JSON.stringify({
-      error: "multi_orchestrator_unavailable",
+      error: "management_layer_unavailable",
       cause: "no_assignment",
     });
     expect(classifyRuntimeRejection(new ApiError(503, "x", body))).toBe("down");
@@ -158,17 +158,17 @@ describe("classifyProbeResponse", () => {
 
   it("names the middleware cause on the structured 503", () => {
     expect(
-      classifyProbeResponse(503, { error: "multi_orchestrator_unavailable" }),
+      classifyProbeResponse(503, { error: "management_layer_unavailable" }),
     ).toBe("no_llm_access");
     expect(
       classifyProbeResponse(503, {
-        error: "multi_orchestrator_unavailable",
+        error: "management_layer_unavailable",
         cause: "no_assignment",
       }),
     ).toBe("no_assignment");
     expect(
       classifyProbeResponse(503, {
-        error: "multi_orchestrator_unavailable",
+        error: "management_layer_unavailable",
         cause: "unknown",
       }),
     ).toBe("unknown");
@@ -207,7 +207,7 @@ describe("classifyProbeResponse", () => {
 describe("runtimeUnavailableCause", () => {
   it("returns the cause of the structured 503", () => {
     const body = JSON.stringify({
-      error: "multi_orchestrator_unavailable",
+      error: "management_layer_unavailable",
       cause: "no_assignment",
     });
     expect(runtimeUnavailableCause(new ApiError(503, "x", body))).toBe(

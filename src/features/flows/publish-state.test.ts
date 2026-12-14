@@ -97,7 +97,7 @@ describe("PublishState", () => {
 
     expect(calls).toEqual([
       {
-        url: "/bot-api/v1/operator/conductors/belege/status",
+        url: "/bot-api/v1/admin/conductors/belege/status",
         body: { status: "enabled" },
       },
     ]);

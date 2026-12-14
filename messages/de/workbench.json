@@ -227,13 +227,13 @@
     "client_id": "Client-ID",
     "client_secret": "Client-Secret",
     "save_client": "Speichern und verbinden",
-    "delegation": "Anmeldemodus",
-    "delegation_user": "als Nutzer",
-    "delegation_service": "Dienstkonto",
+    "sign_in_mode": "Anmeldemodus",
+    "sign_in_mode_user": "als Nutzer",
+    "sign_in_mode_service": "Dienstkonto",
     "to_service": "Auf Dienstkonto umstellen",
     "to_user": "Auf Anmeldung als Nutzer umstellen",
-    "delegation_user_why": "Jeder Aufruf läuft mit der Autorisierung des jeweiligen Nutzers. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
-    "delegation_service_why": "Alle Aufrufe laufen mit einer gemeinsamen Autorisierung. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
+    "sign_in_mode_user_why": "Jeder Aufruf läuft mit der Autorisierung des jeweiligen Nutzers. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
+    "sign_in_mode_service_why": "Alle Aufrufe laufen mit einer gemeinsamen Autorisierung. Gilt für jeden Agenten mit Zugriff auf diesen Server.",
     "identity_missing": "Dieser Chat hat keine Identität, Aufrufe schlagen deshalb fehl."
   },
   "nudge": {
@@ -349,7 +349,7 @@
     "evidence": "Nachweis",
     "report": "Wert übersehen melden"
   },
-  "verifier": {
+  "fact_check": {
     "label": {
       "verified": "verifiziert · {count, plural, one {# Aussage} other {# Aussagen}} bestätigt",
       "partial": "teilweise geprüft",
@@ -396,9 +396,9 @@
     "prompt_masked": "Maskiert in deiner Nachricht",
     "context_masked": "Maskiert aus früheren Chats",
     "identity": "Namen ans Modell, selbst genannt",
-    "verifier": "Faktenprüfung",
-    "verifier_requests": "{count, plural, one {# Modellanfrage} other {# Modellanfragen}}",
-    "operator_cleared": "Per Administrator-Regel im Klartext",
+    "fact_check": "Faktenprüfung",
+    "fact_check_requests": "{count, plural, one {# Modellanfrage} other {# Modellanfragen}}",
+    "admin_cleared": "Per Administrator-Regel im Klartext",
     "bypassed": "Nicht maskiert, Administrator-Entscheidung",
     "structured": "Strukturierte Ausgabe empfangen",
     "tool_errors": "Behandelte Tool-Fehler",
@@ -417,7 +417,7 @@
       "name_detector_failed": "Der Namensdetektor (C1) ist in diesem Turn ausgefallen. Für den Rest des Turns liefen nur die Muster-Detektoren, deshalb erreichten Personennamen in diesem Turn das Modell unmaskiert.",
       "name_detector_off": "Personennamen werden nicht erkannt: Es ist kein Namensdetektor (C1) eingerichtet, deshalb wurden nur feste Formate wie E-Mail-Adressen und IBANs maskiert. Namen in diesem Text erreichten das Modell unmaskiert.",
       "structured": "Ein verbundenes Tool lieferte strukturierte Daten. Sie erreichten den Browser — die vertrauenswürdige Seite — aber nie das Modell, das nur den internen Digest sah. Hier zur Transparenz aufgeführt; es wurde nichts maskiert, weil auf diesem Pfad nichts zu maskieren war.",
-      "verifier": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieser Anfrage gestellt: deine Nachricht so, wie das Modell sie gesehen hat, die Antwort des Modells und Belege aus dem Wissensgraphen, in denen Namen und Kennungen durch Platzhalter ersetzt wurden. Dieser Nachweis wurde erst nach diesen Anfragen abgeschlossen.",
+      "fact_check": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieser Anfrage gestellt: deine Nachricht so, wie das Modell sie gesehen hat, die Antwort des Modells und Belege aus dem Wissensgraphen, in denen Namen und Kennungen durch Platzhalter ersetzt wurden. Dieser Nachweis wurde erst nach diesen Anfragen abgeschlossen.",
       "tool_errors": "In diesem Turn ist ein Tool fehlgeschlagen. Den Text einer Exception hat das Modell nie gesehen — nur die Fehlerklasse, einen Code und eine Referenz, unter der ein Administrator den Fehler im Server-Log findet. Einen Fehlertext, den ein Tool zurückgab, hat der Privacy Shield auf personenbezogene Daten geprüft und maskiert oder zurückgehalten, wenn er sich nicht prüfen ließ. Die Anmeldeaufforderung eines verbundenen Servers geht unverändert weiter; sie enthält keine Tool-Daten."
     }
   },

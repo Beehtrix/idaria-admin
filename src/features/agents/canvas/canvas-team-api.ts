@@ -1,10 +1,10 @@
 import type { AgentAvailability } from "@/lib/core/agent-availability";
 import {
+  type AdminAgentDto,
   type BroadReachConfirmation,
   callJson,
   confirmationFields,
-  isFacilitatorAgent,
-  type OperatorAgentDto,
+  isModeratorAgent,
   revisionField,
 } from "@/lib/core/agents";
 import { ApiError } from "@/lib/core/api";
@@ -26,7 +26,7 @@ const isSlug = (value: unknown): value is string =>
 
 type ReportedTeam = { lead?: unknown; leads?: unknown; members?: unknown };
 
-const reportedTeam = (agent: OperatorAgentDto): ReportedTeam | null => {
+const reportedTeam = (agent: AdminAgentDto): ReportedTeam | null => {
   const team = (agent as { team?: unknown }).team;
   return typeof team === "object" && team !== null ? team : null;
 };
@@ -36,7 +36,7 @@ const reportedTeam = (agent: OperatorAgentDto): ReportedTeam | null => {
  * agent of the list. An older one has no team routes, so the canvas offers
  * no team writes there.
  */
-export function supportsTeams(agents: readonly OperatorAgentDto[]): boolean {
+export function supportsTeams(agents: readonly AdminAgentDto[]): boolean {
   return agents.some((agent) => "team" in agent);
 }
 
@@ -44,9 +44,7 @@ export function supportsTeams(agents: readonly OperatorAgentDto[]): boolean {
  * Whether the kernel lets an agent have several leads: it then reports
  * `team.leads`. An older one knows `team.lead` only and refuses a second.
  */
-export function supportsManyLeads(
-  agents: readonly OperatorAgentDto[],
-): boolean {
+export function supportsManyLeads(agents: readonly AdminAgentDto[]): boolean {
   return agents.some((agent) => Array.isArray(reportedTeam(agent)?.leads));
 }
 
@@ -65,7 +63,7 @@ function reportedLeads(team: ReportedTeam): string[] {
  * first lead stays its first here: that is the one it stands under.
  */
 export function teamsOfAgents(
-  agents: readonly OperatorAgentDto[],
+  agents: readonly AdminAgentDto[],
 ): TeamRelation[] {
   const fromMembers = agents.flatMap((agent) => {
     const team = reportedTeam(agent);
@@ -93,7 +91,7 @@ export const TEAM_CONSULTATION_REASONS = [
   "lead_is_default_agent",
   "lead_not_active",
   "member_not_active",
-  "archetype",
+  "blueprint",
 ] as const;
 
 export type TeamConsultationReason = (typeof TEAM_CONSULTATION_REASONS)[number];
@@ -107,7 +105,7 @@ export type TeamConsultationDto = {
   reason?: string | null;
 };
 
-/** One agent's team as `GET /v1/operator/agents/:slug/team` reports it. */
+/** One agent's team as `GET /v1/admin/agents/:slug/team` reports it. */
 export type AgentTeamDto = {
   slug: string;
   /** Revision of the lead's team (ADR 0277); a write carries it. */
@@ -142,7 +140,7 @@ export type TeamAsking =
   | "default_lead"
   | "lead_not_active"
   | "member_not_active"
-  | "archetype"
+  | "blueprint"
   | "not_ready"
   | "unknown";
 
@@ -150,7 +148,7 @@ const ASKING_BY_REASON: Record<TeamConsultationReason, TeamAsking> = {
   lead_is_default_agent: "default_lead",
   lead_not_active: "lead_not_active",
   member_not_active: "member_not_active",
-  archetype: "archetype",
+  blueprint: "blueprint",
 };
 
 const isReason = (value: unknown): value is TeamConsultationReason =>
@@ -182,7 +180,7 @@ export function teamAsking(
 }
 
 const teamPath = (lead: string, member?: string) =>
-  `/v1/operator/agents/${encodeURIComponent(lead)}/team${
+  `/v1/admin/agents/${encodeURIComponent(lead)}/team${
     member === undefined ? "" : `/members/${encodeURIComponent(member)}`
   }`;
 
@@ -198,7 +196,7 @@ export async function addTeamMember(
   lead: string,
   member: string,
   expectedRevision: number | undefined,
-  /** The operator confirmed what the team opens to everyone. */
+  /** The administrator confirmed what the team opens to everyone. */
   confirmBroadReach: BroadReachConfirmation = false,
 ): Promise<void> {
   await callJson(teamPath(lead, member), {
@@ -226,7 +224,7 @@ export async function removeTeamMember(
 export const TEAM_ERROR_CODES = [
   "self_member",
   "not_found",
-  "archetype_omits",
+  "blueprint_omits",
   "team_member_has_lead",
   "team_cycle",
   "preview_draft_agent",
@@ -244,7 +242,7 @@ export function parseTeamErrorCode(err: unknown): TeamErrorCode | null {
 }
 
 /** Why two agents cannot be lead and member; `null` = they can. */
-export type TeamRefusal = "self" | "facilitator" | "cycle" | "same";
+export type TeamRefusal = "self" | "moderator" | "cycle" | "same";
 
 /** Every lead of `slug`, the one it stands under first. */
 export function leadsOf(
@@ -285,17 +283,17 @@ function leadsAbove(slug: string, teams: readonly TeamRelation[]): string[] {
 
 /**
  * What the kernel would refuse, known before asking: an agent in its own
- * team, a facilitator on either end, a circle, or a pair that already is one.
+ * team, a moderator on either end, a circle, or a pair that already is one.
  */
 export function teamRefusal(
-  lead: OperatorAgentDto | undefined,
-  member: OperatorAgentDto | undefined,
+  lead: AdminAgentDto | undefined,
+  member: AdminAgentDto | undefined,
   teams: readonly TeamRelation[],
 ): TeamRefusal | null {
   if (!lead || !member) return null;
   if (lead.slug === member.slug) return "self";
-  if (isFacilitatorAgent(lead) || isFacilitatorAgent(member)) {
-    return "facilitator";
+  if (isModeratorAgent(lead) || isModeratorAgent(member)) {
+    return "moderator";
   }
   if (leadsOf(member.slug, teams).includes(lead.slug)) return "same";
   return leadsAbove(lead.slug, teams).includes(member.slug) ? "cycle" : null;

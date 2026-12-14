@@ -14,7 +14,7 @@ import {
   RadioGroup,
   Stack,
 } from "@/components/ui";
-import { type OperatorAgentDto, putDefaultAgentEntry } from "@/lib/core/agents";
+import { type AdminAgentDto, putDefaultAgentEntry } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import {
@@ -33,15 +33,11 @@ import {
 import { TEAMS_CHANNEL_TYPE } from "./canvas-dialogs";
 import { channelTypeLabel } from "./canvas-nodes";
 
-const MEANINGS: readonly ChannelMeaning[] = [
-  "access",
-  "conversation",
-  "default",
-];
+const MEANINGS: readonly ChannelMeaning[] = ["access", "chat", "default"];
 
 /**
  * What a line from a channel to an agent means. Asked every time: „may use“,
- * „answers in a conversation“ and „default in this channel“ are different
+ * „answers in a chat“ and „default in this channel“ are different
  * settings, and a line alone must not pick one. When routing needs a channel
  * the agent may not use yet, the dialog offers to allow it first, as a
  * visible step of its own.
@@ -51,16 +47,16 @@ export function CanvasChannelModal({
   agent,
   errorText,
   onSaved,
-  onConversation,
+  onChat,
   onClose,
 }: {
   channelType: string;
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   errorText: (cause: unknown) => string;
   /** After a write: the canvas reads everything again. */
   onSaved: () => Promise<void>;
-  /** Hands over to the dialog that binds one conversation. */
-  onConversation: () => void;
+  /** Hands over to the dialog that binds one chat. */
+  onChat: () => void;
   onClose: () => void;
 }) {
   const t = useTranslations("agent_org");
@@ -119,7 +115,7 @@ export function CanvasChannelModal({
     await revisions.reload();
     setBusy(false);
     if (failed) return;
-    if (meaning === "conversation") onConversation();
+    if (meaning === "chat") onChat();
     else onClose();
   }
 
@@ -141,11 +137,7 @@ export function CanvasChannelModal({
             loading={busy}
             onClick={() => void submit()}
           >
-            {t(
-              meaning === "conversation"
-                ? "channel.submit_conversation"
-                : "channel.submit",
-            )}
+            {t(meaning === "chat" ? "channel.submit_chat" : "channel.submit")}
           </Button>
         </>
       }
@@ -182,8 +174,8 @@ export function CanvasChannelModal({
           />
         )}
         {/* Only Teams reports a room's members to the kernel (ADR 0389). */}
-        {meaning === "conversation" && channelType === TEAMS_CHANNEL_TYPE && (
-          <Hint>{t("channel.conversation_room_hint")}</Hint>
+        {meaning === "chat" && channelType === TEAMS_CHANNEL_TYPE && (
+          <Hint>{t("channel.chat_room_hint")}</Hint>
         )}
         {reachesNobody(agent) && (
           <InlineNotice tone="warn" title={t("channel.nobody_title")}>

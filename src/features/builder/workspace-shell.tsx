@@ -7,14 +7,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InlineNotice } from "@/components/ui";
 import {
   ApiError,
-  cancelBuilderUserChoice,
+  cancelBuilderClarifyingQuestion,
   getBuilderDraft,
   getPreviewStatus,
   getTemplateSlots,
   listBuilderModels,
   listBuilderTemplates,
   patchBuilderSpec,
-  resolveBuilderUserChoice,
+  resolveBuilderClarifyingQuestion,
 } from "@/lib/core/api";
 import type { Draft, JsonPatch, SpecBusEvent } from "@/lib/core/builder-types";
 import { composeFixPrompt } from "@/lib/core/compose-fix-prompt";
@@ -239,14 +239,14 @@ export function WorkspaceShell({ initialDraft }: { initialDraft: Draft }) {
             results: event.results,
           });
           return;
-        case "user_choice_required":
+        case "clarifying_question_required":
           setChoice({
             choiceId: event.choiceId,
             question: event.question,
             options: event.options,
           });
           return;
-        case "user_choice_resolved":
+        case "clarifying_question_resolved":
           setChoice((current) =>
             current?.choiceId === event.choiceId ? null : current,
           );
@@ -280,8 +280,8 @@ export function WorkspaceShell({ initialDraft }: { initialDraft: Draft }) {
       const ids = { draftId, choiceId };
       await (
         selection === null
-          ? cancelBuilderUserChoice(ids)
-          : resolveBuilderUserChoice({ ...ids, ...selection })
+          ? cancelBuilderClarifyingQuestion(ids)
+          : resolveBuilderClarifyingQuestion({ ...ids, ...selection })
       )
         .then((result) => {
           if (echo !== null) turn.addUserLine(echo);

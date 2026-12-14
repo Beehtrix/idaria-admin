@@ -1,15 +1,15 @@
 import type { AgentAvailability } from "@/lib/core/agent-availability";
-import { isFacilitatorAgent, type OperatorAgentDto } from "@/lib/core/agents";
+import { type AdminAgentDto, isModeratorAgent } from "@/lib/core/agents";
 
 /**
  * A line from a channel to an agent can mean three different things, and
  * the kernel keeps them apart (terminology: availability is not routing):
  *
  *  - `access`: the agent may answer in this channel (its availability);
- *  - `conversation`: it answers in one conversation (a binding);
+ *  - `chat`: it answers in one chat (a binding);
  *  - `default`: it answers unaddressed messages in this channel.
  */
-export type ChannelMeaning = "access" | "conversation" | "default";
+export type ChannelMeaning = "access" | "chat" | "default";
 
 export type ChannelAccess =
   /** Availability names every channel: nothing to add. */
@@ -22,7 +22,7 @@ export type ChannelAccess =
   | "unknown";
 
 export function channelAccess(
-  agent: OperatorAgentDto,
+  agent: AdminAgentDto,
   channelType: string,
 ): ChannelAccess {
   const availability = agent.availability;
@@ -49,7 +49,7 @@ export function withChannel(
 }
 
 /** Nobody may use the agent: a channel alone changes nothing about that. */
-export function reachesNobody(agent: OperatorAgentDto): boolean {
+export function reachesNobody(agent: AdminAgentDto): boolean {
   const availability = agent.availability;
   return (
     availability !== undefined &&
@@ -60,10 +60,10 @@ export function reachesNobody(agent: OperatorAgentDto): boolean {
 
 /** Which meanings the dialog offers, and why one is not offered. */
 export function meaningsFor(
-  agent: OperatorAgentDto,
+  agent: AdminAgentDto,
   channelType: string,
 ): Record<ChannelMeaning, { offered: boolean; reason: string | null }> {
-  const facilitator = isFacilitatorAgent(agent);
+  const moderator = isModeratorAgent(agent);
   const access = channelAccess(agent, channelType);
   return {
     access: {
@@ -77,14 +77,14 @@ export function meaningsFor(
               ? "access_unknown"
               : null,
     },
-    // #2066: a facilitator is never routed to.
-    conversation: {
-      offered: !facilitator,
-      reason: facilitator ? "facilitator" : null,
+    // #2066: a moderator is never routed to.
+    chat: {
+      offered: !moderator,
+      reason: moderator ? "moderator" : null,
     },
     default: {
-      offered: !facilitator,
-      reason: facilitator ? "facilitator" : null,
+      offered: !moderator,
+      reason: moderator ? "moderator" : null,
     },
   };
 }
@@ -93,6 +93,6 @@ export function meaningsFor(
 export function firstOffered(
   meanings: ReturnType<typeof meaningsFor>,
 ): ChannelMeaning | null {
-  const order: ChannelMeaning[] = ["access", "conversation", "default"];
+  const order: ChannelMeaning[] = ["access", "chat", "default"];
   return order.find((meaning) => meanings[meaning].offered) ?? null;
 }

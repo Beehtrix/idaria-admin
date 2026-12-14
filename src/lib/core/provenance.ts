@@ -2,7 +2,7 @@ import { ApiError } from "./api";
 
 /**
  * #761 — typed client for the provenance verification surface
- * (`/api/v1/operator/provenance`). Same dual-environment shape as
+ * (`/api/v1/admin/provenance`). Same dual-environment shape as
  * `receipts.ts`.
  */
 
@@ -80,7 +80,7 @@ export interface ProvenancePublicKeyDto {
 }
 
 export async function verifyProvenance(): Promise<ProvenanceVerifyDto> {
-  const res = await fetch(botApi("/v1/operator/provenance/verify"), {
+  const res = await fetch(botApi("/v1/admin/provenance/verify"), {
     headers: { ...(await forwardCookieHeader()) },
     cache: "no-store",
   });
@@ -93,7 +93,7 @@ export async function verifyProvenance(): Promise<ProvenanceVerifyDto> {
 }
 
 export async function getProvenancePublicKey(): Promise<ProvenancePublicKeyDto> {
-  const res = await fetch(botApi("/v1/operator/provenance/public-key"), {
+  const res = await fetch(botApi("/v1/admin/provenance/public-key"), {
     headers: { ...(await forwardCookieHeader()) },
     cache: "no-store",
   });
@@ -107,5 +107,5 @@ export async function getProvenancePublicKey(): Promise<ProvenancePublicKeyDto> 
 
 /** Browser URL of the signed JSONL export (download link). */
 export function provenanceExportUrl(): string {
-  return "/bot-api/v1/operator/provenance/export";
+  return "/bot-api/v1/admin/provenance/export";
 }

@@ -1,5 +1,5 @@
 /**
- * #1814 — where the store sends an operator whose install is blocked because
+ * #1814 — where the store sends an administrator whose install is blocked because
  * the capability is already provided.
  *
  * The blocked-install box used to link every capability to `/admin/providers`,

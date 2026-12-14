@@ -1,10 +1,10 @@
 import type { IconName } from "@/components/ui";
-import type { NavEntryDto } from "@/lib/core/navigation";
 import {
+  type AdminCapabilities,
   type CapabilityKey,
   hasCapability,
-  type OperatorCapabilities,
-} from "@/lib/operator-capabilities";
+} from "@/lib/admin-capabilities";
+import type { NavEntryDto } from "@/lib/core/navigation";
 
 export type CountKey = "approvals" | "fields" | "reports" | "incidents";
 
@@ -101,7 +101,7 @@ export const CORE_GROUPS: readonly NavGroup[] = [
       { href: "/system/usage", labelKey: "usage" },
       { href: "/system/platform", labelKey: "platform" },
       { href: "/system/update", labelKey: "update" },
-      { href: "/system/registries", labelKey: "registries" },
+      { href: "/system/plugin-sources", labelKey: "sources" },
       { href: "/system/domains", labelKey: "domains" },
     ],
   },
@@ -216,7 +216,7 @@ export function allHrefs(groups: readonly NavGroup[]): string[] {
  */
 export function gateByCapabilities(
   groups: readonly NavGroup[],
-  capabilities: OperatorCapabilities | null,
+  capabilities: AdminCapabilities | null,
 ): readonly NavGroup[] {
   return groups
     .map((group) => ({

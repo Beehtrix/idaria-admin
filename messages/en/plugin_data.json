@@ -20,8 +20,8 @@
     "package_present": "in the store"
   },
   "count": {
-    "archetype_roles": "{count, plural, one {# database role} other {# database roles}}",
-    "archetype_schema": "Blueprint schema",
+    "blueprint_roles": "{count, plural, one {# database role} other {# database roles}}",
+    "blueprint_schema": "Blueprint schema",
     "kernel_rows": "≈ {rows, number} entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "kernel_tables": "Entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "ledger": "Migration ledger",
@@ -47,7 +47,7 @@
     "title": "Open a plugin's data by id"
   },
   "summary": {
-    "archetype": "the blueprint schema <code>{schema}</code>",
+    "blueprint": "the blueprint schema <code>{schema}</code>",
     "kernel_tables": "entries in {count, plural, one {# idaria table} other {# idaria tables}}",
     "lead": "After the uninstall, this stays:",
     "memory": "{count, plural, one {# memory area} other {# memory areas}}",
@@ -115,7 +115,7 @@
     "stays": "stays",
     "title": "Contested tables"
   },
-  "archetype": {
+  "blueprint": {
     "agents_body": "After the delete, they lack their process data. The agents themselves remain.",
     "agents_title": "Agents of this blueprint stay disabled",
     "dropped": "Schema and database roles are deleted.",
@@ -141,7 +141,7 @@
     "title": "Memory"
   },
   "warning": {
-    "archetype_name_shared": "Another plugin uses the same blueprint names. Schema and roles therefore stay.",
+    "blueprint_name_shared": "Another plugin uses the same blueprint names. Schema and roles therefore stay.",
     "kernel_relation_named": "The package names an idaria table. It stays.",
     "known_ids_incomplete": "idaria could not read every known plugin. The attribution may therefore be incomplete, and deleting is blocked until all plugins can be read.",
     "ledger_unreadable": "The plugin's migration ledger could not be read. Tables from it may be missing above.",
@@ -169,7 +169,7 @@
     "blocked_declarations": "Deleting is blocked until the newest person-data declaration is stored. Reload the preview in a few minutes."
   },
   "result": {
-    "archetype": "Blueprint schema and database roles deleted",
+    "blueprint": "Blueprint schema and database roles deleted",
     "dropped": "{count, plural, one {# table deleted} other {# tables deleted}}",
     "emptied": "Entries in {count, plural, one {# idaria table} other {# idaria tables}} deleted",
     "followup_audit_failed": "The second audit log entry (memory and attachments) could not be written.",

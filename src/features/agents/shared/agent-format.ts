@@ -1,8 +1,8 @@
 import {
+  type AdminAgentDto,
   isModelRef,
   type ModelPolicy,
   type ModelRef,
-  type OperatorAgentDto,
 } from "@/lib/core/agents";
 
 export function refLabel(ref: ModelRef): string {
@@ -11,7 +11,7 @@ export function refLabel(ref: ModelRef): string {
 
 /** The agent of the instance entry of the default-agent table (#2055). */
 export function isDefaultAgent(
-  agent: Pick<OperatorAgentDto, "id">,
+  agent: Pick<AdminAgentDto, "id">,
   defaultId: string | null,
 ): boolean {
   return defaultId !== null && agent.id === defaultId;

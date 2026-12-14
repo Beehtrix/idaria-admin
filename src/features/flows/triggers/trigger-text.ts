@@ -16,7 +16,7 @@ const PAUSE_REASONS: ReadonlySet<string> = new Set([
   "breaker_ineffective",
   "budget",
   "owner",
-  "operator",
+  "admin",
 ]);
 
 export function stepKey(step: string): string {

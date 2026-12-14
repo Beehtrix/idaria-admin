@@ -7,7 +7,7 @@ import {
   type AgentAvailability,
   reachesAnybody,
 } from "@/lib/core/agent-availability";
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import { useResource } from "@/lib/use-resource";
 
 import type { RoomLabelOf } from "../shared/room-access-lines";
@@ -91,7 +91,7 @@ const BLOCKED: readonly TeamAsking[] = [
   "default_lead",
   "lead_not_active",
   "member_not_active",
-  "archetype",
+  "blueprint",
   "not_ready",
 ];
 
@@ -108,16 +108,16 @@ export function AgentAvailabilitySummary({
   href,
   roomLabelOf,
 }: {
-  agent: OperatorAgentDto;
+  agent: AdminAgentDto;
   /** Every lead of the agent, the one it stands under first. */
-  leads: readonly OperatorAgentDto[];
+  leads: readonly AdminAgentDto[];
   /** Names of the agents this one leads. */
   members: readonly string[];
   /** The instance's default agent; as a lead it cannot ask over the team. */
   defaultSlug: string | null;
   /** Where the availability is edited. */
   href: string;
-  /** Names of the conversations the canvas knows, for the rooms. */
+  /** Names of the chats the canvas knows, for the rooms. */
   roomLabelOf: RoomLabelOf;
 }) {
   const t = useTranslations("agent_org");
@@ -141,7 +141,7 @@ export function AgentAvailabilitySummary({
         : getAgentTeam(agent.slug).catch(() => null),
     [leadKey, agent.slug],
   );
-  const availabilityOf = (lead: OperatorAgentDto) =>
+  const availabilityOf = (lead: AdminAgentDto) =>
     ownTeam.data?.leads?.find((entry) => entry.slug === lead.slug)
       ?.availability ?? lead.availability;
   const access = accessOf(agent);

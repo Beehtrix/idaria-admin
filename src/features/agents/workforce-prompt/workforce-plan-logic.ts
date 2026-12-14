@@ -147,11 +147,11 @@ export function withoutConsultation(
   };
 }
 
-/** The persona axes an agent sets, strongest deviation from neutral first. */
-export function personaAxes(
+/** The personality axes an agent sets, strongest deviation from neutral first. */
+export function personalityAxes(
   agent: WorkforcePlanAgent,
 ): { axis: string; value: number }[] {
-  return Object.entries(agent.persona?.axes ?? {})
+  return Object.entries(agent.personality?.axes ?? {})
     .map(([axis, value]) => ({ axis, value }))
     .sort((a, b) => Math.abs(b.value - 50) - Math.abs(a.value - 50));
 }
@@ -211,7 +211,7 @@ export function planSystems(
 /**
  * Confirm or withdraw one proposed change to an existing agent. What is
  * confirmed is the proposal's token: the field and a digest of the value the
- * operator saw, so another value for the same field is not confirmed by it.
+ * admin saw, so another value for the same field is not confirmed by it.
  * A kernel that sends no token is confirmed by the field name.
  */
 export function withConfirmedChange(
@@ -234,19 +234,19 @@ export function withConfirmedChange(
   });
 }
 
-/** An identity value as a line of text: persona sliders as "axis value" pairs. */
+/** An identity value as a line of text: personality sliders as "axis value" pairs. */
 export function proposalText(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (typeof value === "string") return value;
   if (typeof value === "object") {
-    const persona = value as {
+    const personality = value as {
       axes?: Record<string, number>;
       custom_notes?: string;
     };
-    const axes = Object.entries(persona.axes ?? {})
+    const axes = Object.entries(personality.axes ?? {})
       .map(([axis, level]) => `${axis} ${String(level)}`)
       .join(", ");
-    return [axes, persona.custom_notes ?? ""].filter(Boolean).join(" · ");
+    return [axes, personality.custom_notes ?? ""].filter(Boolean).join(" · ");
   }
   return JSON.stringify(value);
 }

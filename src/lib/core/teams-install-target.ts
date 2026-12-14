@@ -8,7 +8,7 @@
  * in step: the server re-decides every request, so a drift here can only ever
  * mislabel the field, never install into the wrong place.
  *
- * WHY THE BROWSER CLASSIFIES AT ALL. The operator who triggered this feature
+ * WHY THE BROWSER CLASSIFIES AT ALL. The administrator who triggered this feature
  * pasted an id into a field labelled "Team-ID", got `400 teamId needs to be a
  * valid GUID`, and — after the id was hyphenated — `404 No team found with
  * Group Id` from the last step of a chain that had already created an Entra
@@ -42,7 +42,7 @@ const GROUP_CHAT_SUFFIX = /@thread\.v2$/i;
  *  the tenant chat listing still returns plenty of them. */
 const LEGACY_GROUP_CHAT_SUFFIX = /@thread\.skype$/i;
 const ONE_ON_ONE_SUFFIX = /@unq\.gbl\.spaces$/i;
-const CONVERSATION_PREFIX = /^19:.+/;
+const CHAT_PREFIX = /^19:.+/;
 const DASHED_GUID = /^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$/;
 const BARE_GUID = /^[0-9a-fA-F]{32}$/;
 
@@ -61,7 +61,7 @@ function hyphenate(bare: string): string {
 }
 
 /**
- * Read what the operator typed and say what it addresses — without guessing.
+ * Read what the administrator typed and say what it addresses — without guessing.
  *
  * Total and never throws: an unusable input is `'unrecognised'`, an empty one
  * is `'empty'`, and a 32-hex string is `'ambiguous'` WITH both readings
@@ -73,12 +73,12 @@ export function classifyTeamsInstallTarget(
   const id = value.trim();
   if (id === "") return { kind: "empty", id: "" };
 
-  if (CONVERSATION_PREFIX.test(id)) {
+  if (CHAT_PREFIX.test(id)) {
     if (CHANNEL_SUFFIX.test(id)) return { kind: "channel", id };
     if (GROUP_CHAT_SUFFIX.test(id)) return { kind: "group-chat", id };
     if (LEGACY_GROUP_CHAT_SUFFIX.test(id)) return { kind: "group-chat", id };
     if (ONE_ON_ONE_SUFFIX.test(id)) return { kind: "one-on-one-chat", id };
-    // Teams has more conversation kinds than this handles, and installing
+    // Teams has more chat kinds than this handles, and installing
     // into the wrong one has a real audience — so an unknown suffix is
     // unrecognised, not "probably a chat".
     return { kind: "unrecognised", id };
@@ -99,7 +99,7 @@ export function classifyTeamsInstallTarget(
 }
 
 /**
- * A target the TENANT DIRECTORY named, rather than a string the operator typed.
+ * A target the TENANT DIRECTORY named, rather than a string the administrator typed.
  *
  * Mirrors `KnownTeamsInstallTarget` in the middleware, and exists for the same
  * reason: {@link classifyTeamsInstallTarget} reads strings of unknown
@@ -145,7 +145,7 @@ export function classifyKnownTeamsTarget(
 }
 
 /** Can this input be submitted as-is? `false` for every verdict that needs the
- *  operator to change something first — which is what disables the button. */
+ *  admin to change something first — which is what disables the button. */
 export function isSubmittableTarget(
   classification: TeamsTargetClassification,
 ): boolean {
@@ -156,19 +156,19 @@ export function isSubmittableTarget(
   );
 }
 
-/** One valid example per installable kind — shown in the field so an operator
+/** One valid example per installable kind — shown in the field so an administrator
  *  can see what a good answer looks like, not only that theirs was wrong. */
 export const TEAMS_TARGET_EXAMPLES = {
   team: "2f1a9c44-1f0e-4f2c-8f1a-9c441f0e4f2c",
   groupChat: "19:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6@thread.v2",
   /** The same kind of thing, spelled the way Teams spelled it before the v2
-   *  split. Shown because tenants still hold plenty of them — an operator who
+   *  split. Shown because tenants still hold plenty of them — an administrator who
    *  finds one in their own picker should recognise it in the help text. */
   legacyGroupChat: "19:a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6@thread.skype",
 } as const;
 
 /**
- * A Teams link the operator pasted, read as an install target (#2043).
+ * A Teams link the administrator pasted, read as an install target (#2043).
  *
  * "Copy link" is what Teams offers; nobody has a chat id at hand. Three link
  * shapes carry a target:
@@ -205,9 +205,9 @@ export function parseTeamsLink(
   const type = at >= 0 ? segments[at + 1] : undefined;
   const rawId = at >= 0 ? segments[at + 2] : undefined;
   if (type === undefined || rawId === undefined) return null;
-  let conversationId: string;
+  let chatId: string;
   try {
-    conversationId = decodeURIComponent(rawId);
+    chatId = decodeURIComponent(rawId);
   } catch {
     return null;
   }
@@ -217,7 +217,7 @@ export function parseTeamsLink(
     return team.kind === "team" ? { id: team.id, kind: "team" } : null;
   }
   if (type === "chat" || type === "message" || type === "meetup-join") {
-    const chat = classifyTeamsInstallTarget(conversationId);
+    const chat = classifyTeamsInstallTarget(chatId);
     return chat.kind === "group-chat" || chat.kind === "one-on-one-chat"
       ? { id: chat.id, kind: chat.kind }
       : null;

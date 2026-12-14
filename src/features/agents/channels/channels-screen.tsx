@@ -24,12 +24,12 @@ import {
   Th,
   Tr,
 } from "@/components/ui";
-import { isFacilitatorAgent } from "@/lib/core/agents";
+import { isModeratorAgent } from "@/lib/core/agents";
 import {
+  type AdminChannelDto,
   type ChannelsListDto,
   clearChannelBinding,
-  listOperatorChannels,
-  type OperatorChannelDto,
+  listAdminChannels,
   setChannelBinding,
 } from "@/lib/core/channels";
 import {
@@ -43,7 +43,7 @@ import { runtimeUnavailableCause } from "@/lib/core/runtime-readiness";
 import { useResource } from "@/lib/use-resource";
 
 import { useErrorText } from "../shared/use-error-text";
-import { isQuietConversation, isStaleBinding } from "./conversation-state";
+import { isQuietChat, isStaleBinding } from "./chat-state";
 
 const DEFAULT_TARGET = "__default";
 /** Select value of a binding to an agent that can no longer answer. */
@@ -102,7 +102,7 @@ function DisclosureNotice({ posture }: { posture: DisclosureHealthDto }) {
   );
 }
 
-function memberLine(channel: OperatorChannelDto): string {
+function memberLine(channel: AdminChannelDto): string {
   const names = channel.members ?? [];
   const total = channel.member_count ?? names.length;
   if (names.length === 0) return total > 0 ? String(total) : "–";
@@ -118,7 +118,7 @@ function ChannelRow({
   onBind,
   onClear,
 }: {
-  channel: OperatorChannelDto;
+  channel: AdminChannelDto;
   data: ChannelsListDto;
   busy: boolean;
   onBind: (agentSlug: string | null) => void;
@@ -189,9 +189,9 @@ function ChannelRow({
                       },
                     ]
                   : []),
-                // #2066: a facilitator is never routed to.
+                // #2066: a moderator is never routed to.
                 ...data.agents
-                  .filter((agent) => !isFacilitatorAgent(agent))
+                  .filter((agent) => !isModeratorAgent(agent))
                   .map((agent) => ({
                     value: agent.slug,
                     label: agent.slug,
@@ -203,7 +203,7 @@ function ChannelRow({
                 onBind(value === DEFAULT_TARGET ? null : value);
               }}
             />
-            {isQuietConversation(channel, data) && (
+            {isQuietChat(channel, data) && (
               <Status tone="rest" size={12}>
                 {t("routing.quiet_note")}
               </Status>
@@ -233,7 +233,7 @@ export function ChannelsScreen({
 }) {
   const t = useTranslations("channels");
   const errorText = useErrorText("error", "channels");
-  const channels = useResource(() => listOperatorChannels());
+  const channels = useResource(() => listAdminChannels());
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [writeError, setWriteError] = useState<string | null>(null);
@@ -243,7 +243,7 @@ export function ChannelsScreen({
 
   const groups = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    const grouped = new Map<string, OperatorChannelDto[]>();
+    const grouped = new Map<string, AdminChannelDto[]>();
     for (const channel of data?.channels ?? []) {
       const haystack =
         `${channel.label} ${channel.channel_key} ${channel.channel_type}`.toLowerCase();

@@ -20,7 +20,7 @@ import {
 } from "@/components/ui";
 
 import type { WorkforcePlanAgent } from "./workforce-plan-api";
-import { personaAxes } from "./workforce-plan-logic";
+import { personalityAxes } from "./workforce-plan-logic";
 import type { PlanAgentStanding } from "./workforce-plan-overlay";
 
 /** How many axes the card shows; the strongest deviations come first. */
@@ -43,7 +43,7 @@ export type WorkforceAgentCardProps = {
   onRemove: () => void;
 };
 
-/** One agent of a workforce plan, as a draft the operator can still change. */
+/** One agent of a workforce plan, as a draft the administrator can still change. */
 export function WorkforceAgentCard({
   agent,
   isNew,
@@ -62,7 +62,7 @@ export function WorkforceAgentCard({
   const [name, setName] = useState(agent.name);
   const [role, setRole] = useState(agent.role ?? "");
   const [instructions, setInstructions] = useState(agent.instructions ?? "");
-  const axes = personaAxes(agent).slice(0, SHOWN_AXES);
+  const axes = personalityAxes(agent).slice(0, SHOWN_AXES);
 
   const commit = (change: Partial<WorkforcePlanAgent>) => {
     const changed = Object.entries(change).some(
@@ -117,7 +117,9 @@ export function WorkforceAgentCard({
           ))}
         </Stack>
       )}
-      {agent.persona?.custom_notes && <Hint>{agent.persona.custom_notes}</Hint>}
+      {agent.personality?.custom_notes && (
+        <Hint>{agent.personality.custom_notes}</Hint>
+      )}
 
       <Stack gap={4}>
         <span className="text-12 text-meta">{t("card.capabilities")}</span>

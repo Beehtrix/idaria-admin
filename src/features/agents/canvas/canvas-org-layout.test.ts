@@ -24,7 +24,7 @@ const agent = (slug: string, area: string | null = null): OrgNodeSpec => ({
     slug,
     name: slug,
     enabled: true,
-    facilitator: false,
+    moderator: false,
     isDefault: false,
     model: null,
     description: null,

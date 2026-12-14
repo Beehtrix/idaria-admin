@@ -15,7 +15,7 @@ export const EMPTY_EXECUTION: ExecutionOverviewDto = {
 const NOTHING_TO_SHOW = new Set([404, 503]);
 
 /**
- * `GET /v1/operator/execution`. A middleware without the endpoint (404) or
+ * `GET /v1/admin/execution`. A middleware without the endpoint (404) or
  * without a database (503) has nothing to show or stop: that reads as empty,
  * every other failure stays an error.
  */

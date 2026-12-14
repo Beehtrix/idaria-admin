@@ -3,7 +3,7 @@
  *
  * This is the FAST half, not the load-bearing half. The server
  * (`middleware/src/plugins/setupFieldPattern.ts`) is what actually protects the
- * vault; this exists so the operator sees the problem before hitting Save
+ * vault; this exists so the administrator sees the problem before hitting Save
  * instead of after a round trip.
  *
  * The two halves must agree on THREE things, and each one was a real bug:
@@ -16,7 +16,7 @@
  *      function, character for character.
  *   3. WHICH PATTERNS ARE USABLE AT ALL. {@link screenPatternSource} is the same
  *      allowlist grammar. A plugin manifest is untrusted input here too: a
- *      hostile pattern would run in the operator's browser on every keystroke,
+ *      hostile pattern would run in the administrator's browser on every keystroke,
  *      and the browser has no worker-thread execution bound to fall back on, so
  *      the grammar is the ONLY defence on this side. It must not be weakened.
  *
@@ -324,13 +324,13 @@ interface HintableField {
 }
 
 /**
- * Resolve the operator-facing text for a server-side pattern rejection, in the
+ * Resolve the administrator-facing text for a server-side pattern rejection, in the
  * ACTIVE locale.
  *
  * WHY THIS EXISTS. The middleware has no request locale — nothing there reads
  * `Accept-Language` and `NEXT_LOCALE` never leaves the Next.js layer — so its
  * `hint` is always the English entry of the manifest's `pattern_hint` map. A
- * German operator hitting the server check (install wizard, an API client, any
+ * German administrator hitting the server check (install wizard, an API client, any
  * route where the client-side check is bypassed) got an English sentence.
  * "English field labels and help texts in a German UI" was itself one of the
  * named contributing factors of OM-17, so shipping the OM-17 fix that way would

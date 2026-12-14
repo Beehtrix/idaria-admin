@@ -108,12 +108,12 @@ export function reachTotal(ways: readonly AgentAvailability[]): ReachTotal {
   };
 }
 
-/** The conversation names the canvas knows, for the rooms of ADR 0389. */
+/** The chat names the canvas knows, for the rooms of ADR 0389. */
 export function roomLabelsOfGraph(graph: CanvasGraph): RoomLabelOf {
   return roomLabelIndex(
     graph.nodes.flatMap((node) =>
       node.type === "channel"
-        ? node.data.conversations.map((row) => ({
+        ? node.data.chats.map((row) => ({
             channelType: node.data.channelType,
             key: row.key,
             label: row.label,

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { OperatorAgentDto } from "@/lib/core/agents";
+import type { AdminAgentDto } from "@/lib/core/agents";
 import type { RoutineDto } from "@/lib/core/api";
-import type { OperatorChannelDto } from "@/lib/core/channels";
+import type { AdminChannelDto } from "@/lib/core/channels";
 import type { TriggerDto } from "@/lib/core/triggers";
 
 import { activeEdgeIds, type CanvasActivity } from "./canvas-activity";
@@ -34,13 +34,13 @@ function agent(slug: string, patch: Record<string, unknown> = {}) {
     plugins: [],
     bindings: [],
     ...patch,
-  } as OperatorAgentDto;
+  } as AdminAgentDto;
 }
 
-function conversation(
+function chat(
   key: string,
-  patch: Partial<OperatorChannelDto> = {},
-): OperatorChannelDto {
+  patch: Partial<AdminChannelDto> = {},
+): AdminChannelDto {
   return {
     channel_type: "teams",
     channel_key: key,
@@ -112,7 +112,7 @@ describe("area and access of an agent", () => {
           availability: {
             everyone: false,
             channels: ["teams"],
-            principals: ["role:hr", "user:1"],
+            principals: ["group:hr", "user:1"],
           },
         }),
       ),
@@ -140,7 +140,7 @@ describe("buildOrgView", () => {
       sources({
         agents: [agent("mira")],
         channels: {
-          channels: [conversation("c1", { bound_agent_slug: "mira" })],
+          channels: [chat("c1", { bound_agent_slug: "mira" })],
           directory_types: [],
         } as never,
       }),
@@ -174,11 +174,11 @@ describe("buildOrgView", () => {
         ],
         channels: {
           channels: [
-            conversation("c1", {
+            chat("c1", {
               channel_type: "slack",
               bound_agent_slug: "mira",
             }),
-            conversation("c2"),
+            chat("c2"),
           ],
           directory_types: [],
         } as never,
@@ -272,7 +272,7 @@ describe("drawing from a channel itself", () => {
       sources({
         agents: [agent("mira")],
         channels: {
-          channels: [conversation("c1")],
+          channels: [chat("c1")],
           directory_types: [],
         } as never,
       }),
@@ -296,7 +296,7 @@ describe("orderAgents", () => {
     slug,
     name: slug,
     enabled: true,
-    facilitator: false,
+    moderator: false,
     isDefault: false,
     model: null,
     description: null,

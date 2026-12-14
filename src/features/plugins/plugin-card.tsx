@@ -78,7 +78,7 @@ export function PluginCard({
               </span>
               {plugin.source && (
                 <span className="text-12 text-meta">
-                  {t("card.hub", { registry: plugin.source.registry })}
+                  {t("card.source", { source: plugin.source.name })}
                 </span>
               )}
             </span>

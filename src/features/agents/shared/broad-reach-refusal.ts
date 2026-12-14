@@ -59,7 +59,7 @@ export interface BroadReachCheck {
 }
 
 /**
- * The 409 of a write the operator has to confirm before it is made. One
+ * The 409 of a write the administrator has to confirm before it is made. One
  * confirmation passes every check of the write, so `checks` holds all of
  * them and the dialog shows each. The first one is also on the refusal
  * itself, as a kernel that names only one sends it.

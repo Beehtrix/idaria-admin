@@ -122,7 +122,7 @@ export function MaintenanceScreen() {
   const firstId = rows[0]?.id ?? null;
   const showStatus = filter !== "open";
 
-  // The first entry stays in the light until the operator picks another.
+  // The first entry stays in the light until the administrator picks another.
   const shownId =
     selectedId && rows.some((row) => row.id === selectedId)
       ? selectedId

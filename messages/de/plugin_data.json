@@ -20,8 +20,8 @@
     "package_present": "im Store"
   },
   "count": {
-    "archetype_roles": "{count, plural, one {# Datenbankrolle} other {# Datenbankrollen}}",
-    "archetype_schema": "Blueprint-Schema",
+    "blueprint_roles": "{count, plural, one {# Datenbankrolle} other {# Datenbankrollen}}",
+    "blueprint_schema": "Blueprint-Schema",
     "kernel_rows": "≈ {rows, number} Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "kernel_tables": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "ledger": "Migrations-Ledger",
@@ -47,7 +47,7 @@
     "title": "Daten eines Plugins über die ID öffnen"
   },
   "summary": {
-    "archetype": "das Blueprint-Schema <code>{schema}</code>",
+    "blueprint": "das Blueprint-Schema <code>{schema}</code>",
     "kernel_tables": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria",
     "lead": "Nach der Deinstallation bleibt:",
     "memory": "{count, plural, one {# Gedächtnisbereich} other {# Gedächtnisbereiche}}",
@@ -115,7 +115,7 @@
     "stays": "bleibt",
     "title": "Umstrittene Tabellen"
   },
-  "archetype": {
+  "blueprint": {
     "agents_body": "Nach dem Löschen fehlen ihnen ihre Vorgangsdaten. Die Agenten selbst bleiben bestehen.",
     "agents_title": "Agenten dieses Blueprints bleiben deaktiviert",
     "dropped": "Schema und Datenbankrollen werden gelöscht.",
@@ -141,7 +141,7 @@
     "title": "Gedächtnis"
   },
   "warning": {
-    "archetype_name_shared": "Ein anderes Plugin nutzt dieselben Blueprint-Namen. Schema und Rollen bleiben deshalb.",
+    "blueprint_name_shared": "Ein anderes Plugin nutzt dieselben Blueprint-Namen. Schema und Rollen bleiben deshalb.",
     "kernel_relation_named": "Das Paket nennt eine Tabelle von idaria. Sie bleibt.",
     "known_ids_incomplete": "idaria konnte nicht alle bekannten Plugins lesen. Die Zuordnung kann deshalb unvollständig sein, und Löschen ist gesperrt, bis alle Plugins lesbar sind.",
     "ledger_unreadable": "Das Migrations-Ledger des Plugins ließ sich nicht lesen. Tabellen daraus fehlen womöglich oben.",
@@ -169,7 +169,7 @@
     "blocked_declarations": "Löschen ist gesperrt, bis die neueste Deklaration personenbezogener Daten gespeichert ist. Lade die Vorschau in ein paar Minuten neu."
   },
   "result": {
-    "archetype": "Blueprint-Schema und Datenbankrollen gelöscht",
+    "blueprint": "Blueprint-Schema und Datenbankrollen gelöscht",
     "dropped": "{count, plural, one {# Tabelle gelöscht} other {# Tabellen gelöscht}}",
     "emptied": "Einträge in {count, plural, one {# Tabelle} other {# Tabellen}} von idaria gelöscht",
     "followup_audit_failed": "Der zweite Eintrag im Audit-Log (Gedächtnis und Dateianhänge) ließ sich nicht schreiben.",

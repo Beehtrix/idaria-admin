@@ -40,12 +40,12 @@ const channelName = (type: string) =>
  */
 export function RoomName({
   channelType,
-  conversationId,
+  chatId,
   label,
   named,
 }: {
   channelType: string;
-  conversationId: string;
+  chatId: string;
   label: string;
   named: boolean;
 }) {
@@ -57,9 +57,9 @@ export function RoomName({
       </span>
       {!named && (
         <CopyValue
-          value={conversationId}
+          value={chatId}
           label={t("room_access.full_id")}
-          display={<span title={conversationId}>{label}</span>}
+          display={<span title={chatId}>{label}</span>}
         />
       )}
     </span>
@@ -185,7 +185,7 @@ function RoomLine({
     <Stack gap={4}>
       <RoomName
         channelType={line.channelType}
-        conversationId={line.conversationId}
+        chatId={line.chatId}
         label={line.label}
         named={line.named}
       />
@@ -235,7 +235,7 @@ function RoomLine({
             const result = await refreshRoomAccess(
               slug,
               line.channelType,
-              line.conversationId,
+              line.chatId,
             );
             setFeedback(roomAccessFeedback(result));
             await onChanged();
@@ -259,7 +259,7 @@ function RoomLine({
               const ended = await revokeRoomAccess(
                 slug,
                 line.channelType,
-                line.conversationId,
+                line.chatId,
               );
               onRevoked({ room: roomText, ended });
               await onChanged();
@@ -355,7 +355,7 @@ export function RoomAccessSection({
       )}
       {lines.map((line) => (
         <RoomLine
-          key={`${line.channelType}\u0000${line.conversationId}`}
+          key={`${line.channelType}\u0000${line.chatId}`}
           slug={slug}
           agentName={agentName}
           line={line}

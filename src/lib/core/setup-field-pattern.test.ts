@@ -37,7 +37,7 @@ const PEM_PREFIX = "^-----BEGIN [A-Z ]*PRIVATE KEY-----";
 
 describe("F1 — the client screen is an allowlist, not a bypassable blacklist", () => {
   it.each(REDOS_BYPASSES)("rejects %s", (pattern) => {
-    // This code runs in the operator's browser on every keystroke, and a
+    // This code runs in the administrator's browser on every keystroke, and a
     // browser has no worker-thread execution bound to fall back on — the
     // grammar is the ONLY defence on this side.
     expect(screenPatternSource(pattern)).not.toBeNull();
@@ -55,7 +55,7 @@ describe("F1 — the client screen is an allowlist, not a bypassable blacklist",
   });
 
   it("a refused pattern does not block the value — it just goes unchecked", () => {
-    // Fail-open matches the server. The operator learns about it from the
+    // Fail-open matches the server. The administrator learns about it from the
     // `pattern_unavailable` warning, not from a mystery rejection.
     expect(violatesSetupPattern({ pattern: "^(a|a)+$" }, "anything")).toBe(
       false,
@@ -119,7 +119,7 @@ describe("F4 — anchoring agrees with the server and with HTML `pattern=`", () 
  *
  * This half matters as much as the server's: when only the server accepted
  * `{2,}`, the client would call the pattern unusable, emit no native
- * `pattern=` attribute, and let `violatesSetupPattern` fail OPEN — the operator
+ * `pattern=` attribute, and let `violatesSetupPattern` fail OPEN — the administrator
  * would type a bad value, see no error, hit Save, and get a 400 from a check
  * the client had silently opted out of. Keep the two grammars identical.
  */
@@ -155,7 +155,7 @@ describe("F5 — counted repetition is screened exactly like `+` and `*`", () =>
 
   it("an accepted `{n,}` pattern MATCHES correctly, it does not merely compile", () => {
     // Compiling is not the bar. A pattern that is accepted but fails open is
-    // worse than one that is refused, because nothing tells the operator.
+    // worse than one that is refused, because nothing tells the administrator.
     expect(
       violatesSetupPattern(
         { pattern: EMAIL_TLD },
@@ -180,7 +180,7 @@ describe("F5 — counted repetition is screened exactly like `+` and `*`", () =>
  * OM-17 follow-up — the server can only ever send an ENGLISH `pattern_hint`.
  *
  * The middleware has no request locale (nothing reads `Accept-Language`,
- * `NEXT_LOCALE` never leaves the Next.js layer), so a German operator hitting
+ * `NEXT_LOCALE` never leaves the Next.js layer), so a German administrator hitting
  * the server check read an English sentence. "English field labels and help
  * texts in a German UI" was itself a named contributing factor of OM-17.
  */
@@ -206,7 +206,7 @@ describe("resolveSetupFieldHint — the CLIENT owns the locale pick", () => {
     ).toBe("erwartet …@….iam.gserviceaccount.com");
   });
 
-  it("returns the English hint for an English operator", () => {
+  it("returns the English hint for an English administrator", () => {
     expect(
       resolveSetupFieldHint(FIELDS, "gw_sa_client_email", "ignored", "en"),
     ).toBe("expects …@….iam.gserviceaccount.com");

@@ -23,16 +23,16 @@ import {
   authorizeMcpServer,
   disconnectMcpServer,
   type McpAuthStatus,
-  type McpDelegation,
   type McpServerNode,
+  type McpSignInMode,
   setMcpOAuthClient,
-  setMcpServerDelegation,
+  setMcpServerSignInMode,
 } from "@/lib/core/agent-builder";
 import type { Resource } from "@/lib/use-resource";
 
 import { McpError } from "./mcp-error";
 import { safeHttpUrl } from "./mcp-lib";
-import { ServiceDelegationConfirm } from "./service-delegation-confirm";
+import { ServiceSignInModeConfirm } from "./service-sign-in-mode-confirm";
 
 const LABEL = "text-13 font-medium text-meta";
 
@@ -270,15 +270,15 @@ export function ServerAuth({
   );
 }
 
-export function ServerDelegation({
+export function ServerSignInMode({
   server,
-  delegation,
+  signInMode,
   identityResolved,
   onChanged,
   explain,
 }: {
   server: McpServerNode;
-  delegation: McpDelegation;
+  signInMode: McpSignInMode;
   identityResolved: boolean | undefined;
   onChanged: () => Promise<void>;
   /** Replaces the default line under the switch (the wizard says it plainly). */
@@ -297,60 +297,60 @@ export function ServerDelegation({
 
   const toPerUser = async () => {
     setBusy(true);
-    await setMcpServerDelegation(server.id, "per_user")
+    await setMcpServerSignInMode(server.id, "per_user")
       .then(reload)
       .catch((cause: unknown) => setError(cause));
     setBusy(false);
   };
 
   const toService = () =>
-    setMcpServerDelegation(server.id, "service", { confirm: true }).then(() => {
+    setMcpServerSignInMode(server.id, "service", { confirm: true }).then(() => {
       void reload();
     });
 
   return (
     <Stack gap={10} className="min-w-0">
-      <span className={LABEL}>{t("delegation.title")}</span>
-      <ServiceDelegationConfirm
+      <span className={LABEL}>{t("sign_in_mode.title")}</span>
+      <ServiceSignInModeConfirm
         serverName={server.name}
         onConfirm={toService}
         trigger={({ start, busy: confirming }) => (
-          <Segmented<McpDelegation>
-            aria-label={t("delegation.title")}
-            value={delegation}
+          <Segmented<McpSignInMode>
+            aria-label={t("sign_in_mode.title")}
+            value={signInMode}
             onChange={(next) => {
-              if (busy || confirming || next === delegation) return;
+              if (busy || confirming || next === signInMode) return;
               setError(undefined);
               setReloadError(undefined);
               if (next === "service") start();
               else void toPerUser();
             }}
             options={[
-              { value: "per_user", label: t("delegation.per_user") },
-              { value: "service", label: t("delegation.service") },
+              { value: "per_user", label: t("sign_in_mode.per_user") },
+              { value: "service", label: t("sign_in_mode.service") },
             ]}
           />
         )}
       />
       <Hint>
         {explain ??
-          (delegation === "per_user"
-            ? t("delegation.per_user_text")
-            : t("delegation.service_text"))}
+          (signInMode === "per_user"
+            ? t("sign_in_mode.per_user_text")
+            : t("sign_in_mode.service_text"))}
       </Hint>
-      {delegation === "per_user" && identityResolved === false && (
+      {signInMode === "per_user" && identityResolved === false && (
         <InlineNotice
           tone="warn"
-          title={t("delegation.no_identity_title", { server: server.name })}
+          title={t("sign_in_mode.no_identity_title", { server: server.name })}
         >
-          {t("delegation.no_identity_text")}
+          {t("sign_in_mode.no_identity_text")}
         </InlineNotice>
       )}
       {Boolean(error) && <McpError error={error} />}
       {Boolean(reloadError) && (
         <ErrorBlock
           error={reloadError}
-          what={t("delegation.reload_failed")}
+          what={t("sign_in_mode.reload_failed")}
           onRetry={() => {
             setReloadError(undefined);
             void reload();

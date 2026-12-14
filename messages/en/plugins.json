@@ -93,8 +93,8 @@
       "next": "The technical detail below names the reason. If it says a role may create objects outside its schema, run the statement it names (usually REVOKE CREATE ON SCHEMA public FROM PUBLIC) as the database owner, then restart idaria."
     },
     "kind_retired": {
-      "what": "This plugin is of the retired kind 'agent'. idaria no longer runs plugins with an agent of their own.",
-      "next": "Nothing in the setup fixes this. Update the plugin to a version that delivers capabilities (or agent templates), or uninstall it. Its setup values are kept for the new version."
+      "what": "This plugin is of a retired kind ('agent', 'extension', 'system-module' or 'archetype'). idaria no longer runs it under that kind.",
+      "next": "Nothing in the setup fixes this. Update the plugin to a version that declares a current kind, or uninstall it. Its setup values are kept for the new version."
     },
     "person_data_invalid": {
       "what": "The plugin's person-data declaration is invalid.",
@@ -110,6 +110,14 @@
     "update_confirmation_required": {
       "what": "This version waits for your confirmation.",
       "next": "Capabilities that so far ran only as a workflow step would be tools of the agents with this plugin in this version. Until you confirm the update, the plugin does not start."
+    },
+    "manifest_name_retired": {
+      "what": "The manifest of this plugin still uses a name idaria no longer reads, so the plugin was not started.",
+      "next": "The technical detail below names the word and what to write instead. Install a version with the corrected manifest, or uninstall the plugin."
+    },
+    "config_key_retired": {
+      "what": "The stored setup of this plugin still carries a setup key that was renamed, so the plugin does not start.",
+      "next": "The technical detail below names the key to set instead. Enter the value under the new key in “Setup fields” and save."
     }
   },
   "admin_ui": {
@@ -117,10 +125,10 @@
     "open": "Open administration page",
     "title": "{plugin} administration page"
   },
-  "archetype_confirm": {
+  "blueprint_confirm": {
     "addition": {
       "agent_turn": "Its plugin lets such an agent answer by itself; every answer runs through idaria with the agent's model policy and the Privacy Shield.",
-      "conversation_messages": "Its plugin receives every message people write in a chat such an agent moderates, not only messages that mention it.",
+      "chat_messages": "Its plugin receives every message people write in a chat such an agent moderates, not only messages that mention it.",
       "own_identity_send": "Its plugin posts and sends direct messages as the agent's own bot, in chats the agent moderates and to their participants.",
       "session_capabilities": "Its plugin learns what a live session's channel can do (polls, cards, a transcript)."
     },
@@ -137,11 +145,11 @@
       "channel_binding": "A binding to a channel through another bot.",
       "consultation": "Consulting other agents, or being consulted by them.",
       "default_agent": "The job as default agent.",
-      "fast_path": "The fast lane.",
+      "fast_lane": "The fast lane.",
       "memory": "General memory across chats.",
-      "persona_skill": "Working modes.",
+      "working_mode": "Working modes.",
       "plugin_grant": "Capability plugins (access to company systems).",
-      "sub_agent": "Helpers, and being attached to another agent.",
+      "helper": "Helpers, and being attached to another agent.",
       "tool_grant": "Tools other than those of its own blueprint plugin."
     },
     "omits_empty": "Nothing: its agents can be given everything a standard agent can.",
@@ -184,9 +192,9 @@
   "card": {
     "audience_end_user": "End user",
     "audience_it_admin": "IT administrator",
-    "audience_operator": "Administrator",
+    "audience_admin": "Administrator",
     "checked": "{title} · {time}",
-    "hub": "Source · {registry}",
+    "source": "Source · {source}",
     "minutes": "~{minutes} min",
     "signed_by": "signed · {name}",
     "update": "Update {from} → {to}"
@@ -200,16 +208,16 @@
     "load_failed": "Store not loaded",
     "load_failed_todo": "Check that the kernel is reachable and /api/v1/store/plugins answers.",
     "plugin_data": "Data of uninstalled plugins",
-    "registries": "Plugin sources",
-    "registries_manage": "Manage plugin sources",
-    "registry_error_badIndex": "The source index is invalid.",
-    "registry_error_http": "The source answered with an HTTP error.",
-    "registry_error_network": "Network error.",
-    "registry_error_timeout": "Timed out.",
-    "registry_error_tooLarge": "The source index is too large.",
-    "registry_error_unknown": "Unknown error.",
-    "registry_failed": "Source “{name}” not reachable",
-    "registry_rest_complete": "Plugins from {names} are complete.",
+    "sources": "Plugin sources",
+    "sources_manage": "Manage plugin sources",
+    "source_error_badIndex": "The source index is invalid.",
+    "source_error_http": "The source answered with an HTTP error.",
+    "source_error_network": "Network error.",
+    "source_error_timeout": "Timed out.",
+    "source_error_tooLarge": "The source index is too large.",
+    "source_error_unknown": "Unknown error.",
+    "source_failed": "Source “{name}” not reachable",
+    "source_rest_complete": "Plugins from {names} are complete.",
     "search": "Name, ID or description",
     "search_clear": "Clear search",
     "source_label": "Origin",
@@ -221,7 +229,7 @@
     "all_installed": "All installed and active",
     "confirm_step": "Confirm step",
     "error_todo": "The chain has ended. Plugins already installed stay installed.",
-    "from_hub": "from source",
+    "from_source": "from source",
     "install_all": "Install all",
     "installed_inactive": "installed, inactive",
     "intro": "The deepest prerequisite comes first, the plugin itself last.",
@@ -279,11 +287,11 @@
     "in_builder": "Edit in Builder"
   },
   "empty": {
-    "hub_failed": "No source could be read. The reasons are listed above.",
-    "hub_failed_title": "Sources not loaded",
-    "hub_none": "No source connected.",
-    "hub_nothing": "The connected sources offer no plugins right now.",
-    "hub_title": "Sources",
+    "sources_failed": "No source could be read. The reasons are listed above.",
+    "sources_failed_title": "Sources not loaded",
+    "sources_none": "No source connected.",
+    "sources_nothing": "The connected sources offer no plugins right now.",
+    "sources_title": "Sources",
     "installed": "No plugins installed yet.",
     "kind": "No plugins of kind {kind} in this origin.",
     "kind_hint": "Change the kind or the origin above.",
@@ -291,7 +299,7 @@
     "local_hint": "Upload a plugin package. The server checks the manifest and adds it to the store.",
     "search": "Nothing matches “{query}”.",
     "search_hint": "Try another word or clear the search.",
-    "to_hub": "To the sources",
+    "to_sources": "To the sources",
     "to_local": "To local packages"
   },
   "entity_overlap": {
@@ -377,7 +385,7 @@
     "configure_transcription": "Open transcription provider",
     "creating_job": "Creating the install job",
     "fetching": "Fetching and verifying the package",
-    "from_registry": "{version} from {registry} · sha256 verified",
+    "from_source": "{version} from {source} · sha256 verified",
     "guide": "Guide",
     "installing": "Installing",
     "job_line": "Job <code>{id}</code> · {step} · Corrections go to the same job",
@@ -391,7 +399,7 @@
     "job_step_validating": "Validating input",
     "no_config": "No configuration needed.",
     "now": "Install now",
-    "registry_unavailable": "The plugin could not be looked up: the source {registries} could not be read. Check it under System · Plugin sources and try again.",
+    "source_unavailable": "The plugin could not be looked up: the source {sources} could not be read. Check it under System · Plugin sources and try again.",
     "secrets_note": "Secrets go to the per-agent vault, everything else to the instance configuration.",
     "step_activate": "Activate",
     "step_configure": "Configure",
@@ -439,21 +447,20 @@
     "agent": "Agent",
     "agent-template": "Agent template",
     "all": "All",
-    "archetype": "Blueprint",
+    "blueprint": "Blueprint",
     "channel": "Channel",
-    "extension": "Extension",
     "integration": "Integration",
     "model": "Model",
     "skill": "Skill",
-    "system-module": "System",
+    "system-function": "System",
     "tool": "Tool"
   },
   "legacy_kind": {
     "agent_next": "Rebuild it in the Plugin Builder as a capability (tool or integration), then create the agent in the Agent Builder and grant it that capability.",
     "agent_what": "This plugin is of the retired kind 'agent': a plugin with an agent of its own. idaria no longer runs such plugins, and accepts no new version of one.",
-    "extension_next": "Install a version that declares 'system-module' (infrastructure of idaria) or 'model' (a model provider) once its publisher provides one.",
-    "extension_what": "This plugin is of the retired kind 'extension'. It keeps running as a system function, but idaria accepts no new version of it under that kind.",
-    "title": "Legacy plugin"
+    "title": "Legacy plugin",
+    "retired_what": "The manifest of this plugin declares the kind '{kind}', which idaria no longer reads. The plugin is not loaded.",
+    "retired_next": "Install a version that declares a current kind ('system-function', 'model' or 'blueprint'), or uninstall the plugin."
   },
   "meta": {
     "app_version": "App version",
@@ -536,26 +543,26 @@
     "direct_messages_not_granted": "Allowed only once you set under \"Grants\" who may be written to, how often and when."
   },
   "privacy": {
-    "back_without_question": "Going back to “Guarded” does not ask.",
+    "back_without_question": "Going back to “Shielded” does not ask.",
     "confirm_bypass": "Switch this plugin to Bypass? From now on, its raw tool results, including personal data such as names, e-mail addresses and IBANs, are sent to the model provider unmasked. Data sent before you switch back cannot be recalled.",
     "confirm_title": "Let more raw data through?",
     "confirm_tools": "Bypass these tools: {tools}? From now on, their raw results, including personal data such as names, e-mail addresses and IBANs, are sent to the model provider unmasked. Data sent before you switch back cannot be recalled.",
     "confirm_yes": "Send raw data",
     "description": "Takes effect immediately",
     "help_bypass": "Raw results reach the model unmasked.",
-    "help_guarded": "Results are masked by the Privacy Shield.",
+    "help_shielded": "Results are masked by the Privacy Shield.",
     "help_per_tool": "Results are masked by the Privacy Shield. Only the listed tools pass raw data to the model.",
     "load_failed": "Privacy mode not loaded.",
     "locked": "Locked by policy",
-    "locked_help": "IDARIA_PRIVACY_FORCE_GUARDED is set for this instance: every plugin runs guarded and the model only sees identity-free digests, whatever is selected here.",
+    "locked_help": "IDARIA_PRIVACY_FORCE_SHIELDED is set for this instance: every plugin runs shielded and the model only sees identity-free digests, whatever is selected here.",
     "locked_stored": "The stored setting “{mode}” has no effect while the org policy is active.",
     "mode_bypass": "Bypass",
-    "mode_guarded": "Guarded",
+    "mode_shielded": "Shielded",
     "mode_per_tool": "Per tool",
     "save_failed": "Privacy mode not saved. The previous value still applies.",
     "saving": "saving …",
     "title": "Privacy mode",
-    "tools_empty": "No tools listed yet, all stay guarded",
+    "tools_empty": "No tools listed yet, all stay shielded",
     "tools_hint": "Comma-separated. Every new tool here asks first.",
     "tools_label": "Tools without masking",
     "tools_placeholder": "tool_name, other_tool",
@@ -599,7 +606,7 @@
     "title": "Remove the package of {name}?"
   },
   "scan": {
-    "acked": "Acknowledged by {by} on {at}",
+    "acknowledged": "Acknowledged by {by} on {at}",
     "advisory": "Advisory only. Never blocks the installation.",
     "title": "Code scan"
   },
@@ -720,7 +727,7 @@
     "update": "Version {version} is available."
   },
   "source": {
-    "hub": "Sources",
+    "sources": "Sources",
     "installed": "Installed",
     "local": "Local"
   },
@@ -737,7 +744,7 @@
     "missing": "missing: {fields}",
     "update_available": "Update available"
   },
-  "system_module_confirm": {
+  "system_function_confirm": {
     "cancel": "Cancel",
     "confirm": "Install system function",
     "confirming": "Installing…",
@@ -790,7 +797,7 @@
   "uninstall": {
     "acknowledge_shield": "I understand that masking stops for all chats.",
     "action": "Uninstall",
-    "blocked_by_policy": "Uninstall blocked by policy: this is the only Privacy Shield and IDARIA_PRIVACY_FORCE_GUARDED requires masking.",
+    "blocked_by_policy": "Uninstall blocked by policy: this is the only Privacy Shield and IDARIA_PRIVACY_FORCE_SHIELDED requires masking.",
     "body": "The uninstall hook runs, the plugin is detached at once, and its secrets are deleted.",
     "built_in_persistent": "{name} ships with idaria. It stays uninstalled after a restart.",
     "built_in_reinstalled": "{name} ships with idaria. If the instance needs it, it is reinstalled on the next start.",
@@ -812,8 +819,8 @@
     "intro": "This update changes more than the version. Confirm that you want it:",
     "kernel_capabilities_not_granted": "Confirming the update does not grant them. You grant each one afterwards on the plugin page under Grants.",
     "reason_adds_kernel_capabilities": "The plugin requests new built-in capabilities it wants to use without an agent:",
-    "reason_becomes_archetype": "The plugin becomes a blueprint plugin: it adds a kind of agent to this instance, and what those agents may do and never get is decided by the plugin, not by per-agent grants.",
-    "reason_becomes_system_module": "The plugin becomes a system function: infrastructure of idaria itself that serves every agent and administrator. It is attached to no agent.",
+    "reason_becomes_blueprint": "The plugin becomes a blueprint plugin: it adds a kind of agent to this instance, and what those agents may do and never get is decided by the plugin, not by per-agent grants.",
+    "reason_becomes_system_function": "The plugin becomes a system function: infrastructure of idaria itself that serves every agent and administrator. It is attached to no agent.",
     "reason_descriptor_changed": "The plugin changes what agents of its blueprint may do and what they never get.",
     "reason_moves_database": "The plugin moves its tables into its own database schema. This happens once and cannot be undone: the version installed now cannot read them afterwards.",
     "title": "Update {name} to {version}?",
@@ -834,7 +841,7 @@
   "upload": {
     "activation_failed": "Uploaded, but the running plugin did not restart.",
     "another": "Upload another package",
-    "confirm_archetype": "Update anyway",
+    "confirm_blueprint": "Update anyway",
     "confirm_downgrade": "Upload the older version anyway",
     "drop": "Drop ZIP",
     "drop_hint": "or choose a file · .zip only",
@@ -850,7 +857,7 @@
     "title": "Upload plugin ZIP"
   },
   "upload_error": {
-    "archetype_confirmation_required": "Version {toVersion} of {pluginId} changes more than the version of the installed {fromVersion}. Confirm the update explicitly.",
+    "blueprint_confirmation_required": "Version {toVersion} of {pluginId} changes more than the version of the installed {fromVersion}. Confirm the update explicitly.",
     "downgrade_blocked": "Version {toVersion} of {pluginId} is older than the installed version {fromVersion}. A downgrade swaps out the running plugin – confirm it explicitly.",
     "duplicate_version": "Version {version} of {pluginId} is already uploaded. Bump the version, or remove the uploaded package on its Plugin page first.",
     "entry_missing": "The lifecycle entry {entry} is not in the zip.",
@@ -861,8 +868,8 @@
     "manifest_missing": "No manifest.yaml found at the root of the zip.",
     "multipart": "The upload could not be read. Try again.",
     "no_file": "The request contains no file.",
-    "persona_declared": "{pluginId} declares a personality or speaker of its own ({field}). Identity and personality belong to an agent, or to an agent template as inactive presets.",
-    "retired_kind": "{pluginId} is of a retired kind ('agent' or 'extension'). A plugin delivers capabilities and may ship agent templates, never an agent of its own; infrastructure is a 'system-module', a model provider a 'model'.",
+    "identity_declared": "{pluginId} declares a personality or speaker of its own ({field}). Identity and personality belong to an agent, or to an agent template as inactive presets.",
+    "retired_kind": "{pluginId} is of a retired kind ('agent', 'extension', 'system-module' or 'archetype'). A plugin delivers capabilities and may ship agent templates, never an agent of its own; infrastructure is a 'system-function', a model provider a 'model', a new class of agent a 'blueprint'.",
     "too_large": "The upload exceeds the limit of {maxBytes} bytes.",
     "version_mismatch": "package.json version ({packageVersion}) does not match manifest identity.version ({pluginVersion}).",
     "zip_file_too_large": "A file in the archive is too large once unpacked.",
@@ -871,7 +878,9 @@
     "zip_path_escape": "The archive contains an entry that points outside the package: {entry}. Rebuild the package without it.",
     "zip_symlink": "The archive contains a symbolic link, which is not allowed: {entry}.",
     "zip_too_many_entries": "The archive contains too many files.",
-    "zip_total_too_large": "The unpacked archive exceeds the size limit."
+    "zip_total_too_large": "The unpacked archive exceeds the size limit.",
+    "retired_manifest_name": "The manifest still uses the retired name '{name}' ({field}). Write '{renamed_to}' instead and upload the package again.",
+    "retired_permission": "The manifest declares the permission '{field}', which no longer exists. Remove the key and upload the package again; a plugin returns data to the agent that calls it."
   },
   "direct_messages": {
     "title": "Direct messages to people",

@@ -13,10 +13,10 @@ import {
   TextInput,
 } from "@/components/ui";
 
-export type RefKind = "roles" | "agents" | "actions" | "events" | "channels";
+export type RefKind = "groups" | "agents" | "actions" | "events" | "channels";
 
 export const REF_KINDS: readonly RefKind[] = [
-  "roles",
+  "groups",
   "agents",
   "actions",
   "events",

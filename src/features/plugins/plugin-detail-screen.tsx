@@ -23,10 +23,10 @@ import {
   Th,
 } from "@/components/ui";
 import { holdsBaseModulesOnly } from "@/features/agents/shared/agent-reach-lines";
-import { listOperatorAgents } from "@/lib/core/agents";
+import { listAdminAgents } from "@/lib/core/agents";
 import { ApiError, getStorePlugin } from "@/lib/core/api";
 import { pickLocalized } from "@/lib/core/localized";
-import { PRIVACY_GUARD_ID } from "@/lib/core/privacy-guard";
+import { PRIVACY_SHIELD_ID } from "@/lib/core/privacy-shield";
 import { providerAdminLink } from "@/lib/core/provider-admin-link";
 import type {
   Plugin,
@@ -367,7 +367,7 @@ export function PluginDetailScreen({
   const agents = useResource(
     () =>
       plugin && isInstalled(plugin) && ATTACHABLE.has(plugin.kind)
-        ? listOperatorAgents()
+        ? listAdminAgents()
         : Promise.resolve(null),
     [plugin?.id, plugin?.install_state],
   );
@@ -463,7 +463,10 @@ export function PluginDetailScreen({
       ) : (
         <div className="grid grid-cols-1 items-start gap-20 min-[1080px]:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]">
           <div className="flex min-w-0 flex-col gap-20">
-            <LegacyKindNotice kind={plugin.kind} />
+            <LegacyKindNotice
+              kind={plugin.kind}
+              retiredKind={plugin.retired_kind}
+            />
             {!installed && <InstallInfo detail={detail} />}
             {installed && action && <ActionStatusNotice status={action} />}
             {installed && (
@@ -533,7 +536,7 @@ export function PluginDetailScreen({
                 onChanged={reload}
               />
             )}
-            {installed && plugin.id === PRIVACY_GUARD_ID && (
+            {installed && plugin.id === PRIVACY_SHIELD_ID && (
               <NameDetectorSection />
             )}
             <MetaSection plugin={plugin} manifest={detail.manifest} />

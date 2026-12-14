@@ -21,7 +21,7 @@ export async function listReceiptsPage(
   if (query.scope) params.set("scope", query.scope);
   if (query.from) params.set("from", query.from);
   if (query.cursor) params.set("cursor", query.cursor);
-  const res = await fetch(`/bot-api/v1/operator/receipts?${params}`, {
+  const res = await fetch(`/bot-api/v1/admin/receipts?${params}`, {
     credentials: "include",
     cache: "no-store",
   });

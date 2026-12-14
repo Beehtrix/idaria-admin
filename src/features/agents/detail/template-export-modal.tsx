@@ -21,7 +21,7 @@ import { useResource } from "@/lib/use-resource";
 import { useAgentErrorText } from "./use-agent-error-text";
 
 /**
- * #2049 — the agent as one `agent_templates:` entry: identity, persona,
+ * #2049 — the agent as one `agent_templates:` entry: identity, personality,
  * quality and granted capability plugin ids. Never secrets, memory, bindings
  * or availability. JSON shown here, YAML as a download.
  */

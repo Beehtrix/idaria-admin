@@ -53,7 +53,7 @@
     "imported_from": "imported from",
     "forked_from": "copy of",
     "used_by": "used by {count, plural, one {# agent} other {# agents}}",
-    "used_as_persona": "direct-answer working mode of {count, plural, one {# agent} other {# agents}}",
+    "used_as_personality": "direct-answer working mode of {count, plural, one {# agent} other {# agents}}",
     "resources": "{count, plural, one {# bundled resource:} other {# bundled resources:}}"
   },
   "verdict": {
@@ -162,7 +162,7 @@
     "servers_failed": "The MCP servers could not be loaded. Binding works again once the list is back."
   },
   "error_code": {
-    "multi_orchestrator_unavailable": {
+    "management_layer_unavailable": {
       "what": "Skills are unavailable because the agent runtime is not running.",
       "next": "Set up model access. The library comes back after that.",
       "action": "Set up model access"
@@ -187,7 +187,7 @@
       "what": "This tool has no current scan verdict.",
       "next": "Run Discover on the server first."
     },
-    "mcp_tool_unacked_risk": {
+    "mcp_tool_unacknowledged_risk": {
       "what": "This tool's verdict is not acknowledged.",
       "next": "Acknowledge the risk in the server's tool list first."
     }

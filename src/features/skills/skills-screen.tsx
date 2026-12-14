@@ -27,7 +27,7 @@ import {
 import { useResource } from "@/lib/use-resource";
 
 import { SkillCreateModal } from "./skill-create-modal";
-import { type SkillAck, SkillDetail } from "./skill-detail";
+import { type SkillAcknowledgement, SkillDetail } from "./skill-detail";
 import { SkillError } from "./skill-error";
 import { SkillImportModal } from "./skill-import-modal";
 import { SkillLifecycle } from "./skill-lifecycle";
@@ -92,7 +92,9 @@ function SkillLibrary() {
   // The list only knows the regex verdict. A deep scan can escalate it, and
   // the row must then say what the detail says.
   const [details, setDetails] = useState<Record<string, SkillVerdict>>({});
-  const [acks, setAcks] = useState<Record<string, SkillAck>>({});
+  const [acknowledgements, setAcknowledgements] = useState<
+    Record<string, SkillAcknowledgement>
+  >({});
 
   const verdictOf = (skill: SkillNode) => details[skill.id] ?? skill.verdict;
   const rows = skills.data ?? [];
@@ -119,7 +121,7 @@ function SkillLibrary() {
   const selected = rows.find((skill) => skill.id === selectedId) ?? visible[0];
   const empty = skills.data !== undefined && rows.length === 0;
 
-  const open = rows.filter((skill) => !verdictOf(skill)?.ackedAt);
+  const open = rows.filter((skill) => !verdictOf(skill)?.acknowledgedAt);
   const withVerdict = (verdict: ScanVerdictValue) =>
     open.filter((skill) => toVerdict(verdictOf(skill)?.severity) === verdict);
   const worst = ATTENTION.find((verdict) => withVerdict(verdict).length > 0);
@@ -207,7 +209,7 @@ function SkillLibrary() {
                 key={skill.id}
                 skill={skill}
                 verdict={toVerdict(verdictOf(skill)?.severity)}
-                acknowledged={Boolean(verdictOf(skill)?.ackedAt)}
+                acknowledged={Boolean(verdictOf(skill)?.acknowledgedAt)}
                 selected={skill.id === selected?.id}
                 onSelect={() => setSelectedId(skill.id)}
               />
@@ -235,9 +237,12 @@ function SkillLibrary() {
                   [selected.id]: verdict,
                 }))
               }
-              ack={acks[selected.id]}
-              onAcknowledged={(ack) =>
-                setAcks((current) => ({ ...current, [selected.id]: ack }))
+              acknowledgement={acknowledgements[selected.id]}
+              onAcknowledged={(acknowledgement) =>
+                setAcknowledgements((current) => ({
+                  ...current,
+                  [selected.id]: acknowledgement,
+                }))
               }
             />
           ) : (

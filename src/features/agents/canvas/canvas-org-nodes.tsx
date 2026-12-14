@@ -99,7 +99,7 @@ function PersonNodeView({ id, data, selected }: NodeProps<AgentNode>) {
   // A workforce plan's agent: drawn like a colleague, marked as not written.
   const draft = drafts?.get(data.slug);
   const identity = identities.get(data.slug);
-  const place = data.facilitator ? t("node.facilitator") : data.area;
+  const place = data.moderator ? t("node.moderator") : data.area;
   const ring = cn(HANDLE, CATEGORY.agent.ring);
   const label = place
     ? to("person.label", { name: data.name, place })
@@ -154,7 +154,7 @@ function PersonNodeView({ id, data, selected }: NodeProps<AgentNode>) {
                 label={to("permissions.open")}
                 onClick={() => openPermissions(data.slug)}
               />
-              {data.enabled && !data.facilitator && (
+              {data.enabled && !data.moderator && (
                 <CardAction
                   icon="play"
                   label={t("node.test_chat")}

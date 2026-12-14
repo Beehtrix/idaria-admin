@@ -20,7 +20,7 @@ function supportLine(error: unknown): string | undefined {
 }
 
 /**
- * A refusal of the plugin-data routes in the operator's words. The kernel's
+ * A refusal of the plugin-data routes in the administrator's words. The kernel's
  * stable code picks the sentence; an unknown code gets a generic one.
  */
 export function PluginDataError({

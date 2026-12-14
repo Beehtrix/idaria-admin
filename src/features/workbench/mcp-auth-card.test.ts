@@ -21,24 +21,24 @@ const json = (payload: unknown, status = 200) =>
     headers: { "content-type": "application/json" },
   });
 
-/** Auth status and PUT /delegation; `refuse` answers every PUT with it. */
+/** Auth status and PUT /sign-in-mode; `refuse` answers every PUT with it. */
 function installKernel(refuse?: { status: number; body: unknown }) {
   const puts: Record<string, unknown>[] = [];
-  let delegation = "per_user";
+  let signInMode = "per_user";
   vi.stubGlobal(
     "fetch",
     vi.fn(async (_input: string, init?: RequestInit) => {
       if ((init?.method ?? "GET") === "GET") {
-        return json({ protected: true, connected: true, delegation });
+        return json({ protected: true, connected: true, signInMode });
       }
       const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
       puts.push(body);
       if (refuse) return json(refuse.body, refuse.status);
-      if (body["delegation"] === "service" && body["confirm"] !== true) {
-        return json({ error: "delegation_confirmation_required" }, 409);
+      if (body["signInMode"] === "service" && body["confirm"] !== true) {
+        return json({ error: "sign_in_mode_confirmation_required" }, 409);
       }
-      delegation = String(body["delegation"]);
-      return json({ id: AUTH.serverId, delegation });
+      signInMode = String(body["signInMode"]);
+      return json({ id: AUTH.serverId, signInMode });
     }),
   );
   return puts;
@@ -142,7 +142,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("McpAuthCard delegation", () => {
+describe("McpAuthCard signInMode", () => {
   it("asks before switching to service and then sends confirm", async () => {
     const puts = installKernel();
     await openCard();
@@ -152,7 +152,7 @@ describe("McpAuthCard delegation", () => {
     expect(puts).toEqual([]);
 
     await click(mcpDe.button.switch_to_service);
-    expect(puts).toEqual([{ delegation: "service", confirm: true }]);
+    expect(puts).toEqual([{ signInMode: "service", confirm: true }]);
     expect(confirmDialog()).toBeUndefined();
     expect(button(de.mcp.to_user)).toBeDefined();
   });

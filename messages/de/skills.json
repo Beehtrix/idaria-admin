@@ -53,7 +53,7 @@
     "imported_from": "importiert aus",
     "forked_from": "Kopie von",
     "used_by": "genutzt von {count, plural, one {# Agent} other {# Agenten}}",
-    "used_as_persona": "Direktantwort-Arbeitsmodus von {count, plural, one {# Agent} other {# Agenten}}",
+    "used_as_personality": "Direktantwort-Arbeitsmodus von {count, plural, one {# Agent} other {# Agenten}}",
     "resources": "{count, plural, one {# gebündelte Ressource:} other {# gebündelte Ressourcen:}}"
   },
   "verdict": {
@@ -162,7 +162,7 @@
     "servers_failed": "Die MCP-Server konnten nicht geladen werden. Binden geht erst wieder, wenn die Liste da ist."
   },
   "error_code": {
-    "multi_orchestrator_unavailable": {
+    "management_layer_unavailable": {
       "what": "Skills sind gerade nicht verfügbar, weil die Agentenlaufzeit nicht läuft.",
       "next": "Richte den Modell-Zugang ein. Danach steht die Bibliothek wieder bereit.",
       "action": "Modell-Zugang einrichten"
@@ -187,7 +187,7 @@
       "what": "Dieses Tool hat kein aktuelles Scan-Urteil.",
       "next": "Führe auf dem Server zuerst Discover aus."
     },
-    "mcp_tool_unacked_risk": {
+    "mcp_tool_unacknowledged_risk": {
       "what": "Das Urteil dieses Tools ist nicht bestätigt.",
       "next": "Bestätige das Risiko zuerst in der Tool-Liste des Servers."
     }

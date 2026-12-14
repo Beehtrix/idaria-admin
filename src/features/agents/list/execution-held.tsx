@@ -69,7 +69,7 @@ export function RunningDiscussions({
             <thead>
               <tr>
                 <Th>{t("execution.col_discussion")}</Th>
-                <Th className="w-260">{t("execution.col_conversation")}</Th>
+                <Th className="w-260">{t("execution.col_chat")}</Th>
                 <Th className="w-150" />
               </tr>
             </thead>
@@ -116,13 +116,13 @@ export function RunningDiscussions({
                       </Stack>
                     </Td>
                     <Td>
-                      {entry.conversation ? (
+                      {entry.chat ? (
                         <Stack gap={2}>
                           <span className="text-13">
-                            {entry.conversation.channel_type}
+                            {entry.chat.channel_type}
                           </span>
                           <Code size={12} color="meta">
-                            {entry.conversation.conversation_id}
+                            {entry.chat.chat_id}
                           </Code>
                         </Stack>
                       ) : (
@@ -164,7 +164,7 @@ export function RunningDiscussions({
 }
 
 /**
- * Rollout defect D34: every conversation that is held right now, whoever
+ * Rollout defect D34: every chat that is held right now, whoever
  * holds it. Releasing frees it for the next process and ends nothing.
  */
 export function HeldReservations({
@@ -190,7 +190,7 @@ export function HeldReservations({
         <Table rowHeight={52}>
           <thead>
             <tr>
-              <Th>{t("execution.col_conversation")}</Th>
+              <Th>{t("execution.col_chat")}</Th>
               <Th>{t("execution.col_holder")}</Th>
               <Th className="w-150" />
             </tr>
@@ -202,7 +202,7 @@ export function HeldReservations({
                   <Stack gap={2}>
                     <span className="text-13">{entry.channel_type}</span>
                     <Code size={12} color="meta">
-                      {entry.conversation_id}
+                      {entry.chat_id}
                     </Code>
                   </Stack>
                 </Td>

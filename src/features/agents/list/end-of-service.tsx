@@ -72,7 +72,7 @@ export function EndOfServiceNotice({
                   : "end_of_service.outcome_aborted",
               {
                 channel: process.channel_type,
-                conversation: process.conversation_id,
+                chat: process.chat_id,
               },
             )}
             {process.detail ? ` · ${process.detail}` : ""}
@@ -145,9 +145,9 @@ function PurgeAction({
 }
 
 /**
- * #2088: a delete keeps the agent's record, so a conversation bound to it is
+ * #2088: a delete keeps the agent's record, so a chat bound to it is
  * not taken over by another agent. Removing it for good is this separate
- * step; inside the retention period the operator types the slug.
+ * step; inside the retention period the administrator types the slug.
  */
 export function DeletedAgentsPane({ refreshKey }: { refreshKey: number }) {
   const t = useTranslations("agents_index");
@@ -191,8 +191,7 @@ export function DeletedAgentsPane({ refreshKey }: { refreshKey: number }) {
           <ErrorBlock
             error={error}
             what={
-              error instanceof ApiError &&
-              error.code === "channel_identity_release_failed"
+              error instanceof ApiError && error.code === "bot_release_failed"
                 ? t("deleted.bot_release_failed")
                 : t("deleted.purge_failed")
             }

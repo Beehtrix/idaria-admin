@@ -95,7 +95,7 @@ export function UploadModal({
 
   const send = async (
     file: File,
-    flags: { allowDowngrade?: boolean; confirmArchetype?: boolean } = {},
+    flags: { allowDowngrade?: boolean; confirmBlueprint?: boolean } = {},
   ) => {
     if (!file.name.toLowerCase().endsWith(".zip")) {
       setState({
@@ -117,7 +117,7 @@ export function UploadModal({
       onProgress: (loaded, total) =>
         setState({ kind: "uploading", name: file.name, loaded, total }),
       ...(flags.allowDowngrade ? { allowDowngrade: true } : {}),
-      ...(flags.confirmArchetype ? { confirmArchetype: true } : {}),
+      ...(flags.confirmBlueprint ? { confirmBlueprint: true } : {}),
     })
       .then((response) => {
         setState({
@@ -137,7 +137,7 @@ export function UploadModal({
           return;
         }
         const code = parseErrorBody(cause)?.code;
-        const reasons = flags.confirmArchetype
+        const reasons = flags.confirmBlueprint
           ? null
           : updateRefusalReasons(cause);
         setState({
@@ -275,11 +275,11 @@ export function UploadModal({
                     size={32}
                     onClick={() =>
                       void send(state.confirm?.file as File, {
-                        confirmArchetype: true,
+                        confirmBlueprint: true,
                       })
                     }
                   >
-                    {t("upload.confirm_archetype")}
+                    {t("upload.confirm_blueprint")}
                   </Button>
                 </Row>
               </>

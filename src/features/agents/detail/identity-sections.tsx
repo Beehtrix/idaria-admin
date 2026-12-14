@@ -21,6 +21,7 @@ import {
   TextArea,
   TextInput,
 } from "@/components/ui";
+import { useHasCapability } from "@/lib/admin-capabilities-context";
 import {
   type AgentIdentityDto,
   ANSWER_VERBOSITY_LEVELS,
@@ -33,8 +34,7 @@ import {
   findUnknownBoundaryPresets,
 } from "@/lib/core/boundary-presets";
 import type { QualityConfig, SycophancyLevel } from "@/lib/core/builder-types";
-import { FACILITATOR_DEFAULT_SYCOPHANCY } from "@/lib/core/facilitators";
-import { useHasCapability } from "@/lib/operator-capabilities-context";
+import { MODERATOR_DEFAULT_SYCOPHANCY } from "@/lib/core/moderators";
 
 import { snakeKey } from "../shared/use-error-text";
 import { avatarHintKey } from "./avatar-hint";
@@ -253,7 +253,7 @@ export function BoundariesEditor({
   quality,
   customText,
   disabled,
-  facilitator = false,
+  moderator = false,
   sycophancyError,
   onQuality,
   onCustomText,
@@ -261,21 +261,21 @@ export function BoundariesEditor({
   quality: QualityConfig;
   customText: string;
   disabled: boolean;
-  /** #2066 — the sycophancy guard of a facilitator is never off. */
-  facilitator?: boolean;
+  /** #2066 — the sycophancy guard of a moderator is never off. */
+  moderator?: boolean;
   sycophancyError?: string;
   onQuality: (next: QualityConfig) => void;
   onCustomText: (next: string) => void;
 }) {
   const t = useTranslations("agents");
   // Unset is its own state (the Quality Guard default applies), not "off";
-  // a facilitator's guard is never off and its unset shows its default.
-  const levels: readonly (SycophancyLevel | typeof UNSET)[] = facilitator
+  // a moderator's guard is never off and its unset shows its default.
+  const levels: readonly (SycophancyLevel | typeof UNSET)[] = moderator
     ? SYCOPHANCY.filter((level) => level !== "off")
     : [UNSET, ...SYCOPHANCY];
   const sycophancy =
-    facilitator && (!quality.sycophancy || quality.sycophancy === "off")
-      ? FACILITATOR_DEFAULT_SYCOPHANCY
+    moderator && (!quality.sycophancy || quality.sycophancy === "off")
+      ? MODERATOR_DEFAULT_SYCOPHANCY
       : (quality.sycophancy ?? UNSET);
   const presets = quality.boundaries?.presets ?? [];
   const unknown = findUnknownBoundaryPresets(presets);
@@ -321,7 +321,7 @@ export function BoundariesEditor({
                   disabled={disabled}
                   checked={presets.includes(preset.id)}
                   label={t(
-                    `persona.boundaries.presets.${snakeKey(preset.labelKey)}`,
+                    `personality.boundaries.presets.${snakeKey(preset.labelKey)}`,
                   )}
                   onChange={(event) => toggle(preset.id, event.target.checked)}
                 />
@@ -372,20 +372,18 @@ export function BoundariesEditor({
 export function PromptPreview({
   dto,
   dirty,
-  facilitator = false,
+  moderator = false,
 }: {
   dto: AgentIdentityDto;
   dirty: boolean;
-  facilitator?: boolean;
+  moderator?: boolean;
 }) {
   const t = useTranslations("agents");
   const tDetail = useTranslations("agent_detail");
   return (
     <Pane title={t("identity.tabs.prompt")} pad={20} gap={16}>
       <Stack>
-        {facilitator && (
-          <Hint>{tDetail("facilitator.identity.prompt_note")}</Hint>
-        )}
+        {moderator && <Hint>{tDetail("moderator.identity.prompt_note")}</Hint>}
         <Hint>
           {dto.composed_family
             ? t("identity.prompt.hint_with_family", {

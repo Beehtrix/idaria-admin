@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { hasCapability } from "@/lib/operator-capabilities";
+import { hasCapability } from "@/lib/admin-capabilities";
 
 import de from "../../../../messages/de/agents.json";
 import en from "../../../../messages/en/agents.json";

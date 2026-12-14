@@ -7,7 +7,7 @@
  * `pattern` is anchored by the browser; no `^`/`$` here.
  */
 
-/** An agent slug (server: `AGENT_SLUG_RE` in harness-orchestrator's configStore). */
+/** An agent slug (server: `AGENT_SLUG_RE` in harness-agent-runtime's configStore). */
 export const AGENT_SLUG_PATTERN = "[a-z0-9](?:[a-z0-9\\-]{0,62}[a-z0-9])?";
 export const AGENT_SLUG_MAX_LENGTH = 64;
 

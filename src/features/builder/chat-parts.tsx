@@ -96,7 +96,7 @@ export function ChoiceCard({
   options: readonly { value: string; label: string; description?: string }[];
   disabled: boolean;
   onChoose: (value: string) => void;
-  /** Answers in the operator's own words instead of an option. */
+  /** Answers in the administrator's own words instead of an option. */
   onAnswer?: (answer: string) => void;
   /** Closes the question without an answer. */
   onDismiss?: () => void;

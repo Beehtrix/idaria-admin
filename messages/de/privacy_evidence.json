@@ -87,8 +87,8 @@
     "pseudonym_yes": "genutzt",
     "prompt": "Im Prompt maskiert",
     "context": "Aus früheren Chats",
-    "verifier": "Faktenprüfung",
-    "verifier_value": "{requests, plural, one {# Anfrage} other {# Anfragen}} · {spots, plural, one {# Stelle} other {# Stellen}} maskiert",
+    "fact_check": "Faktenprüfung",
+    "fact_check_value": "{requests, plural, one {# Anfrage} other {# Anfragen}} · {spots, plural, one {# Stelle} other {# Stellen}} maskiert",
     "bypassed": "Nicht maskiert (Bypass)",
     "unprotected_flag": "ungeschützt",
     "cleared": "Klartext per Administrator-Regel",
@@ -137,7 +137,7 @@
     "name_failed": "Die Namenserkennung ist in diesem Turn ausgefallen. Nur die Muster-Erkennung lief weiter.",
     "name_off": "Es ist keine Namenserkennung eingerichtet. Nur feste Formate wie E-Mail und IBAN wurden maskiert.",
     "structured": "Strukturierte Daten erreichten den Browser, nie das Modell. Nichts war zu maskieren.",
-    "verifier": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieses Turns gestellt.",
+    "fact_check": "Die Faktenprüfung hat ihre Modellanfragen unter den Datenschutzregeln dieses Turns gestellt.",
     "tool_errors": "Ein Tool ist fehlgeschlagen. Der Fehlertext wurde zurückgehalten oder geprüft, bevor er das Modell erreichte."
   },
   "report": {

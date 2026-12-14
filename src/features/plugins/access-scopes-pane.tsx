@@ -18,7 +18,7 @@ import {
 import {
   ApiError,
   getPluginGrants,
-  listConductorRoles,
+  listConductorGroups,
   type PluginGrantsView,
   setPluginGrants,
 } from "@/lib/core/api";
@@ -129,7 +129,7 @@ export function AccessScopesPane({
   onSaved: () => void;
 }) {
   const t = useTranslations("plugins");
-  const roles = useResource(() => listConductorRoles(), []);
+  const groupList = useResource(() => listConductorGroups(), []);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [draft, setDraft] = useState<BindingDraft>(new Map());
   const [loadError, setLoadError] = useState<unknown>(undefined);
@@ -201,9 +201,9 @@ export function AccessScopesPane({
     void load(refresh > 0);
   }, [load, refresh]);
 
-  const groups: GroupList = roles.data
-    ? roles.data.roles
-    : roles.error !== undefined
+  const groups: GroupList = groupList.data
+    ? groupList.data.groups
+    : groupList.error !== undefined
       ? "failed"
       : null;
 
@@ -251,7 +251,7 @@ export function AccessScopesPane({
       })
       .catch(async (cause: unknown) => {
         if (!isGrantsRevisionConflict(cause)) return setError(cause);
-        // Changed elsewhere: show what is stored; the operator makes the
+        // Changed elsewhere: show what is stored; the administrator makes the
         // change again on it. A failed reload shows its own error.
         if (await load()) {
           setConflict(true);

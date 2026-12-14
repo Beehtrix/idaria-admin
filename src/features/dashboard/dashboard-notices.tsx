@@ -11,11 +11,11 @@ import {
 } from "@/components/ui";
 import type { PrivacyPosture } from "@/lib/core/api";
 import { platformNotice } from "@/lib/core/platform-health";
-import { PRIVACY_GUARD_ID } from "@/lib/core/privacy-guard";
+import { PRIVACY_SHIELD_ID } from "@/lib/core/privacy-shield";
 
 import type { DashboardData } from "./use-dashboard-data";
 
-const PRIVACY_GUARD_HREF = `/capabilities/plugins/${encodeURIComponent(PRIVACY_GUARD_ID)}`;
+const PRIVACY_SHIELD_HREF = `/capabilities/plugins/${encodeURIComponent(PRIVACY_SHIELD_ID)}`;
 const FIELDS_HREF = "/privacy/fields";
 
 function count(value: number | undefined): number {
@@ -73,7 +73,7 @@ function PlatformNotice({ data }: { data: DashboardData }) {
 function PrivacyNotices({ posture }: { posture: PrivacyPosture }) {
   const t = useTranslations("dashboard");
   const guardLink = (
-    <TextLink href={PRIVACY_GUARD_HREF} icon="arrow-right">
+    <TextLink href={PRIVACY_SHIELD_HREF} icon="arrow-right">
       {t("notice.privacy_action")}
     </TextLink>
   );
@@ -82,7 +82,7 @@ function PrivacyNotices({ posture }: { posture: PrivacyPosture }) {
     const body =
       posture.provider_ids.length > 0
         ? "notice.shield_not_running"
-        : posture.force_guarded
+        : posture.force_shielded
           ? "notice.shield_forced"
           : "notice.shield_off";
     return (

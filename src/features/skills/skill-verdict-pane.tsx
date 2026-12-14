@@ -122,7 +122,7 @@ export function SkillVerdictPane({
         <Row gap={12}>
           <ScanVerdict
             verdict={severity}
-            acknowledged={Boolean(verdict?.ackedAt)}
+            acknowledged={Boolean(verdict?.acknowledgedAt)}
           />
           {verdict?.computedAt && (
             <Hint>
@@ -131,11 +131,11 @@ export function SkillVerdictPane({
               })}
             </Hint>
           )}
-          {verdict?.ackedAt && (
+          {verdict?.acknowledgedAt && (
             <Hint>
               {t("verdict.acknowledged_by", {
-                name: verdict.ackedBy ?? t("verdict.unknown_person"),
-                date: format.dateTime(new Date(verdict.ackedAt), MOMENT),
+                name: verdict.acknowledgedBy ?? t("verdict.unknown_person"),
+                date: format.dateTime(new Date(verdict.acknowledgedAt), MOMENT),
               })}
             </Hint>
           )}
@@ -201,7 +201,7 @@ export function SkillVerdictPane({
         )}
 
         <Row gap={10}>
-          {canAcknowledgeSkill(severity) && !verdict?.ackedAt && (
+          {canAcknowledgeSkill(severity) && !verdict?.acknowledgedAt && (
             <ConfirmAction
               level={1}
               confirmVariant="primary"

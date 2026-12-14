@@ -312,7 +312,7 @@ export function ChatScreen() {
     setPublished(null);
     setPublishFailure(undefined);
     setPublishErrors([]);
-    // A new workflow stays off until the operator enables it (PublishState).
+    // A new workflow stays off until the administrator enables it (PublishState).
     await publishConductorWorkflow({ slug, name, graph, enable: false })
       .then((result) => {
         setPublished({
@@ -356,7 +356,7 @@ export function ChatScreen() {
       item.templatePersonSuggestions ?? [],
     );
 
-  /** The operator's answer applies to every step and slot with that name. */
+  /** The administrator's answer applies to every step and slot with that name. */
   const answerQuestion = (
     item: ChatItem,
     question: PersonQuestion,
@@ -421,7 +421,7 @@ export function ChatScreen() {
         description={t("chat.description")}
       />
       <div className="grid items-start gap-20 min-[1000px]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Pane title={t("chat.conversation")}>
+        <Pane title={t("chat.chat")}>
           <Stack gap={16}>
             {items.length === 0 && <Hint>{t("chat.empty")}</Hint>}
             {items.map((item, index) => (

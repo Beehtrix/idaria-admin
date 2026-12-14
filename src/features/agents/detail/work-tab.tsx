@@ -7,8 +7,8 @@ import { getAgentGraph } from "@/lib/core/agent-builder";
 import { listBuilderModels } from "@/lib/core/api";
 import { useResource } from "@/lib/use-resource";
 
+import { HelpersPane } from "./helpers-pane";
 import { SchedulesPane } from "./schedules-pane";
-import { SubAgentsPane } from "./subagents-pane";
 import { useAgentErrorText } from "./use-agent-error-text";
 import { WorkingModesPane } from "./working-modes-pane";
 
@@ -37,9 +37,9 @@ export function WorkTab({ slug }: { slug: string }) {
         {models.error !== undefined && (
           <InlineNotice tone="warn" title={t("routing.catalog_unavailable")} />
         )}
-        <SubAgentsPane
+        <HelpersPane
           slug={slug}
-          subAgents={graph.data.subAgents}
+          helpers={graph.data.helpers}
           models={models.data?.models ?? []}
           reload={graph.reload}
         />

@@ -59,7 +59,7 @@ export function parseScanFailureCode(
 
 /**
  * Patterns for provider-internal identifiers that must never be shown. These
- * are correlation handles and credentials — meaningless to the operator, and a
+ * are correlation handles and credentials — meaningless to the administrator, and a
  * liability the moment the text is pasted into a support thread or an issue.
  */
 const INTERNAL_ID_NAMES =

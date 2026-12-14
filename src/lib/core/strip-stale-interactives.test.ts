@@ -8,7 +8,7 @@ import {
 
 /**
  * #544 W2-1 — a mutation run found this logic completely uncovered while it was
- * inline in `chat/page.tsx`, including the pre-existing `pendingUserChoice`
+ * inline in `chat/page.tsx`, including the pre-existing `pendingClarifyingQuestion`
  * half. A stale MCP input form is the worst case: its `correlationId` is
  * single-use server-side, so re-submitting an old form can only fail.
  */
@@ -45,14 +45,14 @@ describe("#544 stripStaleInteractives", () => {
   it("MUTATION CHECK: strips a stale choice card and follow-ups (pre-existing behaviour)", () => {
     const out = stripStaleInteractives([
       assistant({
-        pendingUserChoice: {
+        pendingClarifyingQuestion: {
           question: "Q?",
           options: [{ label: "A", value: "a" }],
         },
         followUpOptions: [{ label: "more", prompt: "more" }],
       }),
     ]);
-    expect("pendingUserChoice" in out[0]!).toBe(false);
+    expect("pendingClarifyingQuestion" in out[0]!).toBe(false);
     expect("followUpOptions" in out[0]!).toBe(false);
   });
 
@@ -60,7 +60,7 @@ describe("#544 stripStaleInteractives", () => {
     const out = stripStaleInteractives([
       assistant({
         pendingMcpInput: MCP_INPUT,
-        pendingUserChoice: {
+        pendingClarifyingQuestion: {
           question: "Q?",
           options: [{ label: "A", value: "a" }],
         },
@@ -68,7 +68,7 @@ describe("#544 stripStaleInteractives", () => {
       }),
     ]);
     expect("pendingMcpInput" in out[0]!).toBe(false);
-    expect("pendingUserChoice" in out[0]!).toBe(false);
+    expect("pendingClarifyingQuestion" in out[0]!).toBe(false);
     expect("followUpOptions" in out[0]!).toBe(false);
   });
 

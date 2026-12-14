@@ -27,7 +27,7 @@ import type {
  * True when the plugin is present in the runtime registry.
  *
  * `update-available` IS installed — it is an installed plugin that additionally
- * has a newer version on a registry. Treating it as anything else is the OM-27
+ * has a newer version on a plugin source. Treating it as anything else is the OM-27
  * bug. Never widen this to consider readiness: presence and usability are
  * separate questions (see `isReady`).
  */
@@ -68,12 +68,12 @@ export function countReadiness(
 }
 
 /**
- * True when the OPERATOR installed this plugin — #1089.
+ * True when the ADMIN installed this plugin — #1089.
  *
  * `isInstalled` answers "is it in the registry", which on a fresh Docker
  * Compose deployment is already true for the 16 packages the kernel
  * auto-installs at boot. The onboarding surfaces ask a different question
- * ("has the operator done anything yet"), and reading the first as the second
+ * ("has the administrator done anything yet"), and reading the first as the second
  * pre-completed dashboard step 3 and pushed the store past the profile
  * modal's threshold, so the curated-profile path was unreachable in the
  * default install.
@@ -87,29 +87,29 @@ export function countReadiness(
  * tile and the store's "Installiert" tab must keep counting the built-ins,
  * which are genuinely installed.
  */
-export function isOperatorInstalled(plugin: {
+export function isAdminInstalled(plugin: {
   install_state: PluginInstallState;
   install_origin?: PluginInstallOrigin;
 }): boolean {
   if (!isInstalled(plugin)) return false;
   if (!plugin.install_origin) return true;
-  return plugin.install_origin === "operator";
+  return plugin.install_origin === "admin";
 }
 
 /** The store's three source tabs. */
-export type StoreTab = "hub" | "local" | "installed";
+export type StoreTab = "sources" | "local" | "installed";
 
 /**
  * #1469 — the ONE tab a plugin belongs to, so the three tab counts add up to
- * the catalog. Installed wins (an installed plugin the hub also offers used to
- * count under "Registry" and "Installed" at once); otherwise the hub `source`
+ * the catalog. Installed wins (an installed plugin a source also offers used to
+ * count under "Source" and "Installed" at once); otherwise the hub `source`
  * decides, which the middleware sets only when the bytes are the hub's
- * artifact (#1459), so an operator upload lands under "Local" next to the
+ * artifact (#1459), so an administrator upload lands under "Local" next to the
  * dropzone it came from.
  */
 export function storeTab(
   plugin: Pick<Plugin, "install_state" | "source">,
 ): StoreTab {
   if (isInstalled(plugin)) return "installed";
-  return plugin.source != null ? "hub" : "local";
+  return plugin.source != null ? "sources" : "local";
 }

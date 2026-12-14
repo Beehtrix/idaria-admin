@@ -139,7 +139,7 @@ export function removeOtherAccountsChatCaches(
   removeKeys(storage, (key) => key.endsWith(`:${accountId}`));
 }
 
-/** The workflow assistant's conversation (`features/flows/chat-screen`). */
+/** The workflow assistant's chat (`features/flows/chat-screen`). */
 export const FLOWS_CHAT_DRAFT_KEY = "idaria.flows.chat-draft";
 
 /**
@@ -151,7 +151,7 @@ export const CHAT_CACHE_RELEASE_EVENT = "idaria:chat-cache-release";
 /**
  * #53 — signing out leaves no chat in this browser: every keyed cache of
  * every account, the cache from before #2461 and the workflow assistant's
- * conversation go. A chat whose last write
+ * chat go. A chat whose last write
  * never reached the server is lost with it; the browser is about to be left
  * to whoever uses it next.
  */

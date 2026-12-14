@@ -41,8 +41,8 @@
     "close": "Schließen",
     "clear": "Leeren",
     "refresh": "Aktualisieren",
-    "add_registry": "Quelle hinzufügen",
-    "remove_registry": "Quelle entfernen",
+    "add_source": "Quelle hinzufügen",
+    "remove_source": "Quelle entfernen",
     "grant": "Freigeben",
     "grant_all": "Alle Tools freigeben",
     "revoke": "Widerrufen",
@@ -117,8 +117,8 @@
     "no_servers": "Noch keine MCP-Server registriert.",
     "no_servers_hint": "Lege einen Server an oder verbinde einen aus dem Store.",
     "no_tools": "Noch keine Tools gefunden. Zuerst Discover ausführen.",
-    "no_registries": "Noch keine Quelle eingerichtet.",
-    "no_registries_hint": "Füge unter „Quellen verwalten“ eine hinzu.",
+    "no_sources": "Noch keine Quelle eingerichtet.",
+    "no_sources_hint": "Füge unter „Quellen verwalten“ eine hinzu.",
     "no_grants": "Noch keine Freigaben. Oben ein Tool freigeben.",
     "no_plugins": "Kein installiertes Plugin deklariert MCP-Zugriff.",
     "no_bindings": "Noch keine Bindungen. Ohne Bindung erreicht ein API-Key nichts.",
@@ -176,7 +176,7 @@
     "not_detected": "keine Anmeldung erkannt",
     "not_detected_hint": "Verlangt der Server trotzdem eine Anmeldung, hat er gerade nicht rechtzeitig geantwortet. idaria fragt nach rund 5 Minuten neu."
   },
-  "delegation": {
+  "sign_in_mode": {
     "title": "Handelnde Identität",
     "per_user": "Pro Nutzer",
     "service": "Dienst",
@@ -235,7 +235,7 @@
   },
   "marketplace": {
     "search": "Store durchsuchen",
-    "registry": "Quelle",
+    "source": "Quelle",
     "manage": "Quellen verwalten",
     "count": "{count, plural, one {# Server} other {# Server}} in {name}",
     "count_for": "{count, plural, one {# Treffer} other {# Treffer}} für „{query}“ in {name}",
@@ -267,7 +267,7 @@
     "pick_hint": "Wähle einen Server, um seine Tools freizugeben.",
     "no_tools": "Dieser Server hat noch keine Tools. Führe zuerst Discover aus.",
     "granted": "freigegeben",
-    "blocked_ack": "erst bestätigen",
+    "blocked_acknowledgement": "erst bestätigen",
     "blocked_scan": "erst scannen",
     "gate_hint": "Gesperrte Tools bleiben außen vor. Der Server prüft das Urteil selbst und schlägt geschlossen fehl.",
     "receipt_applied": "{count, plural, one {# Tool freigegeben} other {# Tools freigegeben}}",
@@ -275,7 +275,7 @@
     "receipt_failed": "{count, plural, one {# Tool fehlgeschlagen} other {# Tools fehlgeschlagen}}",
     "matrix_title": "Freigabe-Matrix",
     "kind_agent": "Agent",
-    "kind_subagent": "Helfer",
+    "kind_helper": "Helfer",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "state_active": "aktiv",
@@ -325,7 +325,7 @@
     "unresolved": "nicht aufgelöst",
     "duration_value": "{ms} ms",
     "kind_agent": "Agent",
-    "kind_subagent": "Helfer",
+    "kind_helper": "Helfer",
     "kind_skill": "Skill",
     "kind_plugin": "Plugin",
     "kind_unattributed": "nicht zugeordnet",
@@ -337,8 +337,8 @@
     "delete_title": "{name} löschen?",
     "delete_text": "Server und alle Freigaben löschen? Agenten verlieren die Tools sofort.",
     "delete_acknowledge": "Ich verstehe, dass sich das nicht rückgängig machen lässt.",
-    "remove_registry_title": "Quelle {name} entfernen?",
-    "remove_registry_text": "Bereits importierte Server bleiben bestehen.",
+    "remove_source_title": "Quelle {name} entfernen?",
+    "remove_source_text": "Bereits importierte Server bleiben bestehen.",
     "revoke_grant_title": "Freigabe für {tool} widerrufen?",
     "revoke_grant_text": "{holder} verliert dieses Tool sofort.",
     "binding_revoke_title": "Bindung widerrufen?",
@@ -355,7 +355,7 @@
     "rescan_failed": "Der Scan konnte nicht laufen.",
     "auth_status_failed": "Der Autorisierungsstatus ist nicht verfügbar.",
     "config_failed": "Die Konfiguration ist nicht verfügbar.",
-    "registries_failed": "Die Quellen sind nicht verfügbar.",
+    "sources_failed": "Die Quellen sind nicht verfügbar.",
     "agents_failed": "Die Agentenliste ist nicht verfügbar.",
     "grants_failed": "Die Freigaben sind nicht verfügbar.",
     "plugins_failed": "Der Plugin-Zugriff ist nicht verfügbar.",
@@ -363,7 +363,7 @@
     "audit_failed": "Das Audit-Log ist nicht verfügbar."
   },
   "error_code": {
-    "multi_orchestrator_unavailable": {
+    "management_layer_unavailable": {
       "what": "MCP-Server sind gerade nicht verfügbar, weil die Agentenlaufzeit nicht läuft.",
       "next": "Richte den Modell-Zugang ein. Danach steht dieser Bereich wieder bereit.",
       "action": "Modell-Zugang einrichten"
@@ -392,17 +392,13 @@
       "what": "Dieses Tool hat kein aktuelles Scan-Urteil.",
       "next": "Führe auf dem Server zuerst Discover aus."
     },
-    "mcp_tool_unacked_risk": {
+    "mcp_tool_unacknowledged_risk": {
       "what": "Das Urteil dieses Tools ist nicht bestätigt.",
       "next": "Bestätige das Risiko zuerst in der Tool-Liste des Servers."
     },
     "mcp_tool_verdict_not_found": {
       "what": "Für dieses Tool gibt es kein Urteil mehr.",
       "next": "Führe Discover erneut aus."
-    },
-    "orchestrator_not_found": {
-      "what": "Diesen Agenten gibt es nicht mehr.",
-      "next": "Lade die Seite neu."
     },
     "grant_not_found": {
       "what": "Diese Freigabe gibt es nicht mehr.",
@@ -416,7 +412,7 @@
       "what": "Die Konfiguration des Servers ließ sich nicht lesen, deshalb wurde er nicht gestartet.",
       "next": "Prüfe, ob Vault und Datenbank erreichbar sind, und versuche es noch einmal."
     },
-    "delegation_confirmation_required": {
+    "sign_in_mode_confirmation_required": {
       "what": "idaria verlangt für den Wechsel auf Dienst eine Bestätigung.",
       "next": "Bestätige den Wechsel im Dialog. Kommt die Meldung wieder, lade die Seite neu."
     },
@@ -513,7 +509,7 @@
   },
   "situation": {
     "count": "{servers, plural, other {# Server}}, {tools, plural, one {# Tool} other {# Tools}}.",
-    "needs_ack": "{count, plural, one {Ein Tool wartet auf Bestätigung.} other {# Tools warten auf Bestätigung.}}",
+    "needs_acknowledgement": "{count, plural, one {Ein Tool wartet auf Bestätigung.} other {# Tools warten auf Bestätigung.}}",
     "needs_auth": "{count, plural, one {{name} braucht eine Autorisierung.} other {# Server brauchen eine Autorisierung.}}"
   },
   "headers": {
@@ -626,7 +622,7 @@
     "open_confirm_title": "{name} ohne Plugin offen lassen?",
     "open_confirm_text": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für diese schreibenden Tools:",
     "open_confirm_text_unknown": "Ohne Plugin bleibt der Server für alle Agenten und Workflows offen, auch für Tools, die Daten ändern. Welche das sind, ist noch nicht bekannt.",
-    "open_confirm_ack": "Ich verstehe, dass Agenten und Workflows mit diesem Server auch Daten ändern können.",
+    "open_confirm_acknowledgement": "Ich verstehe, dass Agenten und Workflows mit diesem Server auch Daten ändern können.",
     "open_confirm": "Offen lassen und weiter",
     "back": "Zurück",
     "continue": "Weiter",
@@ -636,7 +632,7 @@
     "to_workflow": "Weiter zum Workflow",
     "finish": "Fertig",
     "card_title": "{name} · offizieller MCP-Server",
-    "card_title_registry": "{name} · MCP-Server",
+    "card_title_source": "{name} · MCP-Server",
     "card_meta": "Anmeldung {auth} · {tools} Tools, davon {writing} schreibend",
     "card_found": "Gefunden über das Wort „{query}“ in deiner Nachricht. Es wurde nichts verbunden.",
     "card_connect": "{name} verbinden",
@@ -654,8 +650,8 @@
     "recommend_title": "Empfohlen: eine Anmeldung für alle",
     "recommend_body": "Workflows laufen ohne angemeldete Person. Mit einer gemeinsamen Anmeldung lesen sie {name} über das eine Konto, mit dem du dich gleich anmeldest.",
     "recommend_action": "Eine Anmeldung für alle einrichten",
-    "delegation_service_explained": "Eine Anmeldung für alle: Jeder Workflow und jeder Aufruf nutzt das Konto, mit dem du dich hier anmeldest.",
-    "delegation_per_user_explained": "Pro Nutzer: Jede Person meldet sich selbst an. Workflows ohne angemeldete Person können {name} dann nicht nutzen.",
+    "sign_in_mode_service_explained": "Eine Anmeldung für alle: Jeder Workflow und jeder Aufruf nutzt das Konto, mit dem du dich hier anmeldest.",
+    "sign_in_mode_per_user_explained": "Pro Nutzer: Jede Person meldet sich selbst an. Workflows ohne angemeldete Person können {name} dann nicht nutzen.",
     "auth_pending": "Noch nicht angemeldet. Wurde die Anmeldung abgebrochen, starte sie hier erneut.",
     "meta_auth": "angemeldet",
     "meta_auth_as": "angemeldet als {who}",

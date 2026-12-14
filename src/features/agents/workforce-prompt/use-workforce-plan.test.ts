@@ -1,5 +1,5 @@
 /**
- * #52 — a plan the model is writing is aborted when the operator cancels the
+ * #52 — a plan the model is writing is aborted when the administrator cancels the
  * prompt dialog or leaves the canvas, so the kernel stops it (idaria#2486)
  * instead of refusing the next plan with `workforce.plan_running`.
  */
@@ -124,7 +124,7 @@ describe("useWorkforcePlan generate", () => {
       planned = state.generate("two agents");
     });
     await act(async () => {
-      // The answer is on its way when the operator cancels.
+      // The answer is on its way when the administrator cancels.
       pending[0]?.resolve(PLAN);
       state.cancelGenerate();
       await planned;

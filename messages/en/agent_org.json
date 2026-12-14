@@ -28,8 +28,8 @@
     "access": "May use {channel}",
     "access_hint": "Adds {channel} to its availability. Who may use it stays as set.",
     "reach_declined": "Not confirmed: the availability was not changed.",
-    "conversation": "Answers in a chat",
-    "conversation_hint": "Binds one chat in {channel} to it. You pick the chat in the next step.",
+    "chat": "Answers in a chat",
+    "chat_hint": "Binds one chat in {channel} to it. You pick the chat in the next step.",
     "default": "Default agent in {channel}",
     "default_hint": "Answers messages in {channel} that address nobody.",
     "allow_first": "First add {channel} to its availability",
@@ -37,14 +37,14 @@
     "nobody_title": "Nobody may use this agent",
     "nobody_body": "A channel alone does not change that. Set who may use it under „Permissions“ or on its page.",
     "submit": "Save",
-    "submit_conversation": "Continue to the chat",
+    "submit_chat": "Continue to the chat",
     "reason": {
       "access_all": "It may already use every channel.",
       "access_listed": "It may already use this channel.",
       "access_unknown": "This instance reports no availability.",
-      "facilitator": "A moderator is never reached through bindings."
+      "moderator": "A moderator is never reached through bindings."
     },
-    "conversation_room_hint": "The line gives everyone in the chat now the agent there, only there, and only if you may use it yourself. People who join later do not get it."
+    "chat_room_hint": "The line gives everyone in the chat now the agent there, only there, and only if you may use it yourself. People who join later do not get it."
   },
   "permissions": {
     "title": "Permissions of {agent}",
@@ -170,14 +170,14 @@
     "remove_body": "{lead} may then no longer ask {member} through the team, and {member} no longer comes along into channels {lead} is invited to. Whoever uses {lead} gets no more answers from {member} through {lead}. A consultation grant of its own between the two stays as it is.",
     "refusal": {
       "self": "An agent cannot be in its own team.",
-      "facilitator": "A moderator leads no team and belongs to none.",
+      "moderator": "A moderator leads no team and belongs to none.",
       "cycle": "That would close a circle: it stands under this agent itself.",
       "same": "Already belongs to this team."
     },
     "error": {
       "self_member": "An agent cannot be in its own team.",
       "not_found": "One of the two agents no longer exists. Reload the page.",
-      "archetype_omits": "Only standard agents can lead a team or belong to one.",
+      "blueprint_omits": "Only standard agents can lead a team or belong to one.",
       "team_member_has_lead": "This instance allows one lead per agent (older kernel). Use “Change the lead” or update the instance.",
       "team_cycle": "That would close a circle: the lead would stand under its own member.",
       "preview_draft_agent": "An agent in draft cannot belong to a team yet.",
@@ -194,11 +194,11 @@
     "asking_grant": "allowed through a grant of its own",
     "asking_lead_not_active": "not possible: the lead is disabled",
     "asking_member_not_active": "not possible: the member is disabled",
-    "asking_archetype": "not possible: a moderator neither asks nor is asked",
+    "asking_blueprint": "not possible: a moderator neither asks nor is asked",
     "line_grant": "{lead} is the instance's default agent and cannot ask {members} over the team. It may ask all the same, because there is a consultation grant of its own between the two.",
     "line_lead_not_active": "{lead} is disabled and asks no one. Once {lead} is active again, the team also covers consultation.",
     "line_member_not_active": "{members} is disabled and is not asked. Once {members} is active again, the team also covers consultation.",
-    "line_archetype": "A moderator neither asks nor is asked, not through a grant of its own either. The team only shows in the org chart here and takes its members along into channels.",
+    "line_blueprint": "A moderator neither asks nor is asked, not through a grant of its own either. The team only shows in the org chart here and takes its members along into channels.",
     "asking_members": "Consultation of the members",
     "access_title": "Who reaches {member} this way",
     "access_body": "Through {lead}, {members} is reached today by:",

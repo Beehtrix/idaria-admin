@@ -2,7 +2,7 @@
 // B.11-7: Tool-template catalog (curated + personal).
 //
 // Curated templates are 6 hand-pinned shapes that cover the common
-// patterns the Operator hits when authoring REST/GraphQL/KG/memory
+// patterns the Admin hits when authoring REST/GraphQL/KG/memory
 // agents. Personal templates live in browser localStorage under
 // `byte5.builder.toolTemplates[]` — saving the current tool stamps
 // it into that bucket and re-uses it across drafts on the same

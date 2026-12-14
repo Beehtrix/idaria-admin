@@ -5,12 +5,12 @@ import { isRevisionReadable } from "./grants-selection";
 /**
  * ADR 0424 — access scopes on the plugin's consent surface
  * (`GET|PUT /admin/runtime/installed/:id/grants`). A plugin declares what
- * needs protecting; the operator binds each scope to people (`user:…`) and
- * groups (`role:<key>`, a Conductor role). Administrators hold every scope;
+ * needs protecting; the administrator binds each scope to people (`user:…`) and
+ * groups (`group:<key>`, a Conductor group). Administrators hold every scope;
  * a scope nobody is bound to admits administrators only.
  */
 
-/** Operator text of a scope, as a locale map (`{ en, de }`). */
+/** Admin text of a scope, as a locale map (`{ en, de }`). */
 export type ScopeText = Readonly<Record<string, string>>;
 
 export type DeclaredScope = {
@@ -274,7 +274,7 @@ export function accessSaveGate(
 
 const EMAIL_PATTERN = /^[^\s@:]+@[^\s@]+\.[^\s@]+$/;
 const USER_PREFIX = "user:";
-const ROLE_PREFIX = "role:";
+const GROUP_PREFIX = "group:";
 
 /**
  * A person as availability names them (ADR-0110): `user:<e-mail>`, lower
@@ -304,7 +304,7 @@ export function typedPersonPrincipal(raw: string): string | null {
 }
 
 export function groupPrincipal(key: string): string {
-  return `${ROLE_PREFIX}${key}`;
+  return `${GROUP_PREFIX}${key}`;
 }
 
 export type PrincipalRef =
@@ -316,8 +316,8 @@ export function principalRef(principal: string): PrincipalRef {
   if (principal.startsWith(USER_PREFIX)) {
     return { kind: "person", ref: principal.slice(USER_PREFIX.length) };
   }
-  if (principal.startsWith(ROLE_PREFIX)) {
-    return { kind: "group", key: principal.slice(ROLE_PREFIX.length) };
+  if (principal.startsWith(GROUP_PREFIX)) {
+    return { kind: "group", key: principal.slice(GROUP_PREFIX.length) };
   }
   return { kind: "other", raw: principal };
 }

@@ -2,11 +2,11 @@ import { ApiError } from "./api";
 
 /**
  * #1711 — "Starten" used to render the engine's refusal verbatim, so a workflow
- * that a template instantiation had left `disabled` answered the operator with
- * `POST /v1/operator/conductors/onb-probe/runs failed: 409`. That is both an
+ * that a template instantiation had left `disabled` answered the administrator with
+ * `POST /v1/admin/conductors/onb-probe/runs failed: 409`. That is both an
  * i18n hard-rule violation (never raw ApiError text as the primary message) and
  * useless: the sentence has to say the workflow is inactive, because the fix is
- * a switch in the very list the operator is looking at.
+ * a switch in the very list the administrator is looking at.
  *
  * The run-start route refuses with exactly three machine codes
  * (`middleware/src/conductor/routes.ts` POST /:slug/runs): `conductor.disabled`

@@ -2,8 +2,8 @@ import type { StoreTab } from "@/lib/core/plugin-counts";
 import type { PluginKind } from "@/lib/core/store-types";
 
 export const MAX_QUERY = 100;
-export const SOURCES: readonly StoreTab[] = ["hub", "local", "installed"];
-/** Every kind the kernel knows (spec 2042 §5.10), the two retired ones last. */
+export const SOURCES: readonly StoreTab[] = ["sources", "local", "installed"];
+/** Every kind the kernel knows (spec 2042 §5.10), the retired one last. */
 export const KINDS = [
   "all",
   "integration",
@@ -11,11 +11,10 @@ export const KINDS = [
   "skill",
   "channel",
   "model",
-  "archetype",
-  "system-module",
+  "blueprint",
+  "system-function",
   "agent-template",
   "agent",
-  "extension",
 ] as const satisfies readonly ("all" | PluginKind)[];
 
 export type KindFilter = (typeof KINDS)[number];

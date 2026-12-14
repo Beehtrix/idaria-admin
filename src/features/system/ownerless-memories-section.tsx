@@ -28,7 +28,7 @@ import { ownerlessErrorKey } from "./ownerless-errors";
 
 /**
  * Memorable knowledge nobody owns (ADR-0185): reaper output, seeded rules.
- * No owner can delete it, so the operator does, one entry at a time.
+ * No owner can delete it, so the administrator does, one entry at a time.
  */
 export function OwnerlessMemoriesSection() {
   const t = useTranslations("system_purge");

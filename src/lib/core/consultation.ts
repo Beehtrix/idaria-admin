@@ -1,6 +1,6 @@
 /**
- * Spec 2042 §5.4 (#2047) — operator client for consultation switches and
- * directed grants (`/api/v1/operator/agents/:slug/consultation`).
+ * Spec 2042 §5.4 (#2047) — admin client for consultation switches and
+ * directed grants (`/api/v1/admin/agents/:slug/consultation`).
  */
 
 import { callJson } from "./agents";
@@ -50,7 +50,7 @@ export interface ConsultationGrantInput {
 }
 
 const base = (slug: string): string =>
-  `/v1/operator/agents/${encodeURIComponent(slug)}/consultation`;
+  `/v1/admin/agents/${encodeURIComponent(slug)}/consultation`;
 
 export function getAgentConsultation(
   slug: string,
@@ -86,7 +86,7 @@ export function deleteConsultationGrant(
 }
 
 export const CONSULTATION_ERROR_CODES = [
-  "archetype_omits",
+  "blueprint_omits",
   "self_grant",
   "invalid_disclosure",
   "invalid_body",

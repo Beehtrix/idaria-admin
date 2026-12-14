@@ -34,15 +34,15 @@ export type WorkforcePlanOptions = {
   agentName: (slug: string) => string;
   /** The sentence for a failed step. */
   errorText: (cause: unknown) => string;
-  /** The sentence for a grant the operator did not confirm. */
+  /** The sentence for a grant the administrator did not confirm. */
   declinedText: string;
   /** After steps ran: the canvas reads everything again. */
   onApplied: () => Promise<void>;
 };
 
 /**
- * Prompt to workforce, as state: a prompt becomes a plan, the operator
- * changes it, and only then the steps run, one call of an existing operator
+ * Prompt to workforce, as state: a prompt becomes a plan, the administrator
+ * changes it, and only then the steps run, one call of an existing admin
  * route after the other. A failed step stops the run; compiling again lists
  * what is still missing.
  */
