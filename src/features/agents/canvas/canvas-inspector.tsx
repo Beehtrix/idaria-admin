@@ -74,8 +74,11 @@ export type CanvasSelection =
 
 export type InspectorActions = {
   busy: boolean;
-  unbind: (channelType: string, channelKey: string) => void;
+  /** Settles when the write is done; rejects with its refusal. */
+  unbind: (channelType: string, channelKey: string) => Promise<unknown>;
   setGrant: (agentSlug: string, pluginId: string, enabled: boolean) => void;
+  /** Settles when the write is done; rejects with its refusal. */
+  grantOff: (agentSlug: string, pluginId: string) => Promise<unknown>;
   editConsultation: (grant: ConsultationGrantDto) => void;
   revokeConsultation: (from: string, to: string) => Promise<unknown>;
   /** Open the dialogs that link without a line, with what is known. */
@@ -307,6 +310,74 @@ function ChannelDetails({
         </TextLink>
       </LinkActions>
     </Pane>
+  );
+}
+
+/** WUI-14 — removing a channel binding is confirmed before it is written. */
+export function UnbindBinding({
+  chat,
+  agent,
+  busy,
+  onConfirm,
+}: {
+  chat: string;
+  agent: string;
+  busy: boolean;
+  onConfirm: () => Promise<unknown>;
+}) {
+  const t = useTranslations("agent_canvas");
+  return (
+    <ConfirmAction
+      level={1}
+      tone="warn"
+      title={t("confirm.unbind_title", { chat })}
+      confirmLabel={t("button.unbind")}
+      onConfirm={onConfirm}
+      trigger={({ start }) => (
+        <Button size={32} disabled={busy} onClick={start}>
+          {t("button.unbind")}
+        </Button>
+      )}
+    >
+      {t("confirm.unbind_body", { chat, agent })}
+    </ConfirmAction>
+  );
+}
+
+/** WUI-14 — switching a plugin grant off is confirmed before it is written. */
+export function GrantOff({
+  plugin,
+  agent,
+  busy,
+  inactive = false,
+  onConfirm,
+}: {
+  plugin: string;
+  agent: string;
+  busy: boolean;
+  /** Stored on the instance default, so it has no effect today. */
+  inactive?: boolean;
+  onConfirm: () => Promise<unknown>;
+}) {
+  const t = useTranslations("agent_canvas");
+  return (
+    <ConfirmAction
+      level={1}
+      tone="warn"
+      title={t("confirm.grant_off_title", { plugin })}
+      confirmLabel={t("button.grant_off")}
+      onConfirm={onConfirm}
+      trigger={({ start }) => (
+        <Button size={32} disabled={busy} onClick={start}>
+          {t("button.grant_off")}
+        </Button>
+      )}
+    >
+      {t(
+        inactive ? "confirm.grant_off_inactive_body" : "confirm.grant_off_body",
+        { plugin, agent },
+      )}
+    </ConfirmAction>
   );
 }
 
@@ -749,8 +820,9 @@ function EdgeDetails({
   const { data } = edge;
   const nameOf = (slug: string) =>
     lookup.agents.find((agent) => agent.slug === slug)?.name ?? slug;
+  const agentName = nameOf(data.agentSlug);
   const agentRow = (
-    <KeyValueRow label={t("node.agent")}>{nameOf(data.agentSlug)}</KeyValueRow>
+    <KeyValueRow label={t("node.agent")}>{agentName}</KeyValueRow>
   );
 
   if (data.kind === "team") {
@@ -790,13 +862,12 @@ function EdgeDetails({
         </Mono>
         <Hint>{t("inspector.binding_hint")}</Hint>
         <Row>
-          <Button
-            size={32}
-            disabled={actions.busy}
-            onClick={() => actions.unbind(channelType, channelKey)}
-          >
-            {t("button.unbind")}
-          </Button>
+          <UnbindBinding
+            chat={row?.label ?? channelKey}
+            agent={agentName}
+            busy={actions.busy}
+            onConfirm={() => actions.unbind(channelType, channelKey)}
+          />
         </Row>
       </Pane>
     );
@@ -856,13 +927,23 @@ function EdgeDetails({
         </Rows>
         <Hint>{t(GRANT_HINT_KEY[state.status])}</Hint>
         <Row>
-          <Button
-            size={32}
-            disabled={actions.busy}
-            onClick={() => actions.setGrant(data.agentSlug, pluginId, !enabled)}
-          >
-            {t(enabled ? "button.grant_off" : "button.grant_on")}
-          </Button>
+          {enabled ? (
+            <GrantOff
+              plugin={pluginId}
+              agent={agentName}
+              busy={actions.busy}
+              inactive={state.status === "inactive"}
+              onConfirm={() => actions.grantOff(data.agentSlug, pluginId)}
+            />
+          ) : (
+            <Button
+              size={32}
+              disabled={actions.busy}
+              onClick={() => actions.setGrant(data.agentSlug, pluginId, true)}
+            >
+              {t("button.grant_on")}
+            </Button>
+          )}
         </Row>
         <TextLink
           href={agentHref(data.agentSlug, "plugins")}

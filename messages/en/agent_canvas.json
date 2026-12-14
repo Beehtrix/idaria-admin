@@ -310,5 +310,12 @@
     "below_label": "{count, plural, one {# more agent} other {# more agents}} further down, scroll there",
     "left_label": "{count, plural, one {# more agent} other {# more agents}} further left, scroll there",
     "right_label": "{count, plural, one {# more agent} other {# more agents}} further right, scroll there"
+  },
+  "confirm": {
+    "unbind_title": "Remove the binding of {chat}?",
+    "unbind_body": "The explicit binding of {chat} to {agent} is removed. The chat then follows the channel's routing, which may still lead to {agent}. You can bind it again.",
+    "grant_off_title": "Switch {plugin} off for this agent?",
+    "grant_off_body": "{agent} loses the tools of {plugin} from its next turn on. Workflows and routines that need them fail at that step. You can switch the grant on again.",
+    "grant_off_inactive_body": "The stored grant of {plugin} for {agent} has no effect today. Switching it off removes it, so it will not apply later either. You can switch it on again."
   }
 }

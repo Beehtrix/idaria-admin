@@ -239,6 +239,18 @@ export function useBroadReachConfirm(
                 </ul>
               )}
               {team && <Hint>{t("confirm.team_hint", values)}</Hint>}
+              {check.target && (
+                <Hint>
+                  {t("confirm.default_target", {
+                    who: check.target.principal ?? t("confirm.target_everyone"),
+                    where: check.target.channelType
+                      ? t("confirm.target_channel", {
+                          channel: check.target.channelType,
+                        })
+                      : t("confirm.target_every_channel"),
+                  })}
+                </Hint>
+              )}
               {!team && check.systems.length > 0 && (
                 <Hint>
                   {t("confirm.systems", {
