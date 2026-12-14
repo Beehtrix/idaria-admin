@@ -34,4 +34,10 @@ export function lastLoginText(
   return `${day} ${time}`;
 }
 
-export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/**
+ * Never stricter than the kernel's `isValidLoginEmail`: exactly one `@`, a
+ * non-empty local part and domain, no whitespace. A dotless intranet domain
+ * (`user@intranet`) is valid there. What the kernel still refuses comes back
+ * as `admin_users.invalid_email`.
+ */
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/;
