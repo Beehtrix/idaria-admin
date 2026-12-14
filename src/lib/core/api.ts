@@ -838,7 +838,9 @@ function safeJsonParse(raw: string): unknown {
     return JSON.parse(raw);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    throw new Error(`malformed NDJSON line: ${message} — ${raw.slice(0, 80)}`);
+    throw new Error(`malformed NDJSON line: ${message} — ${raw.slice(0, 80)}`, {
+      cause: err,
+    });
   }
 }
 

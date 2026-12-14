@@ -10,6 +10,7 @@ import {
   nodeLabel,
   type NodeType,
   type PlanOverlay,
+  type RunToolCallView,
   type RunTraceView,
   type SessionView,
   type TopicOverlay,
@@ -154,25 +155,21 @@ function addRuns(builder: GraphBuilder, input: GraphInput) {
       else builder.addEdge(turnId, entity.id, "PRODUCED");
     };
 
-    for (const call of run.agentToolCalls) {
+    const called = (parentId: string, call: RunToolCallView) => {
       if (layers.trace) {
         builder.addNode(call.node);
-        builder.addEdge(run.run.id, call.node.id, "CALLED");
+        builder.addEdge(parentId, call.node.id, "CALLED");
       }
       for (const entity of call.producedEntities) produced(call.node, entity);
-    }
+    };
+
+    for (const call of run.agentToolCalls) called(run.run.id, call);
     for (const invocation of run.agentInvocations) {
       if (layers.trace) {
         builder.addNode(invocation.node);
         builder.addEdge(run.run.id, invocation.node.id, "INVOKED");
       }
-      for (const call of invocation.toolCalls) {
-        if (layers.trace) {
-          builder.addNode(call.node);
-          builder.addEdge(invocation.node.id, call.node.id, "CALLED");
-        }
-        for (const entity of call.producedEntities) produced(call.node, entity);
-      }
+      for (const call of invocation.toolCalls) called(invocation.node.id, call);
     }
   }
 }

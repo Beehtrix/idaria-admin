@@ -187,7 +187,7 @@ export type TaskSeed = {
 export function parseTaskStart(tool: ToolEvent): TaskSeed | null {
   const output = tool.output?.trim();
   if (!tool.name.endsWith("_start") || !output?.startsWith("{")) return null;
-  let parsed: unknown = null;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(output);
   } catch {
