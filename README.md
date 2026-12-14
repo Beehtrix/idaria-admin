@@ -13,7 +13,7 @@ Der Core hält in `admin-ui.json` den Commit dieses Repos fest, den er ausliefer
 
 ## Starten
 
-Voraussetzungen: Node 22, npm, und ein laufender idaria-Kernel. Den Kernel liefert der Core, am einfachsten per Docker:
+Voraussetzungen: Node 26 (`.nvmrc`), npm, und ein laufender idaria-Kernel. Den Kernel liefert der Core, am einfachsten per Docker:
 
 ```bash
 git clone https://github.com/byte5ai/idaria.git && cd idaria
@@ -45,12 +45,12 @@ beide /health-Endpunkte antworten. Nenne mir Setup-Token und URLs. Ändere keine
 versionierten Dateien.
 ```
 
-Der Agent braucht eine Shell mit Docker, Node 22 und git. Den ersten Admin legst du selbst im Browser an.
+Der Agent braucht eine Shell mit Docker, Node 26 und git. Den ersten Admin legst du selbst im Browser an.
 
 ## Betrieb
 
 - **Gleiche Origin.** Die Middleware hat kein CORS, die Sitzung ist ein `httpOnly`-Cookie. Die App bringt deshalb ihren eigenen Proxy mit: `/bot-api/*` geht auf `MIDDLEWARE_URL/api/*`, `/p/*` auf `MIDDLEWARE_URL/p/*`. Beide streamen in beide Richtungen und reichen Redirects und mehrere `Set-Cookie` durch.
-- **Image.** `docker build --build-arg IDARIA_VERSION=sha-<8> .` baut das Standalone-Image (Node 22, `USER node`, Port 3000). Gestartet wird `node idaria-server.mjs`: Nexts `server.js` plus das Weiterreichen des Canvas-WebSockets (`/idaria-ui/canvas`) an die Middleware. Veröffentlicht wird das Image von der Release-Pipeline des Cores als `ghcr.io/byte5ai/idaria-web-ui`. `MIDDLEWARE_URL` wird pro Request gelesen, ein Image läuft also überall.
+- **Image.** `docker build --build-arg IDARIA_VERSION=sha-<8> .` baut das Standalone-Image (Node 26, `USER node`, Port 3000). Gestartet wird `node idaria-server.mjs`: Nexts `server.js` plus das Weiterreichen des Canvas-WebSockets (`/idaria-ui/canvas`) an die Middleware. Veröffentlicht wird das Image von der Release-Pipeline des Cores als `ghcr.io/byte5ai/idaria-web-ui`. `MIDDLEWARE_URL` wird pro Request gelesen, ein Image läuft also überall.
 - **TLS.** Hinter TLS `WEB_UI_PUBLIC_SCHEME=https` setzen. Das steuert das `X-Forwarded-Proto` an die Middleware und damit das `Secure`-Flag der Sitzung, außerdem `wss://` und `https://` im Pairing-Deskriptor.
 - **Pairing.** `/.well-known/idaria-ui` beschreibt der Desktop-App den Canvas-Socket und die Anmeldung (`IDARIA_UI_INSTANCE_NAME`, `IDARIA_UI_PUBLIC_WS_URL`). Ohne erreichbare Middleware antwortet es `503`.
 - **Umgebung.** Alle Variablen, die die App liest, stehen mit Erklärung in [.env.example](.env.example).

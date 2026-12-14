@@ -5,7 +5,7 @@
 # Multi-stage: install deps → build standalone → copy a thin runtime image.
 
 # --- deps -------------------------------------------------------------------
-FROM node:22.23.5-slim AS deps
+FROM node:26.15.0-slim AS deps
 WORKDIR /app
 # `.npmrc` sets legacy-peer-deps; without it `npm ci` refuses the tree.
 COPY package.json package-lock.json .npmrc ./
@@ -17,7 +17,7 @@ ENV NPM_CONFIG_FETCH_RETRIES=5 \
 RUN npm ci --no-audit --no-fund
 
 # --- builder ----------------------------------------------------------------
-FROM node:22.23.5-slim AS builder
+FROM node:26.15.0-slim AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -28,7 +28,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 # --- runtime ----------------------------------------------------------------
-FROM node:22.23.5-slim AS runtime
+FROM node:26.15.0-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
