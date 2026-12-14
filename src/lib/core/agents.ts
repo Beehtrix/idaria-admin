@@ -1047,8 +1047,9 @@ export async function setAgentContextMemory(
   expectedRevision?: number,
 ): Promise<{ ok: boolean; mode: ContextMemoryMode; revision?: number }> {
   // #2290 / ADR-0261 — `off` makes this a shared agent (one memory for every
-  // account and key); the server only accepts it with `shared: true`. The UI
-  // asks for that acknowledgement before it calls this.
+  // account and key); the server only accepts it with `shared: true`. The
+  // memory tab asks for that acknowledgement (a level-2 confirm) before it
+  // calls this with `off`.
   const body = {
     mode,
     ...(mode === "off" ? { shared: true } : {}),

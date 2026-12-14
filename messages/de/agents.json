@@ -219,7 +219,7 @@
     "semantics_heading": "Vor dem Einschalten lesen",
     "semantics_team": "Ein Turn aus dem Kontext eines Teams-Teams schreibt in seine eigene Ebene und in die gemeinsame Ebene des Teams-Teams, dort lesen sich Teamkolleginnen und -kollegen gegenseitig.",
     "semantics_agent": "Das eigene Gedächtnis des Agenten bleibt lesbar, wird für Kontext-Turns aber schreibgeschützt. „Merk dir das global“ kann damit kein Wissen mehr von Teams-Team A nach Teams-Team B tragen.",
-    "semantics_api": "Turns über die API bringen keinen Chat-Kontext mit und erreichen deshalb nur das private Gedächtnis des Agenten selbst, nie den Baum eines Teams-Teams oder Kanals.",
+    "semantics_api": "Ein Web-Chat-Konto und ein API-Schlüssel zählen je als eigener Chat-Kontext: Mit „Je Kontext getrennt“ oder „Getrennt und abgeschottet“ bekommt jedes Konto und jeder Schlüssel eine eigene Ebene, mit „Geteilt unter den Anwesenden“ ist jedes ein Publikum aus einer Person. Sie erreichen nie den Baum eines Teams oder Kanals.",
     "semantics_members": "Mit „Geteilt unter den Anwesenden“ bekommt eine Gruppe nur dann Wissen, wenn der Kanal die vollständige Mitgliederliste liefert. Sonst bekommt sie keins, damit niemand liest, was nie seins war.",
     "acknowledge": "Mir ist klar, wie das Gedächtnis für diesen Agenten aufgeteilt wird.",
     "modes": {
@@ -240,7 +240,15 @@
         "description": "Wissen gehört den Personen, die dabei waren, als es entstand. Jeder Chat, an dem nur diese Personen teilnehmen, kann es nutzen, auch ein Einzelchat, ein Web-Chat oder die Turns eines API-Keys. Sobald jemand anderes dabei ist, bleibt es draußen. Voreinstellung für einen neuen Agenten."
       }
     },
-    "mode_label": "Modus"
+    "mode_label": "Modus",
+    "switched_title": "Dieser Agent wurde von Aus umgestellt",
+    "switched_body": "Ein Update hat diesen Agenten am {date} von Aus auf „Geteilt unter den Anwesenden“ umgestellt. Notizen aus der Zeit unter Aus bleiben im eigenen Gedächtnis des Agenten und werden nicht mehr gelesen. Wer wieder Aus wählt, macht sie für alle lesbar. Der Hinweis verschwindet, sobald ein Modus gespeichert ist.",
+    "off_heading": "Zum geteilten Agenten machen?",
+    "off_everyone": "Jeder Turn liest und schreibt einen gemeinsamen Gedächtnisbaum: Jedes Web-Chat-Konto, jeder API-Schlüssel und jeder Kanal liest, was die anderen den Agenten merken ließen.",
+    "off_notes": "Notizen aus den anderen Modi bleiben, wo sie sind; Notizen unter Aus kann jeder lesen, der mit diesem Agenten spricht.",
+    "off_grants": "Der Kernel lehnt Aus ab, solange der Agent Capability-Freigaben hält.",
+    "off_acknowledge": "Ich verstehe, dass alle, die diesen Agenten nutzen, sein Gedächtnis teilen.",
+    "off_confirm": "Auf geteiltes Gedächtnis umstellen"
   },
   "teams_install": {
     "heading": "Teams-Zuordnung",

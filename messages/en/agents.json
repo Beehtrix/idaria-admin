@@ -219,7 +219,7 @@
     "semantics_heading": "Read this before switching it on",
     "semantics_team": "A turn from the context of a Teams team writes into its own tier and into the shared tier of that Teams team, that is the tier teammates read each other in.",
     "semantics_agent": "The agent's own memory stays readable but becomes read-only for context turns, so “remember this globally” can no longer carry knowledge from one Teams team to another.",
-    "semantics_api": "Turns from the API carry no chat context, so they only ever reach the private memory of the agent itself, never a Teams team or channel tree.",
+    "semantics_api": "A web chat account and an API key each count as a chat context of their own: with “Separate per context” or “Separate and sealed” every account and every key gets its own tier, with “Shared by the people present” each is an audience of one person. They never reach a Teams team or channel tree.",
     "semantics_members": "With “Shared by the people present”, a group only gets knowledge when the channel reports its complete member list; otherwise it gets none, so nobody can read what was never theirs.",
     "acknowledge": "I understand how memory will be split for this agent.",
     "modes": {
@@ -240,7 +240,15 @@
         "description": "Knowledge belongs to the people present when it came up. Any chat where only those people take part can use it, a direct message, a web chat or an API key's turns included; once someone else is present, it stays out. The default for a new agent."
       }
     },
-    "mode_label": "Mode"
+    "mode_label": "Mode",
+    "switched_title": "This agent was switched from Off",
+    "switched_body": "An update moved this agent from Off to “Shared by the people present” on {date}. Notes written under Off stay in the agent's own memory and are no longer read. Choosing Off again makes them readable to everyone. The notice goes once you save a mode.",
+    "off_heading": "Make this a shared agent?",
+    "off_everyone": "Every turn reads and writes one memory tree: every web chat account, every API key and every channel reads what the others asked the agent to remember.",
+    "off_notes": "Notes written under the other modes stay where they are; notes written under Off are readable to everyone who talks to this agent.",
+    "off_grants": "The kernel refuses Off while the agent holds capability grants.",
+    "off_acknowledge": "I understand that everyone who uses this agent shares its memory.",
+    "off_confirm": "Switch to shared memory"
   },
   "teams_install": {
     "heading": "Teams assignment",
