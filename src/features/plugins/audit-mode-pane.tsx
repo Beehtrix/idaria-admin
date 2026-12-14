@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   ConfirmPanel,
@@ -44,10 +44,20 @@ export function AuditModePane({
   const [saved, setSaved] = useState(false);
   const [pending, setPending] = useState<AuditMode | null>(null);
   const [error, setError] = useState<unknown>(undefined);
+  // The stored mode could not be read: the mode in force is unknown, so no
+  // choice is offered until a read succeeds.
+  const [unread, setUnread] = useState(false);
+  // Bumped by every read and every save; a read that is no longer the latest
+  // must not replace what a save returned.
+  const generation = useRef(0);
 
   const load = useCallback(async () => {
+    const mine = ++generation.current;
     await listInstalledSecretKeys(pluginId)
       .then((state) => {
+        if (mine !== generation.current) return state;
+        setUnread(false);
+        setError(undefined);
         setMode(
           effectiveAuditMode(
             state.config_values["audit_mode"],
@@ -58,6 +68,8 @@ export function AuditModePane({
         return state;
       })
       .catch((cause: unknown) => {
+        if (mine !== generation.current) return;
+        setUnread(true);
         setError(cause);
         setLoading(false);
       });
@@ -71,6 +83,7 @@ export function AuditModePane({
     setSaving(true);
     setSaved(false);
     setError(undefined);
+    generation.current += 1;
     await setAuditMode(pluginId, next)
       .then((result) => {
         setMode(result.audit_mode);
@@ -99,6 +112,8 @@ export function AuditModePane({
     >
       {loading ? (
         <Skeleton height={120} />
+      ) : unread ? (
+        <ErrorBlock error={error} onRetry={() => void load()} />
       ) : (
         <Stack>
           <RadioGroup
