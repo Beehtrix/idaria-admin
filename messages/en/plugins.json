@@ -535,6 +535,8 @@
     "sql": "SQL ledger: {ledger}",
     "sql_not_granted": "Requested, not granted until you consent.",
     "title": "Declared by the manifest",
+    "web_scanner": "Web scanner: can be opened to any public host under Audit egress",
+    "web_scanner_public": "Web scanner: reaches any public host unless another mode is chosen under Audit egress",
     "write": "write",
     "directory": "Confirms mail addresses against the people directory (ids only, no browsing; bounded per day)",
     "turn_uploads": "Reads files people send an agent with this plugin: {types}, up to {size} MB",

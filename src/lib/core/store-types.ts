@@ -138,6 +138,10 @@ export interface PluginPermissionsSummary {
    *  reach arbitrary public hosts (gated by the administrator-selected
    *  `audit_mode`). Optional: absent on pre-#91 store payloads. */
   network_web_scanner?: boolean;
+  /** #91 — the audit mode a web scanner's manifest declares. The kernel
+   *  enforces it while the administrator has stored no `audit_mode`.
+   *  Optional: absent when the manifest declares none (then `single-host`). */
+  network_default_audit_mode?: AuditMode;
   /** Spec 004 — plugin may write its own vault secrets + config at runtime.
    *  Surfaced as a store-detail permission chip. */
   secrets_runtime_write?: boolean;

@@ -379,6 +379,8 @@ export function PluginDetailScreen({
   // in one makes the other read its view again.
   const [grantSaves, setGrantSaves] = useState(0);
   const [accessSaves, setAccessSaves] = useState(0);
+  // An update is running: the manifest shown may be about to change.
+  const [updating, setUpdating] = useState(false);
 
   if (resource.error instanceof ApiError && resource.error.status === 404) {
     notFound();
@@ -447,6 +449,7 @@ export function PluginDetailScreen({
         adminOpen={adminOpen}
         onToggleAdmin={() => setAdminOpen((open) => !open)}
         onReload={resource.reload}
+        onUpdatingChange={setUpdating}
       />
       {connected === "ok" && <OkNotice title={t("oauth.connected")} />}
       {connected === "error" && (
@@ -516,7 +519,13 @@ export function PluginDetailScreen({
               />
             )}
             {installed && plugin.permissions_summary.network_web_scanner && (
-              <AuditModePane pluginId={plugin.id} />
+              <AuditModePane
+                pluginId={plugin.id}
+                declaredDefault={
+                  plugin.permissions_summary.network_default_audit_mode
+                }
+                refreshing={updating || resource.loading}
+              />
             )}
             {installed && descriptionPane}
           </div>

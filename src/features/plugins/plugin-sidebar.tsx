@@ -97,6 +97,7 @@ export function ManifestSection({
     !memory &&
     !graph &&
     perms.network_outbound.length === 0 &&
+    !perms.network_web_scanner &&
     budget === undefined &&
     !perms.secrets_runtime_write &&
     !perms.flows &&
@@ -145,6 +146,13 @@ export function ManifestSection({
               {t("permission.outbound", {
                 hosts: perms.network_outbound.join(", "),
               })}
+            </PermissionRow>
+          )}
+          {perms.network_web_scanner && (
+            <PermissionRow icon="external">
+              {perms.network_default_audit_mode === "public-web"
+                ? t("permission.web_scanner_public")
+                : t("permission.web_scanner")}
             </PermissionRow>
           )}
           {budget !== undefined && (

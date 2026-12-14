@@ -76,6 +76,22 @@ describe("ManifestSection", () => {
     ).toContain("PDF, JPEG, bis 10 MB");
   });
 
+  it("says a web scanner reaches any public host by default (core #3058)", () => {
+    expect(
+      text({
+        network_outbound: ["idaria.ai"],
+        network_web_scanner: true,
+        network_default_audit_mode: "public-web",
+      }),
+    ).toContain(plugins.permission.web_scanner_public);
+  });
+
+  it("says a web scanner without that default can be opened", () => {
+    expect(text({ network_web_scanner: true })).toContain(
+      plugins.permission.web_scanner,
+    );
+  });
+
   it("still says none when nothing is declared", () => {
     expect(text({})).toContain(plugins.permission.none);
   });

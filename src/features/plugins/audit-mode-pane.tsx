@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
   ConfirmPanel,
@@ -16,6 +16,8 @@ import {
 import { listInstalledSecretKeys, setAuditMode } from "@/lib/core/api";
 import type { AuditMode } from "@/lib/core/store-types";
 
+import { effectiveAuditMode } from "./audit-mode";
+
 const MODES: readonly AuditMode[] = ["single-host", "allowlist", "public-web"];
 
 const KEY: Record<AuditMode, string> = {
@@ -25,52 +27,118 @@ const KEY: Record<AuditMode, string> = {
 };
 
 /** Egress of a web scanner. Widening asks first. */
-export function AuditModePane({ pluginId }: { pluginId: string }) {
+export function AuditModePane({
+  pluginId,
+  declaredDefault,
+  refreshing = false,
+}: {
+  pluginId: string;
+  /** The manifest's default mode; in force while nothing is stored. */
+  declaredDefault?: AuditMode;
+  /**
+   * The plugin is being updated or read again: the declared default passed
+   * in may be about to change, so no choice is offered until it settles.
+   */
+  refreshing?: boolean;
+}) {
   const t = useTranslations("plugins");
-  const [mode, setMode] = useState<AuditMode>("single-host");
+  const [mode, setMode] = useState<AuditMode>(() =>
+    effectiveAuditMode(undefined, declaredDefault),
+  );
   const [loading, setLoading] = useState(true);
+  // The plugin and declared default the shown mode was read for. When either
+  // changes the pane reads again, and until that read answers the mode shown
+  // may be stale, so no choice is offered.
+  const key = `${pluginId}\u0000${declaredDefault ?? ""}`;
+  const [readFor, setReadFor] = useState<string | null>(null);
+  // A read is in flight; only the latest one settles it.
+  const [reading, setReading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [pending, setPending] = useState<AuditMode | null>(null);
-  const [error, setError] = useState<unknown>(undefined);
+  // The stored mode could not be read: the mode in force is unknown, so no
+  // choice is offered until a read succeeds.
+  const [readError, setReadError] = useState<unknown>(undefined);
+  const [saveError, setSaveError] = useState<unknown>(undefined);
+  // Bumped by every read, at the start of every save and when a save
+  // succeeds; a read that is no longer the latest must not replace what a
+  // save returned.
+  const generation = useRef(0);
 
   const load = useCallback(async () => {
+    const mine = ++generation.current;
+    const readKey = `${pluginId}\u0000${declaredDefault ?? ""}`;
+    setReading(true);
+    // A confirmation asked against the mode shown before this read is void.
+    setPending(null);
+    const settle = () => {
+      setReadFor(readKey);
+      setReading(false);
+      setLoading(false);
+    };
     await listInstalledSecretKeys(pluginId)
       .then((state) => {
-        const raw = state.config_values["audit_mode"];
-        if (
-          raw === "allowlist" ||
-          raw === "public-web" ||
-          raw === "single-host"
-        ) {
-          setMode(raw);
-        }
-        setLoading(false);
+        if (mine !== generation.current) return state;
+        setReadError(undefined);
+        setMode(
+          effectiveAuditMode(
+            state.config_values["audit_mode"],
+            declaredDefault,
+          ),
+        );
+        settle();
         return state;
       })
       .catch((cause: unknown) => {
-        setError(cause);
-        setLoading(false);
+        if (mine !== generation.current) return;
+        setReadError(cause);
+        settle();
       });
-  }, [pluginId]);
+  }, [pluginId, declaredDefault]);
+
+  // The latest plugin and loader, for a save that settles after they changed.
+  const latest = useRef({ key, load });
+  useEffect(() => {
+    latest.current = { key, load };
+  }, [key, load]);
 
   useEffect(() => {
+    // Reading on mount and whenever the plugin or its default changes is the
+    // point; the read marks itself pending so the pane locks until it answers.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
+
+  const reload = () => void latest.current.load();
 
   const apply = async (next: AuditMode) => {
     setSaving(true);
     setSaved(false);
-    setError(undefined);
-    await setAuditMode(pluginId, next)
+    setSaveError(undefined);
+    generation.current += 1;
+    const ok = await setAuditMode(pluginId, next)
       .then((result) => {
+        // A read started while the PATCH ran may predate the write; the
+        // stored choice now decides, whatever the declared default.
+        generation.current += 1;
         setMode(result.audit_mode);
+        setReadError(undefined);
+        setReadFor(latest.current.key);
+        setReading(false);
         setSaved(true);
-        return result;
+        return true;
       })
-      .catch((cause: unknown) => setError(cause));
+      .catch((cause: unknown) => {
+        setSaveError(cause);
+        return false;
+      });
     setSaving(false);
+    // The failed save invalidated any read in flight: read the mode in force
+    // again rather than keep showing one nobody read.
+    if (!ok) reload();
   };
+
+  const stale = refreshing || reading || readFor !== key;
 
   const select = (value: string) => {
     const next = value as AuditMode;
@@ -90,12 +158,14 @@ export function AuditModePane({ pluginId }: { pluginId: string }) {
     >
       {loading ? (
         <Skeleton height={120} />
+      ) : readError !== undefined ? (
+        <ErrorBlock error={readError} onRetry={reload} />
       ) : (
         <Stack>
           <RadioGroup
             aria-label={t("audit.title")}
-            value={pending ?? mode}
-            disabled={saving || pending !== null}
+            value={(stale ? null : pending) ?? mode}
+            disabled={saving || stale || pending !== null}
             onChange={select}
           >
             {MODES.map((value) => (
@@ -107,7 +177,7 @@ export function AuditModePane({ pluginId }: { pluginId: string }) {
               />
             ))}
           </RadioGroup>
-          {pending && (
+          {pending && !stale && (
             <ConfirmPanel
               standalone
               level={1}
@@ -126,7 +196,7 @@ export function AuditModePane({ pluginId }: { pluginId: string }) {
           )}
           {saving && <Hint>{t("audit.saving")}</Hint>}
           {saved && <Hint>{t("audit.saved")}</Hint>}
-          {error !== undefined && <ErrorBlock error={error} />}
+          {saveError !== undefined && <ErrorBlock error={saveError} />}
         </Stack>
       )}
     </Pane>
