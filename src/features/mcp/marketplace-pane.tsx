@@ -35,6 +35,7 @@ import { useResource } from "@/lib/use-resource";
 import { McpError } from "./mcp-error";
 import { safeHttpUrl } from "./mcp-lib";
 import { importRefusalText } from "./server-config-lib";
+import { ProvenanceMark } from "./server-provenance-mark";
 
 const SEARCH_DELAY_MS = 400;
 const SKELETON_CARDS = [0, 1, 2, 3, 4, 5];
@@ -74,6 +75,7 @@ function CatalogCard({
             </Mono>
           )}
         </Row>
+        <ProvenanceMark provenance="mcp_source" />
         {entry.description && (
           <span className="line-clamp-3 text-13 leading-[1.45] text-text">
             {entry.description}

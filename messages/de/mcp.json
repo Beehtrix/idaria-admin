@@ -710,6 +710,12 @@
     "sources_unavailable": "Nicht erreichbar: {sources}. Ein Treffer von dort kann fehlen.",
     "link_server_missing": "Diesen Server gibt es nicht",
     "link_server_missing_next": "Der Link nennt den Server {id}, er ist hier nicht verbunden. Vielleicht wurde er entfernt.",
-    "no_plugin_stays_open": "Der Store nennt für diesen Dienst kein Plugin, darum bleibt der Server für Agenten offen. Wer ihn nutzen darf, legst du unter MCP-Server fest."
+    "no_plugin_stays_open": "Der Store nennt für diesen Dienst kein Plugin, darum bleibt der Server für Agenten offen. Wer ihn nutzen darf, legst du unter MCP-Server fest.",
+    "setting_none_any": "Noch kein MCP-Server verbunden."
+  },
+  "provenance": {
+    "hub": "Hub-Eintrag, im Katalog geprüft",
+    "mcp_source": "Aus einer MCP-Quelle, nicht geprüft",
+    "manual": "Adresse von Hand eingegeben, nicht geprüft"
   }
 }

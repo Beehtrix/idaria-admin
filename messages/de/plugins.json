@@ -409,7 +409,8 @@
     "submit": "Installieren und aktivieren",
     "success": "Installation erfolgreich",
     "title": "{name} installieren",
-    "unexpected_state": "Unerwarteter Zustand der Hintergrundaufgabe: {state}"
+    "unexpected_state": "Unerwarteter Zustand der Hintergrundaufgabe: {state}",
+    "trust": "Ein Plugin läuft im Prozess des Kernels mit dessen Rechten. Der Kernel kann ein fremdes Paket nicht von einem Paket von byte5 unterscheiden: Installiere nur Pakete, deren Herausgeber du wie dem Kernel selbst vertraust."
   },
   "kernel_capability": {
     "body": {
@@ -854,7 +855,8 @@
     "progress": "Upload läuft",
     "replaced": "Ersetzt Version {previous}.",
     "size": "Größe",
-    "title": "Plugin-ZIP hochladen"
+    "title": "Plugin-ZIP hochladen",
+    "trust": "Ein Plugin läuft im Prozess des Kernels mit dessen Rechten. Der Kernel kann ein fremdes Paket nicht von einem Paket von byte5 unterscheiden: Installiere nur Pakete, deren Herausgeber du wie dem Kernel selbst vertraust."
   },
   "upload_error": {
     "blueprint_confirmation_required": "Version {toVersion} von {pluginId} ändert mehr als die Version der installierten {fromVersion}. Bestätige das Update ausdrücklich.",
@@ -1024,5 +1026,18 @@
       "nothing_to_confirm": "Für dieses Plugin wartet kein Update mehr auf eine Bestätigung.",
       "reactivate_failed": "Bestätigt, aber das Plugin ist nicht gestartet. Den Grund zeigt die Seite nach dem Neuladen."
     }
+  },
+  "mcp_dependency": {
+    "line": "{count, plural, one {Nutzt einen MCP-Dienst aus dem Katalog} other {Nutzt # MCP-Dienste aus dem Katalog}}, mit diesen Werkzeugen:",
+    "grants_title": "MCP-Dienste",
+    "col_service": "Katalogeintrag",
+    "col_requested": "Angefragte Werkzeuge",
+    "col_granted": "Freigegeben je Server",
+    "col_state": "Stand",
+    "complete": "alles freigegeben",
+    "not_connected": "kein Server verbunden",
+    "missing": "{count, plural, one {# Werkzeug fehlt} other {# Werkzeuge fehlen}}",
+    "connect": "Aus dem Katalog verbinden",
+    "grant": "Server öffnen"
   }
 }

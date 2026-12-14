@@ -68,6 +68,14 @@ export function McpServerSelect({
         onChange={onChange}
       />
       {stale && <Hint>{t("catalog.setting_stale")}</Hint>}
+      {options.length === 0 && !catalogId && (
+        <Hint>
+          {t("catalog.setting_none_any")}{" "}
+          <TextLink href="/capabilities/mcp">
+            {t("catalog.setting_connect")}
+          </TextLink>
+        </Hint>
+      )}
       {options.length === 0 && catalogId && (
         <Hint>
           {t("catalog.setting_none")}{" "}

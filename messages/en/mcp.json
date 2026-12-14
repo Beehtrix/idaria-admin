@@ -710,6 +710,12 @@
     "sources_unavailable": "Not reachable: {sources}. A match from there may be missing.",
     "link_server_missing": "This server does not exist",
     "link_server_missing_next": "The link names the server {id}, which is not connected here. It may have been removed.",
-    "no_plugin_stays_open": "The store names no plugin for this service, so the server stays open to agents. You decide who may use it under MCP servers."
+    "no_plugin_stays_open": "The store names no plugin for this service, so the server stays open to agents. You decide who may use it under MCP servers.",
+    "setting_none_any": "No MCP server connected yet."
+  },
+  "provenance": {
+    "hub": "Hub entry, checked in the catalogue",
+    "mcp_source": "From an MCP source, not checked",
+    "manual": "Address typed by hand, not checked"
   }
 }

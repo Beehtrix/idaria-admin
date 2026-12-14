@@ -33,6 +33,8 @@ import { useResource } from "@/lib/use-resource";
 
 import { channelName } from "./channel-names";
 import { ConductorOnlyTools } from "./conductor-only";
+import type { McpDependency } from "./mcp-dependencies";
+import { McpDependencies } from "./mcp-dependencies-view";
 import { acknowledgePluginVerdict } from "./plugins-api";
 import { uploadTypesText } from "./turn-uploads";
 
@@ -70,11 +72,14 @@ export function ManifestSection({
   perms,
   overlaps,
   conductorOnlyTools = [],
+  mcpDependencies = [],
 }: {
   perms: PluginPermissionsSummary;
   overlaps?: ReactNode;
   /** ADR-0423 — capabilities that run only as a workflow step. */
   conductorOnlyTools?: readonly string[];
+  /** ADR 0418 — the catalogue services and tools the plugin asks to call. */
+  mcpDependencies?: readonly McpDependency[];
 }) {
   const t = useTranslations("plugins");
   const format = useFormatter();
@@ -104,7 +109,8 @@ export function ManifestSection({
     !resolvesDirectory &&
     !directMessages &&
     !turnUploads &&
-    conductorOnlyTools.length === 0;
+    conductorOnlyTools.length === 0 &&
+    mcpDependencies.length === 0;
   return (
     <SideSection title={t("permission.title")}>
       {empty ? (
@@ -179,6 +185,7 @@ export function ManifestSection({
             </PermissionRow>
           )}
           <ConductorOnlyTools tools={conductorOnlyTools} />
+          <McpDependencies dependencies={mcpDependencies} />
           {directMessages && (
             <InlineNotice tone="warn" title={t("permission.direct_messages")}>
               <Stack gap={6}>

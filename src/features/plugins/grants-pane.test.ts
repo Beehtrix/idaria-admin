@@ -378,3 +378,38 @@ describe("GrantsPane when a refresh overtakes the first load", () => {
     expect(container.textContent).not.toContain(de.grant.refresh_failed_title);
   });
 });
+
+describe("GrantsPane for a plugin with MCP dependencies only (ADR 0418)", () => {
+  it("shows the MCP services instead of nothing to grant", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ...grantsView({ paths: [], revision: "r1" }),
+              declared: {
+                sql: null,
+                public_paths: [],
+                optional_requires: [],
+                mcp_dependencies: [{ catalog_id: "pleo", tools: ["a"] }],
+              },
+              missing: [
+                {
+                  kind: "mcp_tools",
+                  catalog_id: "pleo",
+                  server_id: null,
+                  tools: ["a"],
+                },
+              ],
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          ),
+      ),
+    );
+    await render(() => undefined);
+    expect(container.textContent).toContain(de.mcp_dependency.grants_title);
+    expect(container.textContent).toContain(de.mcp_dependency.connect);
+    expect(container.textContent).not.toContain(de.grant.nothing_declared);
+  });
+});

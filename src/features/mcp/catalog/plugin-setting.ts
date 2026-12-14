@@ -25,7 +25,10 @@ export function fieldCatalogId(field: SettingField): string | undefined {
   return typeof value === "string" && value ? value : undefined;
 }
 
-/** Connected servers that may fill the field: same catalog entry only. */
+/**
+ * Connected servers that may fill the field: the same catalog entry when the
+ * field names one, else any connected server, as the kernel accepts.
+ */
 export function serversForField(
   field: SettingField,
   servers: readonly CatalogServer[],
@@ -33,7 +36,7 @@ export function serversForField(
   const catalogId = fieldCatalogId(field);
   return catalogId
     ? servers.filter((server) => server.catalogId === catalogId)
-    : [];
+    : [...servers];
 }
 
 /** What filling the plugin's `mcp_server` settings with a server means. */

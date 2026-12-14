@@ -48,6 +48,7 @@ import {
 import { GrantToAgents } from "./grant-to-agents";
 import { GrantsPane } from "./grants-pane";
 import { LegacyKindNotice } from "./legacy-kind-notice";
+import { mcpDependenciesOf } from "./mcp-dependencies";
 import { PluginHeader } from "./plugin-header";
 import {
   DeveloperSection,
@@ -323,6 +324,7 @@ function ManifestWithOverlap({ plugin }: { plugin: Plugin }) {
     <ManifestSection
       perms={plugin.permissions_summary}
       conductorOnlyTools={plugin.conductor_only_tools}
+      mcpDependencies={mcpDependenciesOf(plugin)}
       overlaps={
         <EntitySystemOverlapNotice
           overlaps={overlaps}
