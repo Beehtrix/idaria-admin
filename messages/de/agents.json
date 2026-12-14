@@ -1055,7 +1055,7 @@
   },
   "character": {
     "title": "Persönlichkeit",
-    "description": "12 Achsen, 50 ist neutral",
+    "description": "12 Achsen, neutral = Modell-Standard",
     "template": "Vorlage",
     "template_hint": "Füllt nur Achsen, die du nicht selbst gesetzt hast.",
     "template_none": "Keine Vorlage",

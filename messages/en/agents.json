@@ -1055,7 +1055,7 @@
   },
   "character": {
     "title": "Personality",
-    "description": "12 axes, 50 is neutral",
+    "description": "12 axes, neutral = model default",
     "template": "Template",
     "template_hint": "Fills only axes you have not set yourself.",
     "template_none": "No template",

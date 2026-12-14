@@ -19,6 +19,7 @@ import {
   Status,
   Switch,
   TextInput,
+  TextLink,
 } from "@/components/ui";
 import {
   type AdminUser,
@@ -282,9 +283,17 @@ function DeleteRow({
           </Button>
         )}
       >
-        <span className="text-14 leading-[1.5] text-text">
-          {deleteConfirmText(routineCount, t)}
-        </span>
+        <Stack gap={8}>
+          <span className="text-14 leading-[1.5] text-text">
+            {deleteConfirmText(routineCount, t)}
+          </span>
+          <span className="text-14 leading-[1.5] text-text">
+            {t("delete.memory_remains")}{" "}
+            <TextLink href="/system/storage#memory-purge">
+              {t("delete.open_purge")}
+            </TextLink>
+          </span>
+        </Stack>
       </ConfirmAction>
     </div>
   );
