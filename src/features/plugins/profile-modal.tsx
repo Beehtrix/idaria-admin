@@ -24,6 +24,7 @@ import type {
 
 import { profileKeptDataSkip } from "./install-kept-data";
 import { pluginHref } from "./plugins-api";
+import { profileName } from "./profile-name";
 
 type Phase =
   | { kind: "idle" }
@@ -170,7 +171,7 @@ export function ProfileModal({
           {profiles.map((profile) => (
             <ListRow
               key={profile.id}
-              title={profile.name}
+              title={profileName(profile, t)}
               subtitle={
                 <Stack gap={2}>
                   <span>
