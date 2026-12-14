@@ -1,4 +1,4 @@
-/** idaria-admin#109 — the intro names the state the dialog checks and stays
+/** The intro names the state the dialog checks and stays
  *  with the selection. */
 import { createElement } from "react";
 import { afterEach, describe, expect, it } from "vitest";
