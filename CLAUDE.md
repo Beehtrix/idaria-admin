@@ -92,4 +92,4 @@ Rahmen: konto, sitzung, befehl, problem-melden, fehlerseiten. Navigation: ia.
 
 - `npm run typecheck`, `npx eslint <eigene Pfade>`.
 - `/design-preview/<board>` zeigt jedes Board im Dev-Server (Port 3400).
-- Testinstanz der Middleware: `.env.local` zeigt auf `127.0.0.1:8099`, eine eigene Instanz mit eigener Datenbank. Die Middleware auf `:8080` nicht anfassen.
+- Middleware: `MIDDLEWARE_URL` in `.env.local` zeigt auf den laufenden Kernel (Standard `http://127.0.0.1:8080`, Start siehe `AGENTS.md`). Einen Kernel, den du nicht selbst gestartet hast, nicht neu starten oder beenden.
