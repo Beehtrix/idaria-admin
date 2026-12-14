@@ -104,9 +104,41 @@ describe("AuditModePane", () => {
     expect(api.setAuditMode).not.toHaveBeenCalled();
   });
 
-  it("keeps a saved mode when an older read answers late", async () => {
+  it("offers no choice while a reread after a default change runs", async () => {
     api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
     await render({ pluginId: "p", declaredDefault: "public-web" });
+
+    let answer: (value: unknown) => void = () => undefined;
+    api.listInstalledSecretKeys.mockReturnValueOnce(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+    // A plugin update changes the declared default: the pane reads again.
+    await render({ pluginId: "p", declaredDefault: "single-host" });
+    expect(radio("allowlist").disabled).toBe(true);
+    await click(radio("allowlist"));
+    expect(api.setAuditMode).not.toHaveBeenCalled();
+
+    await act(async () => {
+      answer(stored());
+      await Promise.resolve();
+    });
+    expect(radio("single-host").checked).toBe(true);
+    expect(radio("allowlist").disabled).toBe(false);
+  });
+
+  it("keeps a saved mode when a read started during the save answers late", async () => {
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+
+    let finishSave: (value: unknown) => void = () => undefined;
+    api.setAuditMode.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishSave = resolve;
+      }),
+    );
+    await click(radio("single-host"));
 
     let answerLate: (value: unknown) => void = () => undefined;
     api.listInstalledSecretKeys.mockReturnValueOnce(
@@ -114,15 +146,44 @@ describe("AuditModePane", () => {
         answerLate = resolve;
       }),
     );
-    // A plugin update changes the declared default: the pane reads again.
+    // The default changes while the PATCH runs; the read predates the write.
     await render({ pluginId: "p", declaredDefault: "allowlist" });
-
-    api.setAuditMode.mockResolvedValue({ id: "p", audit_mode: "single-host" });
-    await click(radio("single-host"));
     await act(async () => {
-      answerLate(stored("public-web"));
+      finishSave({ id: "p", audit_mode: "single-host" });
+      await Promise.resolve();
+    });
+    await act(async () => {
+      answerLate(stored());
       await Promise.resolve();
     });
     expect(radio("single-host").checked).toBe(true);
+    expect(radio("allowlist").disabled).toBe(false);
+  });
+
+  it("reads the mode in force again after a failed save", async () => {
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+
+    api.setAuditMode.mockRejectedValueOnce(new Error("refused"));
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored("allowlist"));
+    await click(radio("single-host"));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(api.listInstalledSecretKeys).toHaveBeenCalledTimes(2);
+    expect(radio("allowlist").checked).toBe(true);
+  });
+
+  it("offers a retry when the read after a failed save fails", async () => {
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+
+    api.setAuditMode.mockRejectedValueOnce(new Error("refused"));
+    api.listInstalledSecretKeys.mockRejectedValueOnce(new Error("down"));
+    await click(radio("single-host"));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(container.querySelector('input[type="radio"]')).toBeNull();
   });
 });
