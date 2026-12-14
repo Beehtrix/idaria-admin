@@ -186,4 +186,62 @@ describe("AuditModePane", () => {
     });
     expect(container.querySelector('input[type="radio"]')).toBeNull();
   });
+
+  it("stays locked until the newest read answers when the default flips back", async () => {
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
+    await render({ pluginId: "p", declaredDefault: "single-host" });
+    // Widening asks first: a confirmation is open.
+    await click(radio("public-web"));
+    expect(container.querySelector("button")).not.toBeNull();
+
+    const never = new Promise(() => undefined);
+    api.listInstalledSecretKeys.mockReturnValue(never);
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+    await render({ pluginId: "p", declaredDefault: "single-host" });
+    expect(radio("allowlist").disabled).toBe(true);
+    expect(container.querySelector("button")).toBeNull();
+    expect(api.setAuditMode).not.toHaveBeenCalled();
+  });
+
+  it("shows the saved mode when a read failed while the save ran", async () => {
+    api.listInstalledSecretKeys.mockResolvedValueOnce(stored());
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+
+    let finishSave: (value: unknown) => void = () => undefined;
+    api.setAuditMode.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishSave = resolve;
+      }),
+    );
+    await click(radio("single-host"));
+    api.listInstalledSecretKeys.mockRejectedValueOnce(new Error("down"));
+    await render({ pluginId: "p", declaredDefault: "allowlist" });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(container.querySelector('input[type="radio"]')).toBeNull();
+
+    await act(async () => {
+      finishSave({ id: "p", audit_mode: "single-host" });
+      await Promise.resolve();
+    });
+    expect(radio("single-host").checked).toBe(true);
+    expect(radio("allowlist").disabled).toBe(false);
+  });
+
+  it("offers no choice while the plugin itself is refreshing", async () => {
+    api.listInstalledSecretKeys.mockResolvedValue(stored());
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+    await render({
+      pluginId: "p",
+      declaredDefault: "public-web",
+      refreshing: true,
+    });
+    expect(radio("allowlist").disabled).toBe(true);
+    await click(radio("allowlist"));
+    expect(api.setAuditMode).not.toHaveBeenCalled();
+
+    await render({ pluginId: "p", declaredDefault: "public-web" });
+    expect(radio("allowlist").disabled).toBe(false);
+  });
 });

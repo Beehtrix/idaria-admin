@@ -30,10 +30,16 @@ const KEY: Record<AuditMode, string> = {
 export function AuditModePane({
   pluginId,
   declaredDefault,
+  refreshing = false,
 }: {
   pluginId: string;
   /** The manifest's default mode; in force while nothing is stored. */
   declaredDefault?: AuditMode;
+  /**
+   * The plugin is being updated or read again: the declared default passed
+   * in may be about to change, so no choice is offered until it settles.
+   */
+  refreshing?: boolean;
 }) {
   const t = useTranslations("plugins");
   const [mode, setMode] = useState<AuditMode>(() =>
@@ -45,8 +51,8 @@ export function AuditModePane({
   // may be stale, so no choice is offered.
   const key = `${pluginId}\u0000${declaredDefault ?? ""}`;
   const [readFor, setReadFor] = useState<string | null>(null);
-  // A reread started by the administrator or by a failed save is in flight.
-  const [reading, setReading] = useState(false);
+  // A read is in flight; only the latest one settles it.
+  const [reading, setReading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [pending, setPending] = useState<AuditMode | null>(null);
@@ -62,12 +68,13 @@ export function AuditModePane({
   const load = useCallback(async () => {
     const mine = ++generation.current;
     const readKey = `${pluginId}\u0000${declaredDefault ?? ""}`;
+    setReading(true);
+    // A confirmation asked against the mode shown before this read is void.
+    setPending(null);
     const settle = () => {
       setReadFor(readKey);
       setReading(false);
       setLoading(false);
-      // A confirmation asked against the mode shown before this read is void.
-      setPending(null);
     };
     await listInstalledSecretKeys(pluginId)
       .then((state) => {
@@ -96,13 +103,13 @@ export function AuditModePane({
   }, [key, load]);
 
   useEffect(() => {
+    // Reading on mount and whenever the plugin or its default changes is the
+    // point; the read marks itself pending so the pane locks until it answers.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 
-  const reload = () => {
-    setReading(true);
-    void latest.current.load();
-  };
+  const reload = () => void latest.current.load();
 
   const apply = async (next: AuditMode) => {
     setSaving(true);
@@ -115,6 +122,7 @@ export function AuditModePane({
         // stored choice now decides, whatever the declared default.
         generation.current += 1;
         setMode(result.audit_mode);
+        setReadError(undefined);
         setReadFor(latest.current.key);
         setReading(false);
         setSaved(true);
@@ -130,7 +138,7 @@ export function AuditModePane({
     if (!ok) reload();
   };
 
-  const stale = reading || readFor !== key;
+  const stale = refreshing || reading || readFor !== key;
 
   const select = (value: string) => {
     const next = value as AuditMode;

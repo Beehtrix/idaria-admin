@@ -117,12 +117,15 @@ export function PluginHeader({
   adminOpen,
   onToggleAdmin,
   onReload,
+  onUpdatingChange,
 }: {
   detail: StoreGetResponse;
   situation: PluginSituation | undefined;
   adminOpen: boolean;
   onToggleAdmin: () => void;
   onReload: () => Promise<void>;
+  /** An update starts or ends, reload of the plugin included. */
+  onUpdatingChange?: (updating: boolean) => void;
 }) {
   const t = useTranslations("plugins");
   const router = useRouter();
@@ -166,6 +169,7 @@ export function PluginHeader({
   const update = async (confirmBlueprint = false) => {
     if (!plugin.available_version) return;
     setUpdating(true);
+    onUpdatingChange?.(true);
     setUpdateFailure(null);
     await installFromSource(
       plugin.id,
@@ -207,6 +211,7 @@ export function PluginHeader({
       });
     await onReload();
     setUpdating(false);
+    onUpdatingChange?.(false);
   };
 
   const clone = async () => {
