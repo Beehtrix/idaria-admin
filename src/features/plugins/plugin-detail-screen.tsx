@@ -514,7 +514,12 @@ export function PluginDetailScreen({
               />
             )}
             {installed && plugin.permissions_summary.network_web_scanner && (
-              <AuditModePane pluginId={plugin.id} />
+              <AuditModePane
+                pluginId={plugin.id}
+                declaredDefault={
+                  plugin.permissions_summary.network_default_audit_mode
+                }
+              />
             )}
             {installed && descriptionPane}
           </div>

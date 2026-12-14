@@ -16,6 +16,8 @@ import {
 import { listInstalledSecretKeys, setAuditMode } from "@/lib/core/api";
 import type { AuditMode } from "@/lib/core/store-types";
 
+import { effectiveAuditMode } from "./audit-mode";
+
 const MODES: readonly AuditMode[] = ["single-host", "allowlist", "public-web"];
 
 const KEY: Record<AuditMode, string> = {
@@ -25,9 +27,18 @@ const KEY: Record<AuditMode, string> = {
 };
 
 /** Egress of a web scanner. Widening asks first. */
-export function AuditModePane({ pluginId }: { pluginId: string }) {
+export function AuditModePane({
+  pluginId,
+  declaredDefault,
+}: {
+  pluginId: string;
+  /** The manifest's default mode; in force while nothing is stored. */
+  declaredDefault?: AuditMode;
+}) {
   const t = useTranslations("plugins");
-  const [mode, setMode] = useState<AuditMode>("single-host");
+  const [mode, setMode] = useState<AuditMode>(() =>
+    effectiveAuditMode(undefined, declaredDefault),
+  );
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -37,14 +48,12 @@ export function AuditModePane({ pluginId }: { pluginId: string }) {
   const load = useCallback(async () => {
     await listInstalledSecretKeys(pluginId)
       .then((state) => {
-        const raw = state.config_values["audit_mode"];
-        if (
-          raw === "allowlist" ||
-          raw === "public-web" ||
-          raw === "single-host"
-        ) {
-          setMode(raw);
-        }
+        setMode(
+          effectiveAuditMode(
+            state.config_values["audit_mode"],
+            declaredDefault,
+          ),
+        );
         setLoading(false);
         return state;
       })
@@ -52,7 +61,7 @@ export function AuditModePane({ pluginId }: { pluginId: string }) {
         setError(cause);
         setLoading(false);
       });
-  }, [pluginId]);
+  }, [pluginId, declaredDefault]);
 
   useEffect(() => {
     void load();

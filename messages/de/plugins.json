@@ -534,6 +534,8 @@
     "sql": "SQL-Ledger: {ledger}",
     "sql_not_granted": "Angefordert, nicht gewährt bis zur Zustimmung.",
     "title": "Vom Manifest deklariert",
+    "web_scanner": "Web-Scanner: unter Audit-Egress für jeden öffentlichen Host freischaltbar",
+    "web_scanner_public": "Web-Scanner: erreicht jeden öffentlichen Host, solange unter Audit-Egress nichts anderes gewählt ist",
     "write": "schreiben",
     "directory": "Bestätigt Mail-Adressen gegen das Personenverzeichnis (nur Ids, kein Durchsuchen; begrenzt je Tag)",
     "turn_uploads": "Liest Dateien, die Personen einem Agenten mit diesem Plugin schicken: {types}, bis {size} MB",
