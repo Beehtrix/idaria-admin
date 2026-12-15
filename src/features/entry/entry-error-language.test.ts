@@ -148,6 +148,45 @@ describe("setup error notice", () => {
   });
 });
 
+describe("setup screen while the wizard is closed", () => {
+  const screen = createElement(SetupScreen, { returnPath: "/" });
+  const closed = (setup_state?: string) => ({
+    providers: [],
+    setup_required: false,
+    setup_token_required: false,
+    ...(setup_state ? { setup_state } : {}),
+  });
+
+  it("sends the browser to the login only when accounts exist", async () => {
+    api.providers.mockResolvedValue(closed("locked"));
+    await show("en", screen);
+    expect(router.replace).toHaveBeenCalledWith("/login?return=%2F&setup=done");
+  });
+
+  it("keeps the redirect for a kernel that does not name the reason", async () => {
+    api.providers.mockResolvedValue(closed());
+    await show("en", screen);
+    expect(router.replace).toHaveBeenCalledWith("/login?return=%2F&setup=done");
+  });
+
+  it("shows the restart hint when the users table was emptied after the start", async () => {
+    api.providers.mockResolvedValue(closed("disabled_at_boot"));
+    await show("en", screen);
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(host.textContent).toContain(enSetup.closed.title);
+    expect(host.textContent).toContain(enSetup.error.disabled);
+    expect(host.querySelector("form")).toBeNull();
+  });
+
+  it("names the missing local provider", async () => {
+    api.providers.mockResolvedValue(closed("no_local_provider"));
+    await show("de", screen);
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(host.textContent).toContain(deSetup.closed.title);
+    expect(host.textContent).toContain(deSetup.error.no_local_provider);
+  });
+});
+
 describe("login error notice", () => {
   it("follows a language switch after wrong credentials", async () => {
     api.session.mockResolvedValue({ authenticated: false });

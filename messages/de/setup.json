@@ -15,7 +15,8 @@
   },
   "button": {
     "submit": "Administrator anlegen und anmelden",
-    "to_login": "Zur Anmeldung"
+    "to_login": "Zur Anmeldung",
+    "recheck": "Erneut prüfen"
   },
   "error": {
     "title": "Das Konto wurde nicht angelegt.",
@@ -23,10 +24,14 @@
     "token_invalid": "Das Setup-Token fehlt oder ist falsch. Kopiere es aus dem Kernel-Log und versuche es erneut.",
     "in_progress": "Eine andere Einrichtung läuft gerade. Warte einen Moment und versuche es erneut.",
     "disabled": "Die Ersteinrichtung ist bei diesem Serverstart nicht verfügbar. Starte den Kernel neu und lade diese Seite dann erneut.",
+    "no_local_provider": "Die Ersteinrichtung braucht die lokale Anmeldung mit E-Mail und Passwort, und die ist auf diesem Server ausgeschaltet. Trag local in AUTH_PROVIDERS ein, starte den Kernel neu und lade diese Seite dann erneut.",
     "locked": "Die Ersteinrichtung ist schon erledigt, ein anderes Konto wurde angelegt.",
     "busy": "Der Server ist gerade beschäftigt. Versuche es gleich noch einmal.",
     "rejected": "Der Server hat E-Mail oder Passwort abgelehnt. Prüf die Adresse und das Passwort.",
     "status_unavailable": "Der Stand der Einrichtung konnte nicht geladen werden."
+  },
+  "closed": {
+    "title": "Die Ersteinrichtung ist nicht verfügbar."
   },
   "footer": {
     "next": "Danach führt dich die Übersicht durch die Einrichtung."
