@@ -2,7 +2,7 @@
   "page": {
     "section": "Zugang",
     "title": "Anmeldeverfahren",
-    "description": "Welche Verfahren die Anmeldung anbietet. Wirksam ohne Neustart. Zulässig ist nur, was <var>AUTH_PROVIDERS</var> erlaubt."
+    "description": "Welche Verfahren die Anmeldung anbietet. Wirksam ohne Neustart. Zulässig ist nur, was <var>AUTH_PROVIDERS</var> erlaubt und was konfiguriert ist."
   },
   "table": {
     "method": "Verfahren",
@@ -15,7 +15,8 @@
   },
   "status": {
     "active": "aktiv",
-    "inactive": "inaktiv"
+    "inactive": "inaktiv",
+    "not_configured": "nicht konfiguriert"
   },
   "button": {
     "enable": "Aktivieren",
@@ -23,13 +24,16 @@
   },
   "hint": {
     "own": "du bist hierüber angemeldet",
-    "last": "letztes aktives Verfahren"
+    "last": "letztes aktives Verfahren",
+    "missing_settings": "Nicht gesetzt: <var>{settings}</var>. Wirksam nach einem Neustart.",
+    "not_configured": "Einstellungen fehlen. Wirksam nach einem Neustart."
   },
   "error": {
     "list": "Anmeldeverfahren",
     "self_lockout": "Du kannst das Verfahren nicht deaktivieren, mit dem du gerade angemeldet bist.",
     "last_active": "Mindestens ein Verfahren muss aktiv bleiben, sonst kommt niemand mehr hinein.",
     "not_allowed": "Dieses Verfahren ist in <var>AUTH_PROVIDERS</var> nicht erlaubt.",
+    "not_configured": "Dieses Verfahren ist erlaubt, aber nicht konfiguriert. Fehlende Einstellungen setzen, dann neu starten.",
     "enable_failed": "Fehler {status}: Aktivieren fehlgeschlagen.",
     "disable_failed": "Fehler {status}: Deaktivieren fehlgeschlagen."
   },

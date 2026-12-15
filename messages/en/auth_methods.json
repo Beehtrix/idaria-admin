@@ -2,7 +2,7 @@
   "page": {
     "section": "Access",
     "title": "Sign-in methods",
-    "description": "Which methods the sign-in offers. Takes effect without a restart. Only what <var>AUTH_PROVIDERS</var> allows is available."
+    "description": "Which methods the sign-in offers. Takes effect without a restart. Only what <var>AUTH_PROVIDERS</var> allows and what is configured is available."
   },
   "table": {
     "method": "Method",
@@ -15,7 +15,8 @@
   },
   "status": {
     "active": "active",
-    "inactive": "inactive"
+    "inactive": "inactive",
+    "not_configured": "not configured"
   },
   "button": {
     "enable": "Enable",
@@ -23,13 +24,16 @@
   },
   "hint": {
     "own": "you are signed in through this",
-    "last": "last active method"
+    "last": "last active method",
+    "missing_settings": "Not set: <var>{settings}</var>. Takes effect after a restart.",
+    "not_configured": "Settings are missing. Takes effect after a restart."
   },
   "error": {
     "list": "Sign-in methods",
     "self_lockout": "You cannot disable the method you are signed in with.",
     "last_active": "At least one method has to stay active, otherwise nobody can get in.",
     "not_allowed": "This method is not allowed in <var>AUTH_PROVIDERS</var>.",
+    "not_configured": "This method is allowed but not configured. Set the missing settings, then restart.",
     "enable_failed": "Error {status}: enabling failed.",
     "disable_failed": "Error {status}: disabling failed."
   },

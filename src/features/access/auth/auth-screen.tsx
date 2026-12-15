@@ -37,6 +37,9 @@ import { useResource } from "@/lib/use-resource";
 import { AUTH_PATH } from "../paths";
 import { useSelf } from "../use-self";
 
+// A kernel that reports methods without their settings adds these to the row.
+type ProviderRow = AdminAuthProvider & { missing_settings?: string[] };
+
 type Failure = { key: string; status?: number } | { error: unknown };
 
 function failureOf(error: unknown, wasActive: boolean): Failure {
@@ -46,6 +49,7 @@ function failureOf(error: unknown, wasActive: boolean): Failure {
     return { key: "last_active" };
   }
   if (error.body.includes("not_in_whitelist")) return { key: "not_allowed" };
+  if (error.body.includes("not_configured")) return { key: "not_configured" };
   return {
     key: wasActive ? "disable_failed" : "enable_failed",
     status: error.status,
@@ -78,11 +82,11 @@ export function AuthScreen() {
   const [pending, setPending] = useState<string | null>(null);
   const [failure, setFailure] = useState<Failure | null>(null);
 
-  const list = providers.data?.providers;
+  const list: ProviderRow[] | undefined = providers.data?.providers;
   const activeCount = list?.filter((p) => p.active).length ?? 0;
   useHashScroll(list !== undefined);
 
-  const toggle = async (provider: AdminAuthProvider) => {
+  const toggle = async (provider: ProviderRow) => {
     setPending(provider.id);
     setFailure(null);
     const change = provider.active
@@ -133,6 +137,8 @@ export function AuthScreen() {
                   const own = provider.id === ownProvider;
                   const last = provider.active && activeCount === 1;
                   const locked = provider.active && (own || last);
+                  const unconfigured = provider.configured === false;
+                  const missing = provider.missing_settings ?? [];
                   return (
                     <Tr key={provider.id}>
                       <Td strong>
@@ -149,13 +155,28 @@ export function AuthScreen() {
                       </Td>
                       <Td>
                         <Status tone={provider.active ? "ok" : "rest"}>
-                          {provider.active
-                            ? t("status.active")
-                            : t("status.inactive")}
+                          {unconfigured
+                            ? t("status.not_configured")
+                            : provider.active
+                              ? t("status.active")
+                              : t("status.inactive")}
                         </Status>
                       </Td>
                       <Td>
-                        {locked ? (
+                        {unconfigured ? (
+                          <Hint>
+                            {missing.length > 0
+                              ? t.rich("hint.missing_settings", {
+                                  settings: missing.join(", "),
+                                  var: (chunks) => (
+                                    <Code size={12} color="meta">
+                                      {chunks}
+                                    </Code>
+                                  ),
+                                })
+                              : t("hint.not_configured")}
+                          </Hint>
+                        ) : locked ? (
                           <Hint>{own ? t("hint.own") : t("hint.last")}</Hint>
                         ) : (
                           <Button
