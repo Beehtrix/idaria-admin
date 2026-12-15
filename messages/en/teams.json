@@ -5,7 +5,7 @@
     "why": "Microsoft only allows uploading a Teams app to the tenant catalogue on behalf of a signed-in person, application permissions are explicitly not supported for it. So a tenant administrator signs in once, and every agent provisioned afterwards uses that sign-in automatically.",
     "loading": "Loading sign-in status …",
     "refresh": "Refresh",
-    "unsupported": "The installed Microsoft 365 integration does not know the delegated sign-in yet. Upgrade it to 0.6.0 or newer, it is already installed.",
+    "unsupported": "The delegated sign-in is not available. It needs the Microsoft 365 integration in version 0.6.0 or newer: install and activate it, or upgrade it if it is already installed.",
     "technical_reason": "Technical reason:",
     "start": "Start sign-in",
     "start_busy": "Starting sign-in",

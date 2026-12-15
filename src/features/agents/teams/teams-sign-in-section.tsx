@@ -227,7 +227,14 @@ export function TeamsSignInSection() {
       ) : !data ? (
         <Skeleton height={220} />
       ) : !data.supported ? (
-        <InlineNotice tone="warn" title={t("sign_in.unsupported")}>
+        <InlineNotice
+          tone="warn"
+          title={
+            data.unsupportedReason
+              ? t(`sign_in.errors.${data.unsupportedReason}`)
+              : t("sign_in.unsupported")
+          }
+        >
           <div className="mt-6">
             <Button size={32} disabled>
               {t("sign_in.start")}

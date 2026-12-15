@@ -133,6 +133,36 @@ describe("parseSignInStatus", () => {
     expect(parseSignInStatus({}).supported).toBe(false);
     expect(parseSignInStatus(undefined).signIn).toEqual(SIGNED_OUT_VIEW);
   });
+
+  it("keeps the reason the kernel names for an unsupported sign-in", () => {
+    for (const reason of [
+      "teams_provisioner_unavailable",
+      "delegated_sign_in_unsupported",
+    ] as const) {
+      expect(
+        parseSignInStatus({ supported: false, unsupportedReason: reason })
+          .unsupportedReason,
+      ).toBe(reason);
+    }
+  });
+
+  it("names no reason when the kernel gives none or one it does not know", () => {
+    // An older kernel answers the flag alone. Guessing "too old" there told
+    // administrators without any connector to upgrade one.
+    expect(
+      parseSignInStatus({ supported: false }).unsupportedReason,
+    ).toBeNull();
+    expect(
+      parseSignInStatus({ supported: false, unsupportedReason: "other" })
+        .unsupportedReason,
+    ).toBeNull();
+    expect(
+      parseSignInStatus({
+        supported: true,
+        unsupportedReason: "teams_provisioner_unavailable",
+      }).unsupportedReason,
+    ).toBeNull();
+  });
 });
 
 describe("parsePollResult", () => {
