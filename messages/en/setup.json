@@ -15,7 +15,8 @@
   },
   "button": {
     "submit": "Create administrator and sign in",
-    "to_login": "To sign-in"
+    "to_login": "To sign-in",
+    "recheck": "Check again"
   },
   "error": {
     "title": "The account was not created.",
@@ -23,10 +24,14 @@
     "token_invalid": "The setup token is missing or wrong. Copy it from the kernel log and try again.",
     "in_progress": "Another setup is running. Wait a moment and try again.",
     "disabled": "First setup is not available for this server start. Restart the kernel, then reload this page.",
+    "no_local_provider": "First setup needs the local sign-in with email and password, and it is switched off on this server. Add local to AUTH_PROVIDERS, restart the kernel, then reload this page.",
     "locked": "First setup is already done, another account was created.",
     "busy": "The server is busy right now. Try again in a moment.",
     "rejected": "The server rejected the email or password. Check the address and the password.",
     "status_unavailable": "The setup status could not be loaded."
+  },
+  "closed": {
+    "title": "First setup is not available."
   },
   "footer": {
     "next": "The overview then takes you through the setup."

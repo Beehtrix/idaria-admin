@@ -1991,6 +1991,12 @@ export interface AuthProvidersResponse {
    *  predicate `POST /setup` enforces. The login UI flips into
    *  "first-time-setup" mode when this is true. */
   setup_required: boolean;
+  /** Why the wizard is open or closed; absent on older kernels. Only
+   *  `locked` means an account exists. `disabled_at_boot`: the users table
+   *  was emptied after the kernel started, a restart reopens the wizard.
+   *  `no_local_provider`: `AUTH_PROVIDERS` lacks `local`. */
+  setup_state?:
+    "available" | "locked" | "disabled_at_boot" | "no_local_provider";
   /** True when `POST /setup` demands the administrator setup token (every server
    *  install; the desktop app's loopback kernel is the one exception). The
    *  middleware prints it to its log at boot unless ADMIN_SETUP_TOKEN is set. */
