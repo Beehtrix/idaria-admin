@@ -91,6 +91,10 @@
     "partial_title": "Cleared in this browser only",
     "partial_body": "The server was not reachable and may still hold this chat, at least its routine messages, which can come back here. Reset the chat again later."
   },
+  "delete": {
+    "pending_files_title": "Chat deleted",
+    "pending_files_body": "Generated files not deleted yet: {count}. idaria deletes them later on its own."
+  },
   "error": {
     "title": "Answer failed",
     "open_llm": "Open model access",

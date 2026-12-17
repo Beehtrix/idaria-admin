@@ -91,6 +91,10 @@
     "partial_title": "Nur in diesem Browser geleert",
     "partial_body": "Der Server war nicht erreichbar und kann diesen Chat noch enthalten, zumindest seine Routinen-Nachrichten, die hier wiederkommen können. Setze den Chat später noch einmal zurück."
   },
+  "delete": {
+    "pending_files_title": "Chat gelöscht",
+    "pending_files_body": "Erzeugte Dateien, die noch nicht gelöscht sind: {count}. idaria löscht sie später von selbst."
+  },
   "error": {
     "title": "Antwort fehlgeschlagen",
     "open_llm": "Modell-Zugang öffnen",

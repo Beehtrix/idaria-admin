@@ -1345,13 +1345,44 @@ export async function fetchChatRoutines(
   }
 }
 
-async function deleteRemoteSession(id: string): Promise<void> {
+/**
+ * The generated files of a deleted chat the server could not delete yet; it
+ * retries them on its own. Read from the `generated_files_pending` warning of
+ * the delete answer, 0 when there is none or the body has another shape.
+ */
+export function pendingFilesOf(body: unknown): number {
+  if (typeof body !== "object" || body === null) return 0;
+  const { warnings } = body as { warnings?: unknown };
+  if (!Array.isArray(warnings)) return 0;
+  for (const warning of warnings as unknown[]) {
+    if (typeof warning !== "object" || warning === null) continue;
+    const { code, params } = warning as { code?: unknown; params?: unknown };
+    if (code !== "generated_files_pending") continue;
+    const raw =
+      typeof params === "object" && params !== null
+        ? (params as { count?: unknown }).count
+        : undefined;
+    const count = Number(raw);
+    return Number.isInteger(count) && count > 0 ? count : 0;
+  }
+  return 0;
+}
+
+/** Resolves to the generated files the server could not delete yet. */
+async function deleteRemoteSession(id: string): Promise<number> {
   const res = await fetch(`/bot-api/chat/sessions/${encodeURIComponent(id)}`, {
     method: "DELETE",
   });
-  if (!res.ok && res.status !== 404) {
+  if (res.status === 404) return 0;
+  if (!res.ok) {
     throw new Error(`DELETE session: HTTP ${String(res.status)}`);
   }
+  return pendingFilesOf(await res.json().catch(() => null));
+}
+
+export interface DeletedPendingFiles {
+  count: number;
+  id: number;
 }
 
 export interface UseChatSessionsResult {
@@ -1361,6 +1392,13 @@ export interface UseChatSessionsResult {
   hydrating: boolean;
   createSession(): ChatSession;
   deleteSession(id: string): Promise<void>;
+  /**
+   * Generated files of the last deleted chat that the server deletes later;
+   * `null` when there is nothing to tell. The chat page shows it once; `id`
+   * is new for every deletion, so equal counts still start a new notice.
+   */
+  deletedPendingFiles: DeletedPendingFiles | null;
+  dismissDeletedPendingFiles(): void;
   renameSession(id: string, title: string): Promise<void>;
   setActive(id: string): void;
   clearMessages(id: string): Promise<ClearOutcome>;
@@ -1739,6 +1777,14 @@ export function useChatSessions(): UseChatSessionsResult {
     return s;
   }, [putChat]);
 
+  const [deletedPendingFiles, setDeletedPendingFiles] =
+    useState<DeletedPendingFiles | null>(null);
+  const deletionNoticeSeq = useRef(0);
+  const dismissDeletedPendingFiles = useCallback(
+    () => setDeletedPendingFiles(null),
+    [],
+  );
+
   const deleteSession = useCallback(
     async (id: string): Promise<void> => {
       setSessions((prev) => {
@@ -1758,7 +1804,14 @@ export function useChatSessions(): UseChatSessionsResult {
         return next;
       });
       try {
-        await deleteRemoteSession(id);
+        const pending = await deleteRemoteSession(id);
+        if (pending > 0) {
+          deletionNoticeSeq.current += 1;
+          setDeletedPendingFiles({
+            count: pending,
+            id: deletionNoticeSeq.current,
+          });
+        }
       } catch (err) {
         console.warn(
           "[chat-sessions] delete backend failed:",
@@ -2001,6 +2054,8 @@ export function useChatSessions(): UseChatSessionsResult {
     hydrating,
     createSession,
     deleteSession,
+    deletedPendingFiles,
+    dismissDeletedPendingFiles,
     renameSession,
     setActive: setActiveId,
     clearMessages,

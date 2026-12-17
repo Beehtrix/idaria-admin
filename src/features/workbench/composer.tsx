@@ -12,6 +12,7 @@ import {
 import { IconButton, InlineNotice } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { steerActiveTurn } from "@/lib/core/api";
+import type { DeletedPendingFiles } from "@/lib/core/chat-sessions";
 import {
   filesFromDataTransfer,
   type UploadedFile,
@@ -73,6 +74,26 @@ function ResetNote({
   );
 }
 
+/** A deleted chat left generated files the server deletes later. */
+function PendingFilesNote({
+  count,
+  onDone,
+}: {
+  count: number;
+  onDone: () => void;
+}) {
+  const t = useTranslations("workbench");
+  useEffect(() => {
+    const timer = window.setTimeout(onDone, PARTIAL_NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [onDone]);
+  return (
+    <InlineNotice tone="warn" title={t("delete.pending_files_title")}>
+      {t("delete.pending_files_body", { count })}
+    </InlineNotice>
+  );
+}
+
 function hasFiles(event: { dataTransfer: DataTransfer }): boolean {
   return event.dataTransfer.types.includes("Files");
 }
@@ -85,6 +106,8 @@ export function Composer({
   uploads,
   resetResult,
   onResetNoteDone,
+  pendingFiles = null,
+  onPendingFilesNoteDone,
   onSend,
   onStop,
   resetControl,
@@ -97,6 +120,9 @@ export function Composer({
   uploads: ComposerUploads;
   resetResult: ResetResult | null;
   onResetNoteDone: () => void;
+  /** Generated files of a just deleted chat that are deleted later. */
+  pendingFiles?: DeletedPendingFiles | null;
+  onPendingFilesNoteDone?: () => void;
   /** False when the store refused the turn; text and files then stay. */
   onSend: (text: string, files: UploadedFile[]) => boolean;
   onStop: () => void;
@@ -194,6 +220,13 @@ export function Composer({
       )}
       {resetResult && (
         <ResetNote result={resetResult} onDone={onResetNoteDone} />
+      )}
+      {pendingFiles !== null && onPendingFilesNoteDone && (
+        <PendingFilesNote
+          key={pendingFiles.id}
+          count={pendingFiles.count}
+          onDone={onPendingFilesNoteDone}
+        />
       )}
       <div
         className={cn(

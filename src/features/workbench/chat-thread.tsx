@@ -205,6 +205,8 @@ export function ChatThread({
   const {
     hydrating,
     deleteSession,
+    deletedPendingFiles,
+    dismissDeletedPendingFiles,
     clearMessages,
     mutateById,
     refreshProactive,
@@ -468,6 +470,8 @@ export function ChatThread({
         uploads={uploads}
         resetResult={resetResult}
         onResetNoteDone={clearResetResult}
+        pendingFiles={fixed ? null : deletedPendingFiles}
+        onPendingFilesNoteDone={dismissDeletedPendingFiles}
         onSend={sendTyped}
         onStop={stop}
         resetControl={
