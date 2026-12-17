@@ -308,6 +308,7 @@
       "renewing": "Dieser Link ist abgelaufen und wird erneuert.",
       "too_old": "Dieser Datei-Link ist zu alt, um ihn zu erneuern. Fordere die Datei neu an.",
       "unavailable": "Diese Datei lässt sich hier nicht mehr erneuern, das Plugin, das sie erzeugt hat, ist nicht aktiv. Fordere die Datei neu an.",
+      "not_granted": "Diese Datei lässt sich nicht herunterladen, weil der Download-Pfad des Plugins nicht freigegeben ist. Ein Admin kann ihn auf der Seite des Plugins unter „Freigaben“ freigeben.",
       "failed": "Der Datei-Link ließ sich nicht erneuern. Lade den Chat neu oder fordere die Datei neu an."
     }
   },

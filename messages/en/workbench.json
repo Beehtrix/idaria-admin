@@ -308,6 +308,7 @@
       "renewing": "This link has expired and is being renewed.",
       "too_old": "This file link is too old to renew. Ask for the file again.",
       "unavailable": "This file can no longer be renewed here, the plugin that made it is not active. Ask for the file again.",
+      "not_granted": "This file cannot be downloaded because the plugin's download path has not been granted. An admin can grant it on the plugin's page under \"Grants\".",
       "failed": "The file link could not be renewed. Reload the chat or ask for the file again."
     }
   },

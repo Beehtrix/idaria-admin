@@ -10,7 +10,6 @@ import type {
 } from "@/lib/core/chat-sessions";
 import {
   type FileLinkFailure,
-  isSignedLinkExpired,
   type RenewableFileLink,
   useRenewableFileLink,
 } from "@/lib/core/file-link-renewal";
@@ -20,25 +19,26 @@ import { fileExtension } from "./chat-model";
 const FAILURE_KEY: Record<FileLinkFailure, string> = {
   tooOld: "too_old",
   unavailable: "unavailable",
+  notGranted: "not_granted",
   failed: "failed",
 };
 
 /**
- * #1964 (ADR-0266) — a click on an expired link renews it first. The tab opens
- * inside the click (a tab opened after the await counts as a popup) and is
- * pointed at the fresh link once it is there.
+ * Every click asks the kernel for a fresh link first, so an ungranted download
+ * path ends in a notice in the chat instead of a tab with the kernel's 404.
+ * The tab opens inside the click (a tab opened after the await counts as a
+ * popup) and is pointed at the link once the answer is there.
  */
-function openFresh(link: RenewableFileLink) {
+function openChecked(link: RenewableFileLink) {
   return (event: MouseEvent<HTMLElement>) => {
-    if (!isSignedLinkExpired(link.url)) return;
     event.preventDefault();
     const tab = window.open("", "_blank");
     if (tab) tab.opener = null;
-    void link.renew().then((fresh) => {
-      if (fresh && tab) tab.location.href = fresh;
-      else if (fresh) window.location.assign(fresh);
+    void link.prepareDownload().then((target) => {
+      if (target && tab) tab.location.href = target;
+      else if (target) window.location.assign(target);
       else tab?.close();
-      return fresh;
+      return target;
     });
   };
 }
@@ -152,7 +152,7 @@ function FileRow({ file }: { file: OutgoingFileAttachment }) {
             href={link.url}
             external
             icon="download"
-            onClick={openFresh(link)}
+            onClick={openChecked(link)}
           >
             {t("attachment.download")}
           </TextLink>
