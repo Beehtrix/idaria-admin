@@ -20,6 +20,12 @@ export type TurnError = {
 export type ChatMessage = Message & { turnError?: TurnError };
 
 export const STEER_MAX_LENGTH = 4000;
+
+/** The composer text once a steer the turn did not apply comes back: the
+ *  steer first, then whatever was typed since. */
+export function withReturnedSteer(current: string, steer: string): string {
+  return current.trim() ? `${steer}\n\n${current}` : steer;
+}
 export const RENAME_MAX_LENGTH = 120;
 export const SUMMARY_MAX_LENGTH = 2000;
 export const RATIONALE_MAX_LENGTH = 10_000;

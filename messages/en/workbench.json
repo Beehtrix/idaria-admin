@@ -77,8 +77,9 @@
   },
   "steer": {
     "hint": "Typing steers this turn, the message applies at the next step. Or stop it.",
-    "sent": "Sent, applies at the next step.",
-    "ended": "The turn just ended, please send it.",
+    "sent": "Applied, the turn follows it.",
+    "waiting": "The steer waits for the next step.",
+    "ended": "Not applied, the text is back in the field. Please send it again.",
     "too_long": "A steer holds at most 4000 characters.",
     "trace": "Steered:"
   },

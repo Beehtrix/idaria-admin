@@ -8,6 +8,7 @@ import {
   MCP_INPUT_REPLY_PREFIX,
   parseTaskStart,
   taskLabel,
+  withReturnedSteer,
 } from "./chat-model";
 
 /**
@@ -96,5 +97,20 @@ describe("parseTaskStart", () => {
   it("labels a start tool by its task", () => {
     expect(taskLabel("ask_research_start")).toBe("research");
     expect(taskLabel("build_report_start")).toBe("build report");
+  });
+});
+
+describe("withReturnedSteer", () => {
+  it("puts a steer the turn did not apply back into an empty field", () => {
+    expect(withReturnedSteer("", "only five points")).toBe("only five points");
+    expect(withReturnedSteer("  ", "only five points")).toBe(
+      "only five points",
+    );
+  });
+
+  it("keeps what was typed since, after the returned steer", () => {
+    expect(withReturnedSteer("and shorter", "only five points")).toBe(
+      "only five points\n\nand shorter",
+    );
   });
 });

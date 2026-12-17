@@ -5892,19 +5892,17 @@ export async function switchTranscriptionProvider(
 
 /** Result of attempting to steer a live turn. */
 export type SteerOutcome =
-  /** Buffered for the live turn; the orchestrator applies it at the next
-   *  iteration boundary. */
+  /** The running turn folded the message into its conversation. */
   | "applied"
-  /** No turn was in flight for this session — the caller should send the
-   *  message as a normal new turn instead. */
+  /** The turn did not apply it: none was running, it ended first, or it was
+   *  already answering for good. The caller sends it as a new turn instead. */
   | "no_active_turn";
 
 /**
  * Inject a user message into the turn currently streaming for `sessionId`. The
- * orchestrator folds it into the running chat at the next iteration
- * boundary. Returns `'no_active_turn'` (HTTP 409) when the turn already ended
- * between the keystroke and this request — the composer then falls back to a
- * normal turn so the message is never silently lost.
+ * core answers only once the turn applied the message at its next iteration
+ * (`'applied'`, HTTP 202) or can no longer apply it (`'no_active_turn'`, HTTP
+ * 409), so the call can take as long as the running model call and its tools.
  */
 export async function steerActiveTurn(
   sessionId: string,

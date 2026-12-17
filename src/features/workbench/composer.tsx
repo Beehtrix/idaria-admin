@@ -20,7 +20,7 @@ import {
 import { isSendKey } from "@/lib/core/composer-keys";
 import type { ComposerUploads } from "@/lib/core/use-composer-uploads";
 
-import { STEER_MAX_LENGTH } from "./chat-model";
+import { STEER_MAX_LENGTH, withReturnedSteer } from "./chat-model";
 import { AttachButton, ComposerUploadList } from "./composer-uploads";
 
 const NOTICE_MS = 4000;
@@ -130,7 +130,11 @@ export function Composer({
 }) {
   const t = useTranslations("workbench");
   const [text, setText] = useState("");
-  const [steering, setSteering] = useState(false);
+  const [waitingSteers, setWaitingSteers] = useState(0);
+  const sessionRef = useRef(sessionId);
+  useEffect(() => {
+    sessionRef.current = sessionId;
+  }, [sessionId]);
   const [notice, setNotice] = useExpiring<SteerNotice>(NOTICE_MS);
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -155,23 +159,33 @@ export function Composer({
     inputRef.current?.focus();
   };
 
+  // The core answers a steer only once the turn applied it or can no longer
+  // apply it, which can take a whole model call. The field is free for the
+  // next steer meanwhile; a steer that was not applied comes back into it.
   const steer = async () => {
-    if (!trimmed || steering) return;
+    if (!trimmed) return;
     if (trimmed.length > STEER_MAX_LENGTH) {
       setNotice("too_long");
       return;
     }
-    setSteering(true);
+    const message = trimmed;
+    const steeredSession = sessionId;
+    setText("");
+    setWaitingSteers((n) => n + 1);
     setNotice(null);
-    await steerActiveTurn(sessionId, trimmed)
-      .then((outcome) => {
-        if (outcome === "applied") setText("");
-        setNotice(outcome === "applied" ? "sent" : "ended");
-        return outcome;
-      })
-      .catch(() => setNotice("ended"));
-    setSteering(false);
     inputRef.current?.focus();
+    const outcome = await steerActiveTurn(steeredSession, message).catch(
+      () => "no_active_turn" as const,
+    );
+    setWaitingSteers((n) => n - 1);
+    if (outcome === "applied") {
+      setNotice("sent");
+      return;
+    }
+    if (sessionRef.current === steeredSession) {
+      setText((current) => withReturnedSteer(current, message));
+    }
+    setNotice("ended");
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -215,7 +229,13 @@ export function Composer({
       <ComposerUploadList uploads={uploads.uploads} onRemove={uploads.remove} />
       {sending && (
         <span role="status" className="text-12 text-meta">
-          {t(notice ? `steer.${notice}` : "steer.hint")}
+          {t(
+            notice
+              ? `steer.${notice}`
+              : waitingSteers > 0
+                ? "steer.waiting"
+                : "steer.hint",
+          )}
         </span>
       )}
       {resetResult && (
@@ -260,7 +280,7 @@ export function Composer({
             <IconButton
               icon="arrow-right"
               label={t("composer.steer")}
-              disabled={!trimmed || steering}
+              disabled={!trimmed}
               onClick={() => void steer()}
             />
             <IconButton

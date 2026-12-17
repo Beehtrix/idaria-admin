@@ -77,8 +77,9 @@
   },
   "steer": {
     "hint": "Tippen lenkt diesen Turn, die Nachricht greift beim nächsten Schritt. Oder stoppen.",
-    "sent": "Gesendet, greift beim nächsten Schritt.",
-    "ended": "Der Turn ist gerade beendet, bitte senden.",
+    "sent": "Angewendet, der Turn folgt der Lenkung.",
+    "waiting": "Die Lenkung wartet auf den nächsten Schritt.",
+    "ended": "Nicht angewendet, der Text steht wieder im Feld. Bitte erneut senden.",
     "too_long": "Eine Lenkung fasst höchstens 4000 Zeichen.",
     "trace": "Gelenkt:"
   },
