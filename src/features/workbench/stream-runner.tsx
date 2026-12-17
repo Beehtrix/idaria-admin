@@ -251,10 +251,22 @@ function finalize(deps: Deps, sessionId: string, messageId: string) {
   }));
 }
 
+/**
+ * After a stopped `done` the turn has its result; the browser's later abort of
+ * a stream that stayed open only cleans up the connection and is no failure.
+ */
+export function isCleanupAfterStoppedDone(
+  error: unknown,
+  stoppedDone: boolean,
+): boolean {
+  return stoppedDone && (error as Error | undefined)?.name === "AbortError";
+}
+
 async function runTurn(claim: ClaimedRequest, deps: DepsRef): Promise<void> {
   const { request, signal } = claim;
   const { sessionId, pendingMessageId: messageId } = request;
   let inbandError: string | null = null;
+  let stoppedDone = false;
   let tokensIn = 0;
   let tokensOut = 0;
   let cacheTokens = 0;
@@ -274,6 +286,7 @@ async function runTurn(claim: ClaimedRequest, deps: DepsRef): Promise<void> {
     applyStreamEvent(current.sessions, sessionId, messageId, event);
     if (event.type === "done") {
       foldDoneExtras(current, sessionId, messageId, event);
+      if (event.stopped === true) stoppedDone = true;
     }
     if (event.type === "iteration_usage") {
       tokensIn += event.inputTokens;
@@ -327,6 +340,10 @@ async function runTurn(claim: ClaimedRequest, deps: DepsRef): Promise<void> {
     })
     .catch((error: unknown) => {
       const current = deps.current;
+      if (isCleanupAfterStoppedDone(error, stoppedDone)) {
+        current.store.finish(sessionId, "done");
+        return;
+      }
       if ((error as Error).name === "AbortError") {
         applyError(
           current,

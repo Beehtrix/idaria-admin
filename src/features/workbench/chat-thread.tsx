@@ -45,6 +45,7 @@ import {
   pinnedSlugOf,
   titleSource,
 } from "./chat-send";
+import { stopTurn } from "./chat-stop";
 import { ColleagueMessage } from "./colleague-message";
 import { Composer, type ResetResult } from "./composer";
 import { SentUploads } from "./composer-uploads";
@@ -310,7 +311,10 @@ export function ChatThread({
     [activeId, hydrating, mutateById, noTurns, scrollToBottom, selected, store],
   );
 
-  const stop = useCallback(() => store.abort(activeId), [activeId, store]);
+  const stop = useCallback(
+    () => void stopTurn(activeId, store.get(activeId)?.startedAt, store.abort),
+    [activeId, store],
+  );
   const choose = useCallback(
     (value: string, displayText?: string) =>
       void send(value, displayText === undefined ? {} : { displayText }),

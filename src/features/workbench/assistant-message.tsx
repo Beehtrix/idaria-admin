@@ -89,6 +89,7 @@ function AssistantMessageRow({
     !failed &&
     !message.factCheckBlocked &&
     degraded === undefined &&
+    !message.stopped &&
     !message.pendingClarifyingQuestion &&
     !message.pendingMcpInput;
   const mcpAuth = collectMcpAuth(tools, raw);
@@ -152,6 +153,11 @@ function AssistantMessageRow({
               </span>
             ),
           })}
+        </span>
+      )}
+      {message.stopped && (
+        <span className="text-13 text-meta">
+          {t(hasText ? "stopped.note" : "stopped.note_empty")}
         </span>
       )}
       {failed && (

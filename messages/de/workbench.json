@@ -250,6 +250,10 @@
     "body_no_tools": "Beim Abbruch waren bereits Aktionen gelaufen, danach konnte keine Antwort entstehen. Deine Frage ist weiterhin offen. Seiteneffekte nicht blind wiederholen.",
     "tools": "Ausgeführt:"
   },
+  "stopped": {
+    "note": "Du hast diese Antwort gestoppt. Danach startete nichts Neues, eine schon laufende Aktion kann aber noch fertig geworden sein.",
+    "note_empty": "Du hast diese Antwort gestoppt, bevor Text entstand. Danach startete nichts Neues, eine schon laufende Aktion kann aber noch fertig geworden sein."
+  },
   "blocked": {
     "title": "Antwort von der Faktenprüfung zurückgehalten",
     "body": "Die Faktenprüfung konnte diese Antwort nicht bestätigen, deshalb wird sie nicht angezeigt. Stelle die Frage erneut oder prüfe die Angaben direkt im Quellsystem.",

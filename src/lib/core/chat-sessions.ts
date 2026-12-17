@@ -781,6 +781,12 @@ export interface Message {
    *  The chat renders no bubble for it. */
   silent?: true;
   /**
+   * The person stopped this turn: `content` is the text written until then
+   * (may be empty). The server keeps the mark and records the same text, with
+   * a stop note, in the agent's memory.
+   */
+  stopped?: true;
+  /**
    * #1094 — set when the turn ended DEGRADED: a tool call had already
    * committed a real side effect when a later step of the same turn threw, so
    * the side effect stands but no answer was ever generated. The turn is not

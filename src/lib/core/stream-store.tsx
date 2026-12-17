@@ -125,8 +125,10 @@ export interface StreamStoreContextValue {
     outcome: "done" | "error" | "aborted",
     error?: string,
   ): void;
-  /** User-initiated abort. Synchronous — flips phase immediately. */
-  abort(sessionId: string): void;
+  /** User-initiated abort. Synchronous — flips phase immediately. With
+   *  `startedAt`, only the stream that started then is aborted, so a delayed
+   *  abort cannot hit a later turn of the same session. */
+  abort(sessionId: string, startedAt?: number): void;
   /** Visual-only dismiss — drops the record from the store (hiding its
    *  tab marker) WITHOUT aborting the underlying stream. The runner
    *  keeps writing tokens to ChatSessions; patch()/finish() simply no-op
@@ -270,10 +272,11 @@ export function StreamStoreProvider({
   );
 
   const abort = useCallback(
-    (sessionId: string): void => {
+    (sessionId: string, startedAt?: number): void => {
       const existing = internalRef.current.get(sessionId);
       if (!existing) return;
       if (isTerminal(existing.phase)) return;
+      if (startedAt !== undefined && existing.startedAt !== startedAt) return;
       try {
         existing.controller.abort();
       } catch {

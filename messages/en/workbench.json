@@ -250,6 +250,10 @@
     "body_no_tools": "Actions had already run when the turn stopped, and no answer could follow. Your question is still open. Do not repeat side effects blindly.",
     "tools": "Ran:"
   },
+  "stopped": {
+    "note": "You stopped this answer. Nothing new started after that, but an action already running may still have finished.",
+    "note_empty": "You stopped this answer before any text was written. Nothing new started after that, but an action already running may still have finished."
+  },
   "blocked": {
     "title": "Answer withheld by the fact check",
     "body": "The fact check could not confirm this answer, so it is not shown. Ask the question again, or check the details directly in the source system.",

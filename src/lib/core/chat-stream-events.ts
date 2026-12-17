@@ -183,6 +183,9 @@ export type ChatStreamEvent =
       /** #1896 — the agent chose not to answer (`NO_REPLY`); `answer` is
        *  empty and no assistant bubble is shown. */
       silent?: true;
+      /** The person stopped the turn: `answer` is the text written until then
+       *  (may be empty); no further model or tool call ran. */
+      stopped?: true;
       /** #1094 — distinct tool names that committed, in commit order. */
       committedTools?: readonly string[];
       /** #1094 — the turn's support token, same value the `error` variant
@@ -456,6 +459,7 @@ function foldIntoMessage(m: Message, event: ChatStreamEvent): Message {
         content: incomplete ? incomplete.cleaned : event.answer,
         ...(degradedTurn ? { degradedTurn } : {}),
         ...(event.silent === true ? { silent: true as const } : {}),
+        ...(event.stopped === true ? { stopped: true as const } : {}),
         telemetry: {
           tool_calls: event.toolCalls,
           iterations: event.iterations,

@@ -494,3 +494,23 @@ describe("applyStreamEvent — enforce-mode factCheck verdicts", () => {
     expect(message?.factCheckBlocked).toBeUndefined();
   });
 });
+
+describe("applyStreamEvent — a stopped turn", () => {
+  it("keeps the text written until the stop and marks the answer stopped", () => {
+    const { sessions, mutateById } = stubSessions();
+
+    applyStreamEvent(sessions, "bg", "pending-1", {
+      type: "done",
+      answer: "so far",
+      toolCalls: 1,
+      iterations: 1,
+      stopped: true,
+    });
+
+    const message = applied(mutateById, session("bg")).messages[1];
+    expect(message?.content).toBe("so far");
+    expect(message?.stopped).toBe(true);
+    expect(message?.streaming).toBe(false);
+    expect(message?.error).toBeUndefined();
+  });
+});
