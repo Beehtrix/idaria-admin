@@ -25,7 +25,8 @@
     "delete": "Delete chat",
     "delete_title": "Delete chat?",
     "delete_body": "“{title}” is deleted in this browser and on the server, with its transcripts and its history in the knowledge graph. This cannot be undone. Saved memory entries stay.",
-    "ready": "ready",
+    "delete_failed_title": "Chat was not deleted",
+    "delete_failed_body": "The server was not reachable and still holds this chat. It stays in the list. Try deleting it again later.",    "ready": "ready",
     "failed": "failed",
     "announce_ready": "{title}: answer ready",
     "announce_failed": "{title}: answer failed"

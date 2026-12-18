@@ -1,8 +1,9 @@
 "use client";
 
-import { type RefObject, useLayoutEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
 
-import { Skeleton } from "@/components/ui";
+import { InlineNotice, Skeleton } from "@/components/ui";
 import {
   dismissSeenTurns,
   isStreamActive,
@@ -63,8 +64,10 @@ export function ChatScreen() {
 }
 
 function LiveChatScreen() {
+  const t = useTranslations("workbench");
   const chat = useLiveChatSessions();
   const store = useStreamStore();
+  const [deleteFailed, setDeleteFailed] = useState(false);
   const {
     sessions,
     activeId,
@@ -89,14 +92,28 @@ function LiveChatScreen() {
     createSession();
   };
 
-  const remove = (id: string) => {
+  const remove = async (id: string) => {
+    const outcome = await deleteSession(id);
+    if (outcome === "failed") {
+      setDeleteFailed(true);
+      return;
+    }
+    setDeleteFailed(false);
     store.dismiss(id);
-    void deleteSession(id);
   };
 
   return (
     // The board frames this screen tighter than the other pages of the shell.
     <div className="flex flex-col gap-24 min-[820px]:-mt-22 min-[820px]:-mr-30 min-[820px]:-mb-54 min-[820px]:-ml-16">
+      {deleteFailed && (
+        <InlineNotice
+          tone="warn"
+          title={t("session.delete_failed_title")}
+          onDismiss={() => setDeleteFailed(false)}
+        >
+          {t("session.delete_failed_body")}
+        </InlineNotice>
+      )}
       <div
         ref={panelRef}
         className="glass box-content flex min-h-560 flex-wrap overflow-hidden rounded-panel border border-line xl:h-[var(--chat-height,calc(100dvh-42px))] xl:flex-nowrap"

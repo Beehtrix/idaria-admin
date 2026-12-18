@@ -26,7 +26,7 @@ import { AttachButton, ComposerUploadList } from "./composer-uploads";
 const NOTICE_MS = 4000;
 const PARTIAL_NOTICE_MS = 10_000;
 
-export type ResetResult = "cleared" | "partial" | "empty";
+export type ResetResult = "cleared" | "partial" | "empty" | "delete_failed";
 type SteerNotice = "sent" | "ended" | "too_long";
 
 /** Fades a transient note after a while. */
@@ -55,7 +55,10 @@ function ResetNote({
   onDone: () => void;
 }) {
   const t = useTranslations("workbench");
-  const ms = result === "partial" ? PARTIAL_NOTICE_MS : NOTICE_MS;
+  const ms =
+    result === "partial" || result === "delete_failed"
+      ? PARTIAL_NOTICE_MS
+      : NOTICE_MS;
   useEffect(() => {
     const timer = window.setTimeout(onDone, ms);
     return () => window.clearTimeout(timer);
@@ -64,6 +67,13 @@ function ResetNote({
     return (
       <InlineNotice tone="warn" title={t("reset.partial_title")}>
         {t("reset.partial_body")}
+      </InlineNotice>
+    );
+  }
+  if (result === "delete_failed") {
+    return (
+      <InlineNotice tone="warn" title={t("session.delete_failed_title")}>
+        {t("session.delete_failed_body")}
       </InlineNotice>
     );
   }

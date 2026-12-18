@@ -1403,13 +1403,36 @@ export interface DeletedPendingFiles {
   id: number;
 }
 
+/** `deleteRemoteSession`, retried once; `null` when both attempts failed. */
+async function deleteRemoteSessionWithRetry(id: string): Promise<number | null> {
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    try {
+      return await deleteRemoteSession(id);
+    } catch (err) {
+      console.warn(
+        `[chat-sessions] delete attempt ${String(attempt)} failed:`,
+        err instanceof Error ? err.message : err,
+      );
+    }
+  }
+  return null;
+}
+
+/**
+ * #129 — how far a delete reached.
+ * - `'failed'`: the server could not delete the chat (both attempts failed).
+ *   The chat stays in the list, so the page can say so and the user can try
+ *   again later.
+ */
+export type DeleteOutcome = "deleted" | "failed";
+
 export interface UseChatSessionsResult {
   sessions: ChatSession[];
   activeId: string;
   activeSession: ChatSession;
   hydrating: boolean;
   createSession(): ChatSession;
-  deleteSession(id: string): Promise<void>;
+  deleteSession(id: string): Promise<DeleteOutcome>;
   /**
    * Generated files of the last deleted chat that the server deletes later;
    * `null` when there is nothing to tell. The chat page shows it once; `id`
@@ -1795,6 +1818,22 @@ export function useChatSessions(): UseChatSessionsResult {
     return s;
   }, [putChat]);
 
+  const persistQueueRef = useRef<Set<string>>(new Set());
+  const [persistTick, setPersistTick] = useState(0);
+  // Completion PUTs wait while a delete is in flight: dropped on success, or
+  // flushed if the chat stays after both attempts fail.
+  const deletingIdsRef = useRef<Set<string>>(new Set());
+  const deferredPersistIdsRef = useRef<Set<string>>(new Set());
+
+  const persistById = useCallback((sessionId: string): void => {
+    persistQueueRef.current.add(sessionId);
+    setPersistTick((n) => n + 1);
+  }, []);
+
+  // #129 — the server deletes first: the chat only leaves the list once the
+  // DELETE succeeded (or the server answered 404). When it fails twice, the
+  // chat stays and the caller hears `'failed'`, so a reload cannot bring it
+  // back as a server-only chat and the user can try again later.
   const [deletedPendingFiles, setDeletedPendingFiles] =
     useState<DeletedPendingFiles | null>(null);
   const deletionNoticeSeq = useRef(0);
@@ -1804,7 +1843,22 @@ export function useChatSessions(): UseChatSessionsResult {
   );
 
   const deleteSession = useCallback(
-    async (id: string): Promise<void> => {
+    async (id: string): Promise<DeleteOutcome> => {
+      deletingIdsRef.current.add(id);
+      const pending = await deleteRemoteSessionWithRetry(id);
+      if (pending === null) {
+        deletingIdsRef.current.delete(id);
+        if (deferredPersistIdsRef.current.delete(id)) {
+          persistQueueRef.current.add(id);
+          setPersistTick((n) => n + 1);
+        }
+        console.warn(
+          `[chat-sessions] delete of ${id} failed twice; the chat stays in the list`,
+        );
+        return "failed";
+      }
+      deletingIdsRef.current.delete(id);
+      deferredPersistIdsRef.current.delete(id);
       setSessions((prev) => {
         const next = prev.filter((s) => s.id !== id);
         if (next.length === 0) {
@@ -1821,21 +1875,14 @@ export function useChatSessions(): UseChatSessionsResult {
         });
         return next;
       });
-      try {
-        const pending = await deleteRemoteSession(id);
-        if (pending > 0) {
-          deletionNoticeSeq.current += 1;
-          setDeletedPendingFiles({
-            count: pending,
-            id: deletionNoticeSeq.current,
-          });
-        }
-      } catch (err) {
-        console.warn(
-          "[chat-sessions] delete backend failed:",
-          err instanceof Error ? err.message : err,
-        );
+      if (pending > 0) {
+        deletionNoticeSeq.current += 1;
+        setDeletedPendingFiles({
+          count: pending,
+          id: deletionNoticeSeq.current,
+        });
       }
+      return "deleted";
     },
     [putChat],
   );
@@ -2016,19 +2063,15 @@ export function useChatSessions(): UseChatSessionsResult {
   // already committed. Deliberately NOT resolved inside a `setSessions`
   // updater: that is a side effect in a function React may double-invoke, and
   // it conflicts with the React-Compiler `immutability` rule.
-  const persistQueueRef = useRef<Set<string>>(new Set());
-  const [persistTick, setPersistTick] = useState(0);
-
-  const persistById = useCallback((sessionId: string): void => {
-    persistQueueRef.current.add(sessionId);
-    setPersistTick((n) => n + 1);
-  }, []);
-
   useEffect(() => {
     if (persistQueueRef.current.size === 0) return;
     const queued = [...persistQueueRef.current];
     persistQueueRef.current.clear();
     for (const id of queued) {
+      if (deletingIdsRef.current.has(id)) {
+        deferredPersistIdsRef.current.add(id);
+        continue;
+      }
       const snapshot = sessions.find((s) => s.id === id);
       // Deleted or cleared while the turn was still in flight. Dropping the
       // PUT is what keeps a late background turn from resurrecting a session

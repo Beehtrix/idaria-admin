@@ -202,6 +202,8 @@ export function ChatThread({
     : undefined;
   const activeSession = fixedSession ?? chat.activeSession;
   const activeId = activeSession.id;
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
   const {
     hydrating,
     deleteSession,
@@ -337,9 +339,14 @@ export function ChatThread({
     [activeId, mutateById],
   );
 
-  const remove = (id: string) => {
+  const remove = async (id: string): Promise<boolean> => {
+    const outcome = await deleteSession(id);
+    if (outcome === "failed") {
+      setResetResult("delete_failed");
+      return false;
+    }
     store.dismiss(id);
-    void deleteSession(id);
+    return true;
   };
 
   const reset = async () => {
@@ -401,9 +408,13 @@ export function ChatThread({
           slug={unavailable}
           replaced={unavailableReason === "agent_deleted"}
           onRecovered={recovered}
-          onDelete={() => {
-            setSelectedSlug(undefined);
-            remove(activeId);
+          onDelete={async () => {
+            const deletingId = activeId;
+            const deleted = await remove(deletingId);
+            if (deleted && activeIdRef.current === deletingId) {
+              setSelectedSlug(undefined);
+            }
+            return deleted;
           }}
         />
       )}

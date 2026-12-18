@@ -45,7 +45,7 @@ export function AgentRecovery({
   /** #2314 — the pinned agent was deleted and its slug now names another. */
   replaced: boolean;
   onRecovered: () => void;
-  onDelete: () => void;
+  onDelete: () => Promise<unknown>;
 }) {
   const t = useTranslations("workbench");
   const [busy, setBusy] = useState(false);

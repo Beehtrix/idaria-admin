@@ -25,7 +25,8 @@
     "delete": "Chat löschen",
     "delete_title": "Chat löschen?",
     "delete_body": "„{title}“ wird in diesem Browser und auf dem Server gelöscht, mit seinen Transkripten und seinem Verlauf im Wissensgraphen. Das lässt sich nicht rückgängig machen. Gespeicherte Erinnerungen bleiben.",
-    "ready": "bereit",
+    "delete_failed_title": "Chat nicht gelöscht",
+    "delete_failed_body": "Der Server war nicht erreichbar und enthält diesen Chat noch. Er bleibt in der Liste. Versuche später erneut, ihn zu löschen.",    "ready": "bereit",
     "failed": "fehlgeschlagen",
     "announce_ready": "{title}: Antwort bereit",
     "announce_failed": "{title}: Antwort fehlgeschlagen"
