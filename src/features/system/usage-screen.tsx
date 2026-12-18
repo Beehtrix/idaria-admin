@@ -135,9 +135,13 @@ function Kpis({
       <Kpi
         label={t("kpi.cache_savings")}
         value={money(savings)}
-        hint={t("kpi.cache_savings_hint", {
-          uncached: money(totals.costUsd + savings),
-        })}
+        // Net of the write surcharge: only a negative figure needs the reason.
+        hint={t(
+          savings < 0
+            ? "kpi.cache_savings_hint_negative"
+            : "kpi.cache_savings_hint",
+          { uncached: money(totals.costUsd + savings) },
+        )}
       />
       <Kpi
         label={t("kpi.calls")}

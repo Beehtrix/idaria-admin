@@ -27,11 +27,12 @@
     "calls": "Aufrufe",
     "calls_subscription": "{count} davon Abo-Turns",
     "cache": "Cache-Trefferquote",
-    "cache_hint": "Anteil Input aus dem Cache",
+    "cache_hint": "Anteil aller Input-Tokens aus dem Cache",
     "tokens": "Tokens",
     "tokens_hint": "rein / raus",
     "cache_savings": "Cache-Ersparnis",
-    "cache_savings_hint": "Ohne Cache: {uncached}"
+    "cache_savings_hint": "Ohne Cache: {uncached}",
+    "cache_savings_hint_negative": "Mehr in den Cache geschrieben als gelesen: Der Schreibaufschlag übersteigt die Ersparnis · Ohne Cache: {uncached}"
   },
   "chart": {
     "title_day": "Kosten pro Tag",

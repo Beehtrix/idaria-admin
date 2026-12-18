@@ -27,11 +27,12 @@
     "calls": "Calls",
     "calls_subscription": "{count} of them subscription turns",
     "cache": "Cache hit rate",
-    "cache_hint": "Share of input from the cache",
+    "cache_hint": "Share of all input tokens from the cache",
     "tokens": "Tokens",
     "tokens_hint": "in / out",
     "cache_savings": "Cache savings",
-    "cache_savings_hint": "Without cache: {uncached}"
+    "cache_savings_hint": "Without cache: {uncached}",
+    "cache_savings_hint_negative": "More written to the cache than read: the write surcharge exceeds the saving · Without cache: {uncached}"
   },
   "chart": {
     "title_day": "Cost per day",
