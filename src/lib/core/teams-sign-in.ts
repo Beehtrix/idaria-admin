@@ -161,9 +161,18 @@ export interface DeviceCodePendingView {
   readonly adminConsentUrl: string;
 }
 
+/** Why the sign-in cannot be offered: no connector, or one older than 0.6.0. */
+export type TeamsSignInUnsupportedReason = Extract<
+  TeamsSignInErrorCode,
+  "teams_provisioner_unavailable" | "delegated_sign_in_unsupported"
+>;
+
 export interface TeamsSignInStatusView {
   /** The installed connector publishes the delegated half (>= 0.6.0). */
   readonly supported: boolean;
+  /** `null` when supported, and when the kernel does not name a reason (an
+   *  older kernel answers the flag alone). The panel must not guess then. */
+  readonly unsupportedReason: TeamsSignInUnsupportedReason | null;
   readonly signIn: TeamsSignInStateView;
   readonly pending: DeviceCodePendingView | null;
 }
@@ -257,8 +266,16 @@ export function parsePendingFlow(value: unknown): DeviceCodePendingView | null {
 
 export function parseSignInStatus(value: unknown): TeamsSignInStatusView {
   const obj = isRecord(value) ? value : {};
+  const supported = obj.supported === true;
+  const reason = obj.unsupportedReason;
   return {
-    supported: obj.supported === true,
+    supported,
+    unsupportedReason:
+      !supported &&
+      (reason === "teams_provisioner_unavailable" ||
+        reason === "delegated_sign_in_unsupported")
+        ? reason
+        : null,
     signIn: parseSignInState(obj.signIn),
     pending: parsePendingFlow(obj.pending),
   };
