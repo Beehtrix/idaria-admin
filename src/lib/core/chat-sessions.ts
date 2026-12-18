@@ -987,13 +987,25 @@ export function isServerMirroredSession(
   );
 }
 
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+/**
+ * A chat's name from its first message, at most `TITLE_MAX` characters. It
+ * counts and cuts by grapheme: a cut by UTF-16 unit can split an emoji and
+ * leave a lone surrogate, which strict JSON parsers reject.
+ */
 export function deriveTitle(firstUserMessage: string | undefined): string {
   if (!firstUserMessage) return "Neuer Chat";
   const single = firstUserMessage.replace(/\s+/g, " ").trim();
   if (single.length === 0) return "Neuer Chat";
-  return single.length > TITLE_MAX
-    ? `${single.slice(0, TITLE_MAX - 1)}…`
-    : single;
+  const kept: string[] = [];
+  for (const { segment } of graphemes.segment(single)) {
+    kept.push(segment);
+    if (kept.length > TITLE_MAX) {
+      return `${kept.slice(0, TITLE_MAX - 1).join("")}…`;
+    }
+  }
+  return single;
 }
 
 function emptySession(title = "Neuer Chat"): ChatSession {

@@ -1,6 +1,13 @@
-import type { ChatSession, MessageUpload } from "@/lib/core/chat-sessions";
+import { hasNoTurns } from "@/lib/core/chat-proactive-merge";
+import {
+  type ChatSession,
+  deriveTitle,
+  type MessageUpload,
+} from "@/lib/core/chat-sessions";
 import type { ChatUploadError, UploadedFile } from "@/lib/core/chat-uploads";
 import type { StreamRecord } from "@/lib/core/stream-store";
+
+import { DEFAULT_TITLE } from "./chat-model";
 
 /** What a sent user message keeps of its files: display data, no storage key. */
 export function messageUploadsOf(
@@ -26,6 +33,21 @@ export function titleSource(
   files: readonly UploadedFile[],
 ): string {
   return text || files.map((file) => file.fileName).join(", ");
+}
+
+/**
+ * The chat's title once a message is sent. Only a chat nobody named yet
+ * (default title, no turn) is named after its first message; a name given
+ * before the first message, or kept through a reset, stays.
+ */
+export function titleAfterSend(
+  session: Pick<ChatSession, "title" | "messages">,
+  text: string,
+  files: readonly UploadedFile[],
+): string {
+  return session.title === DEFAULT_TITLE && hasNoTurns(session.messages)
+    ? deriveTitle(titleSource(text, files))
+    : session.title;
 }
 
 type UnavailableReason = NonNullable<StreamRecord["agentUnavailableReason"]>;

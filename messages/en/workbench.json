@@ -24,7 +24,7 @@
     "rename": "Rename",
     "delete": "Delete chat",
     "delete_title": "Delete chat?",
-    "delete_body": "“{title}” is deleted in this browser and on the server. This cannot be undone. Memory and knowledge graph stay.",
+    "delete_body": "“{title}” is deleted in this browser and on the server, with its transcripts and its history in the knowledge graph. This cannot be undone. Saved memory entries stay.",
     "ready": "ready",
     "failed": "failed",
     "announce_ready": "{title}: answer ready",

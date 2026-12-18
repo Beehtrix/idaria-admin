@@ -24,7 +24,7 @@
     "rename": "Umbenennen",
     "delete": "Chat löschen",
     "delete_title": "Chat löschen?",
-    "delete_body": "„{title}“ wird in diesem Browser und auf dem Server gelöscht. Das lässt sich nicht rückgängig machen. Gedächtnis und Wissensgraph bleiben.",
+    "delete_body": "„{title}“ wird in diesem Browser und auf dem Server gelöscht, mit seinen Transkripten und seinem Verlauf im Wissensgraphen. Das lässt sich nicht rückgängig machen. Gespeicherte Erinnerungen bleiben.",
     "ready": "bereit",
     "failed": "fehlgeschlagen",
     "announce_ready": "{title}: Antwort bereit",

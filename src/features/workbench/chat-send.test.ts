@@ -9,6 +9,7 @@ import {
   messageUploadsOf,
   pinnedSlugOf,
   speakerAvatarUrl,
+  titleAfterSend,
   titleSource,
 } from "./chat-send";
 
@@ -38,6 +39,36 @@ describe("turn files", () => {
       "report.pdf, b.csv",
     );
     expect(titleSource("Frage", [FILE])).toBe("Frage");
+  });
+});
+
+describe("titleAfterSend", () => {
+  const turn = [
+    { id: "u1", role: "user" as const, content: "Hallo", startedAt: 1 },
+    { id: "a1", role: "assistant" as const, content: "Hi", startedAt: 2 },
+  ];
+  const text = "Bitte schreibe einen Satz: Wir kündigen das Lagerhaus.";
+
+  it("names a chat nobody named yet after its first message", () => {
+    expect(
+      titleAfterSend({ title: "Neuer Chat", messages: [] }, text, []),
+    ).toBe(text);
+    expect(
+      titleAfterSend({ title: "Neuer Chat", messages: [] }, "", [FILE]),
+    ).toBe("report.pdf");
+  });
+
+  it("keeps a name given before the first message or kept through a reset", () => {
+    // A reset empties the messages and keeps the title: the same state.
+    expect(
+      titleAfterSend({ title: "Lagerhaus-Kündigung", messages: [] }, text, []),
+    ).toBe("Lagerhaus-Kündigung");
+  });
+
+  it("leaves the title alone once the chat has a turn", () => {
+    expect(
+      titleAfterSend({ title: "Neuer Chat", messages: turn }, text, []),
+    ).toBe("Neuer Chat");
   });
 });
 

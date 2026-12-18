@@ -42,7 +42,16 @@ export function useSessionTitle() {
     title === DEFAULT_TITLE ? t("session.default_title") : title;
 }
 
-/** Tells screen readers what the markers show for background chats. */
+/** Announcements the live region keeps; older ones were read already. */
+const ANNOUNCEMENTS_KEPT = 10;
+
+type Announcement = { seq: number; text: string };
+
+/**
+ * Tells screen readers what the markers show for background chats. Every
+ * finished chat adds its own line: chats that finish in the same render (or
+ * ended while the page was closed) are each announced.
+ */
 function BackgroundAnnouncer({
   sessions,
   activeId,
@@ -54,9 +63,13 @@ function BackgroundAnnouncer({
   const title = useSessionTitle();
   const { records } = useStreamStore();
   const seen = useRef(new Map<string, string>());
-  const [announcement, setAnnouncement] = useState({ text: "", seq: 0 });
+  const seq = useRef(0);
+  const [announcements, setAnnouncements] = useState<readonly Announcement[]>(
+    [],
+  );
 
   useEffect(() => {
+    const added: Announcement[] = [];
     for (const [id, record] of records) {
       const unchanged = seen.current.get(id) === record.phase;
       seen.current.set(id, record.phase);
@@ -64,19 +77,28 @@ function BackgroundAnnouncer({
       const session = sessions.find((entry) => entry.id === id);
       if (!unchanged && finished && id !== activeId && session) {
         const key = record.phase === "done" ? "ready" : "failed";
-        const text = t(`session.announce_${key}`, {
-          title: title(session.title),
+        seq.current += 1;
+        added.push({
+          seq: seq.current,
+          text: t(`session.announce_${key}`, { title: title(session.title) }),
         });
-        queueMicrotask(() =>
-          setAnnouncement((current) => ({ text, seq: current.seq + 1 })),
-        );
       }
     }
+    if (added.length === 0) return;
+    queueMicrotask(() =>
+      setAnnouncements((current) =>
+        [...current, ...added].slice(-ANNOUNCEMENTS_KEPT),
+      ),
+    );
   }, [records, sessions, activeId, t, title]);
 
   return (
     <div role="status" aria-live="polite" className="sr-only">
-      <span key={announcement.seq}>{announcement.text}</span>
+      {announcements.map((entry) => (
+        <span key={entry.seq} className="block">
+          {entry.text}
+        </span>
+      ))}
     </div>
   );
 }
@@ -125,7 +147,9 @@ function RenameField({
   const finish = (save: boolean) => {
     if (settled.current) return;
     settled.current = true;
-    if (save) onCommit(draft);
+    // An untouched field saves nothing: committing the shown "New chat"
+    // would turn the default title into a name of its own.
+    if (save && draft.trim() !== title(session.title)) onCommit(draft);
     else onCancel();
   };
 
@@ -258,7 +282,7 @@ export function SessionList({
   const t = useTranslations("workbench");
   const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
   return (
-    <aside className="flex flex-[0_0_240px] flex-col gap-4 overflow-y-auto border-r border-r-line px-10 py-16 max-md:flex-[1_1_100%] max-md:border-r-0 max-md:border-b max-md:border-b-line">
+    <aside className="flex flex-[0_0_240px] flex-col gap-4 overflow-y-auto border-r border-r-line px-10 py-16 max-md:max-h-[35dvh] max-md:flex-[1_1_100%] max-md:border-r-0 max-md:border-b max-md:border-b-line">
       <div className="flex items-center justify-between px-6 pt-0 pb-8">
         <span className="text-13 font-medium text-meta">
           {t("session.title")}

@@ -16,7 +16,6 @@ import type { AnswerVerbosity } from "@/lib/core/agent-identity";
 import { fetchAvailableAgents } from "@/lib/core/available-agents";
 import { hasNoTurns } from "@/lib/core/chat-proactive-merge";
 import {
-  deriveTitle,
   type Message,
   newSessionId,
   stripStaleInteractives,
@@ -43,7 +42,7 @@ import {
   firstTurnSlug,
   messageUploadsOf,
   pinnedSlugOf,
-  titleSource,
+  titleAfterSend,
 } from "./chat-send";
 import { stopTurn } from "./chat-stop";
 import { ColleagueMessage } from "./colleague-message";
@@ -281,9 +280,7 @@ export function ChatThread({
       if (!started) return false;
       mutateById(activeId, (session) => ({
         ...session,
-        title: hasNoTurns(session.messages)
-          ? deriveTitle(titleSource(shown, files))
-          : session.title,
+        title: titleAfterSend(session, shown, files),
         messages: [
           ...stripStaleInteractives(session.messages),
           {
