@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 
+import { ApiError } from "@/lib/core/api";
+
 import {
   agentInitials,
   attachmentRefsOf,
   classifyStreamRefusal,
   defaultNoticeKey,
   firstTurnSlug,
+  headerNoticeKey,
+  isNoAgentRuntime,
   messageUploadsOf,
   pinnedSlugOf,
   speakerAvatarUrl,
@@ -115,6 +119,28 @@ describe("agent picker helpers", () => {
     expect(defaultNoticeKey("something_new")).toBe("generic");
   });
 
+  it("tells a directory without an agent runtime from other failures", () => {
+    const body = (error: string) => JSON.stringify({ error, message: "x" });
+    expect(
+      isNoAgentRuntime(
+        new ApiError(503, "x", body("management_layer_unavailable")),
+      ),
+    ).toBe(true);
+    expect(isNoAgentRuntime(new ApiError(503, "x", ""))).toBe(false);
+    expect(
+      isNoAgentRuntime(new ApiError(500, "x", body("internal_error"))),
+    ).toBe(false);
+    expect(isNoAgentRuntime(new TypeError("Failed to fetch"))).toBe(false);
+  });
+
+  it("names a missing default only where there is an agent to choose", () => {
+    expect(headerNoticeKey("no_agent", 2)).toBe("no_agent");
+    expect(headerNoticeKey("no_agent", 0)).toBeNull();
+    // A default that is off or gone explains why the list is empty.
+    expect(headerNoticeKey("agent_disabled", 0)).toBe("agent_disabled");
+    expect(headerNoticeKey(null, 0)).toBeNull();
+  });
+
   it("binds the first turn to the choice, the default, or the only agent", () => {
     const one = [{ slug: "a" }];
     const two = [{ slug: "a" }, { slug: "b" }];
@@ -167,6 +193,39 @@ describe("pinnedSlugOf", () => {
     expect(
       pinnedSlugOf({ messages: [{ ...answer("dead"), startedAt: 5 }] }, 10),
     ).toBeUndefined();
+  });
+  it("drops a snapshot kept from before a /agent switch", () => {
+    const switched = (code: string) => ({
+      id: code,
+      role: "assistant" as const,
+      content: "",
+      startedAt: 0,
+      speaker: { kind: "system" as const },
+      systemNotice: { code, text: "" },
+    });
+    const before = {
+      snapshot: { agentSlug: "old", capturedAt: 1 },
+      messages: [answer("old"), switched("agent_selected")],
+    };
+    expect(pinnedSlugOf(before)).toBeUndefined();
+    expect(
+      pinnedSlugOf({
+        ...before,
+        messages: [...before.messages, answer("new")],
+      }),
+    ).toBe("new");
+    expect(
+      pinnedSlugOf({
+        ...before,
+        messages: [answer("old"), switched("agent_selection_cleared")],
+      }),
+    ).toBeUndefined();
+    expect(
+      pinnedSlugOf({
+        ...before,
+        messages: [answer("old"), switched("agent_unknown")],
+      }),
+    ).toBe("old");
   });
   it("never guesses when nothing is recorded", () => {
     expect(

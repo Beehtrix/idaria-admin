@@ -42,7 +42,7 @@
     "none": "Hier steht dir kein Agent zur Verfügung.",
     "open_list": "Agenten öffnen",
     "notice": {
-      "no_agent": "Hier ist dir kein Agent zugeordnet. Bitte einen Administrator, einen freizugeben.",
+      "no_agent": "Es ist kein Standard-Ansprechpartner festgelegt. Wähle einen Agenten, um zu starten.",
       "agent_not_available": "Der Standard-Ansprechpartner steht dir hier nicht zur Verfügung.",
       "agent_disabled": "Der Standard-Ansprechpartner ist ausgeschaltet.",
       "agent_deleted": "Der Standard-Ansprechpartner existiert nicht mehr.",

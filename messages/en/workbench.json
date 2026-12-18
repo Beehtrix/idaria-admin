@@ -42,7 +42,7 @@
     "none": "No agent is available to you here.",
     "open_list": "Open agents",
     "notice": {
-      "no_agent": "No agent is set up for you here. Ask an administrator to make one available.",
+      "no_agent": "No default agent is set. Choose an agent to start.",
       "agent_not_available": "The default agent is not available to you here.",
       "agent_disabled": "The default agent is switched off.",
       "agent_deleted": "The default agent no longer exists.",
