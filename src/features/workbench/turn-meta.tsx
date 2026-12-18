@@ -7,7 +7,7 @@ import { Code, Icon } from "@/components/ui";
 import type { Message } from "@/lib/core/chat-sessions";
 import { decisionBadgeView } from "@/lib/core/decision-badge";
 
-import { planDone, PlanSteps } from "./plan-steps";
+import { planCounts, PlanSteps } from "./plan-steps";
 
 function Toggle({
   open,
@@ -169,10 +169,7 @@ export function TurnMeta({ message }: { message: Message }) {
             open={planOpen}
             onToggle={() => setPlanChoice(!planOpen)}
           >
-            {t("meta.plan", {
-              done: planDone(plan),
-              total: plan.steps.length,
-            })}
+            {t("meta.plan", planCounts(plan))}
           </Toggle>
         )}
       </div>

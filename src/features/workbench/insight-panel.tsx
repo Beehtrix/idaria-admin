@@ -28,7 +28,7 @@ import {
 import { Disclosure } from "./disclosure";
 import { KgWalkView } from "./kg-walk-view";
 import { Payload } from "./payload";
-import { planDone, PlanSteps } from "./plan-steps";
+import { planCounts, PlanSteps } from "./plan-steps";
 
 const PREF_EVENT = "idaria:viz-pref";
 
@@ -287,12 +287,7 @@ export function InsightPanel({
         onChange={setPlanOn}
         label={t("plan.title")}
         description={
-          plan
-            ? t("plan.counts", {
-                done: planDone(plan),
-                total: plan.steps.length,
-              })
-            : t("plan.empty")
+          plan ? t("plan.counts", planCounts(plan)) : t("plan.empty")
         }
       />
       {planOn && plan && (

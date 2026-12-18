@@ -17,8 +17,25 @@ export function sortedSteps(plan: PlanSnapshot) {
   return [...plan.steps].sort((a, b) => a.order - b.order);
 }
 
-export function planDone(plan: PlanSnapshot): number {
-  return plan.steps.filter((step) => step.status === "done").length;
+/**
+ * The counts behind "Plan 1/3 · 2 skipped". A finished turn sets every step
+ * it did not reach to `skipped`, a step whose tool failed is `failed`, so
+ * done alone reads as an unfinished plan.
+ */
+export function planCounts(plan: PlanSnapshot): {
+  done: number;
+  failed: number;
+  skipped: number;
+  total: number;
+} {
+  const count = (status: string) =>
+    plan.steps.filter((step) => step.status === status).length;
+  return {
+    done: count("done"),
+    failed: count("failed"),
+    skipped: count("skipped"),
+    total: plan.steps.length,
+  };
 }
 
 function activeStep(plan: PlanSnapshot, running: boolean): number {

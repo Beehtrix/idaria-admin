@@ -276,17 +276,19 @@ export function Composer({
           />
         </div>
         {sending ? (
+          // Steer takes the place of Send, so the second click of a double
+          // click on Send lands on a button the cleared field disables.
           <>
+            <IconButton
+              icon="pause"
+              label={t("button.stop")}
+              onClick={onStop}
+            />
             <IconButton
               icon="arrow-right"
               label={t("composer.steer")}
               disabled={!trimmed}
               onClick={() => void steer()}
-            />
-            <IconButton
-              icon="pause"
-              label={t("button.stop")}
-              onClick={onStop}
             />
           </>
         ) : (

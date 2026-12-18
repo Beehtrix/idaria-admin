@@ -125,7 +125,7 @@
     },
     "provider_fallback": "Fallback model {model}, primary provider down",
     "provider_fallback_hint": "The primary model was unavailable — this answer came from the agent's fallback ({model} on {provider}).",
-    "plan": "Plan {done}/{total}",
+    "plan": "Plan {done}/{total}{failed, plural, =0 {} other { · # failed}}{skipped, plural, =0 {} other { · # skipped}}",
     "routine": "scheduled routine · {name}",
     "routine_plain": "scheduled routine",
     "dropped_attachments": "{count, plural, one {# attachment was} other {# attachments were}} left out of the web delivery.",
@@ -170,7 +170,7 @@
   },
   "plan": {
     "title": "Plan",
-    "counts": "{done} of {total} done",
+    "counts": "{done} of {total} done{failed, plural, =0 {} other {, # failed}}{skipped, plural, =0 {} other {, # skipped}}",
     "empty": "No plan in this chat yet",
     "reused": "Reused from stored process {title}",
     "status": {

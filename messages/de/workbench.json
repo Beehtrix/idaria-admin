@@ -125,7 +125,7 @@
     },
     "provider_fallback": "Fallback-Modell {model}, Primär-Provider ausgefallen",
     "provider_fallback_hint": "Das primäre Modell war nicht verfügbar — diese Antwort kam vom Fallback des Agenten ({model} bei {provider}).",
-    "plan": "Plan {done}/{total}",
+    "plan": "Plan {done}/{total}{failed, plural, =0 {} other { · # fehlgeschlagen}}{skipped, plural, =0 {} other { · # übersprungen}}",
     "routine": "geplante Routine · {name}",
     "routine_plain": "geplante Routine",
     "dropped_attachments": "{count, plural, one {# Anhang wurde} other {# Anhänge wurden}} in der Web-Zustellung weggelassen.",
@@ -170,7 +170,7 @@
   },
   "plan": {
     "title": "Plan",
-    "counts": "{done} von {total} erledigt",
+    "counts": "{done} von {total} erledigt{failed, plural, =0 {} other {, # fehlgeschlagen}}{skipped, plural, =0 {} other {, # übersprungen}}",
     "empty": "Noch kein Plan in diesem Chat",
     "reused": "Aus gespeichertem Prozess {title} wiederverwendet",
     "status": {
