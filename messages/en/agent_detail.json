@@ -172,7 +172,13 @@
       "invalid_body": "The server refused the request.",
       "not_found": "This agent or the asked agent no longer exists, reload the page.",
       "unknown": "That did not work: {detail}"
-    }
+    },
+    "team_note": "Inside a team the assignment decides: the lead may ask its members without the two switches and without a grant. The default agent as lead, disabled agents and moderators are excepted; the row of each member says what holds for it. The switches and grants here apply to all other agents.",
+    "team_terms": "Without a grant of its own: every channel · memory: {memory} · {perTurn} per turn, {perDay} per day",
+    "team_own_grant": "Member of the team. It may already be asked over the team; this grant sets channels, memory, disclosure and budgets.",
+    "team_member_verdict": "Member of the team, consultation {verdict}.",
+    "team_unavailable": "The state of the team could not be loaded. Consultations over the team are missing from this list.",
+    "team_grant": "Written by the team. It ends when the member leaves the team; editing it makes it a grant of its own, which stays."
   },
   "bot": {
     "title": "Own bots",

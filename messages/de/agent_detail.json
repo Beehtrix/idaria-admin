@@ -172,7 +172,13 @@
       "invalid_body": "Der Server hat die Anfrage abgelehnt.",
       "not_found": "Dieser Agent oder der befragte Agent existiert nicht mehr, lad die Seite neu.",
       "unknown": "Das hat nicht geklappt: {detail}"
-    }
+    },
+    "team_note": "Im Team gilt die Zuordnung: Die Leitung darf ihre Mitglieder ohne die beiden Schalter und ohne Freigabe befragen. Ausgenommen sind der Standardagent als Leitung, deaktivierte Agenten und Moderatoren; was für ein Mitglied gilt, steht in seiner Zeile. Die Schalter und Freigaben hier gelten für alle anderen Agenten.",
+    "team_terms": "Ohne eigene Freigabe: jeder Kanal · Gedächtnis: {memory} · {perTurn} pro Turn, {perDay} pro Tag",
+    "team_own_grant": "Mitglied des Teams. Befragt werden darf es schon über das Team; diese Freigabe legt Kanäle, Gedächtnis, Offenlegung und Budgets fest.",
+    "team_member_verdict": "Mitglied des Teams, Konsultation {verdict}.",
+    "team_unavailable": "Der Stand des Teams ließ sich nicht laden. Konsultationen über das Team fehlen in dieser Liste.",
+    "team_grant": "Vom Team angelegt. Sie endet, wenn das Mitglied aus dem Team gelöst wird; wer sie bearbeitet, macht sie zu einer eigenen Freigabe, die bleibt."
   },
   "bot": {
     "title": "Eigene Bots",
