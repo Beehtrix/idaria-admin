@@ -6,7 +6,7 @@ import { BOUNDARY_PRESETS } from "./boundary-presets";
  * #1104 — the admin UI renders the "Boundaries" tab from its own copy of the
  * preset library. The library of record is `BOUNDARY_PRESETS` in
  * `@idaria/plugin-api` (idaria core,
- * `middleware/packages/plugin-api/src/boundaryPresets.ts`), which both the
+ * `kernel/packages/plugin-api/src/boundaryPresets.ts`), which both the
  * builder and the Quality Guard plugin read. This repo must not read files of
  * the core repo, so the shared library is pinned here as a literal snapshot
  * (ids, categories, label keys, in order). A change in the kernel file means

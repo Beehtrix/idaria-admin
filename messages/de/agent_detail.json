@@ -81,7 +81,7 @@
     "title": "Modell-Routing",
     "hint": "Ein Modell für alles, oder ein Triage-Modell, das einfache Turns an ein günstigeres Modell gibt. Eine ausdrückliche Modell-Policy oben hat Vorrang vor dem Hauptmodell.",
     "effective": "Läuft gerade auf {model}.",
-    "policy_wins": "Die Modell-Policy nennt ein festes Hauptmodell. Es gilt statt des Hauptmodells hier; Triage und einfaches Modell wirken weiter.",
+    "policy_wins": "Die Modell-Policy nennt ein festes Hauptmodell. Es gilt statt des Hauptmodells hier, und die Triage ist für diesen Agenten aus: Jeder Turn läuft auf diesem Modell.",
     "mode": "Modus",
     "modes": {
       "single": "Ein Modell",

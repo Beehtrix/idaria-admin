@@ -81,7 +81,7 @@
     "title": "Model routing",
     "hint": "One model for everything, or a triage model that sends simple turns to a cheaper model. An explicit model policy above takes precedence over the main model.",
     "effective": "Currently runs on {model}.",
-    "policy_wins": "The model policy names a fixed primary model. It applies instead of the main model here; triage and simple model still apply.",
+    "policy_wins": "The model policy names a fixed primary model. It applies instead of the main model here, and triage is off for this agent: every turn runs on that model.",
     "mode": "Mode",
     "modes": {
       "single": "One model",

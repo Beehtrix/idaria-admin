@@ -426,7 +426,7 @@
     "boundaries": {
       "presets_heading": "Grenzen aus der Bibliothek",
       "presets_hint": "Harte Verbote. Sie landen als eigener Abschnitt im Prompt, unterhalb des Charakters.",
-      "plugin_stack_note": "Ist das Quality-Guard-Plugin installiert, gelten dessen plattformweite Vorgaben zusätzlich zu diesen Einstellungen, Grenzen und Anti-Schmeichelei addieren sich im Prompt, sie ersetzen sich nicht.",
+      "plugin_stack_note": "Das Quality-Guard-Plugin kann Grenzen und eine Stufe der Anti-Schmeichelei für alle Agenten vorgeben. Setzt du hier eigene Grenzen, gelten die Grenzen des Plugins für diesen Agenten nicht mehr. Soll eine davon weiter gelten, setz sie hier zusätzlich. Bei der Anti-Schmeichelei ist es genauso. Was du hier leer lässt, übernimmt der Agent vom Plugin.",
       "unknown_presets": "Unbekannte Vorlagen bleiben gespeichert, wirken aber nicht: {ids}",
       "categories": {
         "data": "Daten",
@@ -847,6 +847,7 @@
         "preset_no_financial": "Keine Finanzdaten",
         "preset_no_pii": "Keine personenbezogenen Daten (PII)",
         "preset_no_medical": "Keine medizinischen Daten",
+        "preset_no_individual_rankings": "Keine Ranglisten einzelner Kunden oder Personen",
         "preset_no_legal": "Keine Rechtsberatung",
         "preset_own_domain": "Nur eigene Domäne",
         "preset_no_code": "Keine Code-Ausführung",

@@ -111,7 +111,7 @@
     "key_required": "braucht API-Key, nicht Abo",
     "retry": "Erneut versuchen",
     "routing": "Modell-Routing pro Turn",
-    "routing_hint": "Ein günstiges Modell triagiert jeden Turn: einfach → Fast, komplex → Frontier. Nur mit Anthropic.",
+    "routing_hint": "Ein günstiges Modell (Fast) triagiert jeden Turn: Einfache Turns laufen auf Balanced, komplexe auf dem Modell der Agentenlaufzeit. Agenten mit festem Hauptmodell in der Modell-Policy triagiert es nicht, Agenten mit eigener Triage nutzen ihre eigenen Modelle. Nur mit Anthropic.",
     "routing_anthropic_only": "Nur mit Anthropic verfügbar.",
     "avv": "Auftragsverarbeitung durch {provider} (AVV, DSGVO Art. 28). Prüf, ob ein Vertrag besteht.",
     "eu_hosted": "{provider} wird in der EU gehostet. Ein AVV ist weiter nötig, eine Drittlandübermittlung entfällt.",

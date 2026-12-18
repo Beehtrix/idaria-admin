@@ -1,11 +1,13 @@
 /**
  * Frontend mirror of the shared preset library, `BOUNDARY_PRESETS` in
- * `middleware/packages/plugin-api/src/boundaryPresets.ts` — the library the
- * builder and the Quality Guard plugin both read (#1104).
+ * `kernel/packages/plugin-api/src/boundaryPresets.ts` of the core — the
+ * library the builder and the Quality Guard plugin both read (#1104).
  *
- * Lets the Builder UI render the structured Boundaries section without
- * a round-trip to the server. `__tests__/boundaryPresets.test.ts` pins ids,
+ * Lets the agent editor render the structured Boundaries section without
+ * a round-trip to the server. `boundary-presets.test.ts` pins ids,
  * categories and label keys to the shared library, so drift fails a test.
+ * A preset added here also needs its label in `messages/{de,en}/agents.json`
+ * (`boundary-preset-label.test.ts`).
  *
  * @see Issue #54
  */
@@ -15,7 +17,7 @@ export type BoundaryCategory = "data" | "scope" | "authority" | "communication";
 export interface BoundaryPreset {
   id: string;
   category: BoundaryCategory;
-  /** i18n leaf under `builder.personality.boundaries.presets.*`. */
+  /** Label key, read snake-cased under `agents.personality.boundaries.presets.*`. */
   labelKey: string;
 }
 

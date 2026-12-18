@@ -426,7 +426,7 @@
     "boundaries": {
       "presets_heading": "Limits from the library",
       "presets_hint": "Hard prohibitions. They land as their own prompt section, below the character.",
-      "plugin_stack_note": "If the Quality Guard plugin is installed, its platform-wide defaults apply on top of these, boundaries and the anti-flattery level add up in the prompt, they do not replace each other.",
+      "plugin_stack_note": "The Quality Guard plugin can set limits and an anti-flattery level for all agents. If you set limits of your own here, the plugin's limits no longer apply to this agent. To keep one of them, set it here as well. The anti-flattery level works the same way. Whatever you leave empty here comes from the plugin.",
       "unknown_presets": "Unknown presets stay stored but do not apply: {ids}",
       "categories": {
         "data": "Data",
@@ -847,6 +847,7 @@
         "preset_no_financial": "No financial data",
         "preset_no_pii": "No personal data (PII)",
         "preset_no_medical": "No medical data",
+        "preset_no_individual_rankings": "No rankings of individual customers or people",
         "preset_no_legal": "No legal advice",
         "preset_own_domain": "Own domain only",
         "preset_no_code": "No code execution",

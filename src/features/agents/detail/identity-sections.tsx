@@ -36,8 +36,8 @@ import {
 import type { QualityConfig, SycophancyLevel } from "@/lib/core/builder-types";
 import { MODERATOR_DEFAULT_SYCOPHANCY } from "@/lib/core/moderators";
 
-import { snakeKey } from "../shared/use-error-text";
 import { avatarHintKey } from "./avatar-hint";
+import { boundaryPresetLabelKey } from "./boundary-preset-label";
 
 export type ProfileForm = {
   display_name: string;
@@ -320,9 +320,7 @@ export function BoundariesEditor({
                   key={preset.id}
                   disabled={disabled}
                   checked={presets.includes(preset.id)}
-                  label={t(
-                    `personality.boundaries.presets.${snakeKey(preset.labelKey)}`,
-                  )}
+                  label={t(boundaryPresetLabelKey(preset))}
                   onChange={(event) => toggle(preset.id, event.target.checked)}
                 />
               ))}

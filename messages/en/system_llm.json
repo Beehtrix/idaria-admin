@@ -111,7 +111,7 @@
     "key_required": "needs an API key, no subscription",
     "retry": "Try again",
     "routing": "Per-turn model routing",
-    "routing_hint": "A cheap model triages every turn: simple → Fast, complex → Frontier. Anthropic only.",
+    "routing_hint": "A cheap model (Fast) triages each turn: simple turns run on Balanced, complex ones on the agent runtime's model. Agents with a fixed primary model in their model policy are not triaged, agents with their own triage use their own models. Anthropic only.",
     "routing_anthropic_only": "Available with Anthropic only.",
     "avv": "Data processing by {provider} (DPA, GDPR Art. 28). Check that an agreement exists.",
     "eu_hosted": "{provider} is hosted in the EU. A DPA is still needed, a third-country transfer is not involved.",
